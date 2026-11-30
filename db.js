@@ -42,6 +42,9 @@ addUserColumn('access', "TEXT NOT NULL DEFAULT 'full'");
 addUserColumn('full_access_requested_at', 'TEXT');
 addUserColumn('access_request_note', 'TEXT');
 addUserColumn('daily_email', 'INTEGER NOT NULL DEFAULT 0');
+// Editors only (a reader's email is the username): where "Forgot password?" sends the reset link.
+addUserColumn('email', 'TEXT');
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email) WHERE email IS NOT NULL');
 
 db.exec(`
   -- One-time links emailed to readers ('verify' or 'reset'). Only a hash of the token is kept.

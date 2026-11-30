@@ -6,12 +6,14 @@
 //   npm run readers -- requests        list requests for full access
 //   npm run readers -- full <email>    give a reader full access (emails them)
 //   npm run readers -- poems <email>   the POEMs only (also declines a request)
+//   npm run readers -- editors                       list editors and their reset email addresses
+//   npm run readers -- editor-email <user> <email>   set an editor's email for "Forgot password?" ("none" clears it)
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 const db = require('./db');
 const { sendAccessGranted } = require('./auth');
 
-const [command, emailArg] = process.argv.slice(2);
+const [command, emailArg, thirdArg] = process.argv.slice(2);
 const email = String(emailArg || '').trim().toLowerCase();
 
 function list(which) {
@@ -54,12 +56,32 @@ function setAccess(access) {
   }
 }
 
+function listEditors() {
+  for (const r of db.prepare("SELECT username, display_name, email, last_login_at FROM users WHERE role = 'editor' ORDER BY username").all()) {
+    console.log(`${r.username.padEnd(14)} ${(r.email || '(no email)').padEnd(34)} last login ${r.last_login_at ? r.last_login_at.slice(0, 10) : 'never'}`);
+  }
+}
+
+function setEditorEmail(username, address) {
+  const user = db.prepare("SELECT id FROM users WHERE username = ? AND role = 'editor'").get(username);
+  if (!user) { console.error(`No editor with the user name "${username}".`); process.exit(1); }
+  const value = address === 'none' ? null : address;
+  if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { console.error(`"${address}" is not an email address.`); process.exit(1); }
+  if (value && db.prepare("SELECT 1 FROM users WHERE id <> ? AND (email = ? OR (role = 'reader' AND username = ?))").get(user.id, value, value)) {
+    console.error(`${value} is already used by another account.`); process.exit(1);
+  }
+  db.prepare('UPDATE users SET email = ? WHERE id = ?').run(value, user.id);
+  console.log(value ? `${username}: "Forgot password?" now sends the reset link to ${value}.` : `${username}: email cleared.`);
+}
+
 if (!command) list();
+else if (command === 'editors') listEditors();
+else if (command === 'editor-email' && email && thirdArg) setEditorEmail(email, String(thirdArg).trim().toLowerCase());
 else if (command === 'locked' || command === 'requests') list(command);
 else if ((command === 'full' || command === 'poems') && email) setAccess(command);
 else if (command === 'unlock' && email) setStatus('active');
 else if (command === 'lock' && email) setStatus('locked');
 else {
-  console.error('Usage: npm run readers [-- locked | requests | unlock <email> | lock <email> | full <email> | poems <email>]');
+  console.error('Usage: npm run readers [-- locked | requests | unlock <email> | lock <email> | full <email> | poems <email> | editors | editor-email <user> <email>]');
   process.exit(1);
 }

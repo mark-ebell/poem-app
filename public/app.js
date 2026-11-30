@@ -20,6 +20,7 @@ const els = {};
   'requestFullPanel', 'requestFullForm', 'requestFullNote', 'requestFullCancel', 'requestFullError', 'requestFullDone',
   'appRoot', 'whoAmI', 'menuBtn', 'userMenu', 'searchHelpBtn', 'searchHelp', 'aboutModal', 'aboutModalBody', 'aboutModalClose', 'settingsToggle', 'logoutBtn',
   'settingsPanel', 'changePasswordForm', 'currentPassword', 'newPassword', 'settingsSaved', 'settingsError',
+  'editorEmailForm', 'editorEmail', 'editorEmailSaved', 'editorEmailError',
   'tabBtnTools', 'tabTools', 'tabBtnDerm', 'tabDerm', 'tabBtnUpload', 'tabBtnBrowse', 'tabBtnSearch', 'tabBtnEdit', 'tabBtnDdx', 'tabBtnSigns', 'tabBtnTests', 'tabCalc', 'tabDdx', 'tabBtnChapters', 'tabChapters', 'tabBtnChapterEdit', 'tabChapterEdit', 'tabUpload', 'tabBrowse', 'tabSearch', 'tabEdit',
   'searchForm', 'searchInput', 'searchType', 'searchYears', 'searchAge', 'searchSupertype', 'searchBtn', 'searchCount', 'searchResults',
   'tabBtnEvidence', 'tabEvidence', 'evidenceForm', 'evidenceTopic', 'evidencePoemYears', 'evidenceAge', 'evidenceContent', 'evidencePubmedYears', 'evidenceJournals', 'evidenceGenerateBtn', 'evidenceStatus',
@@ -320,6 +321,22 @@ document.addEventListener('keydown', (e) => {
 });
 
 els.settingsToggle.addEventListener('click', () => els.settingsPanel.classList.toggle('hidden'));
+
+// Editors: the email address "Forgot password?" sends their reset link to.
+els.editorEmailForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  els.editorEmailError.classList.add('hidden');
+  try {
+    const data = await api('/editor-email', { method: 'POST', body: { email: els.editorEmail.value.trim() } });
+    currentUser = data.user;
+    els.editorEmail.value = currentUser.email || '';
+    els.editorEmailSaved.classList.remove('hidden');
+    setTimeout(() => els.editorEmailSaved.classList.add('hidden'), 2000);
+  } catch (err) {
+    els.editorEmailError.textContent = err.message;
+    els.editorEmailError.classList.remove('hidden');
+  }
+});
 
 // ---------- Readers: the daily POEM email, and asking for full access ----------
 els.dailyEmailToggle.addEventListener('change', async () => {
@@ -2869,6 +2886,8 @@ function applyRole() {
   if (limited) els.searchType.value = 'poems';
   els.searchType.closest('label').classList.toggle('hidden', limited);
   els.dailyEmailRow.classList.toggle('hidden', !reader);
+  els.editorEmailForm.classList.toggle('hidden', reader);
+  els.editorEmail.value = reader ? '' : currentUser.email || '';
   els.dailyEmailToggle.checked = reader && currentUser.dailyEmail;
   els.requestFullBtn.classList.toggle('hidden', !limited || currentUser.accessRequested);
   els.fullRequested.classList.toggle('hidden', !limited || !currentUser.accessRequested);

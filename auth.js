@@ -81,12 +81,14 @@ async function sendVerification(user) {
   });
 }
 
+// Readers' links go to their username (an email address); editors' to the email saved on their account.
 async function sendReset(user) {
   const link = `${appUrl()}/?reset=${newToken(user.id, 'reset', RESET_HOURS)}`;
+  const editor = user.role === 'editor';
   await sendMail({
-    to: user.username,
+    to: editor ? user.email : user.username,
     subject: 'Reset your InfoRetriever password',
-    text: `To choose a new password for your InfoRetriever account, open this link within ${RESET_HOURS} hour:\n\n${link}\n\nIf you did not ask to reset your password, you can ignore this email; your password has not changed.`
+    text: `To choose a new password for your InfoRetriever account${editor ? ` (user name: ${user.username})` : ''}, open this link within ${RESET_HOURS} hour:\n\n${link}\n\nIf you did not ask to reset your password, you can ignore this email; your password has not changed.`
   });
 }
 
@@ -162,6 +164,7 @@ function publicUser(user) {
     accessRequested: !!user.full_access_requested_at,
     dailyEmail: !!user.daily_email,
     mustChangePassword: !!user.must_change_password,
+    email: user.role === 'editor' ? user.email || '' : undefined,
     dermExpert: dermExpertOpen(user)
   };
 }
@@ -252,10 +255,13 @@ router.post('/verify', (req, res) => {
   startSession(req, res, user);
 });
 
-// Readers only: editors have no email address on file (an administrator resets theirs).
+// A reader by their username (an email address); an editor by the email saved on their
+// account (an editor with none is reset by an administrator).
 router.post('/forgot', emailLimiter, (req, res) => {
-  const user = db.prepare("SELECT * FROM users WHERE username = ? AND role = 'reader'").get(normalize((req.body || {}).email));
-  if (user && user.status === 'active') quietly(sendReset(user));
+  const email = normalize((req.body || {}).email);
+  // Both, if a reader later signed up with an editor's address.
+  const users = email ? db.prepare("SELECT * FROM users WHERE (role = 'reader' AND username = ?) OR (role = 'editor' AND email = ?)").all(email, email) : [];
+  for (const user of users) if (user.status === 'active') quietly(sendReset(user));
   res.json({ ok: true });
 });
 
@@ -266,7 +272,7 @@ router.post('/reset', emailLimiter, (req, res) => {
   const userId = takeToken(b.token, 'reset');
   if (!userId) return res.status(400).json({ error: 'This reset link is invalid or has expired. Please ask for a new one.' });
   // Following the emailed link also confirms the address.
-  db.prepare('UPDATE users SET password_hash = ?, email_verified = 1 WHERE id = ?').run(bcrypt.hashSync(String(b.password), 12), userId);
+  db.prepare('UPDATE users SET password_hash = ?, email_verified = 1, must_change_password = 0 WHERE id = ?').run(bcrypt.hashSync(String(b.password), 12), userId);
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
   if (!user || user.status !== 'active') return res.status(403).json({ error: LOCKED_MESSAGE });
   startSession(req, res, user);
@@ -302,6 +308,19 @@ router.post('/change-password', requireAuth, loginLimiter, (req, res) => {
   const hash = bcrypt.hashSync(String(newPassword), user.role === 'reader' ? 12 : 10);
   db.prepare('UPDATE users SET password_hash = ?, must_change_password = 0 WHERE id = ?').run(hash, user.id);
   res.json({ ok: true });
+});
+
+// An editor saves (or clears) the email address that "Forgot password?" sends their reset link to. Body: { email }.
+router.post('/editor-email', requireAuth, (req, res) => {
+  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId);
+  if (user.role !== 'editor') return res.status(400).json({ error: 'Your email address is your user name.' });
+  const email = normalize((req.body || {}).email);
+  if (email && !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
+  if (email && db.prepare("SELECT 1 FROM users WHERE id <> ? AND (email = ? OR (role = 'reader' AND username = ?))").get(user.id, email, email)) {
+    return res.status(400).json({ error: 'That email address is already used by another InfoRetriever account.' });
+  }
+  db.prepare('UPDATE users SET email = ? WHERE id = ?').run(email || null, user.id);
+  res.json({ user: publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(user.id)) });
 });
 
 // A reader with the POEMs only asks for full access. Body: { note }.

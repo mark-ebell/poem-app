@@ -71,7 +71,7 @@
         <button type="submit">Send link</button>
         <p id="forgotError" class="error-msg hidden"></p>
       </form>
-      <p class="hint">Editors (POETs) log in with a user name and have no email address on file, so this link cannot reach them: ask the InfoRetriever administrator for a new password.</p>
+      <p class="hint">Editors (POETs): enter the email address saved on your account (menu, then Change password). If you have not saved one, ask the InfoRetriever administrator for a new password.</p>
       <p class="auth-switch"><button type="button" class="link-btn" id="showLoginFromForgot">Back to log in</button></p>
     </div>
 
@@ -129,6 +129,16 @@
         <button type="submit">Update password</button>
         <span id="settingsSaved" class="saved-msg hidden">Password updated.</span>
         <p id="settingsError" class="error-msg hidden"></p>
+      </form>
+      <form id="editorEmailForm" class="hidden">
+        <h3>Email for password resets</h3>
+        <p class="hint">If you forget your password, "Forgot password?" on the log-in screen sends a link to this address.</p>
+        <label>Email address
+          <input type="email" id="editorEmail" autocomplete="email">
+        </label>
+        <button type="submit">Save email</button>
+        <span id="editorEmailSaved" class="saved-msg hidden">Email saved.</span>
+        <p id="editorEmailError" class="error-msg hidden"></p>
       </form>
     </section>
 
