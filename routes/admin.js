@@ -8,6 +8,7 @@ const { sanitizeHtml, pubmedUrlFor, generatePoemId, INITIALS_BY_POET } = require
 const { buildSearchText } = require('../search');
 const { readBatch, supertypeCode } = require('../word-import');
 const { assignDailyDate } = require('../daily-poem');
+const poemPrompt = require('../poem-prompt');
 
 const router = express.Router();
 router.use(requireEditor);
@@ -281,6 +282,22 @@ router.post('/readers/access', requireAdmin, (req, res) => {
     sendAccessGranted(user).catch(err => console.error('Email failed:', err.message));
   }
   res.json({ ok: true });
+});
+
+// ---------- The prompt that writes draft POEMs (administrator; poem-prompt.js) ----------
+router.get('/poem-prompt', requireAdmin, (req, res) => {
+  res.json({ ...poemPrompt.current(), defaultText: poemPrompt.DEFAULT_PROMPT, labels: poemPrompt.REQUIRED_LABELS, history: poemPrompt.history() });
+});
+
+// Body: { text } saves a new version; { useDefault: true } goes back to the built-in prompt.
+router.post('/poem-prompt', requireAdmin, (req, res) => {
+  const { text, useDefault } = req.body || {};
+  try {
+    poemPrompt.save(useDefault ? null : text, req.session.username);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  res.json({ ...poemPrompt.current(), defaultText: poemPrompt.DEFAULT_PROMPT, labels: poemPrompt.REQUIRED_LABELS, history: poemPrompt.history() });
 });
 
 module.exports = router;

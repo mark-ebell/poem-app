@@ -203,6 +203,20 @@
         <div id="wordPreview"></div>
       </details>
 
+      <details id="promptAdmin" class="card hidden">
+        <summary>Administrator: the prompt that writes draft POEMs</summary>
+        <p class="hint">This is the instruction sent to Claude with the article when an editor clicks Generate POEM. Change the wording under each field as you like, but keep every field label (such as <b>Synopsis:</b>) at the start of a line: the draft is read by those labels. A change applies to the next draft anyone generates. Every version is kept below.</p>
+        <p id="promptAdminState" class="hint"></p>
+        <textarea id="promptAdminText" class="prompt-admin-text" rows="24" spellcheck="true"></textarea>
+        <div class="evidence-actions">
+          <button type="button" id="promptAdminSave">Save</button>
+          <button type="button" id="promptAdminRevert" class="secondary">Undo my edits</button>
+          <button type="button" id="promptAdminDefault" class="secondary">Restore the built-in prompt</button>
+          <span id="promptAdminStatus" class="hint"></span>
+        </div>
+        <div id="promptAdminHistory"></div>
+      </details>
+
       <details id="readerAdmin" class="card hidden">
         <summary>Administrator: reader accounts</summary>
         <div id="readerAdminBody"><p class="hint">Loading…</p></div>

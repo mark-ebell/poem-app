@@ -1152,3 +1152,8 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .derm-thumb.active { border-color: var(--accent); }
 .derm-thumb img { width: 64px; height: 64px; object-fit: cover; border-radius: 2px; }
 .derm-source { font-size: 0.8rem; color: var(--muted); margin: 14px 0 0; }
+
+/* Administrator: the prompt that writes draft POEMs (prompt-admin.js) */
+.prompt-admin-text { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; line-height: 1.45; }
+.prompt-admin-history { margin-top: 12px; }
+.prompt-admin-history li { margin: 2px 0; }

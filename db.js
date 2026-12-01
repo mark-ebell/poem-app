@@ -230,5 +230,11 @@ if (!db.prepare('PRAGMA table_info(best_bets)').all().some(c => c.name === 'posi
 // email addresses only, no account and no access. email is lower case.
 db.exec(`CREATE TABLE IF NOT EXISTS poem_interest (email TEXT PRIMARY KEY, created_at TEXT NOT NULL)`);
 
+// Versions of the prompt that writes draft POEMs on the Upload tab (poem-prompt.js): the newest
+// row is the one in use; text NULL means "back to the built-in default". Kept as a record.
+db.exec(`CREATE TABLE IF NOT EXISTS prompt_versions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, text TEXT, saved_by TEXT NOT NULL, saved_at TEXT NOT NULL
+)`);
+
 module.exports = db;
 module.exports.dataDir = dataDir;

@@ -7,6 +7,7 @@ import { loadTools, openTool } from './tools.js';
 import { loadDerm } from './derm.js';
 import { loadCalculatorUpload } from './calculator-upload.js';
 import { loadReaderAdmin } from './reader-admin.js';
+import { loadPromptAdmin } from './prompt-admin.js';
 import { t as tr, lang, dateLocale, languagePicker, nm, withLang, learnNames } from './i18n.js';
 
 const els = {};
@@ -2901,7 +2902,7 @@ async function init(user) {
   joinPlan = null;
   currentUser = user;
   els.wordImport.classList.toggle('hidden', user.username !== 'ebell');
-  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); }
+  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); }
   showApp(user);
   applyRole();
   switchTab('search'); // everyone starts on the Search tab
