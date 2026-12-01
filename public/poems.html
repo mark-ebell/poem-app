@@ -33,6 +33,35 @@
 
     <p class="hint">We use your address only to tell you about Primary Care POEMs, and never share it. This does not create an account. <a href="about-poems.html">About POEMs</a></p>
   </section>
+
+  <section class="card terms interest-card">
+    <h2>Institutional subscriptions</h2>
+    <p>Would you like daily POEMs for a medical society, residency program, health system or other group? Send us a note and we will be in touch.</p>
+    <form id="inquiryForm" novalidate>
+      <label>Your name
+        <input type="text" id="inquiryName" autocomplete="name" required maxlength="120">
+      </label>
+      <label>Organization
+        <input type="text" id="inquiryOrg" autocomplete="organization" required maxlength="200">
+      </label>
+      <label>Email address
+        <input type="email" id="inquiryEmail" autocomplete="email" required maxlength="254">
+      </label>
+      <label>Number of people <span class="optional">(optional)</span>
+        <input type="text" id="inquirySize" maxlength="60">
+      </label>
+      <label>Message <span class="optional">(optional)</span>
+        <textarea id="inquiryMessage" rows="4" maxlength="4000"></textarea>
+      </label>
+      <label class="interest-hp" aria-hidden="true">Website
+        <input type="text" id="inquiryWebsite" tabindex="-1" autocomplete="off">
+      </label>
+      <div id="inquiryHuman" class="turnstile-box"></div>
+      <button type="submit" id="inquiryBtn">Send inquiry</button>
+      <p id="inquiryError" class="error-msg hidden"></p>
+    </form>
+    <p id="inquiryDone" class="notice hidden"><b>Thank you.</b> We have your message and will reply by email.</p>
+  </section>
   <footer class="site-footer">Copyright 2026, Center for Innovation in Family Medicine</footer>
 </div>
 <script src="poems-signup.js"></script>

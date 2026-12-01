@@ -6,6 +6,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { verifyHuman } = require('../turnstile');
+const { sendMail } = require('../mail');
 
 const router = express.Router();
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -23,6 +24,45 @@ router.post('/', limiter, async (req, res) => {
     return res.status(400).json({ error: 'The "are you human" check did not succeed. Please try it again.' });
   }
   db.prepare('INSERT OR IGNORE INTO poem_interest (email, created_at) VALUES (?, ?)').run(email, new Date().toISOString());
+  res.json({ ok: true });
+});
+
+// Institutional subscriptions: the form on the same page emails the inquiry to the
+// administrator (INQUIRY_EMAIL on Render, or the default below), with Reply-To set to the
+// sender. The address is never shown on the page, and nothing is stored.
+const INQUIRY_TO = () => process.env.INQUIRY_EMAIL || 'ebell.mark@gmail.com';
+const inquiryLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false,
+  message: { error: 'Too many messages from this network. Please try again in an hour.' }
+});
+const field = (v, max) => String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+
+router.post('/institution', inquiryLimiter, async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true }); // a hidden field only robots fill in
+  const name = field(b.name, 120);
+  const organization = field(b.organization, 200);
+  const size = field(b.size, 60);
+  const email = String(b.email || '').trim().toLowerCase();
+  const message = String(b.message || '').replace(/\r\n?/g, '\n').trim().slice(0, 4000);
+  if (!name || !organization) return res.status(400).json({ error: 'Please enter your name and organization.' });
+  if (!EMAIL_RE.test(email) || email.length > 254) return res.status(400).json({ error: 'Please enter a valid email address.' });
+  if (!(await verifyHuman(b.turnstileToken, req.ip, 'inquiry'))) {
+    return res.status(400).json({ error: 'The "are you human" check did not succeed. Please try it again.' });
+  }
+  try {
+    await sendMail({
+      to: INQUIRY_TO(),
+      subject: `Institutional subscription inquiry: ${organization}`,
+      text: `An inquiry about an institutional subscription to Primary Care POEMs, from inforetriever.org/poems.\n\n`
+        + `Name: ${name}\nOrganization: ${organization}\nEmail: ${email}\nNumber of people: ${size || '(not given)'}\n\n`
+        + `Message:\n${message || '(none)'}\n\nReply to this email to answer ${name}.`,
+      headers: { 'Reply-To': email }
+    });
+  } catch (err) {
+    console.error('Inquiry email failed:', err.message);
+    return res.status(502).json({ error: 'Your message could not be sent. Please try again later.' });
+  }
   res.json({ ok: true });
 });
 
