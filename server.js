@@ -153,4 +153,5 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
   console.log(`InfoRetriever running at http://localhost:${PORT}`);
+  require('./inquiry-sheet').sync(); // send any inquiries not yet in the Google Sheet
 });

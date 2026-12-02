@@ -7,6 +7,7 @@ const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { verifyHuman } = require('../turnstile');
 const { sendMail } = require('../mail');
+const inquirySheet = require('../inquiry-sheet');
 
 const router = express.Router();
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -30,7 +31,8 @@ router.post('/', limiter, async (req, res) => {
 // Institutional subscriptions: the form on the same page emails the inquiry to the
 // administrator (INQUIRY_EMAIL on Render, or the default below), with Reply-To set to the
 // sender. The address is never shown on the page. Each inquiry is also kept (poem_inquiries),
-// so it is not lost if the email fails; the administrator downloads them on the Upload tab.
+// so it is not lost if the email fails; the administrator downloads them on the Upload tab,
+// and each is copied to the administrator's Google Sheet when that is set up (inquiry-sheet.js).
 const INQUIRY_TO = () => process.env.INQUIRY_EMAIL || 'ebell.mark@gmail.com';
 const inquiryLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false,
@@ -55,6 +57,7 @@ router.post('/institution', inquiryLimiter, async (req, res) => {
   }
   const saved = db.prepare('INSERT INTO poem_inquiries (name, organization, email, role, size, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .run(name, organization, email, role || null, size || null, message || null, new Date().toISOString());
+  inquirySheet.sync(); // copy it to the administrator's Google Sheet, if set up; never blocks the reply
   try {
     await sendMail({
       to: INQUIRY_TO(),

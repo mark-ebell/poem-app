@@ -255,7 +255,7 @@ router.get('/interest.csv', requireAdmin, (req, res) => {
 // ---------- Institutional subscription inquiries (inforetriever.org/poems) ----------
 router.get('/inquiries', requireAdmin, (req, res) => {
   const rows = db.prepare('SELECT id, name, organization, email, role, size, message, emailed, created_at FROM poem_inquiries ORDER BY id DESC').all();
-  res.json({ inquiries: rows.map(r => ({ ...r, emailed: !!r.emailed })) });
+  res.json({ inquiries: rows.map(r => ({ ...r, emailed: !!r.emailed })), sheet: require('../inquiry-sheet').status() });
 });
 router.get('/inquiries.csv', requireAdmin, (req, res) => {
   const rows = db.prepare('SELECT * FROM poem_inquiries ORDER BY id').all();

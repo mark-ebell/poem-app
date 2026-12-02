@@ -25,7 +25,7 @@ export function loadReaderAdmin(apiFn) {
 async function refresh() {
   const body = $('readerAdminBody');
   try {
-    const [{ readers, subscribers }, interest, { inquiries }] = await Promise.all([api('/admin/readers'), api('/admin/interest'), api('/admin/inquiries')]);
+    const [{ readers, subscribers }, interest, { inquiries, sheet }] = await Promise.all([api('/admin/readers'), api('/admin/interest'), api('/admin/inquiries')]);
     const pending = readers.filter(r => r.requestedAt);
     const full = readers.filter(r => r.access === 'full').length;
     const shown = showAll ? readers : pending;
@@ -41,6 +41,10 @@ async function refresh() {
       <p class="hint"><b>Institutional subscription inquiries</b> (the form on the same page; each is also emailed to you):
         ${inquiries.length} inquir${inquiries.length === 1 ? 'y' : 'ies'}${inquiries.length ? `, the latest ${esc(day(inquiries[0].created_at))}.
         <a href="/api/admin/inquiries.csv">Download them (CSV)</a>` : '.'}</p>
+      <p class="hint">Google Sheet: ${!sheet ? '' : !sheet.configured
+        ? (sheet.error ? `<b>not working</b>: ${esc(sheet.error)}` : 'not set up (INQUIRY_SHEET_ID and GOOGLE_SERVICE_ACCOUNT_KEY on Render).')
+        : sheet.error ? `<b>not working</b>: ${esc(sheet.error)} ${sheet.pending} waiting; they will be sent with the next inquiry or when the app restarts.`
+        : sheet.pending ? `on; ${sheet.pending} waiting to be added.` : 'on; every inquiry has been added.'}</p>
       ${inquiries.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
         <thead><tr><th>Date</th><th>Name</th><th>Organization</th><th>Email</th><th>Role</th><th>People</th><th>Message</th></tr></thead>
         <tbody>${inquiries.slice(0, 10).map(q => `<tr><td>${esc(day(q.created_at))}</td><td>${esc(q.name)}</td><td>${esc(q.organization)}</td>

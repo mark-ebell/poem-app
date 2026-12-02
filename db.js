@@ -237,6 +237,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS poem_inquiries (
   size TEXT, message TEXT, emailed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
 )`);
 if (!db.prepare('PRAGMA table_info(poem_inquiries)').all().some(c => c.name === 'role')) db.exec('ALTER TABLE poem_inquiries ADD COLUMN role TEXT');
+// 1 once the inquiry is copied to the administrator's Google Sheet (inquiry-sheet.js).
+if (!db.prepare('PRAGMA table_info(poem_inquiries)').all().some(c => c.name === 'sheet_added')) db.exec('ALTER TABLE poem_inquiries ADD COLUMN sheet_added INTEGER NOT NULL DEFAULT 0');
 
 // Small settings an administrator changes in the app (key -> value), e.g. poem_style_examples.
 db.exec(`CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`);
