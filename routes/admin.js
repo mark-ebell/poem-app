@@ -299,8 +299,14 @@ router.post('/readers/access', requireAdmin, (req, res) => {
 });
 
 // ---------- The prompt that writes draft POEMs (administrator; poem-prompt.js) ----------
-router.get('/poem-prompt', requireAdmin, (req, res) => {
-  res.json({ ...poemPrompt.current(), defaultText: poemPrompt.DEFAULT_PROMPT, labels: poemPrompt.REQUIRED_LABELS, history: poemPrompt.history() });
+const promptState = () => ({ ...poemPrompt.current(), defaultText: poemPrompt.DEFAULT_PROMPT, labels: poemPrompt.REQUIRED_LABELS,
+  history: poemPrompt.history(), styleOn: poemPrompt.styleOn() });
+router.get('/poem-prompt', requireAdmin, (req, res) => res.json(promptState()));
+
+// The POET's-style switch. Body: { on: true|false }.
+router.post('/poem-style', requireAdmin, (req, res) => {
+  poemPrompt.setStyle(!!(req.body && req.body.on), req.session.username);
+  res.json(promptState());
 });
 
 // Body: { text } saves a new version; { useDefault: true } goes back to the built-in prompt.
@@ -311,7 +317,7 @@ router.post('/poem-prompt', requireAdmin, (req, res) => {
   } catch (err) {
     return res.status(400).json({ error: err.message });
   }
-  res.json({ ...poemPrompt.current(), defaultText: poemPrompt.DEFAULT_PROMPT, labels: poemPrompt.REQUIRED_LABELS, history: poemPrompt.history() });
+  res.json(promptState());
 });
 
 module.exports = router;

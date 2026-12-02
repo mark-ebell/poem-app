@@ -2,6 +2,7 @@ const express = require('express');
 const { requireEditor } = require('../auth');
 const { checkPmid, doisIn } = require('../pmid-check');
 const poemPrompt = require('../poem-prompt');
+const db = require('../db');
 
 // The prompt is in poem-prompt.js (an administrator can change it on the Upload tab).
 const router = express.Router();
@@ -22,6 +23,11 @@ router.post('/', requireEditor, async (req, res) => {
     return res.status(400).json({ error: 'No article text was provided.' });
   }
 
+  // The POET writing (the signed-in editor): their own POEMs show Claude their style (poem-prompt.js).
+  const me = db.prepare('SELECT display_name FROM users WHERE username = ?').get(req.session.username);
+  const poet = me ? me.display_name : null;
+  const { system, examples } = poemPrompt.promptFor(poet, text);
+
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -33,7 +39,7 @@ router.post('/', requireEditor, async (req, res) => {
       body: JSON.stringify({
         model: 'claude-sonnet-5',
         max_tokens: 4096,
-        system: poemPrompt.current().text,
+        system,
         messages: [{ role: 'user', content: `Here is the full text of the research article:\n\n${text}` }]
       })
     });
@@ -63,6 +69,7 @@ router.post('/', requireEditor, async (req, res) => {
     if (doi) fixed = fixed.replace(/^(Reference:[ \t]*)(.*)$/im, (m, label, ref) => `${label}${withDoi(ref, doi)}`);
     res.json({
       draft: fixed,
+      style: examples.length ? { poet, count: examples.length } : null,
       pmidCheck: { status: pmidCheck.status, pmid: pmidCheck.pmid, claudeId: pmidCheck.claudeId,
         article: a ? { title: a.title, journal: a.journal, year: a.year } : null }
     });

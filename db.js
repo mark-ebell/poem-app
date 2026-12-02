@@ -238,6 +238,9 @@ db.exec(`CREATE TABLE IF NOT EXISTS poem_inquiries (
 )`);
 if (!db.prepare('PRAGMA table_info(poem_inquiries)').all().some(c => c.name === 'role')) db.exec('ALTER TABLE poem_inquiries ADD COLUMN role TEXT');
 
+// Small settings an administrator changes in the app (key -> value), e.g. poem_style_examples.
+db.exec(`CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`);
+
 // Versions of the prompt that writes draft POEMs on the Upload tab (poem-prompt.js): the newest
 // row is the one in use; text NULL means "back to the built-in default". Kept as a record.
 db.exec(`CREATE TABLE IF NOT EXISTS prompt_versions (

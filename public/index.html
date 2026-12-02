@@ -206,6 +206,8 @@
       <details id="promptAdmin" class="card hidden">
         <summary>Administrator: the prompt that writes draft POEMs</summary>
         <p class="hint">This is the instruction sent to Claude with the article when an editor clicks Generate POEM. Change the wording under each field as you like, but keep every field label (such as <b>Synopsis:</b>) at the start of a line: the draft is read by those labels. A change applies to the next draft anyone generates. Every version is kept below.</p>
+        <label class="prompt-admin-style"><input type="checkbox" id="promptAdminStyle">
+          Write each draft in its POET's own style: 4 of the signed-in POET's POEMs published before October 2026 (the same kind of study where possible) are sent with the prompt as examples.</label>
         <p id="promptAdminState" class="hint"></p>
         <textarea id="promptAdminText" class="prompt-admin-text" rows="24" spellcheck="true"></textarea>
         <div class="evidence-actions">

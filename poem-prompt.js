@@ -78,4 +78,76 @@ function history(limit = 20) {
     .map(r => ({ id: r.id, text: r.text === null ? DEFAULT_PROMPT : r.text, isDefault: r.text === null, savedBy: r.saved_by, savedAt: r.saved_at }));
 }
 
-module.exports = { DEFAULT_PROMPT, REQUIRED_LABELS, current, save, history, missingLabels };
+// ---------- Writing in the POET's own style ----------
+// When the switch is on (the default), each draft comes with a few POEMs the signed-in
+// POET wrote, so Claude follows their style. Only Published POEMs from before October 2026
+// (Mark, 2026-12-02), from the three years before that, preferring the same kind of study.
+const STYLE_SETTING = 'poem_style_examples';
+const STYLE_BEFORE = '2026-10';   // publication_date earlier than this month
+const STYLE_FROM = '2023-10';     // and no earlier than this one
+const STYLE_COUNT = 4;
+
+function styleOn() {
+  const row = db.prepare('SELECT value FROM app_settings WHERE key = ?').get(STYLE_SETTING);
+  return !row || row.value !== 'off';
+}
+function setStyle(on, username) {
+  db.prepare(`INSERT INTO app_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, ?)
+    ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
+    .run(STYLE_SETTING, on ? 'on' : 'off', username, new Date().toISOString());
+}
+
+// The kind of study, guessed from the article's text, and the study designs that go with it.
+const KINDS = [
+  { kind: 'diagnostic', test: t => /\bsensitivity\b/.test(t) && /\bspecificity\b/.test(t) && !/meta-analy/.test(t.slice(0, 3000)),
+    designs: d => /diagnos|decision rule/i.test(d) },
+  { kind: 'meta-analysis', test: t => /meta-analy|systematic review/.test(t.slice(0, 3000)),
+    designs: d => /meta-analy|systematic review/i.test(d) },
+  { kind: 'guideline', test: t => /\bguideline/.test(t.slice(0, 1500)), designs: d => /guideline/i.test(d) },
+  { kind: 'randomized trial', test: t => /randomi[sz]ed|randomly assigned/.test(t.slice(0, 4000)),
+    designs: d => /randomized controlled|cross-over|non-randomized controlled/i.test(d) },
+  { kind: 'observational', test: () => true, designs: d => /cohort|case-control|cross-sectional|descriptive|ecologic|case series|time series/i.test(d) }
+];
+
+const plain = html => String(html || '')
+  .replace(/<\/(p|div|li|tr|h\d)>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n\n').trim();
+
+// Up to STYLE_COUNT of the POET's POEMs, newest first: the same kind of study first, then any.
+function styleExamples(poet, articleText) {
+  if (!poet) return { kind: null, poems: [] };
+  const lower = String(articleText || '').toLowerCase();
+  const k = KINDS.find(x => x.test(lower));
+  const rows = db.prepare(`SELECT poem_id, title, clinical_question, study_design, synopsis, bottom_line, publication_date
+    FROM poems WHERE poet = ? AND status = 'Published' AND publication_date < ? AND publication_date >= ?
+      AND length(synopsis) > 200 AND length(bottom_line) > 20
+    ORDER BY publication_date DESC, poem_id DESC LIMIT 200`).all(poet, STYLE_BEFORE, STYLE_FROM);
+  const same = rows.filter(r => k.designs(r.study_design || ''));
+  const picked = [...same, ...rows.filter(r => !same.includes(r))].slice(0, STYLE_COUNT);
+  return { kind: k.kind, poems: picked };
+}
+
+// The system prompt for a draft by this POET: the prompt in use, plus their examples when on.
+function promptFor(poet, articleText) {
+  const base = current().text;
+  if (!styleOn()) return { system: base, examples: [] };
+  const { poems } = styleExamples(poet, articleText);
+  if (!poems.length) return { system: base, examples: [] };
+  const blocks = poems.map((p, i) => `<example number="${i + 1}">
+Title: ${plain(p.title)}
+Clinical question: ${plain(p.clinical_question)}
+Study design: ${plain(p.study_design)}
+Synopsis: ${plain(p.synopsis)}
+Bottom-Line: ${plain(p.bottom_line)}
+</example>`).join('\n\n');
+  const system = `${base}
+
+Below are ${poems.length} POEMs written by the same author who will edit this draft. Write the new POEM in this author's style: their tone, word choice, sentence length, how they set out results and numbers, how they describe a study's flaws, and how they phrase the Bottom-Line. The examples are about other studies: take nothing from them but the style, never their facts or numbers. Where an example differs from the instructions above (for example, the length or the fields), follow the instructions above.
+
+${blocks}`;
+  return { system, examples: poems.map(p => ({ poemId: p.poem_id, title: plain(p.title) })) };
+}
+
+module.exports = { DEFAULT_PROMPT, REQUIRED_LABELS, current, save, history, missingLabels,
+  styleOn, setStyle, styleExamples, promptFor, STYLE_BEFORE, STYLE_COUNT };

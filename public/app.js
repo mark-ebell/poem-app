@@ -749,7 +749,7 @@ els.generateBtn.addEventListener('click', async () => {
   els.generateStatus.textContent = 'Generating draft with Claude... this can take up to a minute.';
 
   try {
-    const { draft, pmidCheck } = await api('/generate', { method: 'POST', body: { text: extractedText } });
+    const { draft, pmidCheck, style } = await api('/generate', { method: 'POST', body: { text: extractedText } });
 
     startNewDocument();
     const fields = parseDraft(draft);
@@ -760,7 +760,7 @@ els.generateBtn.addEventListener('click', async () => {
       Object.entries(fields).forEach(([key, value]) => setField(key, value));
     }
     formHistory.reset();
-    els.generateStatus.textContent = `Draft generated. ${pmidMessage(pmidCheck)}Review and edit below, then save.`;
+    els.generateStatus.textContent = `Draft generated${style ? ` in ${style.poet}'s style (from ${style.count} of their POEMs)` : ''}. ${pmidMessage(pmidCheck)}Review and edit below, then save.`;
     switchTab('edit');
   } catch (err) {
     console.error(err);

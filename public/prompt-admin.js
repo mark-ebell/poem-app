@@ -21,6 +21,16 @@ export function loadPromptAdmin(apiFn) {
       send({ useDefault: true }, 'The built-in prompt is in use again.');
     }
   });
+  $('promptAdminStyle').addEventListener('change', async e => {
+    const on = e.target.checked;
+    try {
+      show(await api('/admin/poem-style', { method: 'POST', body: { on } }), false);
+      status(on ? "Drafts will be written in each POET's style." : 'Drafts will use the prompt alone, with no example POEMs.');
+    } catch (err) {
+      e.target.checked = !on;
+      status(err.message);
+    }
+  });
   $('promptAdminRevert').addEventListener('click', () => { if (state) { $('promptAdminText').value = state.text; status(''); } });
   $('promptAdminHistory').addEventListener('click', e => {
     const b = e.target.closest('button[data-version]');
@@ -49,9 +59,10 @@ async function send(body, done) {
   }
 }
 
-function show(data) {
+function show(data, fillBox = true) {
   state = data;
-  $('promptAdminText').value = data.text;
+  $('promptAdminStyle').checked = !!data.styleOn;
+  if (fillBox) $('promptAdminText').value = data.text;
   $('promptAdminState').innerHTML = data.custom
     ? `In use: <b>your saved version</b>, saved by ${esc(data.savedBy)} on ${esc(when(data.savedAt))}.`
     : 'In use: <b>the built-in prompt</b>.';

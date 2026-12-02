@@ -1156,4 +1156,6 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 /* Administrator: the prompt that writes draft POEMs (prompt-admin.js) */
 .prompt-admin-text { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; line-height: 1.45; }
 .prompt-admin-history { margin-top: 12px; }
+.prompt-admin-style { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 12px; }
+.prompt-admin-style input { margin-top: 3px; }
 .prompt-admin-history li { margin: 2px 0; }
