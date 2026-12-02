@@ -2,6 +2,7 @@
 // address so we can write to them when the daily POEM email begins. It gives no account and
 // no access; the administrator downloads the list on the Upload tab (routes/admin.js).
 // The reply is the same whether or not the address was already on the list.
+const crypto = require('crypto');
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
@@ -71,6 +72,22 @@ router.post('/institution', inquiryLimiter, async (req, res) => {
   }
   db.prepare('UPDATE poem_inquiries SET emailed = 1 WHERE id = ?').run(saved.lastInsertRowid);
   res.json({ ok: true });
+});
+
+// Lets the administrator's Mac keep a local Excel file of these inquiries up to date
+// (scripts/update-contacts.py, run once a day). It needs INQUIRY_EXPORT_KEY on Render: the same
+// secret the Mac sends as "Authorization: Bearer <key>". Without that setting the address
+// does not exist. ?after=<id> returns only inquiries newer than the last one the Mac has.
+const exportLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false });
+const digest = s => crypto.createHash('sha256').update(String(s)).digest();
+router.get('/export', exportLimiter, (req, res) => {
+  const key = process.env.INQUIRY_EXPORT_KEY || '';
+  if (key.length < 32) return res.status(404).json({ error: 'Not found.' });
+  const sent = (req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!crypto.timingSafeEqual(digest(sent), digest(key))) return res.status(401).json({ error: 'Wrong key.' });
+  const after = Math.max(0, parseInt(req.query.after, 10) || 0);
+  const rows = db.prepare('SELECT id, created_at, name, organization, email, role, size, message FROM poem_inquiries WHERE id > ? ORDER BY id').all(after);
+  res.json({ inquiries: rows });
 });
 
 module.exports = router;
