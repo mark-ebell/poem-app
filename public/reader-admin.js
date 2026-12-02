@@ -42,10 +42,10 @@ async function refresh() {
         ${inquiries.length} inquir${inquiries.length === 1 ? 'y' : 'ies'}${inquiries.length ? `, the latest ${esc(day(inquiries[0].created_at))}.
         <a href="/api/admin/inquiries.csv">Download them (CSV)</a>` : '.'}</p>
       ${inquiries.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
-        <thead><tr><th>Date</th><th>Name</th><th>Organization</th><th>Email</th><th>People</th><th>Message</th></tr></thead>
+        <thead><tr><th>Date</th><th>Name</th><th>Organization</th><th>Email</th><th>Role</th><th>People</th><th>Message</th></tr></thead>
         <tbody>${inquiries.slice(0, 10).map(q => `<tr><td>${esc(day(q.created_at))}</td><td>${esc(q.name)}</td><td>${esc(q.organization)}</td>
           <td><a href="mailto:${esc(q.email)}">${esc(q.email)}</a>${q.emailed ? '' : ' <span class="reader-admin-note">(email to you failed)</span>'}</td>
-          <td>${esc(q.size)}</td><td class="reader-admin-note">${esc(q.message)}</td></tr>`).join('')}</tbody></table></div>
+          <td>${esc(q.role)}</td><td>${esc(q.size)}</td><td class="reader-admin-note">${esc(q.message)}</td></tr>`).join('')}</tbody></table></div>
         ${inquiries.length > 10 ? '<p class="hint">The 10 most recent are shown; the CSV has them all.</p>' : ''}` : ''}
       ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
         <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>

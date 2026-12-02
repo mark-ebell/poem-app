@@ -1094,7 +1094,7 @@ ins.tc .cite, del.tc .cite { color: inherit; }
 /* inforetriever.org/poems: the daily POEM waiting list */
 .interest-card form { max-width: 420px; margin: 16px 0; }
 .interest-card form label { display: block; margin-bottom: 12px; }
-.interest-card form input[type="email"], .interest-card form input[type="text"], .interest-card form textarea { width: 100%; box-sizing: border-box; }
+.interest-card form input[type="email"], .interest-card form input[type="text"], .interest-card form textarea, .interest-card form select { width: 100%; box-sizing: border-box; }
 .interest-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .poems-brand { margin: 0; line-height: 0; }
 .poems-brand img { width: 220px; max-width: 60vw; height: auto; mix-blend-mode: multiply; } /* the logo's white background takes the page colour */

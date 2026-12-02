@@ -254,15 +254,15 @@ router.get('/interest.csv', requireAdmin, (req, res) => {
 
 // ---------- Institutional subscription inquiries (inforetriever.org/poems) ----------
 router.get('/inquiries', requireAdmin, (req, res) => {
-  const rows = db.prepare('SELECT id, name, organization, email, size, message, emailed, created_at FROM poem_inquiries ORDER BY id DESC').all();
+  const rows = db.prepare('SELECT id, name, organization, email, role, size, message, emailed, created_at FROM poem_inquiries ORDER BY id DESC').all();
   res.json({ inquiries: rows.map(r => ({ ...r, emailed: !!r.emailed })) });
 });
 router.get('/inquiries.csv', requireAdmin, (req, res) => {
   const rows = db.prepare('SELECT * FROM poem_inquiries ORDER BY id').all();
   const cell = v => { const s = v === null || v === undefined ? '' : String(v); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="institutional-inquiries.csv"' });
-  res.send(['date,name,organization,email,number_of_people,message,emailed',
-    ...rows.map(r => [r.created_at.slice(0, 10), r.name, r.organization, r.email, r.size, r.message, r.emailed ? 'yes' : 'no'].map(cell).join(','))
+  res.send(['date,name,organization,email,role,number_of_people,message,emailed',
+    ...rows.map(r => [r.created_at.slice(0, 10), r.name, r.organization, r.email, r.role, r.size, r.message, r.emailed ? 'yes' : 'no'].map(cell).join(','))
   ].join('\r\n') + '\r\n');
 });
 

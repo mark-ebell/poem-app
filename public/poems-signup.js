@@ -20,7 +20,7 @@
       body: () => {
         const b = {
           name: $('inquiryName').value.trim(), organization: $('inquiryOrg').value.trim(),
-          email: $('inquiryEmail').value.trim(), size: $('inquirySize').value.trim(), message: $('inquiryMessage').value.trim()
+          email: $('inquiryEmail').value.trim(), role: $('inquiryRole').value, size: $('inquirySize').value.trim(), message: $('inquiryMessage').value.trim()
         };
         if (!b.name || !b.organization) return 'Please enter your name and organization.';
         if (!/^\S+@\S+\.\S{2,}$/.test(b.email)) return 'Please enter a valid email address.';
