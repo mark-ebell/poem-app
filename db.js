@@ -230,6 +230,13 @@ if (!db.prepare('PRAGMA table_info(best_bets)').all().some(c => c.name === 'posi
 // email addresses only, no account and no access. email is lower case.
 db.exec(`CREATE TABLE IF NOT EXISTS poem_interest (email TEXT PRIMARY KEY, created_at TEXT NOT NULL)`);
 
+// Institutional subscription inquiries from inforetriever.org/poems (routes/interest.js),
+// kept as well as emailed. emailed is 1 once the email to the administrator went out.
+db.exec(`CREATE TABLE IF NOT EXISTS poem_inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, organization TEXT NOT NULL, email TEXT NOT NULL,
+  size TEXT, message TEXT, emailed INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
+)`);
+
 // Versions of the prompt that writes draft POEMs on the Upload tab (poem-prompt.js): the newest
 // row is the one in use; text NULL means "back to the built-in default". Kept as a record.
 db.exec(`CREATE TABLE IF NOT EXISTS prompt_versions (

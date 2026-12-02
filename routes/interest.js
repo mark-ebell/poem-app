@@ -29,7 +29,8 @@ router.post('/', limiter, async (req, res) => {
 
 // Institutional subscriptions: the form on the same page emails the inquiry to the
 // administrator (INQUIRY_EMAIL on Render, or the default below), with Reply-To set to the
-// sender. The address is never shown on the page, and nothing is stored.
+// sender. The address is never shown on the page. Each inquiry is also kept (poem_inquiries),
+// so it is not lost if the email fails; the administrator downloads them on the Upload tab.
 const INQUIRY_TO = () => process.env.INQUIRY_EMAIL || 'ebell.mark@gmail.com';
 const inquiryLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false,
@@ -50,6 +51,8 @@ router.post('/institution', inquiryLimiter, async (req, res) => {
   if (!(await verifyHuman(b.turnstileToken, req.ip, 'inquiry'))) {
     return res.status(400).json({ error: 'The "are you human" check did not succeed. Please try it again.' });
   }
+  const saved = db.prepare('INSERT INTO poem_inquiries (name, organization, email, size, message, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+    .run(name, organization, email, size || null, message || null, new Date().toISOString());
   try {
     await sendMail({
       to: INQUIRY_TO(),
@@ -60,9 +63,11 @@ router.post('/institution', inquiryLimiter, async (req, res) => {
       headers: { 'Reply-To': email }
     });
   } catch (err) {
-    console.error('Inquiry email failed:', err.message);
-    return res.status(502).json({ error: 'Your message could not be sent. Please try again later.' });
+    // Kept in the database, so the administrator still sees it; the sender need not resend.
+    console.error('Inquiry email failed (the inquiry is saved):', err.message);
+    return res.json({ ok: true });
   }
+  db.prepare('UPDATE poem_inquiries SET emailed = 1 WHERE id = ?').run(saved.lastInsertRowid);
   res.json({ ok: true });
 });
 

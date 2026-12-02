@@ -25,7 +25,7 @@ export function loadReaderAdmin(apiFn) {
 async function refresh() {
   const body = $('readerAdminBody');
   try {
-    const [{ readers, subscribers }, interest] = await Promise.all([api('/admin/readers'), api('/admin/interest')]);
+    const [{ readers, subscribers }, interest, { inquiries }] = await Promise.all([api('/admin/readers'), api('/admin/interest'), api('/admin/inquiries')]);
     const pending = readers.filter(r => r.requestedAt);
     const full = readers.filter(r => r.access === 'full').length;
     const shown = showAll ? readers : pending;
@@ -38,6 +38,15 @@ async function refresh() {
       <p class="hint"><b>Primary Care POEMs waiting list</b> (<b>${esc(location.origin)}/poems</b>, email addresses only, no account):
         ${interest.count} address${interest.count === 1 ? '' : 'es'}${interest.latest ? `, the latest ${esc(day(interest.latest))}` : ''}.
         ${interest.count ? '<a href="/api/admin/interest.csv">Download the list (CSV)</a>' : ''}</p>
+      <p class="hint"><b>Institutional subscription inquiries</b> (the form on the same page; each is also emailed to you):
+        ${inquiries.length} inquir${inquiries.length === 1 ? 'y' : 'ies'}${inquiries.length ? `, the latest ${esc(day(inquiries[0].created_at))}.
+        <a href="/api/admin/inquiries.csv">Download them (CSV)</a>` : '.'}</p>
+      ${inquiries.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
+        <thead><tr><th>Date</th><th>Name</th><th>Organization</th><th>Email</th><th>People</th><th>Message</th></tr></thead>
+        <tbody>${inquiries.slice(0, 10).map(q => `<tr><td>${esc(day(q.created_at))}</td><td>${esc(q.name)}</td><td>${esc(q.organization)}</td>
+          <td><a href="mailto:${esc(q.email)}">${esc(q.email)}</a>${q.emailed ? '' : ' <span class="reader-admin-note">(email to you failed)</span>'}</td>
+          <td>${esc(q.size)}</td><td class="reader-admin-note">${esc(q.message)}</td></tr>`).join('')}</tbody></table></div>
+        ${inquiries.length > 10 ? '<p class="hint">The 10 most recent are shown; the CSV has them all.</p>' : ''}` : ''}
       ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
         <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>
         <tbody>${shown.map(row).join('')}</tbody></table></div>`
