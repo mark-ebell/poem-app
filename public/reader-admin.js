@@ -35,6 +35,11 @@ async function refresh() {
       <p class="hint">${readers.length} reader account(s): ${full} with full access, ${readers.length - full} with the POEMs only.
         ${subscribers} receive Primary Care POEMs. Readers sign up for Primary Care POEMs at <b>${esc(location.origin)}/daily</b>
         and get the POEMs only; full access is given here (the reader is emailed when you approve).</p>
+      ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
+        <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>
+        <tbody>${shown.map(row).join('')}</tbody></table></div>`
+        : `<p>${showAll ? 'No reader accounts yet.' : 'No requests for full access are waiting.'}</p>`}
+      <p><button type="button" class="link-btn" id="readerAdminShowAll">${showAll ? 'Show only the requests' : 'Show all readers'}</button></p>
       <p class="hint"><b>Primary Care POEMs waiting list</b> (<b>${esc(location.origin)}/poems</b>, email addresses only, no account):
         ${interest.count} address${interest.count === 1 ? '' : 'es'}${interest.latest ? `, the latest ${esc(day(interest.latest))}` : ''}.
         ${interest.count ? '<a href="/api/admin/interest.csv">Download the list (CSV)</a>' : ''}</p>
@@ -46,12 +51,7 @@ async function refresh() {
         <tbody>${inquiries.slice(0, 10).map(q => `<tr><td>${esc(day(q.created_at))}</td><td>${esc(q.name)}</td><td>${esc(q.organization)}</td>
           <td><a href="mailto:${esc(q.email)}">${esc(q.email)}</a>${q.emailed ? '' : ' <span class="reader-admin-note">(email to you failed)</span>'}</td>
           <td>${esc(q.role)}</td><td>${esc(q.size)}</td><td class="reader-admin-note">${esc(q.message)}</td></tr>`).join('')}</tbody></table></div>
-        ${inquiries.length > 10 ? '<p class="hint">The 10 most recent are shown; the CSV has them all.</p>' : ''}` : ''}
-      ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
-        <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>
-        <tbody>${shown.map(row).join('')}</tbody></table></div>`
-        : `<p>${showAll ? 'No reader accounts yet.' : 'No requests for full access are waiting.'}</p>`}
-      <p><button type="button" class="link-btn" id="readerAdminShowAll">${showAll ? 'Show only the requests' : 'Show all readers'}</button></p>`;
+        ${inquiries.length > 10 ? '<p class="hint">The 10 most recent are shown; the CSV has them all.</p>' : ''}` : ''}`;
   } catch (err) {
     body.innerHTML = `<p class="error-msg">Could not load the reader accounts: ${esc(err.message)}</p>`;
   }
