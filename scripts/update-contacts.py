@@ -4,8 +4,9 @@
 Runs on the administrator's Mac once a day (macOS launchd: ~/Library/LaunchAgents/org.inforetriever.contacts.plist).
 It asks the app for inquiries newer than the last one it added (GET /api/interest/export, which
 needs INQUIRY_EXPORT_KEY on Render) and appends them as rows. It fills only Name, Institution,
-Date of contact, Number in Organization, Role, Email and Message; it never changes Status, Notes,
-or any existing row.
+Date of contact, Number in Organization, Role, Email and Message. Rows are matched by email: an
+existing row (even one typed by hand) only has its empty cells filled; nothing is overwritten,
+and Status and Notes are never touched.
 
 Files on the Mac:
   ~/.inforetriever-export-key          the secret, the same as INQUIRY_EXPORT_KEY on Render
@@ -92,34 +93,50 @@ def main():
     if missing:
         log(f'Header(s) not found in row 1: {", ".join(missing)}. Nothing added.')
         return 1
-    # Skip anything already there (same email and date), e.g. rows typed in by hand.
-    existing = set()
+    # One row per email address. A row already there (typed in by hand, or added earlier) is
+    # matched by email and only its EMPTY cells in the columns above are filled in; nothing
+    # already in the sheet is ever overwritten. Anything not yet there gets a new row.
+    clean = lambda v: str(v).replace('\xa0', ' ').strip() if v is not None else ''
+    by_email = {}
     for row in ws.iter_rows(min_row=2):
-        email = row[headers['Email'] - 1].value
-        when = row[headers['Date of contact'] - 1].value
+        email = clean(row[headers['Email'] - 1].value).lower()
         if email:
-            day = when.date() if isinstance(when, datetime.datetime) else when
-            existing.add((str(email).strip().lower(), str(day)))
+            by_email.setdefault(email, row[0].row)
     last_row = max((r[0].row for r in ws.iter_rows(min_row=2) if any(c.value not in (None, '') for c in r)), default=1)
 
-    added = 0
+    added = filled = 0
     for q in inquiries:
+        email = clean(q['email']).lower()
         when = datetime.datetime.fromisoformat(q['created_at'].replace('Z', '+00:00')).astimezone(MICHIGAN)
-        if (q['email'].lower(), str(when.date())) in existing:
-            continue
-        size = (q.get('size') or '').strip()
-        values = dict(q, date=when.replace(tzinfo=None, second=0, microsecond=0),
-                      size=int(size.replace(',', '')) if size.replace(',', '').isdigit() else size)
-        last_row += 1
+        size = clean(q.get('size')).replace(',', '')
+        if '@' in size:
+            size = ''  # an email address stored in the wrong field
+        values = {'name': clean(q.get('name')), 'organization': clean(q.get('organization')), 'email': email,
+                  'role': clean(q.get('role')), 'message': clean(q.get('message')),
+                  'date': when.replace(tzinfo=None, second=0, microsecond=0),
+                  'size': int(size) if size.isdigit() else size}
+        target = by_email.get(email)
+        new_row = target is None
+        if new_row:
+            last_row += 1
+            target = by_email[email] = last_row
+        changed = False
         for header, field in FIELDS.items():
-            cell = ws.cell(row=last_row, column=headers[header], value=values.get(field) or None)
+            cell = ws.cell(row=target, column=headers[header])
+            if clean(cell.value) or values[field] in ('', None):
+                continue
+            cell.value = values[field]
+            changed = True
             if field == 'date':
                 cell.number_format = 'yyyy-mm-dd'
             if field == 'message':
                 cell.alignment = openpyxl.styles.Alignment(wrap_text=True, vertical='top')
-        added += 1
+        if new_row:
+            added += 1
+        elif changed:
+            filled += 1
 
-    if added:
+    if added or filled:
         # Write to a temporary file, then swap it in, so a crash never leaves half a file.
         fd, tmp = tempfile.mkstemp(suffix='.xlsx', dir=os.path.dirname(XLSX))
         os.close(fd)
@@ -127,7 +144,7 @@ def main():
         os.replace(tmp, XLSX)
     with open(STATE, 'w') as f:
         json.dump({'last_id': max(q['id'] for q in inquiries)}, f)
-    log(f'Added {added} new inquir{"y" if added == 1 else "ies"}.')
+    log(f'Added {added} new inquir{"y" if added == 1 else "ies"}; filled in missing details on {filled} existing row(s).')
     if added:
         notify(f'{added} new institutional contact{"" if added == 1 else "s"} added to the spreadsheet.')
     return 0
