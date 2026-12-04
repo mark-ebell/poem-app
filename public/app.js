@@ -2667,6 +2667,7 @@ function updatePoemFilters() {
 // number opens its source.
 const askAiBtn = document.getElementById('askAiBtn');
 const askAiAnswer = document.getElementById('askAiAnswer');
+let askSeq = 0; // ignores an answer that arrives after a newer search or question
 function openSource(src) {
   if (src.kind === 'poem') showPoemPopup(src.id);
   else if (src.kind === 'chapter') { switchTab('chapters'); openChapter(src.id); }
@@ -2732,13 +2733,20 @@ function showAnswer({ answer, sources, keywordQuery }) {
 askAiBtn.addEventListener('click', async () => {
   const q = els.searchInput.value.trim();
   if (q.length < 3) { els.searchCount.textContent = 'Type a question first.'; return; }
+  const mine = ++askSeq;
   askAiBtn.disabled = true;
+  // The answer replaces any search results shown (and Search replaces the answer).
+  searchSeq++;
+  lastQuery = null;
+  els.searchResults.textContent = '';
+  els.searchCount.textContent = '';
   askAiAnswer.classList.remove('hidden');
   askAiAnswer.textContent = 'Finding sources and writing an answer (about 10-30 seconds)...';
   try {
-    showAnswer(await api('/search/ask', { method: 'POST', body: { q } }));
+    const data = await api('/search/ask', { method: 'POST', body: { q } });
+    if (mine === askSeq) showAnswer(data);
   } catch (err) {
-    askAiAnswer.textContent = `Ask AI failed: ${err.message}`;
+    if (mine === askSeq) askAiAnswer.textContent = `Ask AI failed: ${err.message}`;
   } finally {
     askAiBtn.disabled = false;
   }
@@ -2753,6 +2761,9 @@ els.searchForm.addEventListener('submit', async (e) => {
     return;
   }
   const seq = ++searchSeq;
+  askSeq++;
+  askAiAnswer.classList.add('hidden');
+  askAiAnswer.textContent = '';
   els.searchBtn.disabled = true;
   els.searchCount.textContent = 'Searching...';
   try {
