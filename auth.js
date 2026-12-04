@@ -155,6 +155,11 @@ const isReader = req => req.session.role === 'reader';
 // Takes a session or a users row (role and access).
 const dermExpertOpen = who => who.role === 'editor' || (process.env.DERM_EXPERT_RELEASED === 'on' && who.access === 'full');
 
+// Who sees the "Ask AI" button (routes/site-search.js POST /search/ask): the administrator and
+// these editors. Takes a session or a users row.
+const ASK_AI_USERS = ['ebell', 'rayala', 'rowland', 'shaughnessy', 'slawson', 'speer', 'barry'];
+const askAiOpen = who => who.role === 'editor' && ASK_AI_USERS.includes(who.username);
+
 function publicUser(user) {
   return {
     username: user.username,
@@ -165,7 +170,8 @@ function publicUser(user) {
     dailyEmail: !!user.daily_email,
     mustChangePassword: !!user.must_change_password,
     email: user.role === 'editor' ? user.email || '' : undefined,
-    dermExpert: dermExpertOpen(user)
+    dermExpert: dermExpertOpen(user),
+    askAi: askAiOpen(user)
   };
 }
 
@@ -342,4 +348,4 @@ router.post('/daily-email', requireAuth, (req, res) => {
   res.json({ user: publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId)) });
 });
 
-module.exports = { router, requireAuth, requireEditor, requireFullAccess, isReader, poemsOnly, sendAccessGranted, dermExpertOpen };
+module.exports = { router, requireAuth, requireEditor, requireFullAccess, isReader, poemsOnly, sendAccessGranted, dermExpertOpen, askAiOpen };

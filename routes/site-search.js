@@ -5,10 +5,10 @@
 const path = require('path');
 const fs = require('fs');
 const express = require('express');
-const { requireAuth, requireEditor, isReader, poemsOnly } = require('../auth');
+const { requireAuth, requireEditor, isReader, poemsOnly, askAiOpen } = require('../auth');
 const { quota } = require('../limits');
 const { searchPoems, compileQuery, parseSort, meshGroup, runSearch, relatedPoems } = require('../search');
-const { enrichmentText } = require('../ai-store');
+const { enrichmentText, underDailyCap } = require('../ai-store');
 const semantic = require('../ai-semantic');
 const aiQuery = require('../ai-query');
 const { diagnosesFor, isDiagnosis } = require('../differential-match');
@@ -349,10 +349,11 @@ router.get('/', quota('search'), async (req, res, next) => {
 });
 
 // "Ask AI" (ai-query.js): an answer written by Claude from the best-matching POEMs, chapters
-// and risk scores. For the administrator only for now.
-const ASK_USERS = ['ebell'];
+// and risk scores. For the administrator and the editors in auth.js ASK_AI_USERS; about 5 cents
+// a question, and ASK_AI_DAILY_MAX (default 300) caps questions per day for everyone together.
 router.post('/ask', async (req, res) => {
-  if (!ASK_USERS.includes(req.session.username)) return res.status(403).json({ error: 'Not available.' });
+  if (!askAiOpen(req.session)) return res.status(403).json({ error: 'Not available.' });
+  if (!underDailyCap('ask', Number(process.env.ASK_AI_DAILY_MAX) || 300)) return res.status(429).json({ error: 'Ask AI has reached its limit for today. Please try again tomorrow.' });
   try {
     res.json(await aiQuery.ask((req.body || {}).q, { runSearch, compileQuery, searchChapters, searchTools }));
   } catch (err) {

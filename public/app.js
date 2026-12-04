@@ -2662,7 +2662,7 @@ function updatePoemFilters() {
   els.tabSearch.querySelectorAll('.poem-filter').forEach(f => f.classList.toggle('hidden', !poems));
 }
 
-// "Ask AI" (administrator only; routes/site-search.js POST /search/ask): Claude writes a short
+// "Ask AI" (the administrator and some editors: auth.js ASK_AI_USERS; routes/site-search.js POST /search/ask): Claude writes a short
 // answer from the best-matching POEMs, chapters and risk scores, citing them by number; each
 // number opens its source.
 const askAiBtn = document.getElementById('askAiBtn');
@@ -3024,7 +3024,8 @@ async function init(user) {
   joinPlan = null;
   currentUser = user;
   els.wordImport.classList.toggle('hidden', user.username !== 'ebell');
-  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadAiSearchAdmin(api); askAiBtn.classList.remove('hidden'); }
+  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadAiSearchAdmin(api); }
+  askAiBtn.classList.toggle('hidden', !user.askAi);
   showApp(user);
   applyRole();
   switchTab('search'); // everyone starts on the Search tab
