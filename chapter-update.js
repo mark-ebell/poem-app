@@ -28,7 +28,8 @@ const { htmlToTree, treeText, treeToHtml } = require('./html-tree');
 const { formatAuthors } = require('./chapter-xml-write');
 const { TEMPLATE, key, headingFor } = require('./chapter-convert');
 const { MODEL, SCHEMA } = require('./chapter-rules');
-const chapterPrompt = require('./chapter-prompt'); // the instructions: built in, or a version saved on the Upload tab
+const chapterPrompt = require('./chapter-prompt');
+const { screenEvidence } = require('./chapter-screen'); // Haiku keeps only the abstracts worth Opus's time // the instructions: built in, or a version saved on the Upload tab
 
 const MONTHS_BACK = 14;
 // Parts shown but not edited: calculator lists come from the calculators, web sites and
@@ -132,7 +133,7 @@ async function gatherEvidence(terms, title, progress) {
   progress(`Reading ${ids.length} PubMed abstracts…`);
   const articles = await pm.fetchArticles(ids);
   const abstracts = await pm.fetchAbstracts(ids);
-  const evidence = articles.map(a => ({
+  const found = articles.map(a => ({
     kind: kindByPmid.get(a.pmid),
     pmid: a.pmid,
     citation: pm.amaRuns(a).map(r => r.text).join(''),
@@ -140,13 +141,20 @@ async function gatherEvidence(terms, title, progress) {
     meta: { authors: formatAuthors(a.authors), title: a.title, source: a.journal, pubdate: a.year, volume: a.volume, pages: a.pages }
   })).filter(e => e.abstract);
 
+  // Claude Haiku screens the abstracts first (chapter-screen.js); Opus reads only those kept.
+  if (found.length) progress(`Screening ${found.length} abstracts for relevance…`);
+  const screen = await screenEvidence(found, title, terms);
+  const evidence = screen.kept;
+  const screening = { screened: screen.screened, found: found.length, kept: screen.kept.length,
+    dropped: screen.dropped.map(e => ({ pmid: e.pmid, kind: e.kind, citation: e.citation.slice(0, 300) })) };
+
   // InfoRetriever's POEMs on the topic from the same months.
   progress('Searching InfoRetriever POEMs…');
   let poems = [];
   try {
     const found = searchPoems({ q: `"${title}"`, whole: true, years: 2 }, { reader: true });
     if (!found.error) {
-      const ids2 = found.poems.map(p => p.id);
+      const ids2 = found.groups.flatMap(g => g.poems).map(p => p.id); // the POEMs found, from every category
       poems = ids2.length ? db.prepare(`SELECT * FROM poems WHERE id IN (${ids2.map(() => '?').join(',')})`).all(...ids2) : [];
       poems = poems.filter(p => p.publication_date >= sinceMonth && p.poem_id);
     }
@@ -165,7 +173,7 @@ async function gatherEvidence(terms, title, progress) {
     });
   }
   evidence.forEach((e, i) => { e.id = `E${i + 1}`; });
-  return { evidence, sinceMonth };
+  return { evidence, sinceMonth, screening };
 }
 
 // ---------- The chapter as Claude reads it ----------
@@ -460,23 +468,26 @@ async function prepareUpdate(id, progress) {
   const chapter = store.liveChapter(id);
   if (!chapter) throw new Error('Chapter not found.');
   const terms = searchTermsFor(id, chapter.title);
-  const { evidence, sinceMonth } = await gatherEvidence(terms, chapter.title, progress);
+  const { evidence, sinceMonth, screening } = await gatherEvidence(terms, chapter.title, progress);
   const state = buildEditorState(chapter, { allTemplate: true });
   const { text: system, rulesVersion } = chapterPrompt.current(); // the prompt in use now, recorded with the review
-  return { state, evidence, sinceMonth, terms, rulesVersion, params: requestParams(state, evidence, chapter.title, system) };
+  return { state, evidence, sinceMonth, terms, rulesVersion, screening, params: requestParams(state, evidence, chapter.title, system) };
 }
 
 // Turns Claude's answer into the review in progress. Returns the job message.
 function finishUpdate(id, prepared, result, model, user, how = '') {
-  const { state, evidence, sinceMonth, terms, rulesVersion } = prepared;
+  const { state, evidence, sinceMonth, terms, rulesVersion, screening } = prepared;
   applyEdits(state, result.edits, evidence);
   state.summary = result.summary;
   state.evidence = evidence.map(e => ({ id: e.id, kind: e.kind, citation: e.citation, pmid: e.pmid || null, poem: e.poem || null }));
   state.sinceMonth = sinceMonth;
+  // What the screening left out, so an editor can look if something seems missing.
+  if (screening) state.screening = screening;
   state.update = { model, rulesVersion: rulesVersion || require('./chapter-rules').RULES_VERSION, searchTerms: terms, at: new Date().toISOString(), how };
   store.saveDraft(id, state, user);
   const n = result.edits.length;
-  const message = `Claude suggested ${n} change${n === 1 ? '' : 's'} from ${evidence.length} new studies and POEMs since ${sinceMonth}${state.unplaced.length ? `; ${state.unplaced.length} could not be placed and are listed for you` : ''}.`;
+  const screened = screening && screening.screened ? ` (${screening.kept} of ${screening.found} PubMed abstracts kept after screening)` : '';
+  const message = `Claude suggested ${n} change${n === 1 ? '' : 's'} from ${evidence.length} new studies and POEMs since ${sinceMonth}${screened}${state.unplaced.length ? `; ${state.unplaced.length} could not be placed and are listed for you` : ''}.`;
   store.setJob(id, 'done', message, user);
   console.log(`Chapter update ${id}: ${n - state.unplaced.length} placed, ${state.unplaced.length} not placed`);
   return message;
