@@ -1166,3 +1166,18 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .ask-ai { border: 1px solid var(--border, #ccc); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; background: var(--card-bg, transparent); }
 .ask-ai ul { margin: 0.25rem 0 0.5rem 1.25rem; }
 .ask-ai .ask-ai-sources { font-size: 0.9em; margin: 0.5rem 0 0 1.25rem; }
+
+/* The down arrow after a POEM's title in the search results, and the summary it shows. */
+.summary-toggle {
+  background: none;
+  border: none;
+  padding: 0 0.35em;
+  margin-left: 0.15em;
+  cursor: pointer;
+  color: var(--muted, #667);
+  font-size: 1em;
+  line-height: 1;
+  min-height: 0;
+}
+.summary-toggle:hover, .summary-toggle:focus-visible { color: var(--accent, #1a56db); }
+.poem-summary { margin-top: 0.3em; }

@@ -7,8 +7,8 @@ const fs = require('fs');
 const express = require('express');
 const { requireAuth, requireEditor, isReader, poemsOnly, askAiOpen } = require('../auth');
 const { quota } = require('../limits');
-const { searchPoems, compileQuery, parseSort, meshGroup, runSearch, relatedPoems } = require('../search');
-const { enrichmentText, underDailyCap } = require('../ai-store');
+const { searchPoems, compileQuery, parseSort, meshGroup, runSearch } = require('../search');
+const { enrichmentText, underDailyCap, getSummary, db: aiDb } = require('../ai-store');
 const semantic = require('../ai-semantic');
 const aiQuery = require('../ai-query');
 const { diagnosesFor, isDiagnosis } = require('../differential-match');
@@ -263,12 +263,13 @@ function searchTools(q, query = '') {
 const capped = list => ({ total: list.length, items: list.slice(0, MAX_ITEMS).map(({ score, parts, ...rest }) => rest), truncated: list.length > MAX_ITEMS });
 
 // One run of the search over every kind of item asked for (the keyword search, with the
-// editors' best bets). meaning: POEM id -> closeness in meaning (ai-semantic.js), or null.
-function searchAll(req, type, typed, q, meaning) {
+// editors' best bets). meaning: POEM id -> closeness in meaning (ai-semantic.js), or null;
+// extra: ids of POEMs close enough in meaning to be added to the POEMs found.
+function searchAll(req, type, typed, q, meaning, extra = null) {
   const want = k => type === 'all' || type === k;
   const out = { type, terms: q.terms, whole: true };
   if (want('poems')) {
-    const poems = searchPoems({ q: typed, whole: true, years: parseYears(req.query.years), sort: parseSort(req.query.sort), mainOnly: req.query.main === '1', phone: req.query.phone === '1', meaning, ...poemFilters(req.query) }, { reader: isReader(req) });
+    const poems = searchPoems({ q: typed, whole: true, years: parseYears(req.query.years), sort: parseSort(req.query.sort), mainOnly: req.query.main === '1', phone: req.query.phone === '1', meaning, extra, extraMax: RELATED.poems, ...poemFilters(req.query) }, { reader: isReader(req) });
     if (poems.error) return { error: poems.error };
     out.poems = poems;
   }
@@ -281,7 +282,8 @@ function searchAll(req, type, typed, q, meaning) {
   if (want('tools')) out.tools = capped(bestBets.promote(searchTools(q, typed), 'tools', bets, t => t.id));
   return out;
 }
-const found = out => ['poems', 'chapters', 'signs', 'tests', 'tools'].reduce((n, k) => n + ((out[k] && out[k].total) || 0), 0);
+// How many items the words found (POEMs added by meaning not counted).
+const found = out => ['poems', 'chapters', 'signs', 'tests', 'tools'].reduce((n, k) => n + ((out[k] && (k === 'poems' ? out[k].keywordTotal ?? out[k].total : out[k].total)) || 0), 0);
 
 // How close in meaning an item must be to be listed as "related" when the keywords missed it:
 // at least AI_RELATED_MIN (default 0.5), and within 0.12 of the closest item of its kind.
@@ -295,7 +297,8 @@ const relatedOf = list => {
 // The search. Besides the keywords (unless the search uses AND/OR/NOT, quotes, brackets or *,
 // or &exact=1 asks for the words exactly):
 // - search by meaning (ai-semantic.js, when Voyage is set up): POEMs found by the keywords that
-//   are close in meaning rank higher, and close items the keywords missed are listed as related;
+//   are close in meaning rank higher, and close POEMs the keywords missed are added to the
+//   results (in their categories); close chapters and risk scores are listed as related;
 // - when the search finds fewer than 3 items, Claude rewrites it as a keyword search
 //   (ai-query.js) and that is shown instead if it finds more ("rewritten": { from, to }).
 router.get('/', quota('search'), async (req, res, next) => {
@@ -311,22 +314,18 @@ router.get('/', quota('search'), async (req, res, next) => {
     const near = kind => (qv ? semantic.nearest(kind, qv, kind === 'poem' ? 200 : 20) : []);
     const poemNear = type === 'all' || type === 'poems' ? near('poem') : [];
     const meaning = poemNear.length ? new Map(poemNear.map(x => [x.id, x.score])) : null;
+    const extra = relatedOf(poemNear).map(x => x.id); // the closest RELATED.poems that pass the filters are added
 
-    let out = searchAll(req, type, typed, q, meaning);
+    let out = searchAll(req, type, typed, q, meaning, extra);
     if (out.error) return res.status(400).json({ error: out.error });
     if (ai && found(out) < 3) {
       for (const better of await aiQuery.rewrite(typed, compileQuery)) {
-        const again = searchAll(req, type, better, compileQuery(better, true), meaning);
+        const again = searchAll(req, type, better, compileQuery(better, true), meaning, extra);
         if (!again.error && found(again) > found(out)) { out = { ...again, rewritten: { from: typed, to: better } }; break; }
       }
     }
 
     if (qv) {
-      if (out.poems) {
-        const ids = relatedOf(poemNear).map(x => x.id);
-        out.poems.related = relatedPoems(ids, { years: parseYears(req.query.years), ...poemFilters(req.query) },
-          { reader: isReader(req), exclude: out.poems.hitIds, max: RELATED.poems });
-      }
       const titles = { chapter: new Map(store.chapterIndex().map(c => [String(c.id), c.title])) };
       for (const [key, kind] of [['chapters', 'chapter'], ['tools', 'tool']]) {
         if (!out[key]) continue;
@@ -346,6 +345,14 @@ router.get('/', quota('search'), async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// A POEM's short summary written by Claude (ai-enrich.js, job 'summary'), shown under its title
+// in the search results when its down arrow is clicked. Readers: Published POEMs only.
+router.get('/summary/:id', (req, res) => {
+  const id = String(req.params.id);
+  if (isReader(req) && !aiDb.prepare("SELECT 1 FROM poems WHERE id = ? AND status = 'Published'").get(id)) return res.status(404).json({ error: 'Not found.' });
+  res.json({ summary: getSummary(id) });
 });
 
 // "Ask AI" (ai-query.js): an answer written by Claude from the best-matching POEMs, chapters

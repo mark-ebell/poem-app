@@ -12,6 +12,12 @@
 //   npm run ai-enrich -- start [poem|chapter|tool ...]
 //   npm run ai-enrich -- status
 //   npm run ai-enrich -- check     (collect ended batches now)
+//   npm run ai-enrich -- summaries (send the POEMs without a summary now)
+//
+// The same way, Claude writes a 2-3 sentence plain summary of each Published POEM (job
+// 'summary'), shown under its title in the search results. About $0.50 for all 8,000+ POEMs;
+// the server sends the first run by itself, then new and changed POEMs daily
+// (AI_SUMMARY=off on Render turns that off).
 const Anthropic = require('@anthropic-ai/sdk');
 const store = require('./ai-store');
 const { items, KINDS } = require('./ai-items');
@@ -38,6 +44,30 @@ const SCHEMA = {
   additionalProperties: false
 };
 
+const SUMMARY_SYSTEM = `You write the short summaries shown under each POEM's title in the search results of InfoRetriever, an evidence-based medicine resource for primary care clinicians. A POEM is a synopsis of one research study.
+
+Write 2 or 3 plain sentences, under 70 words in all: who was studied and how (kind of study, number of patients), what was compared, and the main result, with the key numbers when the text gives them. Use only what the text says; do not add advice or conclusions of your own. No preamble, no heading, no title: start straight with the summary.`;
+
+function summaryRequestFor(item, cid) {
+  return {
+    custom_id: cid,
+    params: {
+      model: MODEL,
+      max_tokens: 400,
+      thinking: { type: 'disabled' },
+      system: SUMMARY_SYSTEM,
+      messages: [{ role: 'user', content: item.text }]
+    }
+  };
+}
+
+// The two jobs sent as batches: what each covers, how each request is made, and how each
+// result is kept.
+const JOBS = {
+  enrich: { kinds: KINDS, request: (it, cid) => requestFor(it, cid), done: kind => store.enrichedHashes(kind) },
+  summary: { kinds: ['poem'], request: (it, cid) => summaryRequestFor(it, cid), done: () => store.summaryHashes() }
+};
+
 const clean = (list, max, maxLen) => [...new Set((Array.isArray(list) ? list : [])
   .map(s => String(s).replace(/\s+/g, ' ').trim()).filter(s => s && s.length <= maxLen))].slice(0, max);
 
@@ -55,16 +85,16 @@ function requestFor(item, cid) {
   };
 }
 
-// The items whose text has no enrichment yet, or has changed since, and are not in a batch
-// that is still running.
-function pending(kinds = KINDS) {
+// The items with no result of this job yet, or whose text has changed since, and are not in a
+// batch of this job that is still running.
+function pending(kinds = KINDS, job = 'enrich') {
   const busy = new Set();
-  for (const b of db.prepare("SELECT items FROM ai_batches WHERE status = 'submitted'").all()) {
+  for (const b of db.prepare("SELECT items FROM ai_batches WHERE status = 'submitted' AND job = ?").all(job)) {
     for (const it of JSON.parse(b.items)) busy.add(`${it.kind}/${it.id}`);
   }
   const out = [];
-  for (const kind of kinds) {
-    const done = store.enrichedHashes(kind);
+  for (const kind of kinds.filter(k => JOBS[job].kinds.includes(k))) {
+    const done = JOBS[job].done(kind);
     for (const it of items(kind)) {
       if (done.get(it.id) !== it.hash && !busy.has(`${kind}/${it.id}`)) out.push(it);
     }
@@ -72,23 +102,23 @@ function pending(kinds = KINDS) {
   return out;
 }
 
-async function start({ kinds = KINDS, note = 'manual' } = {}) {
+async function start({ kinds = KINDS, note = 'manual', job = 'enrich', limit = MAX_ITEMS_PER_BATCH } = {}) {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('The server has no Anthropic API key (ANTHROPIC_API_KEY).');
-  const list = pending(kinds).slice(0, MAX_ITEMS_PER_BATCH);
+  const list = pending(kinds, job).slice(0, Math.min(limit, MAX_ITEMS_PER_BATCH));
   if (!list.length) return { submitted: 0 };
   const index = list.map((it, i) => ({ cid: `i${i}`, kind: it.kind, id: it.id, hash: it.hash }));
-  const created = await new Anthropic().messages.batches.create({ requests: list.map((it, i) => requestFor(it, `i${i}`)) });
-  db.prepare("INSERT INTO ai_batches (batch_id, items, status, submitted_at, note) VALUES (?, ?, 'submitted', ?, ?)")
-    .run(created.id, JSON.stringify(index), store.now(), note);
+  const created = await new Anthropic().messages.batches.create({ requests: list.map((it, i) => JOBS[job].request(it, `i${i}`)) });
+  db.prepare("INSERT INTO ai_batches (batch_id, items, status, submitted_at, note, job) VALUES (?, ?, 'submitted', ?, ?, ?)")
+    .run(created.id, JSON.stringify(index), store.now(), note, job);
   return { submitted: list.length, batchId: created.id };
 }
 
 // Collects every submitted batch that has ended. Returns how many items were enriched.
 async function check() {
   const open = db.prepare("SELECT * FROM ai_batches WHERE status = 'submitted'").all();
-  if (!open.length) return { enriched: 0 };
+  if (!open.length) return { enriched: 0, summarized: 0 };
   const client = new Anthropic();
-  let enriched = 0;
+  let enriched = 0, summarized = 0;
   for (const b of open) {
     const info = await client.messages.batches.retrieve(b.batch_id);
     if (info.processing_status !== 'ended') continue;
@@ -100,6 +130,13 @@ async function check() {
       if (!it) continue;
       if (r.result.type !== 'succeeded' || r.result.message.stop_reason === 'refusal') { failed++; continue; }
       const text = r.result.message.content.filter(c => c.type === 'text').map(c => c.text).join('');
+      if (b.job === 'summary') {
+        const summary = text.replace(/\s+/g, ' ').trim();
+        if (!summary || summary.length > 800) { failed++; continue; }
+        store.saveSummary(it.id, it.hash, summary, MODEL);
+        ok++;
+        continue;
+      }
       let parsed;
       try { parsed = JSON.parse(text); } catch { failed++; continue; }
       store.saveEnrichment(it.kind, it.id, it.hash, {
@@ -110,15 +147,15 @@ async function check() {
     }
     refreshPoemSearchText(changedPoems);
     db.prepare("UPDATE ai_batches SET status = 'ended', finished_at = ?, note = ? WHERE id = ?")
-      .run(store.now(), `${b.note || ''}; ${ok} enriched, ${failed} failed`.replace(/^; /, ''), b.id);
-    console.log(`AI enrichment batch ${b.batch_id}: ${ok} enriched, ${failed} failed.`);
-    enriched += ok;
+      .run(store.now(), `${b.note || ''}; ${ok} ${b.job === 'summary' ? 'summarized' : 'enriched'}, ${failed} failed`.replace(/^; /, ''), b.id);
+    console.log(`AI ${b.job} batch ${b.batch_id}: ${ok} done, ${failed} failed.`);
+    if (b.job === 'summary') summarized += ok; else enriched += ok;
   }
   if (enriched) {
     // New text to describe: bring the embeddings up to date too (if Voyage is set up).
     require('./ai-semantic').embedPending().catch(err => console.error('Embedding after enrichment failed:', err.message));
   }
-  return { enriched };
+  return { enriched, summarized };
 }
 
 // The POEMs' searchable text includes their enrichment (search.js buildSearchText).
@@ -138,25 +175,34 @@ function status() {
     const current = list.filter(it => done.get(it.id) === it.hash).length;
     kinds[kind] = { total: list.length, enriched: current, waiting: list.length - current };
   }
-  const batches = db.prepare('SELECT batch_id, status, submitted_at, finished_at, note, json_array_length(items) AS n FROM ai_batches ORDER BY id DESC LIMIT 5').all();
-  return { model: MODEL, kinds, batches, auto: process.env.AI_ENRICH_AUTO !== 'off' };
+  const batches = db.prepare('SELECT batch_id, job, status, submitted_at, finished_at, note, json_array_length(items) AS n FROM ai_batches ORDER BY id DESC LIMIT 5').all();
+  const poems = items('poem'), sums = store.summaryHashes();
+  const summaries = { total: poems.length, done: poems.filter(it => sums.get(it.id) === it.hash).length, auto: process.env.AI_SUMMARY !== 'off' };
+  return { model: MODEL, kinds, batches, auto: process.env.AI_ENRICH_AUTO !== 'off', summaries };
 }
 
 // Every 10 minutes: collect ended batches; once a day, send the items added or changed since
 // (only after a first full run has finished, so nothing is spent until the administrator
-// starts it).
-let lastDaily = null;
+// starts it). The POEM summaries need no first start: the first run (about $0.50) and then
+// new and changed POEMs are sent once a day unless AI_SUMMARY=off.
+let lastDaily = null, lastSummaryDay = null;
 function startTimer() {
   const tick = async () => {
     try {
       await check();
       const day = new Date().toISOString().slice(0, 10);
-      const ranBefore = db.prepare("SELECT 1 FROM ai_batches WHERE status = 'ended'").get();
-      const running = db.prepare("SELECT 1 FROM ai_batches WHERE status = 'submitted'").get();
+      const ranBefore = db.prepare("SELECT 1 FROM ai_batches WHERE status = 'ended' AND job = 'enrich'").get();
+      const running = db.prepare("SELECT 1 FROM ai_batches WHERE status = 'submitted' AND job = 'enrich'").get();
       if (process.env.AI_ENRICH_AUTO !== 'off' && process.env.ANTHROPIC_API_KEY && ranBefore && !running && lastDaily !== day) {
         lastDaily = day;
         const r = await start({ note: 'daily' });
         if (r.submitted) console.log(`AI enrichment: sent ${r.submitted} new or changed item(s).`);
+      }
+      const summarizing = db.prepare("SELECT 1 FROM ai_batches WHERE status = 'submitted' AND job = 'summary'").get();
+      if (process.env.AI_SUMMARY !== 'off' && process.env.ANTHROPIC_API_KEY && !summarizing && lastSummaryDay !== day) {
+        lastSummaryDay = day;
+        const r = await start({ job: 'summary', kinds: ['poem'], note: 'summaries' });
+        if (r.submitted) console.log(`POEM summaries: sent ${r.submitted} POEM(s).`);
       }
     } catch (err) {
       console.error('AI enrichment check failed:', err.message);
@@ -166,7 +212,7 @@ function startTimer() {
   setInterval(tick, 10 * 60 * 1000).unref();
 }
 
-module.exports = { start, check, status, pending, startTimer, requestFor, refreshPoemSearchText, MODEL, SYSTEM, SCHEMA };
+module.exports = { start, check, status, pending, startTimer, requestFor, summaryRequestFor, refreshPoemSearchText, MODEL, SYSTEM, SCHEMA, SUMMARY_SYSTEM };
 
 if (require.main === module) {
   require('dotenv').config({ path: require('path').join(__dirname, '.env') });
@@ -175,6 +221,7 @@ if (require.main === module) {
   (async () => {
     if (cmd === 'start') console.log(await start({ kinds: kinds.length ? kinds : KINDS }));
     else if (cmd === 'check') console.log(await check());
+    else if (cmd === 'summaries') console.log(await start({ job: 'summary', kinds: ['poem'] }));
     else console.log(JSON.stringify(status(), null, 2));
     process.exit(0);
   })().catch(err => { console.error(err.message); process.exit(1); });

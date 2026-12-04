@@ -393,12 +393,16 @@ const newestFirst = (a, b) =>
 // title or clinical question matches the query by itself (the POEM's main topic).
 // meaning: optional Map of POEM id -> closeness in meaning to the search (ai-semantic.js, 0-1);
 // POEMs found by the keywords that are also close in meaning rank a little higher.
+// extra: optional ids of POEMs close in meaning that the keywords may have missed; those that
+// pass the same filters (the first extraMax, in the order given) are added to the results (not with mainOnly), scored the same way
+// (points for any search words they contain, plus closeness), so they fall into their
+// categories and rank among the others.
 const MEANING = { from: 0.45, points: 40 }; // 0.70 close -> 10 points, about one word in the title
 const meaningPoints = (meaning, id) => {
   const s = meaning && meaning.get(String(id));
   return s && s > MEANING.from ? Math.round((s - MEANING.from) * MEANING.points) : 0;
 };
-function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGroup = null, publishedOnly = false, sort = 'relevance', mainOnly = false, meaning = null }) {
+function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGroup = null, publishedOnly = false, sort = 'relevance', mainOnly = false, meaning = null, extra = null, extraMax = 10 }) {
   const text = String(q || '').replace(/[\u201c\u201d]/g, '"').trim();
   if (text.length < 2) return { error: 'Enter at least two characters to search for.' };
   if (text.length > MAX_QUERY) return { error: 'That search is too long.' };
@@ -427,6 +431,7 @@ function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGr
     conditions.push(`age_group IN (${ageCodes.map(() => '?').join(',')})`);
     args.push(...ageCodes);
   }
+  const filters = conditions.slice(required.length), filterArgs = args.slice(required.length); // all but the words
   const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
   const rows = db.prepare(`
     SELECT id, poem_id, title, poet, publication_date, supertype, clinical_question, bottom_line, mesh_major, search_text FROM poems ${where}
@@ -453,10 +458,21 @@ function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGr
     }
     hits.push({ row: r, score: sort === 'date' ? 0 : relevanceOf(r, highlightTerms, regexFor) + meaningPoints(meaning, r.id) });
   }
+  const keywordTotal = hits.length;
+  if (extra && extra.length && !mainOnly) {
+    const have = new Set(hits.map(h => String(h.row.id)));
+    const want = [...new Set(extra.map(String))].filter(id => !have.has(id)).slice(0, 100);
+    if (want.length) {
+      const more = db.prepare(`SELECT id, poem_id, title, poet, publication_date, supertype, clinical_question, bottom_line, mesh_major, search_text FROM poems
+        WHERE ${[`id IN (${want.map(() => '?').join(',')})`, ...filters].join(' AND ')}`).all(...want, ...filterArgs);
+      const byId = new Map(more.map(r => [String(r.id), r]));
+      for (const r of want.map(id => byId.get(id)).filter(Boolean).slice(0, extraMax)) hits.push({ row: r, score: sort === 'date' ? 0 : relevanceOf(r, highlightTerms, regexFor) + meaningPoints(meaning, r.id) });
+    }
+  }
 
   hits.sort((a, b) => (b.score - a.score) || newestFirst(a.row, b.row));
 
-  return { hits, highlightTerms, whole: !!whole };
+  return { hits, highlightTerms, whole: !!whole, keywordTotal };
 }
 
 // The POEMs found, in groups by category (RESULT_GROUPS, leaving out empty ones), each in
@@ -466,7 +482,7 @@ function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGr
 function searchPoems(params, { reader = false } = {}) {
   const result = runSearch({ ...params, publishedOnly: reader });
   if (result.error) return result;
-  const { hits, highlightTerms, whole } = result;
+  const { hits, highlightTerms, whole, keywordTotal } = result;
   const max = reader ? READER_MAX_RESULTS : MAX_RESULTS;
   const answers = params.phone ? READER_PHONE_ANSWERS : READER_MAX_ANSWERS;
   const byGroup = new Map(RESULT_GROUPS.map(g => [g.key, []]));
@@ -496,27 +512,9 @@ function searchPoems(params, { reader = false } = {}) {
   };
   // Every POEM found (not sent to the page): related POEMs leave these out.
   Object.defineProperty(out, 'hitIds', { value: new Set(hits.map(h => String(h.row.id))), enumerable: false });
+  // How many the words alone found (not sent): a search that finds little is rewritten.
+  Object.defineProperty(out, 'keywordTotal', { value: keywordTotal, enumerable: false });
   return out;
-}
-
-// POEMs close in meaning to the search that the keywords did not find (ai-semantic.js), in the
-// order given, with the same filters as the search (years, age group, category; Published only
-// for a reader). At most max; shown as a short list of "related" POEMs.
-function relatedPoems(ids, params, { reader = false, exclude = new Set(), max = 10 } = {}) {
-  const want = ids.map(String).filter(id => !exclude.has(id)).slice(0, 60);
-  if (!want.length) return [];
-  const conditions = [`id IN (${want.map(() => '?').join(',')})`];
-  const args = [...want];
-  if (reader) conditions.push("status = 'Published'");
-  if (params.supertypeGroup && SUPERTYPE_GROUPS[params.supertypeGroup]) conditions.push(SUPERTYPE_GROUPS[params.supertypeGroup]);
-  const since = cutoffMonth(params.years);
-  if (since) { conditions.push('publication_date >= ?'); args.push(since); }
-  if (params.ageCodes && params.ageCodes.length) { conditions.push(`age_group IN (${params.ageCodes.map(() => '?').join(',')})`); args.push(...params.ageCodes); }
-  const rows = db.prepare(`SELECT id, poem_id, title, poet, publication_date, clinical_question, bottom_line FROM poems WHERE ${conditions.join(' AND ')}`).all(...args);
-  const byId = new Map(rows.map(r => [String(r.id), r]));
-  return want.map(id => byId.get(id)).filter(Boolean).slice(0, max).map(row => (reader
-    ? { id: row.id, title: row.title, publicationDate: row.publication_date, question: plainLine(row.clinical_question), bottomLine: plainLine(row.bottom_line) }
-    : { id: row.id, poemId: row.poem_id, title: row.title, poet: row.poet, publicationDate: row.publication_date, question: plainLine(row.clinical_question), bottomLine: plainLine(row.bottom_line) }));
 }
 
 // Every POEM matching a query, in full, in the same order as the search results.
@@ -559,4 +557,4 @@ function poemsForSummary(params, { reader = false } = {}) {
 
 const parseSort = v => (v === 'date' ? 'date' : 'relevance');
 
-module.exports = { runSearch, relatedPoems, meshGroup, parseSort, cutoffMonth, buildSearchText, backfillSearchText, searchPoems, compileQuery, poemsForExport, poemsForSummary, parseQuery, MAX_EXPORT, MAX_SUMMARY_POEMS, READER_MAX_EXPORT };
+module.exports = { runSearch, meshGroup, parseSort, cutoffMonth, buildSearchText, backfillSearchText, searchPoems, compileQuery, poemsForExport, poemsForSummary, parseQuery, MAX_EXPORT, MAX_SUMMARY_POEMS, READER_MAX_EXPORT };

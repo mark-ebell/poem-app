@@ -2289,6 +2289,44 @@ const openGroups = new Set(); // result groups the user has opened (kept open wh
 // The table of one category's POEMs, a page at a time (20 POEMs, 10 on a phone), with page
 // numbers under it.
 const poemsPerPage = () => (phoneQuery.matches ? 10 : 20);
+// The down arrow after a POEM's title in the search results: shows (or hides) its short
+// summary written by Claude (routes/site-search.js GET /search/summary/:id), fetched once.
+const poemSummaries = new Map();
+function summaryToggle(id, cell) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'summary-toggle';
+  btn.textContent = '▾';
+  btn.title = tr('Show a short summary');
+  btn.setAttribute('aria-label', tr('Show a short summary'));
+  btn.setAttribute('aria-expanded', 'false');
+  let box = null;
+  btn.addEventListener('click', async () => {
+    if (box) {
+      box.remove();
+      box = null;
+      btn.textContent = '▾';
+      btn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    box = document.createElement('div');
+    box.className = 'search-snippet poem-summary';
+    box.textContent = tr('Loading...');
+    cell.appendChild(box);
+    btn.textContent = '▴';
+    btn.setAttribute('aria-expanded', 'true');
+    const mine = box;
+    try {
+      if (!poemSummaries.has(id)) poemSummaries.set(id, (await api(`/search/summary/${encodeURIComponent(id)}`)).summary || '');
+      mine.textContent = poemSummaries.get(id) || tr('No short summary yet. Click the title to read the POEM.');
+    } catch (err) {
+      poemSummaries.delete(id);
+      mine.textContent = err.message;
+    }
+  });
+  return btn;
+}
+
 function poemTable(group, sort) {
   const table = document.createElement('table');
   table.className = 'library-table search-table';
@@ -2324,7 +2362,7 @@ function poemTable(group, sort) {
     link.className = 'library-title-link';
     link.textContent = doc.title || 'Untitled POEM';
     link.addEventListener('click', () => showPoemPopup(doc.id));
-    titleCell.appendChild(link);
+    titleCell.append(link, summaryToggle(doc.id, titleCell));
     const statusCell = document.createElement('td');
     statusCell.className = 'library-status';
     statusCell.textContent = doc.status || '—';
@@ -2551,17 +2589,16 @@ const RESULT_GROUPS = [
     list: g => pairList(g.items, 'signs') }
 ];
 
-// Items close in meaning to the search that its words did not find (ai-semantic.js on the
-// server), listed after the others in their panel.
+// Chapters and risk scores close in meaning to the search that its words did not find
+// (ai-semantic.js on the server) are listed after the others in their panel; such POEMs are
+// already among the POEMs found.
 function relatedList(key, items, terms) {
   const wrap = document.createElement('div');
   wrap.className = 'search-related';
   const head = document.createElement('p');
   head.className = 'hint';
   head.textContent = tr('Related, found by meaning:');
-  const list = key === 'poems'
-    ? itemList(items, terms, p => p.title, p => p.bottomLine || '', p => showPoemPopup(p.id))
-    : RESULT_GROUPS.find(g => g.key === key).list({ items }, terms);
+  const list = RESULT_GROUPS.find(g => g.key === key).list({ items }, terms);
   list.querySelectorAll('.best-bet-btn, .best-bet-star').forEach(el => el.remove()); // best bets are for the main list
   wrap.append(head, list);
   return wrap;

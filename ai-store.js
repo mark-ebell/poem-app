@@ -6,7 +6,10 @@
 //   ai_embeddings   for each item, a list of numbers describing its meaning (Voyage AI), so a
 //                   search can find items about the same thing in other words.
 //   ai_cache        answers worth keeping: a search's own embedding, a rewritten search.
-//   ai_batches      the enrichment batches sent to Claude (Message Batches API) and their state.
+//   ai_summary      for each POEM, a 2-3 sentence plain summary written by Claude, shown under
+//                   its title in the search results (the down arrow).
+//   ai_batches      the batches sent to Claude (Message Batches API) and their state; job is
+//                   'enrich' (questions and terms) or 'summary'.
 //   ai_daily        how many paid calls of each kind were made today (for the daily caps).
 const crypto = require('crypto');
 const db = require('./db');
@@ -27,6 +30,12 @@ db.exec(`CREATE TABLE IF NOT EXISTS ai_cache (
 db.exec(`CREATE TABLE IF NOT EXISTS ai_batches (
   id INTEGER PRIMARY KEY AUTOINCREMENT, batch_id TEXT NOT NULL, items TEXT NOT NULL,
   status TEXT NOT NULL, submitted_at TEXT NOT NULL, finished_at TEXT, note TEXT
+)`);
+if (!db.prepare('PRAGMA table_info(ai_batches)').all().some(c => c.name === 'job')) {
+  db.exec("ALTER TABLE ai_batches ADD COLUMN job TEXT NOT NULL DEFAULT 'enrich'");
+}
+db.exec(`CREATE TABLE IF NOT EXISTS ai_summary (
+  poem_id TEXT PRIMARY KEY, source_hash TEXT NOT NULL, summary TEXT NOT NULL, model TEXT, created_at TEXT NOT NULL
 )`);
 db.exec(`CREATE TABLE IF NOT EXISTS ai_daily (day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind))`);
 
@@ -49,6 +58,15 @@ function saveEnrichment(kind, id, sourceHash, { questions, terms }, model) {
     .run(kind, String(id), sourceHash, JSON.stringify(questions || []), JSON.stringify(terms || []), model, now());
 }
 const enrichedHashes = kind => new Map(db.prepare('SELECT item_id, source_hash FROM ai_enrichment WHERE kind = ?').all(kind).map(r => [r.item_id, r.source_hash]));
+
+// ---------- POEM summaries ----------
+function saveSummary(id, sourceHash, summary, model) {
+  db.prepare(`INSERT INTO ai_summary (poem_id, source_hash, summary, model, created_at) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(poem_id) DO UPDATE SET source_hash = excluded.source_hash, summary = excluded.summary,
+    model = excluded.model, created_at = excluded.created_at`).run(String(id), sourceHash, summary, model, now());
+}
+const summaryHashes = () => new Map(db.prepare('SELECT poem_id, source_hash FROM ai_summary').all().map(r => [r.poem_id, r.source_hash]));
+const getSummary = id => (db.prepare('SELECT summary FROM ai_summary WHERE poem_id = ?').get(String(id)) || {}).summary || null;
 
 // ---------- Embeddings ----------
 const toBlob = floats => Buffer.from(new Float32Array(floats).buffer);
@@ -90,7 +108,7 @@ function underDailyCap(kind, max) {
 const usedToday = kind => (db.prepare('SELECT n FROM ai_daily WHERE day = ? AND kind = ?').get(today(), kind) || {}).n || 0;
 
 module.exports = {
-  db, hash, now, enrichmentText, saveEnrichment, enrichedHashes,
+  db, hash, now, enrichmentText, saveEnrichment, enrichedHashes, saveSummary, summaryHashes, getSummary,
   saveEmbedding, embeddedHashes, allEmbeddings, cacheGet, cacheSet, pruneCache, underDailyCap, usedToday,
   toBlob, fromBlob
 };
