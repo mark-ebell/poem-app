@@ -8,6 +8,7 @@ import { loadDerm } from './derm.js';
 import { loadCalculatorUpload } from './calculator-upload.js';
 import { loadReaderAdmin } from './reader-admin.js';
 import { loadPromptAdmin } from './prompt-admin.js';
+import { loadChapterPromptAdmin } from './chapter-prompt-admin.js';
 import { loadAiSearchAdmin } from './ai-search-admin.js';
 import { t as tr, lang, dateLocale, languagePicker, nm, withLang, learnNames } from './i18n.js';
 
@@ -3072,7 +3073,7 @@ async function init(user) {
   joinPlan = null;
   currentUser = user;
   els.wordImport.classList.toggle('hidden', user.username !== 'ebell');
-  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadAiSearchAdmin(api); }
+  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadChapterPromptAdmin(api); loadAiSearchAdmin(api); }
   askAiBtn.classList.toggle('hidden', !user.askAi);
   showApp(user);
   applyRole();

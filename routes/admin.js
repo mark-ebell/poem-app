@@ -9,6 +9,7 @@ const { buildSearchText } = require('../search');
 const { readBatch, supertypeCode } = require('../word-import');
 const { assignDailyDate } = require('../daily-poem');
 const poemPrompt = require('../poem-prompt');
+const chapterPrompt = require('../chapter-prompt');
 
 const router = express.Router();
 router.use(requireEditor);
@@ -355,6 +356,21 @@ router.post('/poem-prompt', requireAdmin, (req, res) => {
     return res.status(400).json({ error: err.message });
   }
   res.json(promptState());
+});
+
+// ---------- The prompt that updates chapters (administrator; chapter-prompt.js) ----------
+const chapterPromptState = () => ({ ...chapterPrompt.current(), required: chapterPrompt.REQUIRED_WORDS, history: chapterPrompt.history() });
+router.get('/chapter-prompt', requireAdmin, (req, res) => res.json(chapterPromptState()));
+
+// Body: { text } saves a new version; { useDefault: true } goes back to the built-in prompt.
+router.post('/chapter-prompt', requireAdmin, (req, res) => {
+  const { text, useDefault } = req.body || {};
+  try {
+    chapterPrompt.save(useDefault ? null : text, req.session.username);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+  res.json(chapterPromptState());
 });
 
 module.exports = router;

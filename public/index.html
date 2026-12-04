@@ -230,6 +230,20 @@
         <div id="promptAdminHistory"></div>
       </details>
 
+      <details id="chapterPromptAdmin" class="card hidden">
+        <summary>Administrator: the prompt that updates chapters</summary>
+        <p class="hint">These are Claude's instructions when a chapter is updated with new evidence: the Update with Claude button on the Edit Chapter tab, and the monthly batch of chapters. Claude also receives the chapter (each bullet numbered), its references and the new studies and POEMs found; the form of its answer is fixed. Change the editorial rules as you like, but keep the lines that explain the four kinds of change (<b>delete_item</b>, <b>replace_text</b>, <b>insert_item</b>, <b>add_table_row</b>) and citing new evidence as <b>{E3}</b>: the suggestions are read by them. A change applies to the next chapter update; a monthly batch already sent keeps the prompt it was sent with. Every version is kept below.</p>
+        <p id="chapterPromptState" class="hint"></p>
+        <textarea id="chapterPromptText" class="prompt-admin-text" rows="24" spellcheck="true"></textarea>
+        <div class="evidence-actions">
+          <button type="button" id="chapterPromptSave">Save</button>
+          <button type="button" id="chapterPromptRevert" class="secondary">Undo my edits</button>
+          <button type="button" id="chapterPromptDefault" class="secondary">Restore the built-in prompt</button>
+          <span id="chapterPromptStatus" class="hint"></span>
+        </div>
+        <div id="chapterPromptHistory"></div>
+      </details>
+
       <details id="readerAdmin" class="card hidden">
         <summary>Administrator: reader accounts</summary>
         <div id="readerAdminBody"><p class="hint">Loading…</p></div>

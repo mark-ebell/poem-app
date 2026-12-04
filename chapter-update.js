@@ -27,7 +27,8 @@ const { searchPoems } = require('./search');
 const { htmlToTree, treeText, treeToHtml } = require('./html-tree');
 const { formatAuthors } = require('./chapter-xml-write');
 const { TEMPLATE, key, headingFor } = require('./chapter-convert');
-const { MODEL, RULES_VERSION, SYSTEM, SCHEMA } = require('./chapter-rules');
+const { MODEL, SCHEMA } = require('./chapter-rules');
+const chapterPrompt = require('./chapter-prompt'); // the instructions: built in, or a version saved on the Upload tab
 
 const MONTHS_BACK = 14;
 // Parts shown but not edited: calculator lists come from the calculators, web sites and
@@ -207,7 +208,7 @@ function chapterForClaude(state) {
 
 // ---------- Claude ----------
 // The request for one chapter (the same for a single update and the monthly batch).
-function requestParams(state, evidence, title) {
+function requestParams(state, evidence, title, system = chapterPrompt.current().text) {
   const { text, refs } = chapterForClaude(state);
   const ev = evidence.map(e => `${e.id} (${e.kind}): ${e.citation}${e.pmid ? ` PMID ${e.pmid}` : ''}\n${e.abstract}`).join('\n\n');
   const user = `<chapter title="${title}">\n${text}\n</chapter>\n\n<chapter_references>\n${refs}\n</chapter_references>\n\n<new_evidence>\n${ev || '(none found)'}\n</new_evidence>\n\nSuggest the changes for this chapter, as described.`;
@@ -216,7 +217,7 @@ function requestParams(state, evidence, title) {
     max_tokens: 64000,
     thinking: { type: 'adaptive' },
     output_config: { effort: 'high', format: { type: 'json_schema', schema: SCHEMA } },
-    system: SYSTEM,
+    system,
     messages: [{ role: 'user', content: user }]
   };
 }
@@ -461,17 +462,18 @@ async function prepareUpdate(id, progress) {
   const terms = searchTermsFor(id, chapter.title);
   const { evidence, sinceMonth } = await gatherEvidence(terms, chapter.title, progress);
   const state = buildEditorState(chapter, { allTemplate: true });
-  return { state, evidence, sinceMonth, terms, params: requestParams(state, evidence, chapter.title) };
+  const { text: system, rulesVersion } = chapterPrompt.current(); // the prompt in use now, recorded with the review
+  return { state, evidence, sinceMonth, terms, rulesVersion, params: requestParams(state, evidence, chapter.title, system) };
 }
 
 // Turns Claude's answer into the review in progress. Returns the job message.
 function finishUpdate(id, prepared, result, model, user, how = '') {
-  const { state, evidence, sinceMonth, terms } = prepared;
+  const { state, evidence, sinceMonth, terms, rulesVersion } = prepared;
   applyEdits(state, result.edits, evidence);
   state.summary = result.summary;
   state.evidence = evidence.map(e => ({ id: e.id, kind: e.kind, citation: e.citation, pmid: e.pmid || null, poem: e.poem || null }));
   state.sinceMonth = sinceMonth;
-  state.update = { model, rulesVersion: RULES_VERSION, searchTerms: terms, at: new Date().toISOString(), how };
+  state.update = { model, rulesVersion: rulesVersion || require('./chapter-rules').RULES_VERSION, searchTerms: terms, at: new Date().toISOString(), how };
   store.saveDraft(id, state, user);
   const n = result.edits.length;
   const message = `Claude suggested ${n} change${n === 1 ? '' : 's'} from ${evidence.length} new studies and POEMs since ${sinceMonth}${state.unplaced.length ? `; ${state.unplaced.length} could not be placed and are listed for you` : ''}.`;
