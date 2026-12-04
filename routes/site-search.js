@@ -7,7 +7,10 @@ const fs = require('fs');
 const express = require('express');
 const { requireAuth, requireEditor, isReader, poemsOnly } = require('../auth');
 const { quota } = require('../limits');
-const { searchPoems, compileQuery, parseSort, meshGroup } = require('../search');
+const { searchPoems, compileQuery, parseSort, meshGroup, runSearch, relatedPoems } = require('../search');
+const { enrichmentText } = require('../ai-store');
+const semantic = require('../ai-semantic');
+const aiQuery = require('../ai-query');
 const { diagnosesFor, isDiagnosis } = require('../differential-match');
 const bestBets = require('../best-bets');
 const { namesFor } = require('../calculator-i18n');
@@ -195,7 +198,8 @@ function searchChapters(q, query = '') {
     const info = chapterInfo(id);
     if (!info) continue;
     const mesh = chapterTopics(info);
-    if (!q.test(`${title}\n${mesh}\n${info.text}`)) continue;
+    // The AI enrichment (ai-enrich.js) helps find a chapter but does not change how it ranks.
+    if (!q.test(`${title}\n${mesh}\n${info.text}`) && !q.test(enrichmentText('chapter', id))) continue;
     const parts = chapterScore(q, query, diagnoses, title, info, mesh);
     out.push({ id, title, score: Object.values(parts).reduce((a, b) => a + b, 0), parts });
   }
@@ -249,7 +253,7 @@ function searchTools(q, query = '') {
   for (const t of tools.values()) {
     const mesh = majorMeshFor(t.evidence && t.evidence.pmid);
     const text = `${t.title}\n${t.subtitle || ''}\n${t.question || ''}\n${(t.categories || []).join('\n')}`;
-    if (!q.test(`${text}\n${mesh}`)) continue;
+    if (!q.test(`${text}\n${mesh}`) && !q.test(enrichmentText('tool', t.id))) continue;
     out.push({ id: t.id, title: t.title, subtitle: t.subtitle || '',
       score: relevance(q, { title: titleMatches(q, t.title, query) ? `${t.title}\n${t.subtitle || ''}` : '', mesh, summary: t.question || '', text }) });
   }
@@ -258,29 +262,103 @@ function searchTools(q, query = '') {
 
 const capped = list => ({ total: list.length, items: list.slice(0, MAX_ITEMS).map(({ score, parts, ...rest }) => rest), truncated: list.length > MAX_ITEMS });
 
-router.get('/', quota('search'), (req, res) => {
-  // Readers with the POEMs only search the POEMs, whatever was asked for.
-  const type = poemsOnly(req) ? 'poems' : TYPES.includes(req.query.type) ? req.query.type : 'all';
+// One run of the search over every kind of item asked for (the keyword search, with the
+// editors' best bets). meaning: POEM id -> closeness in meaning (ai-semantic.js), or null.
+function searchAll(req, type, typed, q, meaning) {
   const want = k => type === 'all' || type === k;
-  const q = compileQuery(req.query.q, true);
-  if (q.error) return res.status(400).json({ error: q.error });
   const out = { type, terms: q.terms, whole: true };
   if (want('poems')) {
-    const poems = searchPoems({ q: req.query.q, whole: true, years: parseYears(req.query.years), sort: parseSort(req.query.sort), mainOnly: req.query.main === '1', phone: req.query.phone === '1', ...poemFilters(req.query) }, { reader: isReader(req) });
-    if (poems.error) return res.status(400).json({ error: poems.error });
+    const poems = searchPoems({ q: typed, whole: true, years: parseYears(req.query.years), sort: parseSort(req.query.sort), mainOnly: req.query.main === '1', phone: req.query.phone === '1', meaning, ...poemFilters(req.query) }, { reader: isReader(req) });
+    if (poems.error) return { error: poems.error };
     out.poems = poems;
   }
   // Best bets (best-bets.js): the editors' choices for this search are always near the top.
-  const bets = bestBets.betsFor(req.query.q);
+  const bets = bestBets.betsFor(typed);
   const pairKey = p => JSON.stringify([p.specialty, p.symptom, p.disease]);
-  if (want('chapters')) out.chapters = capped(bestBets.promote(searchChapters(q, req.query.q), 'chapters', bets, c => c.id));
-  if (want('signs')) out.signs = capped(bestBets.promote(searchCalculator('signsSymptoms', q, req.query.q), 'signs', bets, pairKey));
-  if (want('tests')) out.tests = capped(bestBets.promote(searchCalculator('diagnosticTests', q, req.query.q), 'tests', bets, pairKey));
-  if (want('tools')) out.tools = capped(bestBets.promote(searchTools(q, req.query.q), 'tools', bets, t => t.id));
-  // The calculators' names in the reader's language (?lang=it; calculator-i18n.js).
-  const names = namesFor(req, [out.signs, out.tests].filter(Boolean).flatMap(l => l.items.flatMap(p => [p.symptom, p.disease, ...(p.items || []).map(i => i.name)])));
-  if (names) out.names = names;
-  res.json(out);
+  if (want('chapters')) out.chapters = capped(bestBets.promote(searchChapters(q, typed), 'chapters', bets, c => c.id));
+  if (want('signs')) out.signs = capped(bestBets.promote(searchCalculator('signsSymptoms', q, typed), 'signs', bets, pairKey));
+  if (want('tests')) out.tests = capped(bestBets.promote(searchCalculator('diagnosticTests', q, typed), 'tests', bets, pairKey));
+  if (want('tools')) out.tools = capped(bestBets.promote(searchTools(q, typed), 'tools', bets, t => t.id));
+  return out;
+}
+const found = out => ['poems', 'chapters', 'signs', 'tests', 'tools'].reduce((n, k) => n + ((out[k] && out[k].total) || 0), 0);
+
+// How close in meaning an item must be to be listed as "related" when the keywords missed it:
+// at least AI_RELATED_MIN (default 0.5), and within 0.12 of the closest item of its kind.
+const RELATED = { min: () => Number(process.env.AI_RELATED_MIN) || 0.5, band: 0.12, poems: 10, others: 3 };
+const relatedOf = list => {
+  if (!list.length) return [];
+  const floor = Math.max(RELATED.min(), list[0].score - RELATED.band);
+  return list.filter(x => x.score >= floor);
+};
+
+// The search. Besides the keywords (unless the search uses AND/OR/NOT, quotes, brackets or *,
+// or &exact=1 asks for the words exactly):
+// - search by meaning (ai-semantic.js, when Voyage is set up): POEMs found by the keywords that
+//   are close in meaning rank higher, and close items the keywords missed are listed as related;
+// - when the search finds fewer than 3 items, Claude rewrites it as a keyword search
+//   (ai-query.js) and that is shown instead if it finds more ("rewritten": { from, to }).
+router.get('/', quota('search'), async (req, res, next) => {
+  try {
+    // Readers with the POEMs only search the POEMs, whatever was asked for.
+    const type = poemsOnly(req) ? 'poems' : TYPES.includes(req.query.type) ? req.query.type : 'all';
+    const typed = String(req.query.q || '');
+    const q = compileQuery(typed, true);
+    if (q.error) return res.status(400).json({ error: q.error });
+    const ai = req.query.exact !== '1' && aiQuery.isPlainSearch(typed);
+
+    const qv = ai ? await semantic.queryVector(typed) : null;
+    const near = kind => (qv ? semantic.nearest(kind, qv, kind === 'poem' ? 200 : 20) : []);
+    const poemNear = type === 'all' || type === 'poems' ? near('poem') : [];
+    const meaning = poemNear.length ? new Map(poemNear.map(x => [x.id, x.score])) : null;
+
+    let out = searchAll(req, type, typed, q, meaning);
+    if (out.error) return res.status(400).json({ error: out.error });
+    if (ai && found(out) < 3) {
+      for (const better of await aiQuery.rewrite(typed, compileQuery)) {
+        const again = searchAll(req, type, better, compileQuery(better, true), meaning);
+        if (!again.error && found(again) > found(out)) { out = { ...again, rewritten: { from: typed, to: better } }; break; }
+      }
+    }
+
+    if (qv) {
+      if (out.poems) {
+        const ids = relatedOf(poemNear).map(x => x.id);
+        out.poems.related = relatedPoems(ids, { years: parseYears(req.query.years), ...poemFilters(req.query) },
+          { reader: isReader(req), exclude: out.poems.hitIds, max: RELATED.poems });
+      }
+      const titles = { chapter: new Map(store.chapterIndex().map(c => [String(c.id), c.title])) };
+      for (const [key, kind] of [['chapters', 'chapter'], ['tools', 'tool']]) {
+        if (!out[key]) continue;
+        const shown = new Set(out[key].items.map(i => String(i.id)));
+        out[key].related = relatedOf(near(kind)).filter(x => !shown.has(x.id)).slice(0, RELATED.others).map(x => {
+          if (kind === 'chapter') return titles.chapter.has(x.id) ? { id: x.id, title: titles.chapter.get(x.id) } : null;
+          const t = tools.get(x.id);
+          return t ? { id: t.id, title: t.title, subtitle: t.subtitle || '' } : null;
+        }).filter(Boolean);
+      }
+    }
+
+    // The calculators' names in the reader's language (?lang=it; calculator-i18n.js).
+    const names = namesFor(req, [out.signs, out.tests].filter(Boolean).flatMap(l => l.items.flatMap(p => [p.symptom, p.disease, ...(p.items || []).map(i => i.name)])));
+    if (names) out.names = names;
+    res.json(out);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// "Ask AI" (ai-query.js): an answer written by Claude from the best-matching POEMs, chapters
+// and risk scores. For the administrator only for now.
+const ASK_USERS = ['ebell'];
+router.post('/ask', async (req, res) => {
+  if (!ASK_USERS.includes(req.session.username)) return res.status(403).json({ error: 'Not available.' });
+  try {
+    res.json(await aiQuery.ask((req.body || {}).q, { runSearch, compileQuery, searchChapters, searchTools }));
+  } catch (err) {
+    console.error('Ask AI failed:', err.message);
+    res.status(502).json({ error: err.message });
+  }
 });
 
 // Editors choose or remove a best bet for the search being shown (the star beside a result).

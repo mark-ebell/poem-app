@@ -8,6 +8,7 @@ import { loadDerm } from './derm.js';
 import { loadCalculatorUpload } from './calculator-upload.js';
 import { loadReaderAdmin } from './reader-admin.js';
 import { loadPromptAdmin } from './prompt-admin.js';
+import { loadAiSearchAdmin } from './ai-search-admin.js';
 import { t as tr, lang, dateLocale, languagePicker, nm, withLang, learnNames } from './i18n.js';
 
 const els = {};
@@ -2550,6 +2551,40 @@ const RESULT_GROUPS = [
     list: g => pairList(g.items, 'signs') }
 ];
 
+// Items close in meaning to the search that its words did not find (ai-semantic.js on the
+// server), listed after the others in their panel.
+function relatedList(key, items, terms) {
+  const wrap = document.createElement('div');
+  wrap.className = 'search-related';
+  const head = document.createElement('p');
+  head.className = 'hint';
+  head.textContent = tr('Related, found by meaning:');
+  const list = key === 'poems'
+    ? itemList(items, terms, p => p.title, p => p.bottomLine || '', p => showPoemPopup(p.id))
+    : RESULT_GROUPS.find(g => g.key === key).list({ items }, terms);
+  list.querySelectorAll('.best-bet-btn, .best-bet-star').forEach(el => el.remove()); // best bets are for the main list
+  wrap.append(head, list);
+  return wrap;
+}
+
+// A search that found little was rewritten by Claude as a keyword search (ai-query.js), and
+// that is what is shown; the reader can search for their own words exactly instead.
+function rewrittenNote({ from, to }) {
+  const note = document.createElement('span');
+  note.className = 'search-rewritten-note';
+  const b = document.createElement('b');
+  b.textContent = to;
+  note.append(`${tr('Showing results for')} `, b, ` ${tr('(few items match the words as typed).')} `);
+  const exact = document.createElement('button');
+  exact.type = 'button';
+  exact.className = 'link-btn';
+  exact.textContent = tr('Search for “{q}” exactly', { q: from });
+  exact.addEventListener('click', () => { exactNext = true; els.searchForm.requestSubmit(); });
+  note.appendChild(exact);
+  return note;
+}
+let exactNext = false;
+
 function renderSearchResults(all) {
   lastResults = all;
   els.searchResults.textContent = '';
@@ -2557,7 +2592,8 @@ function renderSearchResults(all) {
   for (const g of RESULT_GROUPS) {
     const data = all[g.key];
     if (!data) continue;
-    if (!data.total) continue;
+    const related = data.related || [];
+    if (!data.total && !related.length) continue;
     anyFound = true;
 
     const panel = document.createElement('details');
@@ -2565,7 +2601,7 @@ function renderSearchResults(all) {
     panel.open = openGroups.has(g.key);
     panel.addEventListener('toggle', () => { if (panel.open) openGroups.add(g.key); else openGroups.delete(g.key); });
     const summary = document.createElement('summary');
-    summary.textContent = `${tr(g.label)} (${data.total.toLocaleString()})`;
+    summary.textContent = `${tr(g.label)} (${data.total.toLocaleString()})${related.length ? ` ${tr('+ {n} related', { n: related.length })}` : ''}`;
     panel.appendChild(summary);
     const body = document.createElement('div');
     body.className = 'chapter-section-body';
@@ -2591,13 +2627,15 @@ function renderSearchResults(all) {
         sub.append(subSummary, subBody);
         body.appendChild(sub);
       }
-    } else {
+    } else if (data.total) {
       body.appendChild(g.list(data, all.terms));
     }
+    if (related.length) body.appendChild(relatedList(g.key, related, all.terms));
     panel.appendChild(body);
     els.searchResults.appendChild(panel);
   }
   els.searchCount.textContent = anyFound ? '' : 'Nothing matches that search.';
+  if (all.rewritten) els.searchCount.appendChild(rewrittenNote(all.rewritten));
   // POEMs are searched over the last 10 years unless another span is chosen: say so, with a
   // link to search them all.
   const years = lastQuery && lastQuery.years;
@@ -2624,6 +2662,88 @@ function updatePoemFilters() {
   els.tabSearch.querySelectorAll('.poem-filter').forEach(f => f.classList.toggle('hidden', !poems));
 }
 
+// "Ask AI" (administrator only; routes/site-search.js POST /search/ask): Claude writes a short
+// answer from the best-matching POEMs, chapters and risk scores, citing them by number; each
+// number opens its source.
+const askAiBtn = document.getElementById('askAiBtn');
+const askAiAnswer = document.getElementById('askAiAnswer');
+function openSource(src) {
+  if (src.kind === 'poem') showPoemPopup(src.id);
+  else if (src.kind === 'chapter') { switchTab('chapters'); openChapter(src.id); }
+  else if (src.kind === 'tool') { switchTab('tools'); openTool(src.id); }
+}
+function showAnswer({ answer, sources, keywordQuery }) {
+  askAiAnswer.textContent = '';
+  const byN = new Map(sources.map(s => [s.n, s]));
+  const head = document.createElement('p');
+  head.className = 'hint';
+  head.textContent = 'Answer written by Claude from the InfoRetriever sources below. Check the sources before relying on it.';
+  askAiAnswer.appendChild(head);
+  for (const para of answer.split(/\n+/)) {
+    if (!para.trim()) continue;
+    const p = document.createElement(para.trim().startsWith('- ') ? 'li' : 'p');
+    // Citations like [2] or [1, 3] become links to their sources.
+    for (const part of para.replace(/^\s*- /, '').split(/(\[[\d,\s]+\])/)) {
+      const m = /^\[([\d,\s]+)\]$/.exec(part);
+      if (!m) { p.append(part); continue; }
+      p.append('[');
+      m[1].split(',').map(x => Number(x.trim())).forEach((n, i) => {
+        if (i) p.append(', ');
+        const src = byN.get(n);
+        if (!src) { p.append(String(n)); return; }
+        const a = document.createElement('button');
+        a.type = 'button';
+        a.className = 'link-btn';
+        a.textContent = String(n);
+        a.title = src.title;
+        a.addEventListener('click', () => openSource(src));
+        p.appendChild(a);
+      });
+      p.append(']');
+    }
+    if (p.tagName === 'LI') {
+      let ul = askAiAnswer.lastElementChild;
+      if (!ul || ul.tagName !== 'UL') { ul = document.createElement('ul'); askAiAnswer.appendChild(ul); }
+      ul.appendChild(p);
+    } else askAiAnswer.appendChild(p);
+  }
+  if (sources.length) {
+    const list = document.createElement('ol');
+    list.className = 'ask-ai-sources';
+    for (const src of sources) {
+      const li = document.createElement('li');
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.className = 'link-btn';
+      link.textContent = src.title;
+      link.addEventListener('click', () => openSource(src));
+      li.append(`${{ poem: 'POEM', chapter: 'Chapter', tool: 'Risk score' }[src.kind]}: `, link, src.date ? ` (${src.date})` : '');
+      list.appendChild(li);
+    }
+    askAiAnswer.appendChild(list);
+  }
+  if (keywordQuery) {
+    const p = document.createElement('p');
+    p.className = 'hint';
+    p.textContent = `Keyword search used for finding sources: ${keywordQuery}`;
+    askAiAnswer.appendChild(p);
+  }
+}
+askAiBtn.addEventListener('click', async () => {
+  const q = els.searchInput.value.trim();
+  if (q.length < 3) { els.searchCount.textContent = 'Type a question first.'; return; }
+  askAiBtn.disabled = true;
+  askAiAnswer.classList.remove('hidden');
+  askAiAnswer.textContent = 'Finding sources and writing an answer (about 10-30 seconds)...';
+  try {
+    showAnswer(await api('/search/ask', { method: 'POST', body: { q } }));
+  } catch (err) {
+    askAiAnswer.textContent = `Ask AI failed: ${err.message}`;
+  } finally {
+    askAiBtn.disabled = false;
+  }
+});
+
 els.searchForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const q = els.searchInput.value.trim();
@@ -2637,6 +2757,8 @@ els.searchForm.addEventListener('submit', async (e) => {
   els.searchCount.textContent = 'Searching...';
   try {
     const query = { q, years: els.searchYears.value, age: els.searchAge.value, supertype: els.searchSupertype.value };
+    if (exactNext) query.exact = '1';
+    exactNext = false;
     const data = await api(withLang(`/search?${new URLSearchParams({ ...query, type: els.searchType.value, sort: poemSort, phone: phoneQuery.matches ? '1' : '' })}`));
     learnNames(data.names);
     if (seq === searchSeq) {
@@ -2902,7 +3024,7 @@ async function init(user) {
   joinPlan = null;
   currentUser = user;
   els.wordImport.classList.toggle('hidden', user.username !== 'ebell');
-  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); }
+  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadAiSearchAdmin(api); askAiBtn.classList.remove('hidden'); }
   showApp(user);
   applyRole();
   switchTab('search'); // everyone starts on the Search tab

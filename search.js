@@ -2,9 +2,11 @@
 // searchable content in poems.search_text (HTML tags removed, so searching for
 // "b" or "href" doesn't match markup). Keep it current with refreshSearchText()
 // whenever the content changes; backfillSearchText() fills in any row that has
-// none (existing POEMs, imports). Keywords, when added, belong in buildSearchText.
+// none (existing POEMs, imports). Keywords, when added, belong in buildSearchText; the AI
+// enrichment (clinical questions and extra search terms, ai-enrich.js) is added there too.
 const db = require('./db');
 const { htmlToText } = require('./poem-model');
+const { enrichmentText } = require('./ai-store');
 
 // Some historical text contains markup typed as literal text (e.g. a link
 // written as "<a href=...>"); it would otherwise be searchable noise.
@@ -23,7 +25,8 @@ function buildSearchText(row) {
     stripLiteralTags(htmlToText(row.bottom_line)),
     row.poem_id,
     row.pubmed_id && row.pubmed_id !== 'NA' ? row.pubmed_id : '',
-    meshForSearch(row.mesh_terms) // MeSH headings from PubMed (mesh.js)
+    meshForSearch(row.mesh_terms), // MeSH headings from PubMed (mesh.js)
+    row.id ? enrichmentText('poem', row.id) : '' // questions and search terms written by Claude (ai-enrich.js)
   ].filter(v => v !== null && v !== undefined && String(v).trim() !== '').join('\n');
 }
 
@@ -388,7 +391,14 @@ const newestFirst = (a, b) =>
 // 'date' (newest first). publishedOnly (for readers) leaves out POEMs that are still
 // being edited; supertypeGroup is a key of SUPERTYPE_GROUPS; mainOnly keeps only POEMs whose
 // title or clinical question matches the query by itself (the POEM's main topic).
-function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGroup = null, publishedOnly = false, sort = 'relevance', mainOnly = false }) {
+// meaning: optional Map of POEM id -> closeness in meaning to the search (ai-semantic.js, 0-1);
+// POEMs found by the keywords that are also close in meaning rank a little higher.
+const MEANING = { from: 0.45, points: 40 }; // 0.70 close -> 10 points, about one word in the title
+const meaningPoints = (meaning, id) => {
+  const s = meaning && meaning.get(String(id));
+  return s && s > MEANING.from ? Math.round((s - MEANING.from) * MEANING.points) : 0;
+};
+function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGroup = null, publishedOnly = false, sort = 'relevance', mainOnly = false, meaning = null }) {
   const text = String(q || '').replace(/[\u201c\u201d]/g, '"').trim();
   if (text.length < 2) return { error: 'Enter at least two characters to search for.' };
   if (text.length > MAX_QUERY) return { error: 'That search is too long.' };
@@ -441,7 +451,7 @@ function runSearch({ q, whole = true, years = null, ageCodes = null, supertypeGr
       const main = `${r.title || ''}\n${r.clinical_question || ''}`;
       if (!evaluate(tree, t => regexFor(t).test(main))) continue;
     }
-    hits.push({ row: r, score: sort === 'date' ? 0 : relevanceOf(r, highlightTerms, regexFor) });
+    hits.push({ row: r, score: sort === 'date' ? 0 : relevanceOf(r, highlightTerms, regexFor) + meaningPoints(meaning, r.id) });
   }
 
   hits.sort((a, b) => (b.score - a.score) || newestFirst(a.row, b.row));
@@ -479,11 +489,34 @@ function searchPoems(params, { reader = false } = {}) {
     }));
     return { key: g.key, label: g.label, total: rows.length, truncated: rows.length > max, poems };
   });
-  return {
+  const out = {
     total: hits.length, terms: highlightTerms, whole, groups,
     answersLimit: reader ? answers : null,
     sort: params.sort === 'date' ? 'date' : 'relevance', mainOnly: !!params.mainOnly
   };
+  // Every POEM found (not sent to the page): related POEMs leave these out.
+  Object.defineProperty(out, 'hitIds', { value: new Set(hits.map(h => String(h.row.id))), enumerable: false });
+  return out;
+}
+
+// POEMs close in meaning to the search that the keywords did not find (ai-semantic.js), in the
+// order given, with the same filters as the search (years, age group, category; Published only
+// for a reader). At most max; shown as a short list of "related" POEMs.
+function relatedPoems(ids, params, { reader = false, exclude = new Set(), max = 10 } = {}) {
+  const want = ids.map(String).filter(id => !exclude.has(id)).slice(0, 60);
+  if (!want.length) return [];
+  const conditions = [`id IN (${want.map(() => '?').join(',')})`];
+  const args = [...want];
+  if (reader) conditions.push("status = 'Published'");
+  if (params.supertypeGroup && SUPERTYPE_GROUPS[params.supertypeGroup]) conditions.push(SUPERTYPE_GROUPS[params.supertypeGroup]);
+  const since = cutoffMonth(params.years);
+  if (since) { conditions.push('publication_date >= ?'); args.push(since); }
+  if (params.ageCodes && params.ageCodes.length) { conditions.push(`age_group IN (${params.ageCodes.map(() => '?').join(',')})`); args.push(...params.ageCodes); }
+  const rows = db.prepare(`SELECT id, poem_id, title, poet, publication_date, clinical_question, bottom_line FROM poems WHERE ${conditions.join(' AND ')}`).all(...args);
+  const byId = new Map(rows.map(r => [String(r.id), r]));
+  return want.map(id => byId.get(id)).filter(Boolean).slice(0, max).map(row => (reader
+    ? { id: row.id, title: row.title, publicationDate: row.publication_date, question: plainLine(row.clinical_question), bottomLine: plainLine(row.bottom_line) }
+    : { id: row.id, poemId: row.poem_id, title: row.title, poet: row.poet, publicationDate: row.publication_date, question: plainLine(row.clinical_question), bottomLine: plainLine(row.bottom_line) }));
 }
 
 // Every POEM matching a query, in full, in the same order as the search results.
@@ -526,4 +559,4 @@ function poemsForSummary(params, { reader = false } = {}) {
 
 const parseSort = v => (v === 'date' ? 'date' : 'relevance');
 
-module.exports = { meshGroup, parseSort, cutoffMonth, buildSearchText, backfillSearchText, searchPoems, compileQuery, poemsForExport, poemsForSummary, parseQuery, MAX_EXPORT, MAX_SUMMARY_POEMS, READER_MAX_EXPORT };
+module.exports = { runSearch, relatedPoems, meshGroup, parseSort, cutoffMonth, buildSearchText, backfillSearchText, searchPoems, compileQuery, poemsForExport, poemsForSummary, parseQuery, MAX_EXPORT, MAX_SUMMARY_POEMS, READER_MAX_EXPORT };

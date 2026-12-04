@@ -1159,3 +1159,10 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .prompt-admin-style { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 12px; }
 .prompt-admin-style input { margin-top: 3px; }
 .prompt-admin-history li { margin: 2px 0; }
+
+/* AI help with searching: related items, a rewritten search, the administrator's Ask AI answer */
+.search-related { margin-top: 0.75rem; border-top: 1px dashed var(--border, #ccc); padding-top: 0.5rem; }
+.search-rewritten-note { display: block; margin-top: 0.25rem; }
+.ask-ai { border: 1px solid var(--border, #ccc); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; background: var(--card-bg, transparent); }
+.ask-ai ul { margin: 0.25rem 0 0.5rem 1.25rem; }
+.ask-ai .ask-ai-sources { font-size: 0.9em; margin: 0.5rem 0 0 1.25rem; }

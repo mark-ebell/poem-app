@@ -203,6 +203,17 @@
         <div id="wordPreview"></div>
       </details>
 
+      <details id="aiSearchAdmin" class="card hidden">
+        <summary>Administrator: AI help with searching</summary>
+        <p class="hint">Three kinds of help, each with its own setting on Render. <b>Extra search terms</b>: Claude (Haiku 5.5) reads each POEM, chapter and risk score once and writes the questions it answers and other words for its topic, which the search then also looks through; the first run sends everything as one batch (about $1-2, usually done within an hour), then new and changed items go daily. <b>Search by meaning</b>: Voyage AI describes each item and each search as numbers, so items about the same thing are found in other words (needs VOYAGE_API_KEY). <b>Rewriting</b>: when a search finds fewer than 3 items, Claude turns it into a better keyword search (a fraction of a cent each).</p>
+        <div id="aiSearchAdminBody"><p class="hint">Loading...</p></div>
+        <div class="evidence-actions">
+          <button type="button" id="aiSearchEnrich">Write extra search terms for items without them</button>
+          <button type="button" id="aiSearchCheck" class="secondary">Check for finished batches</button>
+          <button type="button" id="aiSearchEmbed" class="secondary">Describe items for search by meaning</button>
+          <span id="aiSearchStatus" class="hint"></span>
+        </div>
+      </details>
       <details id="promptAdmin" class="card hidden">
         <summary>Administrator: the prompt that writes draft POEMs</summary>
         <p class="hint">This is the instruction sent to Claude with the article when an editor clicks Generate POEM. Change the wording under each field as you like, but keep every field label (such as <b>Synopsis:</b>) at the start of a line: the draft is read by those labels. A change applies to the next draft anyone generates. Every version is kept below.</p>
@@ -298,6 +309,7 @@
         <form id="searchForm" class="search-form">
           <input type="search" id="searchInput" placeholder="Enter a word or phrase" autocomplete="off" aria-label="Word or phrase to search for">
           <button type="submit" id="searchBtn">Search</button>
+          <button type="button" id="askAiBtn" class="secondary hidden" title="An answer written by Claude from the best-matching POEMs, chapters and risk scores (administrator only)">Ask AI</button>
         </form>
         <div class="field-row search-filters">
           <label><span class="wide-label">Search in</span><span class="phone-label">In:</span>
@@ -343,6 +355,7 @@
           <h2>Instructions for searching</h2>
           <p data-i18n>Use <b>AND</b>, <b>OR</b> and <b>NOT</b> (in capitals) to combine words, and brackets to group them. Put an exact phrase in quotes. Words with no operator between them are combined with AND. A word also finds its plural or singular (<code>allergies</code> finds allergy), and standard medical terms (MeSH) find their synonyms: <code>heart attack</code> finds myocardial infarction, <code>Eliquis</code> finds apixaban, and common abbreviations typed in capitals find their meaning (<code>DVT</code>, <code>UTI</code>, <code>COPD</code>). Use * for the rest of a word (<code>hypertens*</code> finds hypertension and hypertensive). Example: <code>"atrial fibrillation" AND dabigatran NOT warfarin</code>.</p>
         </template>
+        <div id="askAiAnswer" class="ask-ai hidden" translate="no"></div>
         <p id="searchCount" class="hint"></p>
         <div id="searchResults"></div>
       </section>

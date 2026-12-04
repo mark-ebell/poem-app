@@ -252,6 +252,43 @@ router.get('/interest.csv', requireAdmin, (req, res) => {
   res.send(['email,signed_up', ...rows.map(r => `${cell(r.email)},${r.created_at.slice(0, 10)}`)].join('\r\n') + '\r\n');
 });
 
+// ---------- AI help with searching (ai-enrich.js, ai-semantic.js, ai-query.js) ----------
+function aiSearchState() {
+  const store = require('../ai-store');
+  return {
+    enrich: require('../ai-enrich').status(),
+    semantic: require('../ai-semantic').status(),
+    rewrite: { on: require('../ai-query').rewriteOn(), today: store.usedToday('rewrite') },
+    anthropicKey: !!process.env.ANTHROPIC_API_KEY
+  };
+}
+router.get('/ai-search', requireAdmin, (req, res) => res.json(aiSearchState()));
+// Sends every item not yet enriched (or changed since) to Claude as one batch.
+router.post('/ai-search/enrich', requireAdmin, async (req, res) => {
+  try {
+    const r = await require('../ai-enrich').start({ note: `started by ${req.session.username}` });
+    res.json({ ...aiSearchState(), started: r });
+  } catch (err) {
+    res.status(502).json({ error: err.message });
+  }
+});
+// Collects ended batches now (the server also does this every 10 minutes).
+router.post('/ai-search/check', requireAdmin, async (req, res) => {
+  try {
+    const r = await require('../ai-enrich').check();
+    res.json({ ...aiSearchState(), checked: r });
+  } catch (err) {
+    res.status(502).json({ error: err.message });
+  }
+});
+// Embeds every item not yet embedded (runs in the background; can take several minutes).
+router.post('/ai-search/embed', requireAdmin, (req, res) => {
+  const semantic = require('../ai-semantic');
+  if (!semantic.enabled()) return res.status(400).json({ error: 'Search by meaning is off: add VOYAGE_API_KEY on Render.' });
+  semantic.embedPending().catch(err => console.error('Embedding failed:', err.message));
+  res.json({ ...aiSearchState(), embedding: true });
+});
+
 // ---------- Institutional subscription inquiries (inforetriever.org/poems) ----------
 router.get('/inquiries', requireAdmin, (req, res) => {
   const rows = db.prepare('SELECT id, name, organization, email, role, size, message, emailed, created_at FROM poem_inquiries ORDER BY id DESC').all();

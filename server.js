@@ -153,4 +153,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
   console.log(`InfoRetriever running at http://localhost:${PORT}`);
+  // AI help with searching: collect enrichment batches (and send new items daily, once a first
+  // run has been made); embed anything not yet embedded a few minutes after starting.
+  require('./ai-enrich').startTimer();
+  setTimeout(() => require('./ai-semantic').embedPending().catch(err => console.error('Embedding failed:', err.message)), 3 * 60 * 1000).unref();
 });
