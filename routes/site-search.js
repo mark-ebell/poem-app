@@ -338,6 +338,12 @@ router.get('/', quota('search'), async (req, res, next) => {
       }
     }
 
+    // Chapters with no overall bottom line get no "BL" toggle on the page.
+    if (out.chapters) for (const c of [...out.chapters.items, ...(out.chapters.related || [])]) {
+      const info = chapterInfo(c.id);
+      c.hasBottomLine = !!(info && info.bottomLine);
+    }
+
     // The calculators' names in the reader's language (?lang=it; calculator-i18n.js).
     const names = namesFor(req, [out.signs, out.tests].filter(Boolean).flatMap(l => l.items.flatMap(p => [p.symptom, p.disease, ...(p.items || []).map(i => i.name)])));
     if (names) out.names = names;
@@ -345,6 +351,34 @@ router.get('/', quota('search'), async (req, res, next) => {
   } catch (err) {
     next(err);
   }
+});
+
+// A chapter's overall bottom line as plain bullets (the "BL" toggle after a chapter's title in
+// the search results): citation numbers dropped, SORT ratings kept as text. Not for readers
+// with the POEMs only (they get no chapters).
+function chapterBullets(id) {
+  let chapter;
+  try { chapter = store.liveChapter(id); } catch { return null; }
+  if (!chapter) return null;
+  const html = [];
+  const walk = v => {
+    if (typeof v === 'string') html.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(chapter.overallBottomLine);
+  const all = html.join('\n').replace(/<a\b[^>]*class="cite"[^>]*>.*?<\/a>/gis, '');
+  const items = [...all.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m => m[1]);
+  const pieces = items.length ? items : all.split(/<\/p>|<br\s*\/?>/i);
+  const entities = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)));
+  return pieces.map(h => oneLine(entities(htmlToText(h).replace(/<[^>]*>/g, ' ')))).filter(Boolean);
+}
+router.get('/chapter-bottom-line/:id', (req, res) => {
+  if (poemsOnly(req)) return res.status(403).json({ error: 'Not available.' });
+  const bullets = chapterBullets(String(req.params.id));
+  if (!bullets) return res.status(404).json({ error: 'Chapter not found.' });
+  res.json({ bullets });
 });
 
 // A POEM's short summary written by Claude (ai-enrich.js, job 'summary'), shown under its title

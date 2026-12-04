@@ -1181,3 +1181,9 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 }
 .summary-toggle:hover, .summary-toggle:focus-visible { color: var(--accent, #1a56db); }
 .poem-summary { margin-top: 0.3em; }
+
+/* "BL ▾" after a chapter's title in the search results, and the bottom line it shows. */
+.bl-toggle { font-size: 0.8em; font-weight: 600; white-space: nowrap; }
+.chapter-bl { font-size: 0.85em; color: var(--muted); margin: 0.3em 0 0.4em; }
+.chapter-bl ul { margin: 0; padding-left: 1.3em; }
+.search-item-list .chapter-bl li { margin: 0.15em 0; padding: 0; border-bottom: 0; list-style: disc; }

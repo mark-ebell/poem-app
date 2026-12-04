@@ -2487,6 +2487,43 @@ function bestBetMark(li, kind, key, title, on) {
   li.prepend(btn);
 }
 
+// The "BL ▾" toggle after a chapter's title in the search results: shows (or hides) the
+// chapter's overall bottom line as a bulleted list under the title (routes/site-search.js
+// GET /search/chapter-bottom-line/:id), fetched once.
+const chapterBottomLines = new Map();
+function bottomLineToggle(id, li) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'summary-toggle bl-toggle';
+  const label = open => { btn.textContent = open ? 'BL ▴' : 'BL ▾'; btn.setAttribute('aria-expanded', String(open)); };
+  label(false);
+  btn.title = tr('Show the bottom line');
+  btn.setAttribute('aria-label', tr('Show the bottom line'));
+  let box = null;
+  btn.addEventListener('click', async () => {
+    if (box) { box.remove(); box = null; label(false); return; }
+    box = document.createElement('div');
+    box.className = 'chapter-bl';
+    box.textContent = tr('Loading...');
+    li.appendChild(box);
+    label(true);
+    const mine = box;
+    try {
+      if (!chapterBottomLines.has(id)) chapterBottomLines.set(id, (await api(`/search/chapter-bottom-line/${encodeURIComponent(id)}`)).bullets || []);
+      const bullets = chapterBottomLines.get(id);
+      mine.textContent = '';
+      if (!bullets.length) { mine.textContent = tr('This chapter has no bottom line yet.'); return; }
+      const ul = document.createElement('ul');
+      for (const b of bullets) { const item = document.createElement('li'); item.textContent = b; ul.appendChild(item); }
+      mine.appendChild(ul);
+    } catch (err) {
+      chapterBottomLines.delete(id);
+      mine.textContent = err.message;
+    }
+  });
+  return btn;
+}
+
 function itemList(items, terms, titleOf, detailOf, open, kind) {
   const ul = document.createElement('ul');
   ul.className = 'search-item-list';
@@ -2500,6 +2537,7 @@ function itemList(items, terms, titleOf, detailOf, open, kind) {
     link.addEventListener('click', () => open(item));
     link.addEventListener('keydown', e => { if (e.key === 'Enter') open(item); });
     li.appendChild(link);
+    if (kind === 'chapters' && item.hasBottomLine !== false) li.appendChild(bottomLineToggle(item.id, li));
     const detail = detailOf(item);
     if (detail) {
       const d = document.createElement('div');
