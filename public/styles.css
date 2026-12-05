@@ -525,6 +525,7 @@ button.secondary:hover:not(:disabled) { background: #e2e6ec; }
 .calc-sep { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
 .calc-note { font-size: 0.78rem; color: var(--muted); line-height: 1.5; text-align: center; margin: 0 4px 18px; }
 .calc-note strong { color: var(--text); }
+.calc-disclaimer { text-align: left; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 
 .pretest-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 .pretest-row label { font-weight: 600; font-size: 0.95rem; white-space: nowrap; margin: 0; }
