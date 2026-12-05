@@ -13,6 +13,7 @@
 
 import { markCiteRuns } from './cite-runs.js';
 import { loadAlgorithms } from './algorithm-editor.js';
+import { initSchedule, scheduleData } from './chapter-schedule.js';
 
 const $ = id => document.getElementById(id);
 const ZWSP = '​';
@@ -53,6 +54,7 @@ async function loadList() {
   }
   renderMonthly();
   renderList();
+  scheduleData(chapters, editors);
 }
 
 // The monthly updates: this month's chapters, recent runs, and running this month's now.
@@ -1020,6 +1022,7 @@ async function testSearch() {
 export function loadChapterEditor(apiFn, user) {
   api = apiFn;
   me = (user && (user.displayName || user.username)) || 'Editor';
+  initSchedule(apiFn, async () => { await loadList(); if (current) renderPlan(); }, user && user.username === 'ebell');
   loadList();
 }
 

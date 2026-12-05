@@ -455,6 +455,34 @@
         <h2>Edit Chapter</h2>
         <p class="hint">Choose a chapter to review. <b>Update with Claude</b> finds guidelines, systematic reviews, trials and POEMs from the last 14 months and suggests changes; every change, Claude's and yours, is tracked for you to accept or reject. Save the chapter when every change has been reviewed.</p>
         <div id="ceMonthly" class="ce-monthly"></div>
+        <details id="ceSchedule" class="ce-schedule">
+          <summary>Update schedule</summary>
+          <p class="hint">When each chapter is updated with Claude and which editor reviews it. The numbers are how many chapters each editor has due in each month of the year chosen; click one to list those chapters below. In the list you can change a chapter's editor, month and how often, then press Save. Every-other-year chapters are due in even or odd years only.</p>
+          <label class="sched-year">Year <select id="ceSchedYear"></select></label>
+          <div id="ceSchedCounts" class="sched-counts"></div>
+          <div class="ce-find">
+            <label>Editor <select id="ceSchedEditor"></select></label>
+            <label>Month <select id="ceSchedMonth"></select></label>
+            <label>Due in <select id="ceSchedIn"></select></label>
+            <label>Find <input type="search" id="ceSchedFind" placeholder="Part of a title" autocomplete="off"></label>
+          </div>
+          <p id="ceSchedCount" class="hint"></p>
+          <div id="ceSchedList" class="sched-list-wrap"></div>
+          <div class="evidence-actions">
+            <button type="button" id="ceSchedSave" disabled>Save changes</button>
+            <button type="button" id="ceSchedUndo" class="secondary" disabled>Undo my changes</button>
+            <button type="button" id="ceSchedDownload" class="secondary">Download as Excel</button>
+            <span id="ceSchedStatus" class="hint"></span>
+          </div>
+          <div id="ceSchedUpload" class="hidden">
+            <p class="hint"><b>Administrator:</b> upload an edited copy of the downloaded spreadsheet. Change the Editor, Update month, How often and search terms columns; chapters are matched by Chapter ID, and rows you leave out stay as they are. You see every change before anything is saved.</p>
+            <div class="evidence-actions">
+              <input type="file" id="ceSchedFile" accept=".xlsx">
+              <button type="button" id="ceSchedCheck" disabled>Check</button>
+            </div>
+            <div id="ceSchedReport"></div>
+          </div>
+        </details>
         <div class="ce-find">
           <label>Find a chapter
             <input type="search" id="ceFilter" placeholder="Type part of a chapter title" autocomplete="off">
@@ -471,6 +499,7 @@
         <p id="ceCount" class="hint"></p>
         <ul id="ceList" class="chapter-list ce-list"></ul>
       </section>
+
 
       <section id="ceEditor" class="card hidden">
         <div class="ce-head">

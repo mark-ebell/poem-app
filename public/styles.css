@@ -1187,3 +1187,25 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .chapter-bl { font-size: 0.85em; color: var(--muted); margin: 0.3em 0 0.4em; }
 .chapter-bl ul { margin: 0; padding-left: 1.3em; }
 .search-item-list .chapter-bl li { margin: 0.15em 0; padding: 0; border-bottom: 0; list-style: disc; }
+
+/* Edit Chapter tab: the update schedule card (chapter-schedule.js). */
+.ce-schedule { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; }
+.ce-schedule > summary { cursor: pointer; font-weight: 600; }
+.sched-year { display: inline-flex; gap: 6px; align-items: center; margin: 4px 0 8px; }
+.sched-counts { overflow-x: auto; margin-bottom: 12px; }
+.sched-table { border-collapse: collapse; font-size: 0.85em; }
+.sched-table th, .sched-table td { padding: 3px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+.sched-table th[scope="row"] { text-align: left; white-space: nowrap; font-weight: 500; }
+.sched-table td.sched-n { cursor: pointer; color: var(--accent); }
+.sched-table td.sched-n:hover { background: rgba(37, 99, 235, 0.08); }
+.sched-table td.sched-zero { color: var(--muted); }
+.sched-table .sched-total, .sched-table tfoot td { font-weight: 600; }
+.sched-list-wrap { max-height: 520px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; }
+.sched-list { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+.sched-list th { position: sticky; top: 0; background: var(--card, #fff); text-align: left; padding: 6px; border-bottom: 1px solid var(--border); }
+.sched-list td { padding: 3px 6px; border-bottom: 1px solid var(--border); }
+.sched-list select { font-size: 0.95em; padding: 2px 4px; max-width: 100%; }
+.sched-list tr.sched-changed td { background: #fff8db; }
+.sched-due { white-space: nowrap; color: var(--muted); }
+.sched-report { font-size: 0.9em; max-height: 320px; overflow: auto; }
+.sched-problems { color: #9a3412; }

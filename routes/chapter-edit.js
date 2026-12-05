@@ -7,6 +7,7 @@ const pm = require('../pubmed');
 const store = require('../chapter-store');
 const { buildEditorState, editorHtml, runUpdate, searchTermsFor, AREAS } = require('../chapter-update');
 const planner = require('../chapter-plan');
+const schedule = require('../chapter-schedule');
 const batches = require('../chapter-batch');
 const { writeChapterXml, writeAlgorithm, removeAlgorithm, newFigureId, formatAuthors } = require('../chapter-xml-write');
 
@@ -53,6 +54,34 @@ router.post('/batches', (req, res) => {
   } catch (err) {
     res.status(409).json({ error: err.message });
   }
+});
+
+// ---------- The update schedule as Excel (registered before '/:id' routes; chapter-schedule.js) ----------
+// Any editor can download it; only the administrator can upload changes (many at once).
+const ADMINS = ['ebell'];
+const requireAdmin = (req, res, next) => (ADMINS.includes(req.session.username) ? next() : res.status(403).json({ error: 'Only an administrator can do this.' }));
+
+router.get('/schedule.xlsx', async (req, res, next) => {
+  try {
+    const buf = await schedule.workbook();
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    res.setHeader('Content-Disposition', `attachment; filename="Chapter update schedule ${new Date().toISOString().slice(0, 10)}.xlsx"`);
+    res.send(Buffer.from(buf));
+  } catch (err) { next(err); }
+});
+
+// An edited copy: what would change, changing nothing.
+router.post('/schedule/check', requireAdmin, express.raw({ type: () => true, limit: '10mb' }), async (req, res) => {
+  try {
+    res.json(await schedule.check(req.body));
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// Body: { changes } as check returned them.
+router.post('/schedule/apply', requireAdmin, (req, res) => {
+  res.json(schedule.apply((req.body || {}).changes, displayName(req)));
 });
 
 // ---------- References to insert (registered before '/:id' routes) ----------
