@@ -31,7 +31,14 @@ export function initSchedule(apiFn, reloadFn, admin) {
   $('ceSchedYear').innerHTML = [now, now + 1, now + 2].map(y => `<option value="${y}">${y}</option>`).join('');
   $('ceSchedYear').value = String(now + 1);
   $('ceSchedIn').innerHTML = '<option value="*">Any year</option>' + [now, now + 1, now + 2].map(y => `<option value="${y}">${y}</option>`).join('');
-  $('ceSchedYear').addEventListener('change', renderCounts);
+  // A new year redraws the counts and lists that year's chapters below.
+  $('ceSchedYear').addEventListener('change', () => {
+    renderCounts();
+    $('ceSchedIn').value = $('ceSchedYear').value;
+    renderRows();
+    const box = $('ceSchedCounts');
+    box.classList.remove('sched-flash'); void box.offsetWidth; box.classList.add('sched-flash');
+  });
   ['ceSchedEditor', 'ceSchedMonth', 'ceSchedIn'].forEach(id => $(id).addEventListener('change', renderRows));
   $('ceSchedFind').addEventListener('input', renderRows);
   $('ceSchedSave').addEventListener('click', saveEdits);
@@ -89,6 +96,10 @@ function renderCounts() {
     by.get(k)[p.month - 1]++;
   }
   const keys = [...by.keys()].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  // Say which chapters the year holds: the every-year ones plus that year's half of the rest.
+  const half = chapters.filter(c => c.plan.month && c.plan.years === (even ? 'even' : 'odd')).length;
+  const yearly = chapters.filter(c => c.plan.month && (c.plan.years === 'every' || !c.plan.years)).length;
+  $('ceSchedYearNote').textContent = `${year} is an ${even ? 'even' : 'odd'} year: ${yearly} every-year chapters plus ${half} ${even ? 'even' : 'odd'}-year chapters.`;
   const total = new Array(12).fill(0);
   const body = keys.map(k => {
     const n = by.get(k);

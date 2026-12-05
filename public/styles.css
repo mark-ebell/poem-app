@@ -1192,6 +1192,8 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .ce-schedule { border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; }
 .ce-schedule > summary { cursor: pointer; font-weight: 600; }
 .sched-year { display: inline-flex; gap: 6px; align-items: center; margin: 4px 0 8px; }
+.sched-flash { animation: sched-flash 0.9s ease-out; }
+@keyframes sched-flash { from { background: rgba(37, 99, 235, 0.14); } to { background: transparent; } }
 .sched-counts { overflow-x: auto; margin-bottom: 12px; }
 .sched-table { border-collapse: collapse; font-size: 0.85em; }
 .sched-table th, .sched-table td { padding: 3px 6px; text-align: center; border-bottom: 1px solid var(--border); }
