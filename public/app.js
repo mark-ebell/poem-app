@@ -378,7 +378,7 @@ els.requestFullForm.addEventListener('submit', async (e) => {
 // ---------- About InfoRetriever / About POEMs: the pages' text in a pop-up ----------
 // Links marked data-about (in the menu and on the login screen) open it, and so do the links
 // between the two pages inside it. The type is the POEM pop-up's (larger for readers).
-const ABOUT_PAGES = ['about.html', 'about-poems.html'];
+const ABOUT_PAGES = ['about.html', 'about-poems.html', 'disclaimer.html'];
 async function showAbout(page) {
   let doc;
   try {
