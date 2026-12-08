@@ -199,7 +199,7 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
     new TextRun({ text: `${ageGroup.label}; ${content === 'all' ? allAreasLabel : areas[0].label}; time span: ${span(pubmedYears)}; ${journals ? 'high yield journals only' : 'all journals'}` })
   ], { spacing: { after: 160 } }));
 
-  // What was found: POEMs, InfoRetriever's calculators and risk scores (matched as on the
+  // What was found: POEMs, the calculators and risk scores (matched as on the
   // Search tab; a calculator is one presentation and disease), and the PubMed articles.
   const n = x => x.toLocaleString();
   const calcQuery = compileQuery(q, true);
@@ -219,7 +219,7 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
   children.push(line('PubMed articles', `${n(listed)} listed${matched > listed ? ` (${n(matched)} matched the searches)` : ''}   `,
     [new InternalHyperlink({ anchor: 'pubmed-results', children: [new TextRun({ text: 'Go to the PubMed results', color: '0563C1', underline: {} })] })]));
   if (riskScores || testCalcs || hpCalcs) {
-    children.push(para([new TextRun({ text: `Search InfoRetriever for “${topic}” to open the risk scores and calculators.`, italics: true })], { spacing: { after: 240 } }));
+    children.push(para([new TextRun({ text: `Search POEMs+Answers for “${topic}” to open the risk scores and calculators.`, italics: true })], { spacing: { after: 240 } }));
   } else {
     children.push(para([], { spacing: { after: 200 } }));
   }
@@ -274,7 +274,7 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
   }
 
   const doc = new Document({
-    creator: 'InfoRetriever',
+    creator: 'POEMs+Answers',
     title: `Evidence Summary: ${topic}`,
     styles: {
       default: { document: { run: { font: 'Arial', size: 18 } } }, // 9 point body text

@@ -76,8 +76,8 @@ async function sendVerification(user) {
   const link = `${appUrl()}/?verify=${newToken(user.id, 'verify', VERIFY_HOURS)}`;
   await sendMail({
     to: user.username,
-    subject: 'Confirm your InfoRetriever account',
-    text: `Welcome to InfoRetriever.\n\nTo confirm your email address and start using your account, open this link within ${VERIFY_HOURS} hours:\n\n${link}\n\nIf you did not create an account, you can ignore this email.`
+    subject: 'Confirm your POEMs+Answers account',
+    text: `Welcome to POEMs+Answers.\n\nTo confirm your email address and start using your account, open this link within ${VERIFY_HOURS} hours:\n\n${link}\n\nIf you did not create an account, you can ignore this email.`
   });
 }
 
@@ -87,8 +87,8 @@ async function sendReset(user) {
   const editor = user.role === 'editor';
   await sendMail({
     to: editor ? user.email : user.username,
-    subject: 'Reset your InfoRetriever password',
-    text: `To choose a new password for your InfoRetriever account${editor ? ` (user name: ${user.username})` : ''}, open this link within ${RESET_HOURS} hour:\n\n${link}\n\nIf you did not ask to reset your password, you can ignore this email; your password has not changed.`
+    subject: 'Reset your POEMs+Answers password',
+    text: `To choose a new password for your POEMs+Answers account${editor ? ` (user name: ${user.username})` : ''}, open this link within ${RESET_HOURS} hour:\n\n${link}\n\nIf you did not ask to reset your password, you can ignore this email; your password has not changed.`
   });
 }
 
@@ -99,8 +99,8 @@ const quietly = promise => promise.catch(err => console.error('Email failed:', e
 function notifyAccessRequest(user) {
   return sendMail({
     to: adminEmail(),
-    subject: `InfoRetriever: full access requested by ${user.username}`,
-    text: `${user.username} has asked for full access to InfoRetriever (chapters, risk scores and calculators).\n\n`
+    subject: `POEMs+Answers requested by ${user.username}`,
+    text: `${user.username} has asked for POEMs+Answers (chapters, risk scores and calculators).\n\n`
       + `What they wrote: ${user.access_request_note || '(nothing)'}\n\n`
       + `To approve or decline, log in at ${appUrl()}/ and open the Upload tab (Administrator: reader accounts), `
       + `or in Render's Shell run: npm run readers -- full ${user.username}`
@@ -111,13 +111,13 @@ function notifyAccessRequest(user) {
 function sendAccessGranted(user) {
   return sendMail({
     to: user.username,
-    subject: 'Your InfoRetriever account now has full access',
-    text: `Your InfoRetriever account (${user.username}) now has full access: as well as the POEMs, you can use the textbook chapters, risk scores and diagnostic calculators.\n\nLog in at ${appUrl()}/ to start.`
+    subject: 'Your account now has POEMs+Answers',
+    text: `Your account (${user.username}) now has POEMs+Answers: as well as the POEMs, you can use the textbook chapters, risk scores and diagnostic calculators.\n\nLog in at ${appUrl()}/ to start.`
   });
 }
 
 // ---------- Sessions and access ----------
-const LOCKED_MESSAGE = 'This account has been locked because of unusually heavy use. Please contact the InfoRetriever team if you think this is a mistake.';
+const LOCKED_MESSAGE = 'This account has been locked because of unusually heavy use. Please contact the POEMs+Answers team if you think this is a mistake.';
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 10);
 
 function requireAuth(req, res, next) {
@@ -233,8 +233,8 @@ router.post('/signup', signupLimiter, async (req, res) => {
     else if (existing.role === 'reader') {
       quietly(sendMail({
         to: email,
-        subject: 'Your InfoRetriever account',
-        text: `Someone (perhaps you) tried to create an InfoRetriever account with this email address, but it already has one. You can log in at ${appUrl()}/ or use "Forgot password?" there to choose a new password.`
+        subject: 'Your POEMs+Answers account',
+        text: `Someone (perhaps you) tried to create a POEMs+Answers account with this email address, but it already has one. You can log in at ${appUrl()}/ or use "Forgot password?" there to choose a new password.`
       }));
     }
   } else {
@@ -323,7 +323,7 @@ router.post('/editor-email', requireAuth, (req, res) => {
   const email = normalize((req.body || {}).email);
   if (email && !EMAIL_RE.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
   if (email && db.prepare("SELECT 1 FROM users WHERE id <> ? AND (email = ? OR (role = 'reader' AND username = ?))").get(user.id, email, email)) {
-    return res.status(400).json({ error: 'That email address is already used by another InfoRetriever account.' });
+    return res.status(400).json({ error: 'That email address is already used by another POEMs+Answers account.' });
   }
   db.prepare('UPDATE users SET email = ? WHERE id = ?').run(email || null, user.id);
   res.json({ user: publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(user.id)) });
@@ -332,7 +332,7 @@ router.post('/editor-email', requireAuth, (req, res) => {
 // A reader with the POEMs only asks for full access. Body: { note }.
 router.post('/request-full-access', requireAuth, emailLimiter, (req, res) => {
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId);
-  if (user.role !== 'reader' || user.access === 'full') return res.status(400).json({ error: 'This account already has full access.' });
+  if (user.role !== 'reader' || user.access === 'full') return res.status(400).json({ error: 'This account already has POEMs+Answers.' });
   if (!user.full_access_requested_at) {
     const note = String((req.body || {}).note || '').trim().slice(0, NOTE_MAX) || null;
     db.prepare('UPDATE users SET full_access_requested_at = ?, access_request_note = ? WHERE id = ?').run(new Date().toISOString(), note, user.id);

@@ -40,7 +40,7 @@ function page(title, body) {
   img { display: block; margin-bottom: 8px; }
   @media (max-width: 520px) { main { margin: 16px; } }
 </style></head>
-<body><main><img src="/email/inforetriever.png" width="44" height="46" alt="InfoRetriever">
+<body><main><img src="/email/inforetriever.png" width="44" height="46" alt="POEMs+Answers">
 <h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
 }
 
@@ -63,7 +63,7 @@ router.get('/unsubscribe', (req, res) => {
   res.send(page('Unsubscribe from Primary Care POEMs', `
     <p>Stop sending Primary Care POEMs to <b>${escapeHtml(reader.username)}</b>?</p>
     <form method="post"><button type="submit">Unsubscribe</button></form>
-    <p style="font-size: 13px; color: #6b7280;">Your InfoRetriever account stays open; you can turn the email back on in the menu after logging in.</p>`));
+    <p style="font-size: 13px; color: #6b7280;">Your POEMs+Answers account stays open; you can turn the email back on in the menu after logging in.</p>`));
 });
 
 router.post('/unsubscribe', express.urlencoded({ extended: false, limit: '2kb' }), (req, res) => {

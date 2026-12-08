@@ -151,7 +151,7 @@ function setStatus(text) { $('ceStatus').textContent = text || ''; }
 function render() {
   const { state } = current;
   $('ceTitle').textContent = current.title;
-  $('ceUpdated').textContent = `Last updated ${current.updated || '—'}${current.versions.length ? ` · saved ${current.versions.length} time${current.versions.length === 1 ? '' : 's'} in InfoRetriever` : ''}`;
+  $('ceUpdated').textContent = `Last updated ${current.updated || '—'}${current.versions.length ? ` · saved ${current.versions.length} time${current.versions.length === 1 ? '' : 's'} in POEMs+Answers` : ''}`;
   const job = current.job;
   setStatus(job && job.message ? job.message : '');
   $('ceStale').classList.toggle('hidden', !current.staleDraft);

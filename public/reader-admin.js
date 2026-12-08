@@ -30,15 +30,15 @@ async function refresh() {
     const full = readers.filter(r => r.access === 'full').length;
     const shown = showAll ? readers : pending;
     $('readerAdmin').querySelector('summary').textContent =
-      `Administrator: reader accounts${pending.length ? ` (${pending.length} asking for full access)` : ''}`;
+      `Administrator: reader accounts${pending.length ? ` (${pending.length} asking for POEMs+Answers)` : ''}`;
     body.innerHTML = `
-      <p class="hint">${readers.length} reader account(s): ${full} with full access, ${readers.length - full} with the POEMs only.
+      <p class="hint">${readers.length} reader account(s): ${full} with POEMs+Answers, ${readers.length - full} with the POEMs only.
         ${subscribers} receive Primary Care POEMs. Readers sign up for Primary Care POEMs at <b>${esc(location.origin)}/daily</b>
-        and get the POEMs only; full access is given here (the reader is emailed when you approve).</p>
+        and get the POEMs only; POEMs+Answers is given here (the reader is emailed when you approve).</p>
       ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
         <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>
         <tbody>${shown.map(row).join('')}</tbody></table></div>`
-        : `<p>${showAll ? 'No reader accounts yet.' : 'No requests for full access are waiting.'}</p>`}
+        : `<p>${showAll ? 'No reader accounts yet.' : 'No requests for POEMs+Answers are waiting.'}</p>`}
       <p><button type="button" class="link-btn" id="readerAdminShowAll">${showAll ? 'Show only the requests' : 'Show all readers'}</button></p>
       <p class="hint"><b>Primary Care POEMs waiting list</b> (<b>${esc(location.origin)}/poems</b>, email addresses only, no account):
         ${interest.count} address${interest.count === 1 ? '' : 'es'}${interest.latest ? `, the latest ${esc(day(interest.latest))}` : ''}.
@@ -60,12 +60,12 @@ async function refresh() {
 function row(r) {
   const flags = [r.confirmed ? '' : 'email not confirmed', r.locked ? 'locked' : '', r.dailyEmail ? 'daily POEM' : ''].filter(Boolean).join(', ');
   const access = r.requestedAt
-    ? `POEMs only; <b>asked for full access</b> ${esc(day(r.requestedAt))}${r.note ? `<div class="reader-admin-note">${esc(r.note)}</div>` : ''}`
-    : (r.access === 'full' ? 'Full access' : 'POEMs only');
+    ? `POEMs only; <b>asked for POEMs+Answers</b> ${esc(day(r.requestedAt))}${r.note ? `<div class="reader-admin-note">${esc(r.note)}</div>` : ''}`
+    : (r.access === 'full' ? 'POEMs+Answers' : 'POEMs only');
   const btn = (access, label, cls = '') => `<button type="button" class="small-btn ${cls}" data-email="${esc(r.email)}" data-access="${access}">${label}</button>`;
   const actions = r.requestedAt
     ? btn('full', 'Approve') + btn('poems', 'Decline', 'secondary')
-    : (r.access === 'full' ? btn('poems', 'POEMs only', 'secondary') : btn('full', 'Give full access', 'secondary'));
+    : (r.access === 'full' ? btn('poems', 'POEMs only', 'secondary') : btn('full', 'Give POEMs+Answers', 'secondary'));
   return `<tr class="${r.requestedAt ? 'reader-admin-pending' : ''}">
     <td>${esc(r.email)}${flags ? `<div class="hint">${esc(flags)}</div>` : ''}</td>
     <td>${access}</td><td>${esc(day(r.createdAt))}</td><td>${esc(day(r.lastLoginAt)) || 'never'}</td>
@@ -74,7 +74,7 @@ function row(r) {
 
 async function setAccess(email, access, button) {
   const ask = access === 'full'
-    ? `Give ${email} full access (chapters, risk scores and calculators)? They will be emailed.`
+    ? `Give ${email} POEMs+Answers (chapters, risk scores and calculators)? They will be emailed.`
     : `Give ${email} the POEMs only? (No email is sent.)`;
   if (!window.confirm(ask)) return;
   button.disabled = true;

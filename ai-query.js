@@ -24,7 +24,7 @@ const rewriteOn = () => !!process.env.ANTHROPIC_API_KEY && process.env.AI_SEARCH
 // wildcards), so it is worth helping: an expert's precise search is left alone.
 const isPlainSearch = q => !/["()*]|\b(AND|OR|NOT)\b/.test(String(q || ''));
 
-const REWRITE_SYSTEM = `You turn what a clinician typed into a search of InfoRetriever (synopses of research studies called POEMs, chapters and risk scores) into a better keyword search.
+const REWRITE_SYSTEM = `You turn what a clinician typed into a search of POEMs+Answers (synopses of research studies called POEMs, chapters and risk scores) into a better keyword search.
 
 The search engine's rules:
 - Words separated by spaces must ALL appear (AND), so use only the 2 to 4 key concepts. Leave out question words and filler ("does", "what is", "in patients with", "best", "evidence").
@@ -73,7 +73,7 @@ async function rewrite(q, compileQuery) {
 }
 
 // ---------- Ask AI (administrator only) ----------
-const ANSWER_SYSTEM = `You answer clinicians' questions using only the InfoRetriever sources provided: POEMs (synopses of research studies, with their bottom lines), chapters and risk scores.
+const ANSWER_SYSTEM = `You answer clinicians' questions using only the POEMs+Answers sources provided: POEMs (synopses of research studies, with their bottom lines), chapters and risk scores.
 
 Write a short answer for a busy primary care clinician:
 - Start with a bottom line of one or two sentences.
@@ -129,7 +129,7 @@ async function ask(question, { runSearch, compileQuery, searchChapters, searchTo
     if (!t) continue;
     sources.push({ kind: 'tool', id: t.id, title: t.title, text: `Risk score: ${t.title}${t.subtitle ? ` (${t.subtitle})` : ''}\nClinical question: ${t.question || ''}` });
   }
-  if (!sources.length) return { answer: 'No POEMs, chapters or risk scores in InfoRetriever match this question.', sources: [] };
+  if (!sources.length) return { answer: 'No POEMs, chapters or risk scores in POEMs+Answers match this question.', sources: [] };
 
   const block = sources.map((s, i) => `<source number="${i + 1}">\n${s.text}\n</source>`).join('\n\n');
   const client = new Anthropic();

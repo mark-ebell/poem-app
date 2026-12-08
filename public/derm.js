@@ -1,7 +1,7 @@
 // The Derm Expert tab: a visual guide to diagnosing skin conditions (routes/derm.js).
 // Step 1: the main type of lesion (primary morphology). Step 2 (and sometimes 3 and 4):
 // its features. Then the conditions that fit, and each condition's photos, with links to
-// its chapter and to a search of InfoRetriever. "Find a condition" skips the steps.
+// its chapter and to a search of POEMs+Answers. "Find a condition" skips the steps.
 
 import { t as tr } from './i18n.js';
 
@@ -207,7 +207,7 @@ function renderCondition(body) {
     b.addEventListener('click', () => hooks.openChapter && hooks.openChapter(c.chapter.id));
     links.appendChild(b);
   }
-  const s = el('button', 'link-btn', tr('Search InfoRetriever for {name}', { name: c.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() }));
+  const s = el('button', 'link-btn', tr('Search POEMs+Answers for {name}', { name: c.name.replace(/\s*\(.*?\)\s*/g, ' ').trim() }));
   s.type = 'button';
   s.addEventListener('click', () => hooks.search && hooks.search(c.name.replace(/\s*\(.*?\)\s*/g, ' ').trim()));
   links.appendChild(s);

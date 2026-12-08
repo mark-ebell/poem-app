@@ -211,8 +211,8 @@ els.signupForm.addEventListener('submit', async (e) => {
     renderRules(els.signupRules, '');
     els.loginUsername.value = email;
     showAuthView('login', signupPlan === 'full'
-      ? tr('Almost done: we have sent a confirmation link to {email}. Open it to start using InfoRetriever; your request for full access goes to the InfoRetriever team once your address is confirmed. (Check your spam folder if it does not arrive within a few minutes.)', { email })
-      : tr('Almost done: we have sent a confirmation link to {email}. Open it to start using InfoRetriever. (Check your spam folder if it does not arrive within a few minutes.)', { email }));
+      ? tr('Almost done: we have sent a confirmation link to {email}. Open it to start using POEMs+Answers; your request for POEMs+Answers goes to the POEMs+Answers team once your address is confirmed. (Check your spam folder if it does not arrive within a few minutes.)', { email })
+      : tr('Almost done: we have sent a confirmation link to {email}. Open it to start using POEMs+Answers. (Check your spam folder if it does not arrive within a few minutes.)', { email }));
   } catch (err) {
     showError(els.signupError, err.message);
     renderTurnstile();
@@ -227,7 +227,7 @@ els.forgotForm.addEventListener('submit', async (e) => {
   const email = els.forgotEmail.value.trim();
   try {
     await postJson('/forgot', { email });
-    showAuthView('login', tr('If {email} has an InfoRetriever account, we have sent it a link to choose a new password. The link works for one hour.', { email }));
+    showAuthView('login', tr('If {email} has a POEMs+Answers account, we have sent it a link to choose a new password. The link works for one hour.', { email }));
   } catch (err) {
     showError(els.forgotError, err.message);
   }
@@ -341,7 +341,7 @@ els.editorEmailForm.addEventListener('submit', async (e) => {
   }
 });
 
-// ---------- Readers: the daily POEM email, and asking for full access ----------
+// ---------- Readers: the daily POEM email, and asking for POEMs+Answers ----------
 els.dailyEmailToggle.addEventListener('change', async () => {
   const on = els.dailyEmailToggle.checked;
   try {
@@ -375,7 +375,7 @@ els.requestFullForm.addEventListener('submit', async (e) => {
   }
 });
 
-// ---------- About InfoRetriever / About POEMs: the pages' text in a pop-up ----------
+// ---------- About POEMs+Answers / About POEMs: the pages' text in a pop-up ----------
 // Links marked data-about (in the menu and on the login screen) open it, and so do the links
 // between the two pages inside it. The type is the POEM pop-up's (larger for readers).
 const ABOUT_PAGES = ['about.html', 'about-poems.html', 'disclaimer.html'];
@@ -391,7 +391,7 @@ async function showAbout(page) {
   }
   const section = doc.querySelector('section.terms');
   if (!section) return;
-  // Leave out "Back to InfoRetriever" (and the " · " before it), and its line if nothing else is on it.
+  // Leave out "Back to POEMs+Answers" (and the " · " before it), and its line if nothing else is on it.
   section.querySelectorAll('a[href="/"]').forEach(a => {
     const p = a.parentElement;
     const before = a.previousSibling;
@@ -2754,7 +2754,7 @@ function showAnswer({ answer, sources, keywordQuery }) {
   const byN = new Map(sources.map(s => [s.n, s]));
   const head = document.createElement('p');
   head.className = 'hint';
-  head.textContent = 'Answer written by Claude from the InfoRetriever sources below. Check the sources before relying on it.';
+  head.textContent = 'Answer written by Claude from the POEMs+Answers sources below. Check the sources before relying on it.';
   askAiAnswer.appendChild(head);
   for (const para of answer.split(/\n+/)) {
     if (!para.trim()) continue;
@@ -2826,7 +2826,7 @@ function showAnswer({ answer, sources, keywordQuery }) {
   legal.appendChild(more);
   askAiAnswer.appendChild(legal);
 }
-const ASK_AI_DISCLAIMER = 'This answer was written by artificial intelligence (Claude, from Anthropic) from a selection of InfoRetriever sources. ' +
+const ASK_AI_DISCLAIMER = 'This answer was written by artificial intelligence (Claude, from Anthropic) from a selection of POEMs+Answers sources. ' +
   'It may be incomplete or wrong, may misstate the sources it cites, and does not consider all published research or the circumstances of any individual patient. ' +
   'It is for licensed health care professionals, as an aid to clinical judgment and not a substitute for it. It is not medical advice, a diagnosis or a treatment recommendation, and not for use by patients to make their own care decisions. ' +
   'Check the cited sources, and other references where needed, before acting on it. The user is responsible for all clinical decisions.';

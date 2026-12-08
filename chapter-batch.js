@@ -181,7 +181,7 @@ async function notifyEditors(batch, ym) {
     const lines = list.map(r => `${r.title}${everyone ? ` (${r.editor ? names.get(r.editor) || r.editor : 'no editor assigned'})` : ''}: ${r.status === 'done' ? r.message : `not updated: ${r.message}`}`);
     const subject = `Chapter updates ready for review: ${list.filter(r => r.status === 'done').length} (${monthName(ym)})`;
     const intro = everyone ? `Claude's ${monthName(ym)} chapter updates have finished.` : `Claude's ${monthName(ym)} updates of your chapters are ready for review.`;
-    const outro = `Open InfoRetriever (${siteUrl()}), choose the Edit Chapter tab and then the chapter to review its tracked changes.`;
+    const outro = `Open POEMs+Answers (${siteUrl()}), choose the Edit Chapter tab and then the chapter to review its tracked changes.`;
     const html = `<p>${escapeHtml(intro)}</p><ul>${lines.map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul><p>${escapeHtml(outro)}</p>`;
     return sendMail({ to, subject, text: `${intro}\n\n${lines.map(l => `- ${l}`).join('\n')}\n\n${outro}`, html });
   };

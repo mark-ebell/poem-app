@@ -282,7 +282,7 @@ function editorBar() {
       bar.appendChild(el('span', 'tool-edit-note', 'There is a draft of this score.'));
       bar.appendChild(btn('See the draft', () => openTool(tool.id, { draft: true })));
     } else if (editInfo && editInfo.edited) {
-      bar.appendChild(el('span', 'tool-edit-note', 'Edited in InfoRetriever.'));
+      bar.appendChild(el('span', 'tool-edit-note', 'Edited in POEMs+Answers.'));
     }
     bar.appendChild(btn('Edit this score', () => editTool(api, tool.id, afterEdit)));
   }

@@ -22,10 +22,10 @@ function list(which) {
     SELECT username, email_verified, status, locked_reason, created_at, last_login_at, access, full_access_requested_at, access_request_note, daily_email FROM users
     WHERE role = 'reader' ${where} ORDER BY created_at DESC
   `).all();
-  if (!rows.length) return console.log({ locked: 'No locked reader accounts.', requests: 'No requests for full access.' }[which] || 'No reader accounts yet.');
+  if (!rows.length) return console.log({ locked: 'No locked reader accounts.', requests: 'No requests for POEMs+Answers.' }[which] || 'No reader accounts yet.');
   for (const r of rows) {
-    const flags = [r.access === 'full' ? 'full access' : 'POEMs only', r.daily_email ? 'daily POEM' : null,
-      r.access !== 'full' && r.full_access_requested_at ? `REQUESTED full access ${r.full_access_requested_at.slice(0, 10)}${r.access_request_note ? ': ' + r.access_request_note : ''}` : null,
+    const flags = [r.access === 'full' ? 'POEMs+Answers' : 'POEMs only', r.daily_email ? 'daily POEM' : null,
+      r.access !== 'full' && r.full_access_requested_at ? `REQUESTED POEMs+Answers ${r.full_access_requested_at.slice(0, 10)}${r.access_request_note ? ': ' + r.access_request_note : ''}` : null,
       r.email_verified ? null : 'unconfirmed', r.status === 'locked' ? `LOCKED: ${r.locked_reason || ''}` : null].filter(Boolean);
     console.log(`${r.username}  created ${r.created_at.slice(0, 10)}  last login ${r.last_login_at ? r.last_login_at.slice(0, 10) : 'never'}${flags.length ? '  [' + flags.join('; ') + ']' : ''}`);
   }
@@ -50,7 +50,7 @@ function setAccess(access) {
   const user = db.prepare("SELECT * FROM users WHERE username = ? AND role = 'reader'").get(email);
   if (!user) { console.error(`No reader account for "${email}".`); process.exit(1); }
   db.prepare('UPDATE users SET access = ?, full_access_requested_at = NULL, access_request_note = NULL WHERE id = ?').run(access, user.id);
-  console.log(`${email} now has ${access === 'full' ? 'full access' : 'the POEMs only'}.`);
+  console.log(`${email} now has ${access === 'full' ? 'POEMs+Answers' : 'the POEMs only'}.`);
   if (access === 'full' && user.access !== 'full') {
     return sendAccessGranted(user).then(() => console.log('Emailed them.'), err => console.error('The email failed:', err.message));
   }

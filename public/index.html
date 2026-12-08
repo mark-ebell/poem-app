@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
-<title>InfoRetriever</title>
+<title>POEMs+Answers</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,15 +28,15 @@
         <p id="loginError" class="error-msg hidden"></p>
       </form>
       <p class="auth-links"><button type="button" class="link-btn" id="showForgot">Forgot password?</button></p>
-      <p class="auth-switch">New to InfoRetriever? <button type="button" class="link-btn" id="showSignup">Sign up for free Primary Care POEMs</button></p>
-      <!-- "Request full access" links are hidden for now (November 2026); /?join=full still opens that form. -->
+      <p class="auth-switch">New to POEMs+Answers? <button type="button" class="link-btn" id="showSignup">Sign up for free Primary Care POEMs</button></p>
+      <!-- "Request POEMs+Answers" links are hidden for now (November 2026); /?join=full still opens that form. -->
     </div>
 
-    <!-- Create a reader account: the daily POEM sign-up (/daily), or a request for full access -->
+    <!-- Create a reader account: the daily POEM sign-up (/daily), or a request for POEMs+Answers -->
     <div id="signupView" class="auth-view hidden">
-      <p id="signupSignedIn" class="hint signed-in-note hidden">You are logged in as <b id="signupSignedInName"></b>. <button type="button" class="link-btn" id="signupContinue">Go to InfoRetriever</button></p>
+      <p id="signupSignedIn" class="hint signed-in-note hidden">You are logged in as <b id="signupSignedInName"></b>. <button type="button" class="link-btn" id="signupContinue">Go to POEMs+Answers</button></p>
       <p class="hint login-instructions signup-daily">Sign up for Primary Care POEMs: a free POEM (Patient Oriented Evidence that Matters) emailed to you every weekday. Your account also lets you search more than 8,000 POEMs.</p>
-      <p class="hint login-instructions signup-full hidden">Request full access to InfoRetriever: POEMs, textbook chapters, risk scores and diagnostic calculators. The InfoRetriever team reviews each request. Meanwhile you can search the POEMs and will receive Primary Care POEMs by email.</p>
+      <p class="hint login-instructions signup-full hidden">Request POEMs+Answers: POEMs, textbook chapters, risk scores and diagnostic calculators. The POEMs+Answers team reviews each request. Meanwhile you can search the POEMs and will receive Primary Care POEMs by email.</p>
       <form id="signupForm">
         <label>Email address
           <input type="email" id="signupEmail" autocomplete="email" required maxlength="254">
@@ -51,9 +51,9 @@
         <label class="signup-full hidden">About you <span class="optional">(optional: name, profession, where you practice)</span>
           <textarea id="signupNote" rows="3" maxlength="500"></textarea>
         </label>
-        <label class="inline-check terms-check"><input type="checkbox" id="signupTerms"> <span data-i18n>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>, including that I will not copy POEMs, chapters, risk scores, or any InfoRetriever content in bulk or use them to train AI systems.</span></label>
+        <label class="inline-check terms-check"><input type="checkbox" id="signupTerms"> <span data-i18n>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>, including that I will not copy POEMs, chapters, risk scores, or any POEMs+Answers content in bulk or use them to train AI systems.</span></label>
         <div id="turnstileBox" class="turnstile-box"></div>
-        <button type="submit" id="signupBtn"><span class="signup-daily">Sign up</span><span class="signup-full hidden">Request full access</span></button>
+        <button type="submit" id="signupBtn"><span class="signup-daily">Sign up</span><span class="signup-full hidden">Request POEMs+Answers</span></button>
         <p id="signupError" class="error-msg hidden"></p>
       </form>
       <p class="auth-switch">Already have an account? <button type="button" class="link-btn" id="showLoginFromSignup">Log in</button><br>
@@ -70,7 +70,7 @@
         <button type="submit">Send link</button>
         <p id="forgotError" class="error-msg hidden"></p>
       </form>
-      <p class="hint">Editors (POETs): enter the email address saved on your account (menu, then Change password). If you have not saved one, ask the InfoRetriever administrator for a new password.</p>
+      <p class="hint">Editors (POETs): enter the email address saved on your account (menu, then Change password). If you have not saved one, ask the POEMs+Answers administrator for a new password.</p>
       <p class="auth-switch"><button type="button" class="link-btn" id="showLoginFromForgot">Back to log in</button></p>
     </div>
 
@@ -106,9 +106,9 @@
           <button type="button" id="searchHelpBtn" role="menuitem">Instructions for searching</button>
           <button type="button" id="settingsToggle" role="menuitem">Change password</button>
           <label id="dailyEmailRow" class="menu-check hidden"><input type="checkbox" id="dailyEmailToggle"> Email me Primary Care POEMs</label>
-          <button type="button" id="requestFullBtn" class="hidden" role="menuitem">Request full access</button>
-          <p id="fullRequested" class="user-menu-note hidden">Full access requested</p>
-          <a href="about.html" data-about role="menuitem">About InfoRetriever</a>
+          <button type="button" id="requestFullBtn" class="hidden" role="menuitem">Request POEMs+Answers</button>
+          <p id="fullRequested" class="user-menu-note hidden">POEMs+Answers requested</p>
+          <a href="about.html" data-about role="menuitem">About POEMs+Answers</a>
           <a href="about-poems.html" data-about role="menuitem">About POEMs</a>
           <a href="disclaimer.html" data-about role="menuitem">Legal disclaimer</a>
           <button type="button" id="logoutBtn" role="menuitem">Log out</button>
@@ -142,8 +142,8 @@
     </section>
 
     <section id="requestFullPanel" class="card hidden">
-      <h2>Request full access</h2>
-      <p class="hint">Full access adds the textbook chapters, risk scores and diagnostic calculators to the POEMs. The InfoRetriever team reviews each request and will email you when yours is approved.</p>
+      <h2>Request POEMs+Answers</h2>
+      <p class="hint">POEMs+Answers adds the textbook chapters, risk scores and diagnostic calculators to the POEMs. The POEMs+Answers team reviews each request and will email you when yours is approved.</p>
       <form id="requestFullForm">
         <label>About you <span class="optional">(optional: name, profession, where you practice)</span>
           <textarea id="requestFullNote" rows="3" maxlength="500"></textarea>
@@ -156,7 +156,7 @@
     </section>
 
     <nav class="tabs">
-      <button type="button" class="tab-btn active" id="tabBtnSearch" data-tab="search"><span class="tab-long" data-i18n>Search<br>IR</span><span class="tab-short">Search IR</span></button>
+      <button type="button" class="tab-btn active" id="tabBtnSearch" data-tab="search"><span class="tab-long" data-i18n>Search<br>all</span><span class="tab-short">Search all</span></button>
       <button type="button" class="tab-btn" id="tabBtnChapters" data-tab="chapters"><span class="tab-long" data-i18n>Browse<br>Chapters</span><span class="tab-short">Chapters</span></button>
       <button type="button" class="tab-btn" id="tabBtnTools" data-tab="tools"><span class="tab-long" data-i18n>Risk<br>Scores</span><span class="tab-short">Risk scores</span></button>
       <button type="button" class="tab-btn" id="tabBtnTests" data-tab="tests"><span class="tab-long" data-i18n>Diagnostic<br>Tests</span><span class="tab-short">Tests</span></button>
@@ -372,7 +372,7 @@
         <p id="searchCount" class="hint"></p>
         <div id="searchResults"></div>
       </section>
-      <p class="calc-note calc-disclaimer site-disclaimer"><span data-i18n>InfoRetriever is for licensed health care professionals. It supports clinical judgment but does not replace it, and it is not medical advice for any individual patient.</span> <a href="disclaimer.html" data-about>Legal disclaimer</a></p>
+      <p class="calc-note calc-disclaimer site-disclaimer"><span data-i18n>POEMs+Answers is for licensed health care professionals. It supports clinical judgment but does not replace it, and it is not medical advice for any individual patient.</span> <a href="disclaimer.html" data-about>Legal disclaimer</a></p>
     </div>
 
     <div id="tabEvidence" translate="no" class="tab-panel hidden">
@@ -1048,7 +1048,7 @@
           </span>
           <span class="toolbar-sep"></span>
           <input type="text" id="poemLinkInput" class="poem-link-input" inputmode="numeric" maxlength="6" placeholder="POEM ID" aria-label="POEM ID to link to" title="Select text in the Synopsis or Bottom-line, type a 6-digit POEM ID here, then click Link to POEM">
-          <button type="button" id="btnPoemLink" title="Make the selected text a link to that POEM in InfoRetriever">Link to POEM</button>
+          <button type="button" id="btnPoemLink" title="Make the selected text a link to that POEM in POEMs+Answers">Link to POEM</button>
           <span class="toolbar-sep"></span>
           <label class="track-label" title="When on, your edits to the Synopsis and Bottom-line are automatically marked up as insertions/deletions a moment after you stop typing.">
             <input type="checkbox" id="trackChangesToggle"> Track changes
@@ -1077,7 +1077,7 @@
   </div>
   <footer id="siteFooter" class="site-footer"></footer>
 
-  <!-- About InfoRetriever / About POEMs (about.html, about-poems.html), shown in a pop-up -->
+  <!-- About POEMs+Answers / About POEMs (about.html, about-poems.html), shown in a pop-up -->
   <div id="aboutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="About">
     <div class="modal">
       <div class="modal-bar">
