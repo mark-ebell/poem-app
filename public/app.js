@@ -99,7 +99,7 @@ function showSignup(plan, notice) {
 
 function showAuthView(name, notice) {
   if (name !== 'signup') joinPlan = null;
-  for (const [key, view] of Object.entries({ login: els.loginView, signup: els.signupView, forgot: els.forgotView, reset: els.resetView })) {
+  for (const [key, view] of Object.entries({ login: els.loginView, signup: els.signupView, forgot: els.forgotView, reset: els.resetView, verify: document.getElementById('verifyView') })) {
     view.classList.toggle('hidden', key !== name);
   }
   [els.loginError, els.signupError, els.forgotError, els.resetError].forEach(e => e.classList.add('hidden'));
@@ -3187,14 +3187,20 @@ let pendingPoem = (() => {
   const reset = params.get('reset');
   if (verify || reset) history.replaceState(null, '', location.pathname); // keep the token out of the history
   if (verify) {
-    try {
-      const data = await postJson('/verify', { token: verify });
-      remember();
-      await init(data.user);
-    } catch (err) {
-      remember();
-      showLogin(err.message);
-    }
+    remember();
+    els.loginScreen.classList.remove('hidden');
+    els.appRoot.classList.add('hidden');
+    showAuthView('verify');
+    const btn = document.getElementById('verifyBtn');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const data = await postJson('/verify', { token: verify });
+        await init(data.user);
+      } catch (err) {
+        showLogin(err.message);
+      } finally { btn.disabled = false; }
+    });
     return;
   }
   if (reset) {

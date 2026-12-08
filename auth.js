@@ -58,7 +58,11 @@ const hashToken = t => crypto.createHash('sha256').update(String(t)).digest('hex
 
 function newToken(userId, purpose, hours) {
   const token = crypto.randomBytes(32).toString('base64url');
-  db.prepare('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ?').run(userId, purpose);
+  // A new password link cancels the old ones. Confirmation links don't: every one sent stays good
+  // until it expires, so a later email (from logging in or signing up again) can't break the link
+  // the reader is about to click.
+  if (purpose === 'verify') db.prepare('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ? AND expires_at < ?').run(userId, purpose, new Date().toISOString());
+  else db.prepare('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ?').run(userId, purpose);
   db.prepare('INSERT INTO email_tokens (token_hash, user_id, purpose, expires_at) VALUES (?, ?, ?, ?)')
     .run(hashToken(token), userId, purpose, new Date(Date.now() + hours * 3600e3).toISOString());
   return token;
@@ -251,9 +255,10 @@ router.post('/signup', signupLimiter, async (req, res) => {
 
 router.post('/verify', (req, res) => {
   const userId = takeToken((req.body || {}).token, 'verify');
-  if (!userId) return res.status(400).json({ error: 'This confirmation link is invalid or has expired. Log in to have a new one sent.' });
+  if (!userId) return res.status(400).json({ error: 'This confirmation link has already been used or has expired. Log in with your email address and password; if your address still needs confirming, we will email you a new link.' });
   const before = db.prepare('SELECT email_verified FROM users WHERE id = ?').get(userId);
   db.prepare('UPDATE users SET email_verified = 1 WHERE id = ?').run(userId);
+  db.prepare("DELETE FROM email_tokens WHERE user_id = ? AND purpose = 'verify'").run(userId); // the other links are no longer needed
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
   if (!user || user.status !== 'active') return res.status(403).json({ error: LOCKED_MESSAGE });
   // A request for full access made on the sign-up form reaches the administrator now that the address is real.

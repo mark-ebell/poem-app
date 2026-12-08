@@ -6,6 +6,7 @@
 //   npm run readers -- requests        list requests for full access
 //   npm run readers -- full <email>    give a reader full access (emails them)
 //   npm run readers -- poems <email>   the POEMs only (also declines a request)
+//   npm run readers -- confirm <email> mark the email address as confirmed (no link needed)
 //   npm run readers -- editors                       list editors and their reset email addresses
 //   npm run readers -- editor-email <user> <email>   set an editor's email for "Forgot password?" ("none" clears it)
 const path = require('path');
@@ -56,6 +57,13 @@ function setAccess(access) {
   }
 }
 
+function confirmEmail() {
+  const r = db.prepare("UPDATE users SET email_verified = 1 WHERE username = ? AND role = 'reader'").run(email);
+  if (!r.changes) { console.error(`No reader account for "${email}".`); process.exit(1); }
+  db.prepare("DELETE FROM email_tokens WHERE purpose = 'verify' AND user_id = (SELECT id FROM users WHERE username = ?)").run(email);
+  console.log(`${email} is confirmed; they can log in now.`);
+}
+
 function listEditors() {
   for (const r of db.prepare("SELECT username, display_name, email, last_login_at FROM users WHERE role = 'editor' ORDER BY username").all()) {
     console.log(`${r.username.padEnd(14)} ${(r.email || '(no email)').padEnd(34)} last login ${r.last_login_at ? r.last_login_at.slice(0, 10) : 'never'}`);
@@ -79,9 +87,10 @@ else if (command === 'editors') listEditors();
 else if (command === 'editor-email' && email && thirdArg) setEditorEmail(email, String(thirdArg).trim().toLowerCase());
 else if (command === 'locked' || command === 'requests') list(command);
 else if ((command === 'full' || command === 'poems') && email) setAccess(command);
+else if (command === 'confirm' && email) confirmEmail();
 else if (command === 'unlock' && email) setStatus('active');
 else if (command === 'lock' && email) setStatus('locked');
 else {
-  console.error('Usage: npm run readers [-- locked | requests | unlock <email> | lock <email> | full <email> | poems <email> | editors | editor-email <user> <email>]');
+  console.error('Usage: npm run readers [-- locked | requests | unlock <email> | lock <email> | full <email> | poems <email> | confirm <email> | editors | editor-email <user> <email>]');
   process.exit(1);
 }

@@ -75,6 +75,14 @@
     </div>
 
     <!-- New password, from the emailed link -->
+    <!-- The link in the confirmation email: confirmed by a click, so email systems that open
+         links to scan them can't use the link up first. -->
+    <div id="verifyView" class="auth-view hidden">
+      <p class="hint login-instructions">Confirm your email address to start using your account.</p>
+      <button type="button" id="verifyBtn">Confirm my email address</button>
+      <p id="verifyError" class="error-msg hidden"></p>
+    </div>
+
     <div id="resetView" class="auth-view hidden">
       <p class="hint login-instructions">Choose a new password.</p>
       <form id="resetForm">
