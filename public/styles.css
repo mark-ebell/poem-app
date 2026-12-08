@@ -1103,7 +1103,7 @@ ins.tc .cite, del.tc .cite { color: inherit; }
 .interest-card form input[type="email"], .interest-card form input[type="text"], .interest-card form textarea, .interest-card form select { width: 100%; box-sizing: border-box; }
 .interest-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .poems-brand { margin: 0; line-height: 0; }
-.poems-brand img { width: 220px; max-width: 60vw; height: auto; mix-blend-mode: multiply; } /* the logo's white background takes the page colour */
+.poems-brand img { width: 300px; max-width: 70vw; height: auto; }
 
 /* Edit POEMs: Levels of evidence pop-up */
 .label-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }

@@ -106,6 +106,13 @@ function showAuthView(name, notice) {
   els.authNotice.textContent = notice || '';
   els.authNotice.classList.toggle('hidden', !notice);
   if (name === 'signup') renderTurnstile();
+  // The free daily POEM sign-up (/daily) shows the Primary Care POEMs logo; the rest POEMs+Answers.
+  const daily = name === 'signup' && signupPlan === 'daily';
+  const logo = document.getElementById('loginLogo');
+  logo.src = daily ? 'logo-poems.png' : 'logo-poems-answers.png';
+  logo.alt = daily ? 'Primary Care POEMs' : 'Primary Care POEMs+Answers';
+  logo.width = daily ? 858 : 1010;
+  logo.height = daily ? 222 : 282;
 }
 
 function showLogin(notice) {
