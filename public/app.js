@@ -2758,25 +2758,32 @@ function showAnswer({ answer, sources, keywordQuery }) {
   askAiAnswer.appendChild(head);
   for (const para of answer.split(/\n+/)) {
     if (!para.trim()) continue;
-    const p = document.createElement(para.trim().startsWith('- ') ? 'li' : 'p');
-    // Citations like [2] or [1, 3] become links to their sources.
-    for (const part of para.replace(/^\s*- /, '').split(/(\[[\d,\s]+\])/)) {
+    const p = document.createElement(/^\s*[-*•] /.test(para) ? 'li' : 'p');
+    // Markdown marks: "# " headings and **bold** show as bold type; citations like [2] or
+    // [1, 3] become links to their sources.
+    let text = para.replace(/^\s*[-*•] /, '');
+    const heading = /^\s*#+\s*/.test(text);
+    text = text.replace(/^\s*#+\s*/, '');
+    const target = heading ? p.appendChild(document.createElement('strong')) : p;
+    for (const part of text.split(/(\[[\d,\s]+\]|\*\*[^*]+\*\*)/)) {
+      const bold = /^\*\*([^*]+)\*\*$/.exec(part);
+      if (bold) { const b = document.createElement('strong'); b.textContent = bold[1]; target.appendChild(b); continue; }
       const m = /^\[([\d,\s]+)\]$/.exec(part);
-      if (!m) { p.append(part); continue; }
-      p.append('[');
+      if (!m) { target.append(part.replace(/\*\*/g, '')); continue; }
+      target.append('[');
       m[1].split(',').map(x => Number(x.trim())).forEach((n, i) => {
-        if (i) p.append(', ');
+        if (i) target.append(', ');
         const src = byN.get(n);
-        if (!src) { p.append(String(n)); return; }
+        if (!src) { target.append(String(n)); return; }
         const a = document.createElement('button');
         a.type = 'button';
         a.className = 'link-btn';
         a.textContent = String(n);
         a.title = src.title;
         a.addEventListener('click', () => openSource(src));
-        p.appendChild(a);
+        target.appendChild(a);
       });
-      p.append(']');
+      target.append(']');
     }
     if (p.tagName === 'LI') {
       let ul = askAiAnswer.lastElementChild;
@@ -2785,15 +2792,19 @@ function showAnswer({ answer, sources, keywordQuery }) {
     } else askAiAnswer.appendChild(p);
   }
   if (sources.length) {
+    const refs = document.createElement('p');
+    refs.className = 'ask-ai-refs';
+    refs.appendChild(document.createElement('strong')).textContent = 'References';
+    askAiAnswer.appendChild(refs);
     const list = document.createElement('ol');
     list.className = 'ask-ai-sources';
     for (const src of sources) {
       const li = document.createElement('li');
-      const link = document.createElement('button');
-      link.type = 'button';
-      link.className = 'link-btn';
+      // A link rather than a button, so a long title wraps straight after "POEM:".
+      const link = document.createElement('a');
+      link.href = '#';
       link.textContent = src.title;
-      link.addEventListener('click', () => openSource(src));
+      link.addEventListener('click', e => { e.preventDefault(); openSource(src); });
       li.append(`${{ poem: 'POEM', chapter: 'Chapter', tool: 'Risk score' }[src.kind]}: `, link, src.date ? ` (${src.date})` : '');
       list.appendChild(li);
     }
@@ -2805,7 +2816,20 @@ function showAnswer({ answer, sources, keywordQuery }) {
     p.textContent = `Keyword search used for finding sources: ${keywordQuery}`;
     askAiAnswer.appendChild(p);
   }
+  const legal = document.createElement('p');
+  legal.className = 'ask-ai-disclaimer';
+  legal.append(tr(ASK_AI_DISCLAIMER), ' ');
+  const more = document.createElement('a');
+  more.href = 'disclaimer.html';
+  more.dataset.about = '';
+  more.textContent = tr('Legal disclaimer');
+  legal.appendChild(more);
+  askAiAnswer.appendChild(legal);
 }
+const ASK_AI_DISCLAIMER = 'This answer was written by artificial intelligence (Claude, from Anthropic) from a selection of InfoRetriever sources. ' +
+  'It may be incomplete or wrong, may misstate the sources it cites, and does not consider all published research or the circumstances of any individual patient. ' +
+  'It is for licensed health care professionals, as an aid to clinical judgment and not a substitute for it. It is not medical advice, a diagnosis or a treatment recommendation, and not for use by patients to make their own care decisions. ' +
+  'Check the cited sources, and other references where needed, before acting on it. The user is responsible for all clinical decisions.';
 askAiBtn.addEventListener('click', async () => {
   const q = els.searchInput.value.trim();
   if (q.length < 3) { els.searchCount.textContent = 'Type a question first.'; return; }

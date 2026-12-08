@@ -1166,7 +1166,9 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .search-rewritten-note { display: block; margin-top: 0.25rem; }
 .ask-ai { border: 1px solid var(--border, #ccc); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0; background: var(--card-bg, transparent); }
 .ask-ai ul { margin: 0.25rem 0 0.5rem 1.25rem; }
-.ask-ai .ask-ai-sources { font-size: 0.9em; margin: 0.5rem 0 0 1.25rem; }
+.ask-ai .ask-ai-sources { font-size: 0.9em; margin: 0.25rem 0 0 1.25rem; }
+.ask-ai .ask-ai-refs { margin: 0.75rem 0 0; }
+.ask-ai .ask-ai-disclaimer { margin: 0.75rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--border, #ccc); font-size: 0.78rem; line-height: 1.4; color: var(--muted); }
 
 /* The down arrow after a POEM's title in the search results, and the summary it shows. */
 .summary-toggle {

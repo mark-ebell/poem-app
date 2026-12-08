@@ -80,7 +80,7 @@ Write a short answer for a busy primary care clinician:
 - Then up to 5 brief bullet points ("- ") with the key evidence: kind of study, who was studied, and the main results with numbers where the sources give them.
 - Cite the sources in square brackets by number after each statement, like [2] or [1, 3].
 - If the sources do not answer the question, say so plainly and say what they do cover. Do not fill gaps from outside knowledge.
-- Under 250 words, plain text, no headings.`;
+- Under 250 words, plain text: no headings and no Markdown (no **, # or other formatting marks).`;
 
 async function ask(question, { runSearch, compileQuery, searchChapters, searchTools }) {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error('The server has no Anthropic API key (ANTHROPIC_API_KEY).');
