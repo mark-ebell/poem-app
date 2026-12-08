@@ -3117,6 +3117,12 @@ function applyRole() {
   [els.tabBtnChapters, els.tabBtnTools, els.tabBtnTests, els.tabBtnSigns, els.tabBtnDdx].forEach(b => b.classList.toggle('hidden', limited));
   els.tabBtnDerm.classList.toggle('hidden', !currentUser.dermExpert); // editors only until the photos' rights are confirmed
   document.querySelector('nav.tabs').classList.toggle('hidden', limited); // one tab needs no tab bar
+  // The plan's logo: POEMs only, or POEMs+Answers (also shown to editors).
+  els.brandLogo = els.brandLogo || document.getElementById('brandLogo');
+  els.brandLogo.src = limited ? 'logo-poems.png' : 'logo-poems-answers.png';
+  els.brandLogo.alt = limited ? 'Primary Care POEMs' : 'Primary Care POEMs+Answers';
+  els.brandLogo.width = limited ? 858 : 1010;
+  els.brandLogo.height = limited ? 222 : 282;
   if (limited) els.searchType.value = 'poems';
   els.searchType.closest('label').classList.toggle('hidden', limited);
   els.dailyEmailRow.classList.toggle('hidden', !reader);

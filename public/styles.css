@@ -472,10 +472,15 @@ body.modal-open { overflow: hidden; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .mascot { display: block; width: 70px; height: 73px; }
 .mascot-login { margin: 0 auto 8px; }
+/* The plan's logo (POEMs only, or POEMs+Answers), in the header and on the login screen. */
+.brand-title, .login-title:has(.logo) { margin: 0; line-height: 0; }
+.logo { display: block; height: 88px; width: auto; max-width: 100%; }
+.logo-login { height: auto; width: 340px; margin: 0 auto 12px; }
 /* Phones: a smaller dog and title, so they don't run into the sign-in links. */
 @media (max-width: 480px) {
   header .brand { gap: 8px; min-width: 0; }
   header .mascot { width: 50px; height: 52px; }
+  header .logo { height: 56px; }
   header h1 { font-size: 1.25rem; }
 }
 
