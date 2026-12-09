@@ -149,6 +149,10 @@ app.get('/daily', (req, res) => res.redirect('/?join=daily' + (/^[a-z]{2}$/.test
 // The waiting list for the daily POEM from 2027 (email addresses only; routes/interest.js).
 app.get('/poems', (req, res) => res.sendFile(path.join(__dirname, 'public', 'poems.html')));
 
+// The DIAFEVER calculator on its own, for readers of the American Family Physician article: public,
+// no login (public/diafever.html is self-contained; the same file is kept in the Diagnostic App folder).
+app.get('/diafever', (req, res) => res.sendFile(path.join(__dirname, 'public', 'diafever.html')));
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
