@@ -28,7 +28,8 @@ const POET_FULL_NAMES = {
   Sexton: 'Sumi Sexton, MD',
   Lin: 'Kenneth W. Lin, MD, MPH',
   Tunink: 'Carl Tunink, MD',
-  LeFevre: 'Nick LeFevre, MD'
+  LeFevre: 'Nick LeFevre, MD',
+  Trahearn: 'Ian Trahearn'
 };
 const poetFullName = poet => POET_FULL_NAMES[poet] || poet;
 const INITIALS_BY_POET = { Barry: 'HB', Ebell: 'ME', Shaughnessy: 'AS', Slawson: 'DS', Speer: 'LS', Shrikant: 'NS' };
