@@ -14,6 +14,7 @@
 import { markCiteRuns } from './cite-runs.js';
 import { loadAlgorithms } from './algorithm-editor.js';
 import { initSchedule, scheduleData } from './chapter-schedule.js';
+import { initLibrary, libraryData, libraryForChapter } from './chapter-library.js';
 
 const $ = id => document.getElementById(id);
 const ZWSP = '​';
@@ -55,6 +56,7 @@ async function loadList() {
   renderMonthly();
   renderList();
   scheduleData(chapters, editors);
+  libraryData(chapters); // reloads the study library, and the open chapter's PDFs with it
 }
 
 // The monthly updates: this month's chapters, recent runs, and running this month's now.
@@ -117,6 +119,7 @@ function renderList() {
     else if (c.draft && c.draft.status === 'queued') tags.appendChild(el('span', 'ce-tag ce-tag-busy', 'In monthly update…'));
     else if (c.draft && c.draft.hasState) tags.appendChild(el('span', 'ce-tag ce-tag-draft', 'Review in progress'));
     if (c.edited) tags.appendChild(el('span', 'ce-tag ce-tag-edited', `Edited by ${c.edited.by}`));
+    if (c.library && c.library.unused) tags.appendChild(el('span', 'ce-tag ce-tag-lib', `${c.library.unused} PDF${c.library.unused === 1 ? '' : 's'} to read`));
     if (c.newerFile) tags.appendChild(el('span', 'ce-tag ce-tag-warn', 'Newer file from content transfer'));
     b.appendChild(tags);
     b.addEventListener('click', () => openChapter(c.id));
@@ -140,6 +143,7 @@ async function openChapter(id) {
   render();
   loadAlgorithms(api, id, async message => { await openChapter(id); setStatus(message); loadList(); });
   renderPlan();
+  $('ceLibChapter').replaceChildren(libraryForChapter(id));
   renderList();
   $('ceEditor').classList.remove('hidden');
   $('ceEditor').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -166,6 +170,10 @@ function render() {
     if (u) {
       const when = new Date(u.at).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' });
       sum.appendChild(el('p', 'hint', `${u.how === 'monthly batch' ? 'Monthly update' : 'Update'} of ${when} · ${u.model} · rules ${u.rulesVersion} · PubMed search: ${u.searchTerms}`));
+    }
+    const pdfs = (state.evidence || []).filter(e => e.library);
+    if (pdfs.length) {
+      sum.appendChild(el('p', 'hint', `Study library PDFs read: ${pdfs.map(e => `${e.citation.slice(0, 120)} (${e.library.how})`).join('; ')}`));
     }
   }
   if (state.unplaced && state.unplaced.length) {
@@ -1024,6 +1032,7 @@ export function loadChapterEditor(apiFn, user) {
   api = apiFn;
   me = (user && (user.displayName || user.username)) || 'Editor';
   initSchedule(apiFn, async () => { await loadList(); if (current) renderPlan(); }, user && user.username === 'ebell');
+  initLibrary(apiFn, loadList);
   loadList();
 }
 

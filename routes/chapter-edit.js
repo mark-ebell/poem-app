@@ -9,6 +9,7 @@ const { buildEditorState, editorHtml, runUpdate, searchTermsFor, AREAS } = requi
 const planner = require('../chapter-plan');
 const schedule = require('../chapter-schedule');
 const batches = require('../chapter-batch');
+const library = require('../chapter-library');
 const { writeChapterXml, writeAlgorithm, removeAlgorithm, newFigureId, formatAuthors } = require('../chapter-xml-write');
 
 const router = express.Router();
@@ -30,10 +31,11 @@ const displayName = req => {
 router.get('/', (req, res) => {
   const plans = planner.plans();
   const ym = batches.thisMonth();
+  const pdfs = library.counts(); // the study library's PDFs for each chapter
   res.json({
     chapters: store.editStatus().map(c => {
       const p = plans.get(c.id) || {};
-      return { ...c, plan: { month: p.month || null, years: p.years || 'every', editor: p.editor || null, searchTerms: p.search_terms || '',
+      return { ...c, library: pdfs[c.id] || null, plan: { month: p.month || null, years: p.years || 'every', editor: p.editor || null, searchTerms: p.search_terms || '',
         due: planner.isDue(p, ym), nextDue: planner.nextDue(p, ym) } };
     }),
     editors: planner.editors(),

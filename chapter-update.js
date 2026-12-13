@@ -29,6 +29,7 @@ const { formatAuthors } = require('./chapter-xml-write');
 const { TEMPLATE, key, headingFor } = require('./chapter-convert');
 const { MODEL, SCHEMA } = require('./chapter-rules');
 const chapterPrompt = require('./chapter-prompt');
+const library = require('./chapter-library'); // the editors' PDFs for the chapter
 const { screenEvidence } = require('./chapter-screen'); // Haiku keeps only the abstracts worth Opus's time // the instructions: built in, or a version saved on the Upload tab
 
 const MONTHS_BACK = 14;
@@ -113,7 +114,7 @@ const AREAS = [
   ['prevention', 'Prevention study', true, 25]
 ];
 
-async function gatherEvidence(terms, title, progress) {
+async function gatherEvidence(terms, title, progress, chapterId = null) {
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth() - MONTHS_BACK, 1);
   const sinceMonth = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`;
@@ -147,6 +148,20 @@ async function gatherEvidence(terms, title, progress) {
   const evidence = screen.kept;
   const screening = { screened: screen.screened, found: found.length, kept: screen.kept.length,
     dropped: screen.dropped.map(e => ({ pmid: e.pmid, kind: e.kind, citation: e.citation.slice(0, 300) })) };
+
+  // The editors' study library: the chapter's PDFs not yet used in one of its updates, not
+  // screened (the editors chose them). One also found in PubMed is read from the PDF instead.
+  if (chapterId) {
+    try {
+      const pdfs = await library.evidenceFor(chapterId, title, progress);
+      const pdfPmids = new Set(pdfs.map(e => e.pmid).filter(Boolean));
+      for (let i = evidence.length - 1; i >= 0; i--) if (pdfPmids.has(evidence[i].pmid)) evidence.splice(i, 1);
+      evidence.push(...pdfs);
+      if (pdfs.length) screening.library = pdfs.map(e => ({ citation: e.citation.slice(0, 300), how: e.library.how }));
+    } catch (err) {
+      console.warn(`Chapter update: study library not read: ${err.message}`);
+    }
+  }
 
   // InfoRetriever's POEMs on the topic from the same months.
   progress('Searching InfoRetriever POEMs…');
@@ -219,7 +234,11 @@ function chapterForClaude(state) {
 function requestParams(state, evidence, title, system = chapterPrompt.current().text) {
   const { text, refs } = chapterForClaude(state);
   const ev = evidence.map(e => `${e.id} (${e.kind}): ${e.citation}${e.pmid ? ` PMID ${e.pmid}` : ''}\n${e.abstract}`).join('\n\n');
-  const user = `<chapter title="${title}">\n${text}\n</chapter>\n\n<chapter_references>\n${refs}\n</chapter_references>\n\n<new_evidence>\n${ev || '(none found)'}\n</new_evidence>\n\nSuggest the changes for this chapter, as described.`;
+  // The editors chose their study library's PDFs for this chapter: Claude is asked to weigh each.
+  const chosen = evidence.some(e => e.library)
+    ? '\n\nThe items marked "Editors\' study library" were chosen by the chapter\'s editors to be worked into this update: consider each one carefully, and suggest the changes it supports for primary care clinicians (or none, if it adds nothing the chapter does not already say).'
+    : '';
+  const user = `<chapter title="${title}">\n${text}\n</chapter>\n\n<chapter_references>\n${refs}\n</chapter_references>\n\n<new_evidence>\n${ev || '(none found)'}\n</new_evidence>${chosen}\n\nSuggest the changes for this chapter, as described.`;
   return {
     model: MODEL,
     max_tokens: 64000,
@@ -268,7 +287,8 @@ function applyEdits(state, edits, evidence, author = 'Claude') {
   const refFor = eid => {
     const e = evById.get(eid);
     if (!e) return null;
-    const id = e.poem ? `poem${e.poem}` : `pubmed${e.pmid}`;
+    const id = e.poem ? `poem${e.poem}` : e.pmid ? `pubmed${e.pmid}` : e.refId; // refId: a library PDF not in PubMed
+    if (!id) return null;
     const existing = state.references.find(r => r.id === id) || (e.pmid && state.references.find(r => r.id === `pubmed${e.pmid}`));
     if (existing) return existing.id;
     if (!newRefs.has(id)) {
@@ -468,7 +488,7 @@ async function prepareUpdate(id, progress) {
   const chapter = store.liveChapter(id);
   if (!chapter) throw new Error('Chapter not found.');
   const terms = searchTermsFor(id, chapter.title);
-  const { evidence, sinceMonth, screening } = await gatherEvidence(terms, chapter.title, progress);
+  const { evidence, sinceMonth, screening } = await gatherEvidence(terms, chapter.title, progress, id);
   const state = buildEditorState(chapter, { allTemplate: true });
   const { text: system, rulesVersion } = chapterPrompt.current(); // the prompt in use now, recorded with the review
   return { state, evidence, sinceMonth, terms, rulesVersion, screening, params: requestParams(state, evidence, chapter.title, system) };
@@ -479,12 +499,13 @@ function finishUpdate(id, prepared, result, model, user, how = '') {
   const { state, evidence, sinceMonth, terms, rulesVersion, screening } = prepared;
   applyEdits(state, result.edits, evidence);
   state.summary = result.summary;
-  state.evidence = evidence.map(e => ({ id: e.id, kind: e.kind, citation: e.citation, pmid: e.pmid || null, poem: e.poem || null }));
+  state.evidence = evidence.map(e => ({ id: e.id, kind: e.kind, citation: e.citation, pmid: e.pmid || null, poem: e.poem || null, ...(e.library ? { library: e.library } : {}) }));
   state.sinceMonth = sinceMonth;
   // What the screening left out, so an editor can look if something seems missing.
   if (screening) state.screening = screening;
   state.update = { model, rulesVersion: rulesVersion || require('./chapter-rules').RULES_VERSION, searchTerms: terms, at: new Date().toISOString(), how };
   store.saveDraft(id, state, user);
+  library.markUsed(id, evidence); // its study library PDFs have now been read for this chapter
   const n = result.edits.length;
   const screened = screening && screening.screened ? ` (${screening.kept} of ${screening.found} PubMed abstracts kept after screening)` : '';
   const message = `Claude suggested ${n} change${n === 1 ? '' : 's'} from ${evidence.length} new studies and POEMs since ${sinceMonth}${screened}${state.unplaced.length ? `; ${state.unplaced.length} could not be placed and are listed for you` : ''}.`;

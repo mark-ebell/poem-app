@@ -106,7 +106,8 @@ app.use((req, res, next) => {
 // An overall ceiling per network address, on top of the per-account limits for readers.
 app.use('/api', rateLimit({
   windowMs: 15 * 60 * 1000, limit: 1000, standardHeaders: true, legacyHeaders: false,
-  skip: req => req.path.startsWith('/derm/images/'), // a Derm Expert condition can have 40 photos
+  // A Derm Expert condition can have 40 photos; the study library is uploaded a few hundred PDFs at a time (editors only).
+  skip: req => req.path.startsWith('/derm/images/') || (req.path.startsWith('/chapter-library/files') && req.method !== 'GET'),
   message: { error: 'Too many requests. Please wait a few minutes and try again.' }
 }));
 
@@ -140,6 +141,7 @@ app.use('/api/tools', require('./routes/tools'));
 app.use('/api/derm', require('./routes/derm'));
 app.use('/api/search', require('./routes/site-search'));
 app.use('/api/chapter-edit', require('./routes/chapter-edit'));
+app.use('/api/chapter-library', require('./routes/chapter-library'));
 app.use('/api/interest', require('./routes/interest'));
 app.use(require('./unsubscribe').router);
 // The daily POEM sign-up page (the shareable address): the login screen's daily POEM form.

@@ -491,6 +491,31 @@
             <div id="ceSchedReport"></div>
           </div>
         </details>
+        <details id="ceLibrary" class="ce-schedule ce-library">
+          <summary id="ceLibSummary">Study library</summary>
+          <p class="hint">PDFs of studies and guidelines to work into future chapter updates. Start each file's name with the condition, e.g. "Breast cancer RCT 12-26.pdf" ("No chapter …" for none); Claude matches it to a chapter, which you can change. When a chapter is updated with Claude, its PDFs are read with the PubMed evidence: for a study or review, the abstract first, and the full article only if the abstract is not enough; for a guideline, the whole guideline, or for a long one its first pages and the pages with recommendations. Each PDF is read once for each chapter; <b>Use again</b> reads it at the next update too.</p>
+          <div class="evidence-actions">
+            <button type="button" id="ceLibAddFiles">Add PDFs</button>
+            <button type="button" id="ceLibAddFolder" class="secondary">Add a folder</button>
+            <input type="file" id="ceLibFiles" accept=".pdf,application/pdf" multiple hidden>
+            <input type="file" id="ceLibFolder" webkitdirectory multiple hidden>
+            <span class="hint">or drop PDFs or a folder here. Files already in the library are skipped.</span>
+          </div>
+          <p id="ceLibStatus" class="hint" role="status"></p>
+          <div class="ce-find">
+            <label>Find <input type="search" id="ceLibFind" placeholder="Part of a file name, citation or chapter" autocomplete="off"></label>
+            <label>Show <select id="ceLibShow">
+              <option value="all">All PDFs</option>
+              <option value="none">Without a chapter</option>
+              <option value="unused">Not yet read in an update</option>
+              <option value="used">Read in an update</option>
+              <option value="problem">Problems</option>
+            </select></label>
+          </div>
+          <p id="ceLibCount" class="hint"></p>
+          <div id="ceLibList" class="sched-list-wrap"></div>
+          <datalist id="ceLibChapterList"></datalist>
+        </details>
         <div class="ce-find">
           <label>Find a chapter
             <input type="search" id="ceFilter" placeholder="Type part of a chapter title" autocomplete="off">
@@ -542,6 +567,7 @@
           </div>
           <p id="cePlanResult" class="hint"></p>
         </details>
+        <div id="ceLibChapter"></div>
         <p id="ceStatus" class="notice ce-status"></p>
         <p id="ceStale" class="notice ce-warn hidden">This chapter has been saved since this review began. Saving will ask before replacing that version.</p>
         <div id="ceSummary" class="ce-summary hidden"></div>
