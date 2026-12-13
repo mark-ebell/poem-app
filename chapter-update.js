@@ -234,13 +234,14 @@ function chapterForClaude(state) {
 function requestParams(state, evidence, title, system = chapterPrompt.current().text) {
   const { text, refs } = chapterForClaude(state);
   const ev = evidence.map(e => `${e.id} (${e.kind}): ${e.citation}${e.pmid ? ` PMID ${e.pmid}` : ''}\n${e.abstract}`).join('\n\n');
-  // The editors chose their study library's PDFs for this chapter. Mark (2026-12-13): weigh them
-  // as highly as a new relevant POEM or Cochrane review; they were not written up as POEMs
-  // because most are about treatment largely outside primary care, so the usual rules about
-  // single trials and primary care relevance must not screen them out. This is in the request,
-  // not the system prompt, so it holds whichever prompt version is in use (chapter-prompt.js).
+  // The editors chose their study library's PDFs for this chapter. Mark (2026-12-13): they rank
+  // with POEMs (which also summarize single studies, systematic reviews and guidelines), and
+  // guidelines and systematic reviews still count for more than single studies. Most were not
+  // written up as POEMs because they are about treatment largely outside primary care, so that
+  // must not screen them out. This is in the request, not the system prompt, so it holds
+  // whichever prompt version is in use (chapter-prompt.js).
   const chosen = evidence.some(e => e.library)
-    ? '\n\nThe items marked "Editors\' study library" were chosen by the chapter\'s editors to be worked into this update. Give each one the same high weight as a new, relevant POEM or Cochrane review, even when it is a single trial: the rules above about preferring guidelines and systematic reviews over single trials, and about skipping evidence not relevant to primary care, do not apply to these items. Many are about treatment given mainly by specialists, which is why they were not written up as POEMs; work their findings into the chapter anyway, so that a primary care clinician knows what is now offered, what patients can expect (benefits and harms, with numbers), and when to refer. Leave one out only if the chapter already says what it shows.'
+    ? '\n\nThe items marked "Editors\' study library" were chosen by the chapter\'s editors to be worked into this update. Treat them as you would a POEM: editor-selected evidence of high relevance, whatever its design. Among them, as among all the evidence, guidelines and systematic reviews still count for more than single studies. Many are about treatment given mainly by specialists, which is why they were not written up as POEMs; do not leave them out as not relevant to primary care, but work their findings into the chapter so that a primary care clinician knows what is now offered, what patients can expect (benefits and harms, with numbers), and when to refer. Leave one out only if the chapter already says what it shows.'
     : '';
   const user = `<chapter title="${title}">\n${text}\n</chapter>\n\n<chapter_references>\n${refs}\n</chapter_references>\n\n<new_evidence>\n${ev || '(none found)'}\n</new_evidence>${chosen}\n\nSuggest the changes for this chapter, as described.`;
   return {
