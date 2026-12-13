@@ -208,6 +208,7 @@ function render() {
     if (p.editable) {
       content.contentEditable = 'true';
       content.spellcheck = true;
+      content.lang = 'en'; // chapters are in English, even when the menus are in Italian
       content.addEventListener('beforeinput', onBeforeInput);
       content.addEventListener('keydown', onKeyDown);
     } else {

@@ -227,7 +227,7 @@
         <label class="prompt-admin-style"><input type="checkbox" id="promptAdminStyle">
           Write each draft in its POET's own style: 4 of the signed-in POET's POEMs published before October 2026 (the same kind of study where possible) are sent with the prompt as examples.</label>
         <p id="promptAdminState" class="hint"></p>
-        <textarea id="promptAdminText" class="prompt-admin-text" rows="24" spellcheck="true"></textarea>
+        <textarea id="promptAdminText" class="prompt-admin-text" rows="24" spellcheck="true" lang="en"></textarea>
         <div class="evidence-actions">
           <button type="button" id="promptAdminSave">Save</button>
           <button type="button" id="promptAdminRevert" class="secondary">Undo my edits</button>
@@ -241,7 +241,7 @@
         <summary>Administrator: the prompt that updates chapters</summary>
         <p class="hint">These are Claude's instructions when a chapter is updated with new evidence: the Update with Claude button on the Edit Chapter tab, and the monthly batch of chapters. Claude also receives the chapter (each bullet numbered), its references and the new studies and POEMs found; the form of its answer is fixed. Change the editorial rules as you like, but keep the lines that explain the four kinds of change (<b>delete_item</b>, <b>replace_text</b>, <b>insert_item</b>, <b>add_table_row</b>) and citing new evidence as <b>{E3}</b>: the suggestions are read by them. A change applies to the next chapter update; a monthly batch already sent keeps the prompt it was sent with. Every version is kept below.</p>
         <p id="chapterPromptState" class="hint"></p>
-        <textarea id="chapterPromptText" class="prompt-admin-text" rows="24" spellcheck="true"></textarea>
+        <textarea id="chapterPromptText" class="prompt-admin-text" rows="24" spellcheck="true" lang="en"></textarea>
         <div class="evidence-actions">
           <button type="button" id="chapterPromptSave">Save</button>
           <button type="button" id="chapterPromptRevert" class="secondary">Undo my edits</button>
@@ -525,7 +525,7 @@
         <details id="cePlan" class="ce-plan">
           <summary id="cePlanSummary">Update plan</summary>
           <label>PubMed search terms <span class="hint">(blank: the chapter title; PubMed syntax works, e.g. "rhinitis, allergic"[MeSH] OR "hay fever")</span>
-            <textarea id="cePlanTerms" rows="2"></textarea>
+            <textarea id="cePlanTerms" spellcheck="false" rows="2"></textarea>
           </label>
           <div class="ce-plan-row">
             <label>Update month <select id="cePlanMonth"></select></label>
@@ -911,7 +911,7 @@
         <h2>Edit</h2>
 
         <label>Title
-          <input type="text" id="titleInput" placeholder="POEM title">
+          <input type="text" id="titleInput" spellcheck="true" lang="en" placeholder="POEM title">
         </label>
 
         <div class="field-row">
@@ -955,11 +955,11 @@
         <p class="hint">POET and publication date are required before saving. Fields still empty, and a POEM status still at Initial authoring, are highlighted in yellow.</p>
 
         <label>Reference
-          <textarea id="referenceInput" rows="3" placeholder="Citation for the study (AMA format)"></textarea>
+          <textarea id="referenceInput" spellcheck="false" rows="3" placeholder="Citation for the study (AMA format)"></textarea>
         </label>
 
         <label>Clinical question
-          <textarea id="questionInput" rows="2" placeholder="One sentence"></textarea>
+          <textarea id="questionInput" spellcheck="true" lang="en" rows="2" placeholder="One sentence"></textarea>
         </label>
 
         <div class="field-row">
@@ -994,7 +994,7 @@
 
         <div class="field-row">
           <label>PubMed ID
-            <input type="text" id="pubmedIdInput" placeholder="8-digit PMID, or NA" maxlength="20" inputmode="numeric">
+            <input type="text" id="pubmedIdInput" spellcheck="false" placeholder="8-digit PMID, or NA" maxlength="20" inputmode="numeric">
           </label>
           <label>PubMed URL
             <span id="pubmedUrlDisplay" class="url-display">Filled in from the PubMed ID</span>
@@ -1056,7 +1056,7 @@
             </span>
           </span>
           <span class="toolbar-sep"></span>
-          <input type="text" id="poemLinkInput" class="poem-link-input" inputmode="numeric" maxlength="6" placeholder="POEM ID" aria-label="POEM ID to link to" title="Select text in the Synopsis or Bottom-line, type a 6-digit POEM ID here, then click Link to POEM">
+          <input type="text" id="poemLinkInput" spellcheck="false" class="poem-link-input" inputmode="numeric" maxlength="6" placeholder="POEM ID" aria-label="POEM ID to link to" title="Select text in the Synopsis or Bottom-line, type a 6-digit POEM ID here, then click Link to POEM">
           <button type="button" id="btnPoemLink" title="Make the selected text a link to that POEM in POEMs+Answers">Link to POEM</button>
           <span class="toolbar-sep"></span>
           <label class="track-label" title="When on, your edits to the Synopsis and Bottom-line are automatically marked up as insertions/deletions a moment after you stop typing.">
@@ -1070,10 +1070,10 @@
         <p id="trackHint" class="hint hidden">Track changes is on — insertions (green) and deletions (red) are marked automatically shortly after you stop typing. Accept to keep them, or reject to discard them. Turning tracking off keeps your edits without marking them.</p>
 
         <label>Synopsis</label>
-        <div id="synopsisEditor" contenteditable="true" class="editor"></div>
+        <div id="synopsisEditor" contenteditable="true" spellcheck="true" lang="en" class="editor"></div>
 
         <label class="spaced">Bottom-line</label>
-        <div id="bottomLineEditor" contenteditable="true" class="editor short"></div>
+        <div id="bottomLineEditor" contenteditable="true" spellcheck="true" lang="en" class="editor short"></div>
 
         <div class="editor-actions">
           <button id="newBtn">New</button>
