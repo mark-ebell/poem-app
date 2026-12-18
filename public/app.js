@@ -2026,6 +2026,47 @@ function updateBrowseFilters() {
 let browseSort = { key: 'publicationDate', dir: 'desc' }; // newest first
 let browseMatches = []; // the POEMs listed, in the order shown (for Print Word doc)
 
+// The Author column: for the 7 POETs, a POEM still in 'Initial authoring' shows a list of the
+// POETs in which only their own name can be chosen, to take the POEM over as its author
+// (routes/poems.js reassign-to-me). Everyone else, and every other POEM, shows the name.
+const REASSIGN_POETS = { ebell: 'Ebell', slawson: 'Slawson', speer: 'Speer', barry: 'Barry', rowland: 'Rowland', rayala: 'Rayala', shaughnessy: 'Shaughnessy' };
+function authorChooser(doc) {
+  const me = currentUser && REASSIGN_POETS[currentUser.username];
+  if (!me || doc.status !== 'Initial authoring') return document.createTextNode(doc.poet || '—');
+  const select = document.createElement('select');
+  select.className = 'browse-author-select';
+  select.setAttribute('aria-label', 'Author');
+  select.title = 'Choose your own name to take this POEM over as its author';
+  const names = Object.values(REASSIGN_POETS);
+  if (!doc.poet) names.unshift('');
+  else if (!names.includes(doc.poet)) names.unshift(doc.poet);
+  for (const name of names) {
+    const opt = document.createElement('option');
+    opt.value = name;
+    opt.textContent = name || '—';
+    opt.disabled = name !== me && name !== doc.poet; // only your own name can be chosen
+    select.appendChild(opt);
+  }
+  select.value = doc.poet || '';
+  select.addEventListener('change', async () => {
+    if (select.value !== me) { select.value = doc.poet || ''; return; }
+    if (!confirm('Are you sure you want to reassign this POEM to yourself as author?')) { select.value = doc.poet || ''; return; }
+    select.disabled = true;
+    try {
+      const { poem } = await api(`/poems/${doc.id}/reassign-to-me`, { method: 'POST' });
+      Object.assign(doc, poem); // doc is the POEM's entry in poemsCache
+      // The same POEM open in the editor: its POET follows, so saving it does not undo this.
+      if (currentDocId === doc.id) els.poetSelect.value = poem.poet;
+      renderLibrary();
+      renderBrowse();
+    } catch (err) {
+      alert(err.message);
+      await refreshLibrary(); // e.g. someone moved it to Ready for review meanwhile
+    }
+  });
+  return select;
+}
+
 function renderBrowse() {
   const year = els.browseYear.value, month = els.browseMonth.value, author = els.browseAuthor.value;
   const age = els.browseAge.value, status = els.browseStatus.value;
@@ -2104,7 +2145,7 @@ function renderBrowse() {
     titleCell.appendChild(link);
     const authorCell = document.createElement('td');
     authorCell.className = 'library-status';
-    authorCell.textContent = doc.poet || '—';
+    authorCell.appendChild(authorChooser(doc));
     const statusCell = document.createElement('td');
     statusCell.className = 'library-status';
     statusCell.textContent = doc.status || '—';

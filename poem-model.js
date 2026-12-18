@@ -11,6 +11,9 @@ const PUBMED_BASE = 'https://pubmed.ncbi.nlm.nih.gov/';
 const VALID_POETS = ['Barry', 'Ebell', 'Shaughnessy', 'Slawson', 'Speer', 'Shrikant', 'Rowland', 'Rayala', 'Ferenchick', 'Kurotschka', 'Sexton', 'Lin', 'Tunink', 'LeFevre', 'Trahearn'];
 const POET_BY_INITIALS = { HB: 'Barry', ME: 'Ebell', AS: 'Shaughnessy', DS: 'Slawson', LS: 'Speer', LF: 'Speer', NS: 'Shrikant', NK: 'Shrikant' };
 const POEM_STATUSES = ['Initial authoring', 'Ready for review', 'Ready for final edit', 'Published'];
+// Browse POEMs: these POETs can take over a POEM still in 'Initial authoring' as its author
+// (Mark, 2026-12-18): each only for themselves. Login name -> POET.
+const REASSIGN_POETS = { ebell: 'Ebell', slawson: 'Slawson', speer: 'Speer', barry: 'Barry', rowland: 'Rowland', rayala: 'Rayala', shaughnessy: 'Shaughnessy' };
 // Earlier names of two statuses (renamed 11/2026), still accepted from a page loaded before the change.
 const RENAMED_STATUSES = { 'Being edited': 'Initial authoring', 'Ready for copy edit': 'Ready for final edit' };
 // Each POET's full name and degrees, shown wherever a POEM names its POET.
@@ -414,7 +417,7 @@ function toListItem(row) {
 }
 
 module.exports = {
-  VALID_POETS, POEM_STATUSES, POET_BY_INITIALS, INITIALS_BY_POET, POET_FULL_NAMES, poetFullName, PUBMED_BASE,
+  VALID_POETS, POEM_STATUSES, REASSIGN_POETS, POET_BY_INITIALS, INITIALS_BY_POET, POET_FULL_NAMES, poetFullName, PUBMED_BASE,
   escapeHtml, decodeEntities, htmlToText, sanitizeHtml, textToHtml,
   generatePoemId, pubmedUrlFor, poetFromInitials, ageCodeFromLabel,
   parseLegacyHtml, normalizePoemBody, toClient, toListItem

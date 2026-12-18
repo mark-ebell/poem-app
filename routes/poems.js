@@ -4,7 +4,7 @@ const db = require('../db');
 const { requireAuth, requireEditor, isReader } = require('../auth');
 const { quota } = require('../limits');
 const { assignDailyDate } = require('../daily-poem');
-const { normalizePoemBody, toClient, toListItem, generatePoemId } = require('../poem-model');
+const { normalizePoemBody, toClient, toListItem, generatePoemId, REASSIGN_POETS } = require('../poem-model');
 const { buildSearchText, searchPoems, poemsForExport, parseSort } = require('../search');
 const { buildDocx, buildPrintHtml, buildPoemFragment, buildReaderPoemFragment } = require('../export-poems');
 
@@ -184,6 +184,24 @@ router.put('/:id', requireEditor, (req, res) => {
   }
   assignDailyDate(req.params.id);
   res.json({ poem: toClient(db.prepare('SELECT * FROM poems WHERE id = ?').get(req.params.id)) });
+});
+
+// Browse POEMs: a POET takes over a POEM as its author. Only the 7 POETs in REASSIGN_POETS,
+// only for themselves, and only while the POEM is in 'Initial authoring'.
+router.post('/:id/reassign-to-me', requireEditor, (req, res) => {
+  const poet = REASSIGN_POETS[req.session.username];
+  if (!poet) return res.status(403).json({ error: 'Only the POETs can take over a POEM as its author.' });
+  const existing = db.prepare('SELECT id, status, poet FROM poems WHERE id = ?').get(req.params.id);
+  if (!existing) return res.status(404).json({ error: 'POEM not found.' });
+  if (existing.status !== 'Initial authoring') {
+    return res.status(409).json({ error: `This POEM is "${existing.status}", so its author can no longer be changed here.` });
+  }
+  if (existing.poet !== poet) {
+    db.prepare('UPDATE poems SET poet = ?, updated_by = ?, updated_at = ? WHERE id = ?')
+      .run(poet, req.session.username, new Date().toISOString(), existing.id);
+    console.log(`POEM ${existing.id}: author changed from ${existing.poet || '(none)'} to ${poet} by ${req.session.username}`);
+  }
+  res.json({ poem: toListItem(db.prepare('SELECT * FROM poems WHERE id = ?').get(existing.id)) });
 });
 
 router.delete('/:id', requireEditor, (req, res) => {
