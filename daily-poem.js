@@ -94,6 +94,11 @@ function assignMissingDailyDates() {
 const FONT = "font-family: Arial, Helvetica, sans-serif;";
 // The copyright line under the POEM, with the year the email is sent.
 const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Innovation in Family Medicine`;
+// The top of every email: the Primary Care POEMs name and stethoscope, as at the top of
+// inforetriever.org/poems (public/logo-poems.png on a white background, so it stays readable
+// in dark mode). The alt text, in the same blue, shows if a mail program blocks images.
+const emailLogo = () => `<a href="${siteUrl()}/" style="text-decoration: none;"><img src="${siteUrl()}/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs: Patient-Oriented Evidence that Matters" style="display: block; width: 300px; max-width: 100%; height: auto; border: 0; ${FONT} font-size: 18px; line-height: 1.3; font-weight: bold; color: #2b5fbd;"></a>`;
+const TEXT_HEADING = ['Primary Care POEMs', 'Patient-Oriented Evidence that Matters'];
 // The Primary Care Update podcast on Apple Podcasts, linked at the bottom of the email.
 const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/primary-care-update/id1434235197';
 const longDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -142,7 +147,7 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f5f6f8;"><tr><td align="center" style="padding: 16px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 640px; background: #ffffff; border: 1px solid #dcdfe4; border-radius: 8px;">
   <tr><td style="padding: 16px 20px 12px; border-bottom: 1px solid #dcdfe4;">
-    <a href="${base}/" style="${FONT} color: #1f4b6e; font-weight: bold; font-size: 22px; line-height: 1.25; text-decoration: none; display: block;">Primary Care POEMs:<br><span style="font-size: 15px;">Your Clinical Awareness System</span></a>
+    ${emailLogo()}
   </td></tr>
   <tr><td style="padding: 18px 20px 6px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
@@ -169,8 +174,7 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
     ? '\n' + item.table.map(row => row.map(c => plainRuns(c.runs)).join(' | ')).join('\n') + '\n'
     : plainRuns(item))).join(' ').replace(/ *\n */g, '\n').trim();
   const text = [
-    'Primary Care POEMs:',
-    'Your Clinical Awareness System',
+    ...TEXT_HEADING,
     longDate(sendDate),
     '',
     poem.title,
@@ -254,7 +258,7 @@ function startDailyPoemSchedule() {
   setTimeout(tick, 30 * 1000).unref();
 }
 
-module.exports = { assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers, postalAddress };
+module.exports = { assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers, postalAddress, emailLogo, TEXT_HEADING };
 
 // ---------- Command line ----------
 if (require.main === module) {

@@ -37,10 +37,10 @@ function page(title, body) {
   p { line-height: 1.5; }
   button { background: #1f4b6e; color: #fff; border: 0; border-radius: 6px; padding: 10px 18px; font-size: 15px; cursor: pointer; }
   a { color: #1f4b6e; }
-  img { display: block; margin-bottom: 8px; }
+  img { display: block; margin-bottom: 16px; max-width: 100%; height: auto; }
   @media (max-width: 520px) { main { margin: 16px; } }
 </style></head>
-<body><main><img src="/email/inforetriever.png" width="44" height="46" alt="POEMs+Answers">
+<body><main><img src="/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs">
 <h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
 }
 

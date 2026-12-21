@@ -21,7 +21,7 @@ const rateLimit = require('express-rate-limit');
 const db = require('./db');
 const { sendMail, sendBatch, BATCH_SIZE } = require('./mail');
 const { page } = require('./unsubscribe');
-const { easternNow, postalAddress } = require('./daily-poem');
+const { easternNow, postalAddress, emailLogo, TEXT_HEADING } = require('./daily-poem');
 const { escapeHtml } = require('./poem-model');
 
 const FIRST_DAY = '2027-01-01';
@@ -51,7 +51,7 @@ function buildStartEmail({ to, token, subject, paragraphs, after }) {
 <body style="margin: 0; padding: 0; background: #f5f6f8;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f5f6f8;"><tr><td align="center" style="padding: 16px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 640px; background: #ffffff; border: 1px solid #dcdfe4; border-radius: 8px;">
-  <tr><td style="${font} color: #1f4b6e; font-weight: bold; font-size: 22px; line-height: 1.25; padding: 16px 20px 12px; border-bottom: 1px solid #dcdfe4;">Primary Care POEMs:<br><span style="font-size: 15px;">Your Clinical Awareness System</span></td></tr>
+  <tr><td style="padding: 16px 20px 12px; border-bottom: 1px solid #dcdfe4;">${emailLogo()}</td></tr>
   <tr><td style="padding: 18px 20px 6px;">
     ${paragraphs.map(p).join('\n    ')}
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 4px 0 18px;"><tr><td style="background: #1f4b6e; border-radius: 6px;"><a href="${escapeHtml(startUrl(token))}" style="${font} display: inline-block; padding: 12px 22px; font-size: 16px; font-weight: bold; color: #ffffff; text-decoration: none;">Start my daily POEM</a></td></tr></table>
@@ -63,7 +63,7 @@ function buildStartEmail({ to, token, subject, paragraphs, after }) {
   </td></tr>
 </table></td></tr></table>
 </body></html>`;
-  const text = ['Primary Care POEMs:', 'Your Clinical Awareness System', '', ...paragraphs.flatMap(t => [t, '']),
+  const text = [...TEXT_HEADING, '', ...paragraphs.flatMap(t => [t, '']),
     `Start my daily POEM: ${startUrl(token)}`, '', ...after.flatMap(t => [t, '']),
     why, `Take me off this list: ${removeUrl(token)}`, postalAddress()].join('\n');
   return { to, subject, html, text, headers: headersFor(token) };
