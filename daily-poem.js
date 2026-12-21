@@ -24,7 +24,7 @@ const db = require('./db');
 const { sendMail, sendBatch, BATCH_SIZE } = require('./mail');
 const { unsubscribeUrl } = require('./unsubscribe');
 const { describePoem, isTable, flowBlocks, DISCLAIMER } = require('./export-poems');
-const { escapeHtml } = require('./poem-model');
+const { escapeHtml, poetFullName } = require('./poem-model');
 
 const TIME_ZONE = 'America/New_York';
 const SEND_HOUR = 6;
@@ -98,6 +98,19 @@ const copyright = () => 'Copyright 2026, Center for Innovation in Family Medicin
 const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/primary-care-update/id1434235197';
 const longDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
+// The author line of the email (Mark's list, 2026-12-21): name, degrees and affiliation. A POET
+// not listed here is named without an affiliation.
+const AUTHORS = {
+  Slawson: 'David C. Slawson, MD: Professor Emeritus, Dept. of Family Medicine, University of Virginia',
+  Shaughnessy: 'Allen Shaughnessy, PharmD, MMedEd: Professor, Dept. of Family Medicine, Tufts University',
+  Ebell: 'Mark H. Ebell, MD, MS: Professor, Dept. of Family Medicine, Michigan State University',
+  Speer: 'Linda Speer, MD: Professor, Dept. of Family Medicine, University of Toledo',
+  Rowland: 'Kate Rowland, MD, MS: Associate Professor, Dept. of Family and Community Medicine, Rush University',
+  Barry: 'Henry C. Barry, MD, MS: Professor Emeritus, Dept. of Family Medicine, Michigan State University',
+  Rayala: 'Brian Rayala, MD: Professor, Dept. of Family Medicine, University of North Carolina – Chapel Hill'
+};
+const authorLine = poet => AUTHORS[poet] || poetFullName(poet);
+
 // The email for one day. unsubscribe is the reader's own unsubscribe link (or a stand-in
 // that sendDailyPoem swaps for each reader's).
 function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) {
@@ -106,6 +119,11 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
   // Clinical question, Bottom-Line and Reference first, then the rest in their usual order.
   const FIRST = ['Clinical question', 'Bottom-Line', 'Reference'];
   poem.sections.sort((a, b) => (FIRST.includes(a.label) ? FIRST.indexOf(a.label) : FIRST.length) - (FIRST.includes(b.label) ? FIRST.indexOf(b.label) : FIRST.length));
+  // The author goes after the Synopsis, just above the PubMed ID.
+  if (row.poet) {
+    const at = poem.sections.findIndex(s => s.label === 'PubMed ID');
+    poem.sections.splice(at < 0 ? poem.sections.length : at, 0, { label: 'Author', paragraphs: [[{ text: authorLine(row.poet) }]] });
+  }
   // Text runs together; a Synopsis table stays a table (on a line of its own).
   const flow = paragraphs => flowBlocks(paragraphs, { style: 'email' })
     .map(b => (b.table ? `<br>${b.table}` : b.html)).join(' ').replace(/^<br>/, '');
@@ -124,7 +142,7 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f5f6f8;"><tr><td align="center" style="padding: 16px 8px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 640px; background: #ffffff; border: 1px solid #dcdfe4; border-radius: 8px;">
   <tr><td style="padding: 16px 20px 12px; border-bottom: 1px solid #dcdfe4;">
-    <a href="${base}/" style="${FONT} color: #1f4b6e; font-weight: bold; font-size: 22px; line-height: 1.25; text-decoration: none; display: block;">Primary Care POEMs:<br>Your Clinical Awareness System</a>
+    <a href="${base}/" style="${FONT} color: #1f4b6e; font-weight: bold; font-size: 22px; line-height: 1.25; text-decoration: none; display: block;">Primary Care POEMs:<br><span style="font-size: 15px;">Your Clinical Awareness System</span></a>
   </td></tr>
   <tr><td style="padding: 18px 20px 6px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
@@ -137,7 +155,7 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
   </td></tr>
   <tr><td style="padding: 8px 20px 20px; border-top: 1px solid #dcdfe4;">
     <p style="${FONT} font-size: 12px; line-height: 1.5; color: #6b7280; font-style: italic; margin: 12px 0;">${escapeHtml(DISCLAIMER)}</p>
-    <p style="${FONT} font-size: 13px; line-height: 1.5; color: #1b1f23; margin: 0;">Search more than 8,000 POEMs at <a href="${base}/" style="${link} font-weight: bold;">InfoRetriever.org</a>. &middot; <a href="${base}/about-poems.html" style="${link}">About POEMs</a></p>
+    <p style="${FONT} font-size: 13px; line-height: 1.5; color: #1b1f23; margin: 0;"><a href="${base}/about-poems.html" style="${link}">About POEMs</a></p>
     <p style="${FONT} font-size: 12px; line-height: 1.5; color: #6b7280; margin: 12px 0 0;">You are receiving this email because you signed up for Primary Care POEMs at InfoRetriever.org. <a href="${escapeHtml(unsubscribe)}" style="color: #6b7280;">Unsubscribe</a></p>
     ${postalAddress() ? `<p style="${FONT} font-size: 12px; line-height: 1.5; color: #6b7280; margin: 4px 0 0;">${escapeHtml(postalAddress())}</p>` : ''}
   </td></tr>
@@ -163,7 +181,6 @@ function buildEmail(row, sendDate, { unsubscribe = unsubscribeUrl(null) } = {}) 
     '',
     DISCLAIMER,
     '',
-    `More POEMs at ${base}/`,
     `About POEMs: ${base}/about-poems.html`,
     '',
     'You are receiving this email because you signed up for Primary Care POEMs at InfoRetriever.org.',
