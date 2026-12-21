@@ -8,7 +8,7 @@ const PUBMED_BASE = 'https://pubmed.ncbi.nlm.nih.gov/';
 
 // The POETs who can be chosen as an author. Historical POEMs use initials; the ones below
 // are mapped to the full last name used in the app, the rest keep their initials.
-const VALID_POETS = ['Barry', 'Ebell', 'Shaughnessy', 'Slawson', 'Speer', 'Shrikant', 'Rowland', 'Rayala', 'Ferenchick', 'Kurotschka', 'Sexton', 'Lin', 'Tunink', 'LeFevre', 'Trahearn'];
+const VALID_POETS = ['Barry', 'Ebell', 'Shaughnessy', 'Slawson', 'Speer', 'Shrikant', 'Rowland', 'Rayala', 'Ferenchick', 'Kurotschka', 'Sexton', 'Lin', 'Tunink', 'LeFevre', 'Trahearn', 'Wilkes'];
 const POET_BY_INITIALS = { HB: 'Barry', ME: 'Ebell', AS: 'Shaughnessy', DS: 'Slawson', LS: 'Speer', LF: 'Speer', NS: 'Shrikant', NK: 'Shrikant' };
 const POEM_STATUSES = ['Initial authoring', 'Ready for review', 'Ready for final edit', 'Published'];
 // Browse POEMs: these POETs can take over a POEM still in 'Initial authoring' as its author
@@ -32,7 +32,8 @@ const POET_FULL_NAMES = {
   Lin: 'Kenneth W. Lin, MD, MPH',
   Tunink: 'Carl Tunink, MD',
   LeFevre: 'Nick LeFevre, MD',
-  Trahearn: 'Ian Trahearn'
+  Trahearn: 'Ian Trahearn',
+  Wilkes: 'Mike Wilkes, MD'
 };
 const poetFullName = poet => POET_FULL_NAMES[poet] || poet;
 const INITIALS_BY_POET = { Barry: 'HB', Ebell: 'ME', Shaughnessy: 'AS', Slawson: 'DS', Speer: 'LS', Shrikant: 'NS' };
