@@ -3204,7 +3204,8 @@ async function init(user) {
   loadChapters(api, {
     showPoemByNumber: num => showPoemPopup(null, { path: `/poems/number/${encodeURIComponent(num)}/view` }),
     openCalculator: (which, num) => { switchTab(which === 'signs' ? 'signs' : 'tests'); openCalculatorAt(which, num); },
-    openRiskScore: id => { switchTab('tools'); openTool(id); }
+    openRiskScore: id => { switchTab('tools'); openTool(id); },
+    canPrint: !isReader() // Save as PDF: editors only (Mark, 2026-12-20)
   });
   if (user.dermExpert) {
     loadDerm(api, {

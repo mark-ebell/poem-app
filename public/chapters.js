@@ -8,7 +8,7 @@ import { t as tr, dateLocale, withLang, learnNames, nm } from './i18n.js';
 
 const $ = id => document.getElementById(id);
 let api = null;
-let hooks = {}; // { showPoemByNumber(num), openCalculator(which, num) } from app.js
+let hooks = {}; // { showPoemByNumber(num), openCalculator(which, num), openRiskScore(id), canPrint } from app.js
 let chapters = [];
 let current = null; // the chapter being shown
 let loaded = null;
@@ -384,6 +384,14 @@ function renderChapter(c) {
       ? tr('Last updated on {date} by {name}', { date: formatDate(c.updated), name: c.updatedBy })
       : tr('Last updated {date}', { date: formatDate(c.updated) })));
   }
+  // Editors: Save as PDF (the browser's print dialog, with a print layout; printChapter).
+  if (hooks.canPrint) {
+    const b = el('button', 'secondary chapter-print-btn', 'Save as PDF');
+    b.type = 'button';
+    b.title = 'Opens your browser\'s print dialog with the whole chapter laid out for printing; choose Save as PDF there';
+    b.addEventListener('click', () => printChapter(c));
+    head.appendChild(b);
+  }
   if (c.authors.length) {
     const box = el('div', 'chapter-people');
     box.appendChild(el('h3', '', c.authors.length === 1 ? 'Author' : 'Authors'));
@@ -486,7 +494,7 @@ function renderChapter(c) {
   }
 
   if (c.figures.length) {
-    const det = el('details', 'chapter-section');
+    const det = el('details', 'chapter-section chapter-figure-list'); // not printed: Save as PDF draws the figures out
     det.appendChild(el('summary', '', tr('Figures')));
     const body = el('div', 'chapter-section-body');
     const ul = el('ul');
@@ -518,6 +526,53 @@ function renderChapter(c) {
     det.appendChild(ol);
     view.appendChild(det);
   }
+}
+
+// ---------- Save as PDF (editors) ----------
+// The whole chapter in the print layout (styles.css, body.print-chapter): every section open,
+// the algorithms and figures drawn out (normally pop-ups), and a copyright line; then the
+// browser's print dialog, where Save as PDF makes the file (named after the chapter title).
+// Everything goes back as it was afterwards.
+async function printChapter(c) {
+  const view = $('chapterView');
+  const closed = [...view.querySelectorAll('details:not([open])')];
+  closed.forEach(d => { d.open = true; });
+  const extra = el('div', 'chapter-print-only');
+  if (c.figures.length) {
+    const det = el('details', 'chapter-section');
+    det.open = true;
+    det.appendChild(el('summary', '', `${tr('Figures')} (${c.figures.length})`));
+    for (const fig of c.figures) {
+      const part = el('div', 'chapter-part chapter-print-figure');
+      part.appendChild(el('h4', '', `${tr('Figure {n}.', { n: fig.n })} ${fig.title}`));
+      part.appendChild(fig.drawable ? flowBody(fig) : figureImageBody(fig));
+      det.appendChild(part);
+    }
+    extra.appendChild(det);
+  }
+  const foot = el('p', 'hint chapter-print-foot',
+    `${($('siteFooter') && $('siteFooter').textContent.trim()) || 'Copyright, Center for Innovation in Family Medicine'}. Saved from POEMs+Answers on ${new Date().toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}.`);
+  const refs = $('chapterReferences');
+  if (refs) view.insertBefore(extra, refs); else view.appendChild(extra);
+  view.appendChild(foot);
+  // Pictures normally load when scrolled to; the printout needs them all now.
+  const imgs = [...view.querySelectorAll('img')];
+  imgs.forEach(img => { img.loading = 'eager'; });
+  await Promise.all(imgs.map(img => (img.complete ? null : new Promise(r => { img.onload = img.onerror = r; setTimeout(r, 8000); }))));
+
+  const title = document.title;
+  const restore = () => {
+    document.body.classList.remove('print-chapter');
+    document.title = title;
+    extra.remove();
+    foot.remove();
+    closed.forEach(d => { d.open = false; });
+    window.removeEventListener('afterprint', restore);
+  };
+  window.addEventListener('afterprint', restore);
+  document.body.classList.add('print-chapter');
+  document.title = `${c.title} (Essential Evidence)`;
+  window.print();
 }
 
 // Links inside a chapter (and in the figure pop-up).

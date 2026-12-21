@@ -1236,3 +1236,29 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .lib-list select { min-width: 7.5em; }
 .lib-actions .link-btn { display: block; margin-bottom: 4px; }
 .browse-author-select { font: inherit; font-size: 0.95em; padding: 2px 4px; }
+
+/* Chapters tab: Save as PDF (editors). The print layout, used only while printing a chapter. */
+.chapter-print-btn { float: right; margin-left: 12px; }
+.chapter-print-only, .chapter-print-foot { display: none; }
+@media print {
+  @page { margin: 16mm 14mm; }
+  body.print-chapter { background: #fff; }
+  body.print-chapter #appRoot > :not(#tabChapters),
+  body.print-chapter #chapterPicker, body.print-chapter #chapterStatus,
+  body.print-chapter #siteFooter, body.print-chapter .modal-backdrop,
+  body.print-chapter .chapter-print-btn, body.print-chapter .summary-btn, body.print-chapter .chapter-figure-list { display: none !important; }
+  body.print-chapter .wrap { max-width: none; margin: 0; padding: 0; }
+  body.print-chapter #chapterView .card, body.print-chapter #chapterView details { border: 0; box-shadow: none; padding: 0; margin: 0 0 8pt; background: none; }
+  body.print-chapter .chapter-print-only, body.print-chapter .chapter-print-foot { display: block; }
+  /* Browsers leave out background colors when printing: headings and step numbers must not be white on a background. */
+  body.print-chapter #chapterView details > summary { list-style: none; font-weight: 700; font-size: 1.15em; border-bottom: 1.5px solid #1f4b6e; margin: 12pt 0 6pt; padding: 0 0 2pt; background: none; color: #1f4b6e; }
+  body.print-chapter #chapterView details > summary::before { content: none; }
+  body.print-chapter .flow-num { background: none; color: #1f4b6e; border: 1.5px solid #1f4b6e; }
+  body.print-chapter #chapterView details > summary::-webkit-details-marker { display: none; }
+  body.print-chapter #chapterView a { color: inherit; text-decoration: none; }
+  body.print-chapter #chapterView button { border: 0; background: none; padding: 0; color: inherit; font: inherit; }
+  body.print-chapter #chapterView h3, body.print-chapter #chapterView h4, body.print-chapter #chapterView summary { break-after: avoid; }
+  body.print-chapter #chapterView tr, body.print-chapter #chapterView li, body.print-chapter .flow-step, body.print-chapter .figure-image { break-inside: avoid; }
+  body.print-chapter .figure-image { max-width: 100%; }
+  body.print-chapter .chapter-print-foot { margin-top: 14pt; }
+}
