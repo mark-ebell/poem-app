@@ -28,6 +28,9 @@ const { escapeHtml, poetFullName } = require('./poem-model');
 
 const TIME_ZONE = 'America/New_York';
 const SEND_HOUR = 6;
+// The first day of the daily emails: nothing is sent before it, even with DAILY_POEM_SENDING
+// on, and no POEM is given an earlier day (Mark, 2026-12-21).
+const FIRST_DAY = '2027-01-01';
 const sendingOn = () => String(process.env.DAILY_POEM_SENDING || '').trim().toLowerCase() === 'on';
 const testAddress = () => (process.env.ADMIN_EMAIL || 'ebell@msu.edu').trim();
 const siteUrl = () => (process.env.APP_URL || 'https://inforetriever.org').replace(/\/+$/, '');
@@ -69,9 +72,9 @@ function assignDailyDate(poemRecordId) {
   const row = db.prepare('SELECT id, status, publication_date, daily_date FROM poems WHERE id = ?').get(poemRecordId);
   const today = easternNow().date;
   if (!row || row.status !== 'Published' || row.daily_date || !/^\d{4}-\d{2}$/.test(row.publication_date || '')
-    || row.publication_date < today.slice(0, 7)) return null;
+    || row.publication_date < today.slice(0, 7) || row.publication_date < FIRST_DAY.slice(0, 7)) return null;
   const taken = new Set(db.prepare('SELECT daily_date FROM poems WHERE daily_date IS NOT NULL').all().map(r => r.daily_date));
-  const free = daysOf(row.publication_date).map(days => days.filter(d => d >= today && !taken.has(d))).find(days => days.length);
+  const free = daysOf(row.publication_date).map(days => days.filter(d => d >= today && d >= FIRST_DAY && !taken.has(d))).find(days => days.length);
   if (!free) {
     console.warn(`Daily InfoPOEM: no free day left in ${row.publication_date} for POEM ${row.id}.`);
     return null;
@@ -84,6 +87,9 @@ function assignDailyDate(poemRecordId) {
 // Published POEMs from the current month or later that have no day yet (run at startup),
 // in random order.
 function assignMissingDailyDates() {
+  // November and December 2026 POEMs keep no day: the emails begin on FIRST_DAY.
+  const cleared = db.prepare("UPDATE poems SET daily_date = NULL WHERE daily_date >= '2026-11-01' AND daily_date < ?").run(FIRST_DAY).changes;
+  if (cleared) console.log(`Daily InfoPOEM: removed the email date of ${cleared} POEM(s) from before ${FIRST_DAY}.`);
   const rows = db.prepare(`SELECT id FROM poems WHERE status = 'Published' AND daily_date IS NULL
     AND publication_date >= ?`).all(easternNow().date.slice(0, 7));
   for (let i = rows.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [rows[i], rows[j]] = [rows[j], rows[i]]; }
@@ -210,6 +216,7 @@ const unsubscribeHeaders = url => ({ 'List-Unsubscribe': `<${url}>`, 'List-Unsub
 // Sends the day's POEM to every subscriber who has not had it yet, 100 at a time. A batch
 // that fails stops the send; the next check carries on from there. Returns what happened.
 async function sendDailyPoem(date) {
+  if (date < FIRST_DAY) return `nothing is sent before ${FIRST_DAY}`;
   const row = poemForDay(date);
   if (!row) return 'no POEM for this day';
   if (wasSent(date)) return 'already sent';
@@ -243,6 +250,7 @@ async function sendDailyPoem(date) {
 // Checks every 10 minutes: from SEND_HOUR Eastern, today's POEM goes out once.
 function startDailyPoemSchedule() {
   if (!sendingOn()) return console.log('Daily InfoPOEM: sending is off (set DAILY_POEM_SENDING=on to send).');
+  if (easternNow().date < FIRST_DAY) console.log(`Daily InfoPOEM: sending is on, beginning ${FIRST_DAY}.`);
   const tick = async () => {
     const { date, hour } = easternNow();
     if (hour < SEND_HOUR) return;
@@ -258,7 +266,7 @@ function startDailyPoemSchedule() {
   setTimeout(tick, 30 * 1000).unref();
 }
 
-module.exports = { assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers, postalAddress, emailLogo, TEXT_HEADING };
+module.exports = { FIRST_DAY, assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers, postalAddress, emailLogo, TEXT_HEADING };
 
 // ---------- Command line ----------
 if (require.main === module) {
@@ -276,7 +284,7 @@ if (require.main === module) {
       if (!rows.length) console.log('No Daily InfoPOEM days assigned yet.');
       for (const r of rows) console.log(`${r.daily_date}  ${(wasSent(r.daily_date) ? 'sent' : '').padEnd(5)}  #${r.poem_id}  ${r.title}`);
       console.log(`Subscribers: ${subscribers().length}`);
-      console.log(`Sending: ${sendingOn() ? 'on' : 'off (set DAILY_POEM_SENDING=on to send)'}`);
+      console.log(`Sending: ${sendingOn() ? `on${easternNow().date < FIRST_DAY ? `, beginning ${FIRST_DAY}` : ''}` : 'off (set DAILY_POEM_SENDING=on to send)'}`);
       if (!postalAddress()) console.log('MAIL_POSTAL_ADDRESS is not set: the footer has no postal address.');
     } else if (cmd === 'send-test' || cmd === 'preview') {
       const row = pick();

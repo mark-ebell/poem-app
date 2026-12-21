@@ -21,10 +21,9 @@ const rateLimit = require('express-rate-limit');
 const db = require('./db');
 const { sendMail, sendBatch, BATCH_SIZE } = require('./mail');
 const { page } = require('./unsubscribe');
-const { easternNow, postalAddress, emailLogo, TEXT_HEADING } = require('./daily-poem');
+const { FIRST_DAY, easternNow, postalAddress, emailLogo, TEXT_HEADING } = require('./daily-poem');
 const { escapeHtml } = require('./poem-model');
 
-const FIRST_DAY = '2027-01-01';
 const siteUrl = () => (process.env.APP_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/+$/, '');
 const startUrl = token => `${siteUrl()}/start?t=${token}`;
 const removeUrl = token => `${siteUrl()}/start/remove?t=${token}`;
