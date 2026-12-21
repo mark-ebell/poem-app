@@ -6,8 +6,7 @@
 // "Start my daily POEM" button (mail programs and virus scanners open links by themselves, so
 // opening one changes nothing); pressing it makes a POEMs-only reader account with the email
 // on. The link reached the address, so the address counts as confirmed. The account has no
-// usable password: a reader who also wants to search the POEMs chooses one with "Forgot
-// password?". /start/remove?t=<token> takes the address off the list.
+// usable password, and the pages don't offer online access for now (Mark, 2026-12-21). /start/remove?t=<token> takes the address off the list.
 //
 // The announcement, from the command line (on Render: the service's Shell tab):
 //   npm run announce                    how many it would go to, and its text (sends nothing)
@@ -149,8 +148,7 @@ router.post('/start', (req, res) => {
   if (!person) return res.status(400).send(badLink());
   if (!start(person)) return res.status(403).send(page('We could not start your daily POEM', '<p>There is a problem with the account for this address. Please contact the POEMs+Answers team.</p>'));
   res.send(page('You are signed up', `
-    <p>Daily Primary Care POEMs will go to <b>${escapeHtml(person.email)}</b>${begun() ? ', starting with the next one we send' : ', beginning January 1, 2027'}.</p>
-    <p>Would you also like to search the POEMs online? At <a href="${siteUrl()}/">InfoRetriever.org</a>, choose "Forgot password?" and enter this email address to choose a password.</p>`));
+    <p>Daily Primary Care POEMs will go to <b>${escapeHtml(person.email)}</b>${begun() ? ', starting with the next one we send' : ', beginning January 1, 2027'}.</p>`));
 });
 
 router.get('/start/remove', (req, res) => {
