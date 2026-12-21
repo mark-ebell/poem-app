@@ -92,8 +92,8 @@ function assignMissingDailyDates() {
 
 // ---------- The email ----------
 const FONT = "font-family: Arial, Helvetica, sans-serif;";
-// The copyright line under the POEM.
-const copyright = () => 'Copyright 2026, Center for Innovation in Family Medicine';
+// The copyright line under the POEM, with the year the email is sent.
+const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Innovation in Family Medicine`;
 // The Primary Care Update podcast on Apple Podcasts, linked at the bottom of the email.
 const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/primary-care-update/id1434235197';
 const longDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -254,7 +254,7 @@ function startDailyPoemSchedule() {
   setTimeout(tick, 30 * 1000).unref();
 }
 
-module.exports = { assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers };
+module.exports = { assignDailyDate, assignMissingDailyDates, buildEmail, sendDailyPoem, startDailyPoemSchedule, weekdaysOf, easternNow, subscribers, postalAddress };
 
 // ---------- Command line ----------
 if (require.main === module) {

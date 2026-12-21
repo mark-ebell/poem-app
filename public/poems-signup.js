@@ -1,4 +1,4 @@
-// inforetriever.org/poems: the waiting list for the daily POEM, and the inquiry form for
+// inforetriever.org/poems: signing up for the daily POEM, and the inquiry form for
 // institutional subscriptions (both in routes/interest.js).
 (() => {
   const $ = id => document.getElementById(id);

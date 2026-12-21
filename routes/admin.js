@@ -243,14 +243,14 @@ router.post('/calculator/restore', requireAdmin, (req, res) => {
 
 // ---------- Daily POEM waiting list (inforetriever.org/poems) ----------
 router.get('/interest', requireAdmin, (req, res) => {
-  const row = db.prepare('SELECT COUNT(*) AS n, MAX(created_at) AS latest FROM poem_interest').get();
-  res.json({ count: row.n, latest: row.latest });
+  const row = db.prepare('SELECT COUNT(*) AS n, MAX(created_at) AS latest, COUNT(started_at) AS started FROM poem_interest WHERE removed_at IS NULL').get();
+  res.json({ count: row.n, latest: row.latest, started: row.started });
 });
 router.get('/interest.csv', requireAdmin, (req, res) => {
-  const rows = db.prepare('SELECT email, created_at FROM poem_interest ORDER BY created_at').all();
+  const rows = db.prepare('SELECT email, created_at, started_at FROM poem_interest WHERE removed_at IS NULL ORDER BY created_at').all();
   const cell = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
   res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="daily-poem-waiting-list.csv"' });
-  res.send(['email,signed_up', ...rows.map(r => `${cell(r.email)},${r.created_at.slice(0, 10)}`)].join('\r\n') + '\r\n');
+  res.send(['email,signed_up,started_daily_poem', ...rows.map(r => `${cell(r.email)},${r.created_at.slice(0, 10)},${(r.started_at || '').slice(0, 10)}`)].join('\r\n') + '\r\n');
 });
 
 // ---------- AI help with searching (ai-enrich.js, ai-semantic.js, ai-query.js) ----------

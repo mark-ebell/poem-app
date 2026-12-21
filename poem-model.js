@@ -21,7 +21,7 @@ const POET_FULL_NAMES = {
   Ebell: 'Mark H. Ebell, MD, MS',
   Barry: 'Henry C. Barry, MD, MS',
   Slawson: 'David C. Slawson, MD',
-  Shaughnessy: 'Allen Shaughnessy, PharmD, MEd',
+  Shaughnessy: 'Allen Shaughnessy, PharmD, MMedEd',
   Speer: 'Linda Speer, MD',
   Shrikant: 'Nita S. Kulkarni, MD',
   Rowland: 'Kate Rowland, MD, MS',

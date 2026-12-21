@@ -40,8 +40,8 @@ async function refresh() {
         <tbody>${shown.map(row).join('')}</tbody></table></div>`
         : `<p>${showAll ? 'No reader accounts yet.' : 'No requests for POEMs+Answers are waiting.'}</p>`}
       <p><button type="button" class="link-btn" id="readerAdminShowAll">${showAll ? 'Show only the requests' : 'Show all readers'}</button></p>
-      <p class="hint"><b>Primary Care POEMs waiting list</b> (<b>${esc(location.origin)}/poems</b>, email addresses only, no account):
-        ${interest.count} address${interest.count === 1 ? '' : 'es'}${interest.latest ? `, the latest ${esc(day(interest.latest))}` : ''}.
+      <p class="hint"><b>Primary Care POEMs sign-up list</b> (<b>${esc(location.origin)}/poems</b>, email address only):
+        ${interest.count} address${interest.count === 1 ? '' : 'es'}${interest.latest ? `, the latest ${esc(day(interest.latest))}` : ''}; ${interest.started} pressed "Start my daily POEM".
         ${interest.count ? '<a href="/api/admin/interest.csv">Download the list (CSV)</a>' : ''}</p>
       <p class="hint"><b>Institutional subscription inquiries</b> (the form on the same page; each is also emailed to you):
         ${inquiries.length} inquir${inquiries.length === 1 ? 'y' : 'ies'}${inquiries.length ? `, the latest ${esc(day(inquiries[0].created_at))}.

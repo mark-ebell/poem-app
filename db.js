@@ -227,8 +227,14 @@ db.exec(`
 if (!db.prepare('PRAGMA table_info(best_bets)').all().some(c => c.name === 'position')) db.exec('ALTER TABLE best_bets ADD COLUMN position INTEGER');
 
 // The waiting list for the daily POEM from 2027 (inforetriever.org/poems; routes/interest.js):
-// email addresses only, no account and no access. email is lower case.
+// email addresses, which become accounts once their owner presses "Start my daily POEM". email is lower case.
 db.exec(`CREATE TABLE IF NOT EXISTS poem_interest (email TEXT PRIMARY KEY, created_at TEXT NOT NULL)`);
+// Each address's private "Start my daily POEM" link (start-daily.js), when the link was emailed,
+// and when they started the daily POEM or asked to be taken off the list.
+for (const col of ['token', 'link_sent_at', 'started_at', 'removed_at']) {
+  if (!db.prepare('PRAGMA table_info(poem_interest)').all().some(c => c.name === col)) db.exec(`ALTER TABLE poem_interest ADD COLUMN ${col} TEXT`);
+}
+db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_poem_interest_token ON poem_interest(token)');
 
 // Institutional subscription inquiries from inforetriever.org/poems (routes/interest.js),
 // kept as well as emailed. emailed is 1 once the email to the administrator went out.

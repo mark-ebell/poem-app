@@ -73,4 +73,4 @@ router.post('/unsubscribe', express.urlencoded({ extended: false, limit: '2kb' }
   res.send(page('You are unsubscribed', `<p>${escapeHtml(reader.username)} will no longer receive Primary Care POEMs. To start them again, log in at <a href="${siteUrl()}/">InfoRetriever.org</a> and turn them on in the menu.</p>`));
 });
 
-module.exports = { router, unsubscribeUrl, tokenFor };
+module.exports = { router, unsubscribeUrl, tokenFor, page };

@@ -1,6 +1,6 @@
-// The waiting list for the daily POEM (inforetriever.org/poems): people leave their email
-// address so we can write to them when the daily POEM email begins. It gives no account and
-// no access; the administrator downloads the list on the Upload tab (routes/admin.js).
+// Signing up for the daily POEM (inforetriever.org/poems) with just an email address. We email
+// the address a "Start my daily POEM" link, and pressing it starts the emails (start-daily.js).
+// The administrator can download the list on the Upload tab (routes/admin.js).
 // The reply is the same whether or not the address was already on the list.
 const crypto = require('crypto');
 const express = require('express');
@@ -8,6 +8,7 @@ const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const { verifyHuman } = require('../turnstile');
 const { sendMail } = require('../mail');
+const { sendConfirmation } = require('../start-daily');
 
 const router = express.Router();
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -25,6 +26,13 @@ router.post('/', limiter, async (req, res) => {
     return res.status(400).json({ error: 'The "are you human" check did not succeed. Please try it again.' });
   }
   db.prepare('INSERT OR IGNORE INTO poem_interest (email, created_at) VALUES (?, ?)').run(email, new Date().toISOString());
+  db.prepare('UPDATE poem_interest SET removed_at = NULL WHERE email = ?').run(email); // back on the list if they had left it
+  try {
+    await sendConfirmation(email);
+  } catch (err) {
+    console.error('Daily POEM confirmation email failed:', err.message);
+    return res.status(502).json({ error: 'We could not send your confirmation email. Please try again in a few minutes.' });
+  }
   res.json({ ok: true });
 });
 

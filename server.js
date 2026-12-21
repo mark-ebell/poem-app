@@ -81,7 +81,7 @@ app.use(helmet({
 const isEmailImage = req => req.path.startsWith('/email/');
 // Mail programs' one-click unsubscribe (unsubscribe.js) comes from their servers, which may
 // not send a browser's user agent, so it is also exempt from the crawler filter.
-const isUnsubscribe = req => req.path === '/unsubscribe';
+const isUnsubscribe = req => req.path === '/unsubscribe' || req.path === '/start/remove';
 app.use((req, res, next) => {
   if (isEmailImage(req)) res.set('Cross-Origin-Resource-Policy', 'cross-origin');
   next();
@@ -144,11 +144,12 @@ app.use('/api/chapter-edit', require('./routes/chapter-edit'));
 app.use('/api/chapter-library', require('./routes/chapter-library'));
 app.use('/api/interest', require('./routes/interest'));
 app.use(require('./unsubscribe').router);
+app.use(require('./start-daily').router); // the "Start my daily POEM" links
 // The daily POEM sign-up page (the shareable address): the login screen's daily POEM form.
 // ?lang=it is passed on, so a link can open it in that language.
 app.get('/daily', (req, res) => res.redirect('/?join=daily' + (/^[a-z]{2}$/.test(String(req.query.lang || '')) ? `&lang=${req.query.lang}` : '')));
 
-// The waiting list for the daily POEM from 2027 (email addresses only; routes/interest.js).
+// Signing up for the daily POEM from 2027 with just an email address (routes/interest.js, start-daily.js).
 app.get('/poems', (req, res) => res.sendFile(path.join(__dirname, 'public', 'poems.html')));
 
 // The DIAFEVER calculator on its own, for readers of the American Family Physician article: public,
