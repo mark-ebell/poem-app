@@ -90,7 +90,7 @@ const announcementEmail = (email, token) => buildStartEmail({
   after: [
     'POEMs (Patient Oriented Evidence that Matters) are short, critical summaries of new research that matters to primary care clinicians and their patients, with the same POETs, the same peer review and the same standards as before.',
     PRICE,
-    'We will never share or sell your email addresses. They are only used to send the POEMs.',
+    'We will never share or sell your email addresses. They are only used to send the POEMs and news about your subscription.',
     'If you do not press the button, you will not receive the daily POEMs.'
   ]
 });
