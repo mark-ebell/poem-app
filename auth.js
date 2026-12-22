@@ -116,18 +116,25 @@ function sendAccessGranted(user) {
   return sendMail({
     to: user.username,
     subject: 'Your account now has POEMs+Answers',
-    text: `Your account (${user.username}) now has POEMs+Answers: as well as the POEMs, you can use the textbook chapters, risk scores and diagnostic calculators.\n\nLog in at ${appUrl()}/ to start.`
+    text: `Your account (${user.username}) now has POEMs+Answers: as well as the POEMs, you can use the textbook chapters, risk scores and diagnostic calculators.\n\nLog in at ${appUrl()}/ to start. If you have never chosen a password, use "Forgot password?" there to choose one.`
   });
 }
 
 // ---------- Sessions and access ----------
+// Online access is for the editors and the readers an administrator has approved (access
+// 'full'). Everyone else gets the daily POEM email and nothing online (Mark, 2026-12-21):
+// they cannot log in, reset a password or create an account here (they sign up for the email
+// at /poems). READER_ACCESS_OPEN=on opens sign-up and the POEM search to them again.
+const readerAccessOpen = () => String(process.env.READER_ACCESS_OPEN || '').trim().toLowerCase() === 'on';
+const mayGoOnline = user => user.role === 'editor' || user.access === 'full' || readerAccessOpen();
+const EMAIL_ONLY_MESSAGE = 'This account is for the daily Primary Care POEMs email. It does not include access to this website.';
 const LOCKED_MESSAGE = 'This account has been locked because of unusually heavy use. Please contact the POEMs+Answers team if you think this is a mistake.';
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 10);
 
 function requireAuth(req, res, next) {
   if (!req.session.userId) return res.status(401).json({ error: 'Not logged in.' });
   const user = db.prepare('SELECT role, status, access FROM users WHERE id = ?').get(req.session.userId);
-  if (!user || user.status !== 'active') {
+  if (!user || user.status !== 'active' || !mayGoOnline(user)) {
     return req.session.destroy(() => res.status(401).json({ error: 'Not logged in.' }));
   }
   req.session.role = user.role; // always the current role and access, even if they changed after login
@@ -193,7 +200,7 @@ function startSession(req, res, user) {
 
 // ---------- Routes ----------
 router.get('/config', (req, res) => {
-  res.json({ turnstileSiteKey: turnstileEnabled() ? process.env.TURNSTILE_SITE_KEY : null });
+  res.json({ turnstileSiteKey: turnstileEnabled() ? process.env.TURNSTILE_SITE_KEY : null, signupOpen: readerAccessOpen() });
 });
 
 // Editors log in with their username, readers with their email address.
@@ -213,10 +220,12 @@ router.post('/login', loginLimiter, (req, res) => {
     quietly(sendVerification(user));
     return res.status(403).json({ error: 'Please confirm your email address first. We have sent you a new confirmation link.' });
   }
+  if (!mayGoOnline(user)) return res.status(403).json({ error: EMAIL_ONLY_MESSAGE });
   startSession(req, res, user);
 });
 
 router.post('/signup', signupLimiter, async (req, res) => {
+  if (!readerAccessOpen()) return res.status(403).json({ error: 'New accounts are closed for now. To get the daily POEM by email, sign up at InfoRetriever.org/poems.' });
   const b = req.body || {};
   const email = normalize(b.email);
   if (!EMAIL_RE.test(email) || email.length > 254) return res.status(400).json({ error: 'Please enter a valid email address.' });
@@ -263,6 +272,7 @@ router.post('/verify', (req, res) => {
   if (!user || user.status !== 'active') return res.status(403).json({ error: LOCKED_MESSAGE });
   // A request for full access made on the sign-up form reaches the administrator now that the address is real.
   if (before && !before.email_verified && user.full_access_requested_at && user.access !== 'full') quietly(notifyAccessRequest(user));
+  if (!mayGoOnline(user)) return res.json({ message: 'Thank you: your email address is confirmed for the daily Primary Care POEMs.' });
   startSession(req, res, user);
 });
 
@@ -272,7 +282,7 @@ router.post('/forgot', emailLimiter, (req, res) => {
   const email = normalize((req.body || {}).email);
   // Both, if a reader later signed up with an editor's address.
   const users = email ? db.prepare("SELECT * FROM users WHERE (role = 'reader' AND username = ?) OR (role = 'editor' AND email = ?)").all(email, email) : [];
-  for (const user of users) if (user.status === 'active') quietly(sendReset(user));
+  for (const user of users) if (user.status === 'active' && mayGoOnline(user)) quietly(sendReset(user));
   res.json({ ok: true });
 });
 
@@ -282,6 +292,8 @@ router.post('/reset', emailLimiter, (req, res) => {
   if (problem) return res.status(400).json({ error: problem });
   const userId = takeToken(b.token, 'reset');
   if (!userId) return res.status(400).json({ error: 'This reset link is invalid or has expired. Please ask for a new one.' });
+  const owner = db.prepare('SELECT role, access FROM users WHERE id = ?').get(userId);
+  if (!owner || !mayGoOnline(owner)) return res.status(403).json({ error: EMAIL_ONLY_MESSAGE });
   // Following the emailed link also confirms the address.
   db.prepare('UPDATE users SET password_hash = ?, email_verified = 1, must_change_password = 0 WHERE id = ?').run(bcrypt.hashSync(String(b.password), 12), userId);
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
@@ -353,4 +365,4 @@ router.post('/daily-email', requireAuth, (req, res) => {
   res.json({ user: publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId)) });
 });
 
-module.exports = { router, requireAuth, requireEditor, requireFullAccess, isReader, poemsOnly, sendAccessGranted, dermExpertOpen, askAiOpen };
+module.exports = { router, requireAuth, requireEditor, requireFullAccess, isReader, poemsOnly, sendAccessGranted, readerAccessOpen, dermExpertOpen, askAiOpen };

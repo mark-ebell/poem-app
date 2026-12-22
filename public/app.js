@@ -78,6 +78,7 @@ const HAS_ACCOUNT_KEY = 'inforetriever.hasAccount';
 const remember = () => { try { localStorage.setItem(HAS_ACCOUNT_KEY, '1'); } catch { /* private window */ } };
 const hasAccountHere = () => { try { return localStorage.getItem(HAS_ACCOUNT_KEY) === '1'; } catch { return false; } };
 let resetToken = null;
+let signupOpen = false; // whether the public can create an account here (/api/config)
 
 // Two sign-up forms in one: 'daily' (the daily POEM and a POEM search; the /daily address
 // opens it) and 'full' (a request for full access, which an administrator approves).
@@ -119,6 +120,7 @@ function showLogin(notice) {
   els.loginScreen.classList.remove('hidden');
   els.appRoot.classList.add('hidden');
   // Kept until the reader moves on: the start-up check can show the login screen twice.
+  if (!signupOpen) { showAuthView('login', notice); return; } // new accounts are closed (auth.js)
   if (joinPlan && !notice) { showSignup(joinPlan); return; }
   if (hasAccountHere()) showAuthView('login', notice);
   else showSignup('daily', notice);
@@ -185,8 +187,11 @@ async function renderTurnstile() {
     showError(els.signupError, 'The "are you human" check could not be loaded. Please reload the page.');
   }
 }
-fetch('/api/config').then(r => r.json()).then(c => {
+const configLoaded = fetch('/api/config').then(r => r.json()).then(c => {
   turnstileSiteKey = c.turnstileSiteKey || null;
+  signupOpen = !!c.signupOpen;
+  document.getElementById('signupLink').classList.toggle('hidden', !signupOpen);
+  document.getElementById('emailOnlyLink').classList.toggle('hidden', signupOpen);
   if (!els.signupView.classList.contains('hidden')) renderTurnstile();
 }).catch(() => {});
 
@@ -3231,6 +3236,7 @@ let pendingPoem = (() => {
   return /^\d{6}$/.test(num) ? num : null;
 })();
 (async () => {
+  await configLoaded;
   const params = new URLSearchParams(location.search);
   const verify = params.get('verify');
   const reset = params.get('reset');
@@ -3245,7 +3251,8 @@ let pendingPoem = (() => {
       btn.disabled = true;
       try {
         const data = await postJson('/verify', { token: verify });
-        await init(data.user);
+        if (data.user) await init(data.user);
+        else showLogin(tr(data.message)); // the daily email only, no online access
       } catch (err) {
         showLogin(err.message);
       } finally { btn.disabled = false; }
@@ -3264,7 +3271,7 @@ let pendingPoem = (() => {
     const { user } = await api('/me');
     // The /daily sign-up address opens the sign-up form even in a browser that is logged in
     // (with a way on to the app), so the shared link always shows what it promises.
-    if (joinPlan) { showJoinWhileSignedIn(user); return; }
+    if (joinPlan && signupOpen) { showJoinWhileSignedIn(user); return; }
     await init(user);
   } catch {
     showLogin();

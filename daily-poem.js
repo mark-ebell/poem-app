@@ -103,7 +103,7 @@ const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Inn
 // The top of every email: the Primary Care POEMs name and stethoscope, as at the top of
 // inforetriever.org/poems (public/logo-poems.png on a white background, so it stays readable
 // in dark mode). The alt text, in the same blue, shows if a mail program blocks images.
-const emailLogo = () => `<a href="${siteUrl()}/" style="text-decoration: none;"><img src="${siteUrl()}/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs: Patient-Oriented Evidence that Matters" style="display: block; width: 300px; max-width: 100%; height: auto; border: 0; ${FONT} font-size: 18px; line-height: 1.3; font-weight: bold; color: #2b5fbd;"></a>`;
+const emailLogo = () => `<a href="${siteUrl()}/poems" style="text-decoration: none;"><img src="${siteUrl()}/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs: Patient-Oriented Evidence that Matters" style="display: block; width: 300px; max-width: 100%; height: auto; border: 0; ${FONT} font-size: 18px; line-height: 1.3; font-weight: bold; color: #2b5fbd;"></a>`;
 const TEXT_HEADING = ['Primary Care POEMs', 'Patient-Oriented Evidence that Matters'];
 // The Primary Care Update podcast on Apple Podcasts, linked at the bottom of the email.
 const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/primary-care-update/id1434235197';

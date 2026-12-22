@@ -33,8 +33,8 @@ async function refresh() {
       `Administrator: reader accounts${pending.length ? ` (${pending.length} asking for POEMs+Answers)` : ''}`;
     body.innerHTML = `
       <p class="hint">${readers.length} reader account(s): ${full} with POEMs+Answers, ${readers.length - full} with the POEMs only.
-        ${subscribers} receive Primary Care POEMs. Readers sign up for Primary Care POEMs at <b>${esc(location.origin)}/daily</b>
-        and get the POEMs only; POEMs+Answers is given here (the reader is emailed when you approve).</p>
+        ${subscribers} receive Primary Care POEMs. Only the editors and the readers
+        with POEMs+Answers can log in; the others get the daily email and nothing online. POEMs+Answers is given here (the reader is emailed when you approve).</p>
       ${shown.length ? `<div class="reader-admin-wrap"><table class="reader-admin-table">
         <thead><tr><th>Email</th><th>Access</th><th>Signed up</th><th>Last login</th><th></th></tr></thead>
         <tbody>${shown.map(row).join('')}</tbody></table></div>`

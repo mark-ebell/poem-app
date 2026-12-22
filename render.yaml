@@ -34,3 +34,5 @@ services:
         sync: false
       - key: DAILY_POEM_SENDING
         sync: false
+      - key: READER_ACCESS_OPEN
+        sync: false

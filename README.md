@@ -127,6 +127,8 @@ Author initials are turned into names in `poem-model.js` (ME Ebell, HB Barry, AS
 
 ## Editors and readers
 
+**Closed for now (December 2026).** Only the editors and readers with POEMs+Answers (`access = 'full'`, given by an administrator) can log in. Everyone else gets the daily POEM email and nothing online: new accounts are closed, `/daily` goes to `/poems`, and readers with the POEMs only cannot log in, reset a password or stay logged in (`mayGoOnline` in `auth.js`). Setting `READER_ACCESS_OPEN` to `on` in Render opens all of that again, as described below. `npm run readers -- approved` lists the readers who have online access.
+
 There are two kinds of account:
 
 - **Editors** are the POETs (the fixed accounts in `seed-users.js`). They log in with their user name and can use every tab.

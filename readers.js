@@ -1,5 +1,6 @@
 // Manage reader accounts from the command line (on Render: the service's Shell tab).
 //   npm run readers                    list readers, newest first, with any locked ones marked
+//   npm run readers -- approved        list the readers with online access (POEMs+Answers) only
 //   npm run readers -- locked          list locked readers only
 //   npm run readers -- unlock <email>  unlock an account (and clear its usage history)
 //   npm run readers -- lock <email>    lock an account
@@ -18,12 +19,12 @@ const [command, emailArg, thirdArg] = process.argv.slice(2);
 const email = String(emailArg || '').trim().toLowerCase();
 
 function list(which) {
-  const where = { locked: "AND status = 'locked'", requests: "AND full_access_requested_at IS NOT NULL AND access <> 'full'" }[which] || '';
+  const where = { approved: "AND access = 'full'", locked: "AND status = 'locked'", requests: "AND full_access_requested_at IS NOT NULL AND access <> 'full'" }[which] || '';
   const rows = db.prepare(`
     SELECT username, email_verified, status, locked_reason, created_at, last_login_at, access, full_access_requested_at, access_request_note, daily_email FROM users
     WHERE role = 'reader' ${where} ORDER BY created_at DESC
   `).all();
-  if (!rows.length) return console.log({ locked: 'No locked reader accounts.', requests: 'No requests for POEMs+Answers.' }[which] || 'No reader accounts yet.');
+  if (!rows.length) return console.log({ approved: 'No readers have online access.', locked: 'No locked reader accounts.', requests: 'No requests for POEMs+Answers.' }[which] || 'No reader accounts yet.');
   for (const r of rows) {
     const flags = [r.access === 'full' ? 'POEMs+Answers' : 'POEMs only', r.daily_email ? 'daily POEM' : null,
       r.access !== 'full' && r.full_access_requested_at ? `REQUESTED POEMs+Answers ${r.full_access_requested_at.slice(0, 10)}${r.access_request_note ? ': ' + r.access_request_note : ''}` : null,
@@ -85,7 +86,7 @@ function setEditorEmail(username, address) {
 if (!command) list();
 else if (command === 'editors') listEditors();
 else if (command === 'editor-email' && email && thirdArg) setEditorEmail(email, String(thirdArg).trim().toLowerCase());
-else if (command === 'locked' || command === 'requests') list(command);
+else if (['approved', 'locked', 'requests'].includes(command)) list(command);
 else if ((command === 'full' || command === 'poems') && email) setAccess(command);
 else if (command === 'confirm' && email) confirmEmail();
 else if (command === 'unlock' && email) setStatus('active');

@@ -5,7 +5,7 @@
 // (mail programs and virus scanners open links by themselves, so opening one changes
 // nothing); pressing it, or a mail program's one-click unsubscribe (a POST to the same
 // address, RFC 8058, offered through the List-Unsubscribe header), turns the email off.
-// Readers can turn it back on in the app's menu.
+// They can start it again by signing up at /poems.
 const crypto = require('crypto');
 const express = require('express');
 const db = require('./db');
@@ -51,26 +51,26 @@ const readerFor = (u, t) => {
 };
 
 const router = express.Router();
-const badLink = page('Link not recognised', `<p>This unsubscribe link is not complete. Please use the whole link from the email, or log in at <a href="${siteUrl()}/">InfoRetriever.org</a> and turn off Primary Care POEMs in the menu.</p>`);
+const badLink = page('Link not recognised', `<p>This unsubscribe link is not complete. Please use the whole link from the email, or write to us with the form at <a href="${siteUrl()}/poems">InfoRetriever.org/poems</a>.</p>`);
 
 router.get('/unsubscribe', (req, res) => {
   if (req.query.test) return res.send(page('Test email', '<p>This link came from a test email, so there is nothing to unsubscribe.</p>'));
   const reader = readerFor(req.query.u, req.query.t);
   if (!reader) return res.status(400).send(badLink);
   if (!reader.daily_email) {
-    return res.send(page('You are unsubscribed', `<p>${escapeHtml(reader.username)} no longer receives Primary Care POEMs. To start them again, log in at <a href="${siteUrl()}/">InfoRetriever.org</a> and turn them on in the menu.</p>`));
+    return res.send(page('You are unsubscribed', `<p>${escapeHtml(reader.username)} no longer receives Primary Care POEMs. To start them again, sign up at <a href="${siteUrl()}/poems">InfoRetriever.org/poems</a>.</p>`));
   }
   res.send(page('Unsubscribe from Primary Care POEMs', `
     <p>Stop sending Primary Care POEMs to <b>${escapeHtml(reader.username)}</b>?</p>
     <form method="post"><button type="submit">Unsubscribe</button></form>
-    <p style="font-size: 13px; color: #6b7280;">Your POEMs+Answers account stays open; you can turn the email back on in the menu after logging in.</p>`));
+    <p style="font-size: 13px; color: #6b7280;">You can sign up again at any time at <a href="${siteUrl()}/poems">InfoRetriever.org/poems</a>.</p>`));
 });
 
 router.post('/unsubscribe', express.urlencoded({ extended: false, limit: '2kb' }), (req, res) => {
   const reader = readerFor(req.query.u, req.query.t);
   if (!reader) return res.status(400).send(badLink);
   db.prepare('UPDATE users SET daily_email = 0 WHERE id = ?').run(reader.id);
-  res.send(page('You are unsubscribed', `<p>${escapeHtml(reader.username)} will no longer receive Primary Care POEMs. To start them again, log in at <a href="${siteUrl()}/">InfoRetriever.org</a> and turn them on in the menu.</p>`));
+  res.send(page('You are unsubscribed', `<p>${escapeHtml(reader.username)} will no longer receive Primary Care POEMs. To start them again, sign up at <a href="${siteUrl()}/poems">InfoRetriever.org/poems</a>.</p>`));
 });
 
 module.exports = { router, unsubscribeUrl, tokenFor, page };

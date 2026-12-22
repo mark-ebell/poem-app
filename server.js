@@ -10,7 +10,7 @@ const SqliteStore = require('better-sqlite3-session-store')(session);
 const db = require('./db');
 const { seedDefaultUsers } = require('./seed-users');
 const { migrateLegacyPoems, remapAuthorInitials } = require('./migrate-legacy');
-const { router: authRouter } = require('./auth');
+const { router: authRouter, readerAccessOpen } = require('./auth');
 const poemsRouter = require('./routes/poems');
 const generateRouter = require('./routes/generate');
 const { pruneUsage } = require('./limits');
@@ -146,8 +146,9 @@ app.use('/api/interest', require('./routes/interest'));
 app.use(require('./unsubscribe').router);
 app.use(require('./start-daily').router); // the "Start my daily POEM" links
 // The daily POEM sign-up page (the shareable address): the login screen's daily POEM form.
-// ?lang=it is passed on, so a link can open it in that language.
-app.get('/daily', (req, res) => res.redirect('/?join=daily' + (/^[a-z]{2}$/.test(String(req.query.lang || '')) ? `&lang=${req.query.lang}` : '')));
+// ?lang=it is passed on, so a link can open it in that language. While new accounts are closed
+// (READER_ACCESS_OPEN, auth.js) it goes to the email-only sign-up, /poems.
+app.get('/daily', (req, res) => res.redirect(!readerAccessOpen() ? '/poems' : '/?join=daily' + (/^[a-z]{2}$/.test(String(req.query.lang || '')) ? `&lang=${req.query.lang}` : '')));
 
 // Signing up for the daily POEM from 2027 with just an email address (routes/interest.js, start-daily.js).
 app.get('/poems', (req, res) => res.sendFile(path.join(__dirname, 'public', 'poems.html')));
