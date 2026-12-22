@@ -8,6 +8,7 @@ const {
 const { poemsForSummary, cutoffMonth, compileQuery } = require('./search');
 const { htmlToParagraphs, isTable, docxTable, DISCLAIMER } = require('./export-poems');
 const pm = require('./pubmed');
+const { numberOf } = require('./decision-tools/numbers');
 
 // Supertype code, the name shown in the document, and (below) the section it falls in
 // by the first letters of its code: Dx = diagnosis, Tx (and TCAM) = treatment, Sc = screening
@@ -159,10 +160,10 @@ const itemEntry = (name, idLabel, id, pmids) => {
       { spacing: { after: 60 }, indent: { left: 360 } })
   ];
 };
-// The ID of a risk score is its Essential Evidence Plus number; one added since has the app's own ID.
+// The ID of a risk score: its Essential Evidence Plus number, or one of ours (decision-tools/numbers.js).
 const toolEntry = found => {
-  const tool = require('./routes/tools').tools.get(found.id) || {};
-  return itemEntry(found.title, 'Risk score ID', String(tool.eeId || found.id), [tool.evidence && tool.evidence.pmid]);
+  const tool = require('./routes/tools').tools.get(found.id) || { id: found.id };
+  return itemEntry(found.title, 'Risk score ID', String(numberOf(tool)), [tool.evidence && tool.evidence.pmid]);
 };
 // A calculator is one presentation and disease; the PubMed IDs are those of its matching tests or findings.
 const calculatorEntry = tests => {

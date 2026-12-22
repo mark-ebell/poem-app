@@ -35,7 +35,7 @@ const sendingOn = () => String(process.env.DAILY_POEM_SENDING || '').trim().toLo
 const testAddress = () => (process.env.ADMIN_EMAIL || 'ebell@msu.edu').trim();
 const siteUrl = () => (process.env.APP_URL || 'https://inforetriever.org').replace(/\/+$/, '');
 // The Center's postal address; MAIL_POSTAL_ADDRESS in Render, if set, takes its place.
-const POSTAL_ADDRESS = '20 Sewall Woods Rd, Melrose, MA 02176';
+const POSTAL_ADDRESS = 'PO Box 236, Onekama, MI 49675';
 const postalAddress = () => String(process.env.MAIL_POSTAL_ADDRESS || POSTAL_ADDRESS).trim();
 
 // The readers the email goes to.
