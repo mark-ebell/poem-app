@@ -69,8 +69,8 @@ function groupBySupertype(poems) {
 }
 
 // ---------- docx helpers ----------
-const link = (text, url) => new ExternalHyperlink({
-  link: url, children: [new TextRun({ text, color: '0563C1', underline: {} })]
+const link = (text, url, size) => new ExternalHyperlink({
+  link: url, children: [new TextRun({ text, size, color: '0563C1', underline: {} })]
 });
 const para = (children, opts = {}) => new Paragraph({ spacing: { after: 100 }, ...opts, children });
 
@@ -107,13 +107,17 @@ function poemEntry(p) {
   out.push(para(head, { keepNext: true, spacing: { before: 160, after: 60 } }));
 
   const ref = plainText(p.reference);
+  if (ref) out.push(field('Reference', ref));
+  // The IDs: POEM ID, and the PubMed ID as a link to the abstract.
+  const pmid = String(p.pubmed_id || '').trim();
   const hasLink = p.pubmed_url && /^https?:\/\//i.test(p.pubmed_url);
-  if (ref || hasLink) {
-    const linkRun = hasLink
-      ? [t('  '), new ExternalHyperlink({ link: p.pubmed_url, children: [new TextRun({ text: 'PubMed', size: POEM_SIZE, color: '0563C1', underline: {} })] })]
-      : [];
-    out.push(field('Reference', ref || [], linkRun));
+  const ids = [];
+  if (p.poem_id) ids.push(t('POEM ID: ', true), t(String(p.poem_id)));
+  if (pmid || hasLink) {
+    if (ids.length) ids.push(t('     '));
+    ids.push(t('PubMed ID: ', true), hasLink ? link(pmid || 'PubMed', p.pubmed_url, POEM_SIZE) : t(pmid));
   }
+  if (ids.length) out.push(para(ids, { spacing: { after: 60 } }));
   const question = plainText(p.clinical_question);
   if (question) out.push(field('Clinical question', question));
   const design = String(p.study_design || '').trim();
@@ -138,6 +142,39 @@ function poemEntry(p) {
   return out;
 }
 
+// PubMed IDs as links, separated by commas, after a "PubMed ID:" label.
+function pmidRuns(pmids) {
+  const list = [...new Set(pmids.map(x => String(x || '').trim()).filter(x => /^\d+$/.test(x) && Number(x)))];
+  if (!list.length) return [];
+  const out = [new TextRun({ text: list.length > 1 ? 'PubMed IDs: ' : 'PubMed ID: ', bold: true })];
+  list.forEach((p, i) => { if (i) out.push(new TextRun({ text: ', ' })); out.push(link(p, pm.pubmedUrl(p))); });
+  return out;
+}
+// A risk score or calculator: its name, then its ID and the PubMed IDs of its studies.
+const itemEntry = (name, idLabel, id, pmids) => {
+  const refs = pmidRuns(pmids);
+  return [
+    para([new TextRun({ text: name, bold: true })], { keepNext: true, keepLines: true, spacing: { before: 80, after: 20 } }),
+    para([new TextRun({ text: `${idLabel}: `, bold: true }), new TextRun({ text: id }), ...(refs.length ? [new TextRun({ text: '     ' }), ...refs] : [])],
+      { spacing: { after: 60 }, indent: { left: 360 } })
+  ];
+};
+// The ID of a risk score is its Essential Evidence Plus number; one added since has the app's own ID.
+const toolEntry = found => {
+  const tool = require('./routes/tools').tools.get(found.id) || {};
+  return itemEntry(found.title, 'Risk score ID', String(tool.eeId || found.id), [tool.evidence && tool.evidence.pmid]);
+};
+// A calculator is one presentation and disease; the PubMed IDs are those of its matching tests or findings.
+const calculatorEntry = tests => {
+  const byId = new Map(tests.map(x => [x.id, x]));
+  return pair => {
+    const all = pair.items.map(i => byId.get(i.id)).filter(Boolean);
+    const nums = [...new Set(all.map(x => x.sxdxNum).filter(x => x !== null && x !== undefined))];
+    return itemEntry(`${pair.symptom} \u2192 ${pair.disease}`, 'SxDxNum', nums.join(', ') || 'none',
+      pair.items.filter(i => i.match).map(i => (byId.get(i.id) || {}).pmid));
+  };
+};
+
 function articleEntry(a, n) {
   const refRuns = pm.amaRuns(a).map(r => new TextRun({ text: r.text, italics: r.italic }));
   const links = [new TextRun({ text: `PubMed ID: ${a.pmid}   ` }), link('Abstract', pm.pubmedUrl(a.pmid))];
@@ -159,14 +196,14 @@ const READER_CONTENT_AREAS = ['guidelines', 'cochrane', 'systematic'];
 const READER_MAX_PUBMED_YEARS = 10;
 
 // params: { q, years (number or null), age (key), content ('all' or a content-area key), journals (boolean), reader }
-async function generateEvidenceSummary({ q, years, pubmedYears, age, content, journals, reader = false }) {
+async function generateEvidenceSummary({ q, years, pubmedYears, pubmed = true, age, content, journals, reader = false }) {
   const ageGroup = pm.findBy(pm.AGE_GROUPS, age) || pm.AGE_GROUPS[0];
   const poemResult = poemsForSummary({ q, years, ageCodes: ageGroup.poemCodes }, { reader });
   if (poemResult.error) return { error: poemResult.error };
 
   const allowed = reader ? pm.CONTENT_AREAS.filter(a => READER_CONTENT_AREAS.includes(a.key)) : pm.CONTENT_AREAS;
-  const areas = content === 'all' ? allowed : [pm.findBy(allowed, content)].filter(Boolean);
-  if (!areas.length) return { error: 'Choose a content area.' };
+  const areas = !pubmed ? [] : content === 'all' ? allowed : [pm.findBy(allowed, content)].filter(Boolean);
+  if (pubmed && !areas.length) return { error: 'Choose a content area.' };
   if (reader && (!pubmedYears || pubmedYears > READER_MAX_PUBMED_YEARS)) pubmedYears = READER_MAX_PUBMED_YEARS;
   const allAreasLabel = reader ? 'practice guidelines, Cochrane reviews and systematic reviews' : 'all content areas';
   const since = cutoffMonth(pubmedYears);
@@ -196,7 +233,7 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
     new TextRun({ text: `time span: ${span(years)}; age group: ${ageGroup.label}${ageGroup.poemCodes ? ' (includes POEMs with no age restriction)' : ''}` })]));
   children.push(para([
     new TextRun({ text: 'PubMed limits: ', bold: true }),
-    new TextRun({ text: `${ageGroup.label}; ${content === 'all' ? allAreasLabel : areas[0].label}; time span: ${span(pubmedYears)}; ${journals ? 'high yield journals only' : 'all journals'}` })
+    new TextRun({ text: !pubmed ? 'PubMed was not searched' : `${ageGroup.label}; ${content === 'all' ? allAreasLabel : areas[0].label}; time span: ${span(pubmedYears)}; ${journals ? 'high yield journals only' : 'all journals'}` })
   ], { spacing: { after: 160 } }));
 
   // What was found: POEMs, the calculators and risk scores (matched as on the
@@ -204,9 +241,10 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
   const n = x => x.toLocaleString();
   const calcQuery = compileQuery(q, true);
   const site = require('./routes/site-search');
-  const calcCount = key => (calcQuery.error ? 0 : site.searchCalculator(key, calcQuery).length);
-  const riskScores = calcQuery.error ? 0 : site.searchTools(calcQuery).length;
-  const testCalcs = calcCount('diagnosticTests'), hpCalcs = calcCount('signsSymptoms');
+  const calcFound = key => (calcQuery.error ? [] : site.searchCalculator(key, calcQuery, q));
+  const riskFound = calcQuery.error ? [] : site.searchTools(calcQuery, q);
+  const testFound = calcFound('diagnosticTests'), hpFound = calcFound('signsSymptoms');
+  const riskScores = riskFound.length, testCalcs = testFound.length, hpCalcs = hpFound.length;
   const listed = sections.reduce((t, s) => t + s.articles.length, 0);
   const matched = sections.reduce((t, s) => t + (s.error ? 0 : s.count), 0);
   const line = (label, text, extra = []) => para([new TextRun({ text: `${label}: `, bold: true }), new TextRun({ text }), ...extra], { spacing: { after: 40 } });
@@ -216,7 +254,7 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
   children.push(line('Risk scores', n(riskScores)));
   children.push(line('Diagnostic test calculators', n(testCalcs)));
   children.push(line('History & physical calculators', n(hpCalcs)));
-  children.push(line('PubMed articles', `${n(listed)} listed${matched > listed ? ` (${n(matched)} matched the searches)` : ''}   `,
+  if (pubmed) children.push(line('PubMed articles', `${n(listed)} listed${matched > listed ? ` (${n(matched)} matched the searches)` : ''}   `,
     [new InternalHyperlink({ anchor: 'pubmed-results', children: [new TextRun({ text: 'Go to the PubMed results', color: '0563C1', underline: {} })] })]));
   if (riskScores || testCalcs || hpCalcs) {
     children.push(para([new TextRun({ text: `Search POEMs+Answers for “${topic}” to open the risk scores and calculators.`, italics: true })], { spacing: { after: 240 } }));
@@ -244,33 +282,48 @@ async function generateEvidenceSummary({ q, years, pubmedYears, age, content, jo
     }
   }
 
-  // 2. PubMed
-  const yearsSearched = pubmedYears ? `last ${pubmedYears} year${pubmedYears === 1 ? '' : 's'}` : 'no time limit';
-  children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true,
-    children: [new Bookmark({ id: 'pubmed-results', children: [new TextRun({ text: `PubMed literature (${yearsSearched})`, bold: true })] })] }));
-  const limits = [];
-  if (ageGroup.key !== 'all') limits.push(`Age group: ${ageGroup.label}`);
-  if (content !== 'all') limits.push(`Content area: ${areas[0].label}`);
-  if (journals) limits.push('High yield journals only');
-  if (limits.length) children.push(para([new TextRun({ text: limits.join('; '), bold: true })]));
-  children.push(para([new TextRun({ text: `Articles from PubMed, most recent first (up to ${pm.MAX_PER_CATEGORY} per content area).`, italics: true })]));
-  for (const s of sections) {
-    const shown = s.articles.length;
-    const counts = s.error ? '' : ` (${shown === s.count ? shown : `${shown} of ${s.count.toLocaleString()}`})`;
-    children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: `${s.area.label}${counts}`, bold: true })] }));
-    if (journals && s.area.ignoreJournalLimit) {
-      children.push(para([new TextRun({ text: 'The high yield journal limit does not apply to this search.', italics: true })]));
+  // 2. Risk scores and calculators, best match first, with their IDs
+  const panels = require('./calculator-data').get().panels;
+  const testsOf = key => (panels.find(p => p.key === key) || { tests: [] }).tests;
+  for (const [heading, found, entry] of [
+    ['Risk scores', riskFound, toolEntry],
+    ['Diagnostic test calculators', testFound, calculatorEntry(testsOf('diagnosticTests'))],
+    ['History & physical calculators', hpFound, calculatorEntry(testsOf('signsSymptoms'))]
+  ]) {
+    if (!found.length) continue;
+    children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text: `${heading} (${n(found.length)})`, bold: true })] }));
+    found.forEach(x => children.push(...entry(x)));
+  }
+
+  // 3. PubMed (unless it was not searched)
+  if (pubmed) {
+    const yearsSearched = pubmedYears ? `last ${pubmedYears} year${pubmedYears === 1 ? '' : 's'}` : 'no time limit';
+    children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true,
+      children: [new Bookmark({ id: 'pubmed-results', children: [new TextRun({ text: `PubMed literature (${yearsSearched})`, bold: true })] })] }));
+    const limits = [];
+    if (ageGroup.key !== 'all') limits.push(`Age group: ${ageGroup.label}`);
+    if (content !== 'all') limits.push(`Content area: ${areas[0].label}`);
+    if (journals) limits.push('High yield journals only');
+    if (limits.length) children.push(para([new TextRun({ text: limits.join('; '), bold: true })]));
+    children.push(para([new TextRun({ text: `Articles from PubMed, most recent first (up to ${pm.MAX_PER_CATEGORY} per content area).`, italics: true })]));
+    for (const s of sections) {
+      const shown = s.articles.length;
+      const counts = s.error ? '' : ` (${shown === s.count ? shown : `${shown} of ${s.count.toLocaleString()}`})`;
+      children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: `${s.area.label}${counts}`, bold: true })] }));
+      if (journals && s.area.ignoreJournalLimit) {
+        children.push(para([new TextRun({ text: 'The high yield journal limit does not apply to this search.', italics: true })]));
+      }
+      if (s.error) {
+        children.push(para([new TextRun({ text: `This search could not be completed: ${s.error}`, italics: true })]));
+        continue;
+      }
+      if (!shown) {
+        children.push(para([new TextRun({ text: 'No articles found.', italics: true })]));
+      } else {
+        s.articles.forEach((a, i) => children.push(...articleEntry(a, i + 1)));
+      }
+      children.push(para([link('View this search in PubMed', pm.pubmedSearchUrl(s.term))], { spacing: { before: 60, after: 160 } }));
     }
-    if (s.error) {
-      children.push(para([new TextRun({ text: `This search could not be completed: ${s.error}`, italics: true })]));
-      continue;
-    }
-    if (!shown) {
-      children.push(para([new TextRun({ text: 'No articles found.', italics: true })]));
-    } else {
-      s.articles.forEach((a, i) => children.push(...articleEntry(a, i + 1)));
-    }
-    children.push(para([link('View this search in PubMed', pm.pubmedSearchUrl(s.term))], { spacing: { before: 60, after: 160 } }));
   }
 
   const doc = new Document({

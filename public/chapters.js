@@ -551,7 +551,7 @@ async function printChapter(c) {
     extra.appendChild(det);
   }
   const foot = el('p', 'hint chapter-print-foot',
-    `${($('siteFooter') && $('siteFooter').textContent.trim()) || 'Copyright, Center for Innovation in Family Medicine'}. Saved from POEMs+Answers on ${new Date().toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}.`);
+    `${($('siteFooter') && $('siteFooter').textContent.trim()) || 'Copyright, Center for Primary Care Evidence Inc.'} Saved from POEMs+Answers on ${new Date().toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric' })}.`);
   const refs = $('chapterReferences');
   if (refs) view.insertBefore(extra, refs); else view.appendChild(extra);
   view.appendChild(foot);

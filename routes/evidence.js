@@ -9,7 +9,7 @@ router.use(requireEditor); // the Evidence Summary tab is for editors only
 
 const parseYears = v => ([1, 2, 3, 5, 10].includes(Number(v)) ? Number(v) : null);
 
-// { q, years, age, content, journals } -> an Evidence Summary Word document.
+// { q, years, pubmedYears (or 'none': PubMed is not searched), age, content, journals } -> an Evidence Summary Word document.
 // Readers' summaries are limited (see evidence-summary.js) and count as downloads.
 router.post('/summary', quota('download'), async (req, res) => {
   const b = req.body || {};
@@ -20,6 +20,7 @@ router.post('/summary', quota('download'), async (req, res) => {
       q,
       years: parseYears(b.years),
       pubmedYears: parseYears(b.pubmedYears),
+      pubmed: b.pubmedYears !== 'none',
       age: String(b.age || 'all'),
       content: String(b.content || 'all'),
       journals: b.journals !== false && b.journals !== 'false' && b.journals !== '0',

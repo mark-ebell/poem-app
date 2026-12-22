@@ -99,7 +99,7 @@ function assignMissingDailyDates() {
 // ---------- The email ----------
 const FONT = "font-family: Arial, Helvetica, sans-serif;";
 // The copyright line under the POEM, with the year the email is sent.
-const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Innovation in Family Medicine`;
+const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Primary Care Evidence Inc.`;
 // The top of every email: the Primary Care POEMs name and stethoscope, as at the top of
 // inforetriever.org/poems (public/logo-poems.png on a white background, so it stays readable
 // in dark mode). The alt text, in the same blue, shows if a mail program blocks images.

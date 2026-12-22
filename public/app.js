@@ -40,7 +40,7 @@ const els = {};
 ].forEach(id => { els[id] = document.getElementById(id); });
 
 // ---------- Footer ----------
-document.getElementById('siteFooter').textContent = 'Copyright 2026, Center for Innovation in Family Medicine';
+document.getElementById('siteFooter').textContent = 'Copyright 2026, Center for Primary Care Evidence Inc.';
 
 // ---------- Language (i18n.js): a picker on the login screen and in the menu ----------
 {
@@ -2957,6 +2957,12 @@ useShortOptions();
 }));
 
 // ---------- Evidence Summary (editors only) ----------
+// With "Do not search PubMed", the choices that are only for PubMed are switched off.
+els.evidencePubmedYears.addEventListener('change', () => {
+  const off = els.evidencePubmedYears.value === 'none';
+  els.evidenceContent.disabled = off;
+  els.evidenceJournals.disabled = off;
+});
 els.evidenceForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const q = els.evidenceTopic.value.trim();
@@ -2966,7 +2972,7 @@ els.evidenceForm.addEventListener('submit', async (e) => {
     return;
   }
   els.evidenceGenerateBtn.disabled = true;
-  els.evidenceStatus.textContent = 'Searching the POEMs and PubMed... this can take up to a minute.';
+  els.evidenceStatus.textContent = els.evidencePubmedYears.value === 'none' ? 'Searching the POEMs, risk scores and calculators...' : 'Searching the POEMs and PubMed... this can take up to a minute.';
   try {
     const resp = await fetch('/api/evidence/summary', {
       method: 'POST',
