@@ -381,7 +381,12 @@ class Chapter {
         const label = esc(textOf(c).trim());
         return `${label ? `<a href="#" class="tool-link" data-rule="${rule[1]}">${label}</a>` : ''} ${this.refLink(this.refs.get(rule[0])).replace('<a ', `<a data-label="${label}" `)}`;
       }
-      return (attr(c, 'ref') || '').split(/\s+/).filter(Boolean).map(ref => {
+      // Any other link may be made of words of the sentence ("Positive <xref>dipstick</xref> is
+      // most accurate"): keep them, then the citation. Not a bare number or "Figure 1", which
+      // the link itself shows.
+      const words = textOf(c).trim();
+      const shown = words && !/^[\d\s,;\[\]\u2013-]+$/.test(words) && !/^(fig|table)/i.test(attr(c, 'ref') || '') ? this.inline(c) : '';
+      return shown + (attr(c, 'ref') || '').split(/\s+/).filter(Boolean).map(ref => {
         if (this.figures.has(ref)) return `<a href="#" class="fig-link" data-fig="${esc(ref)}">Figure ${this.figures.get(ref)}</a>`;
         if (this.tables.has(ref)) return `<a href="#" class="table-link" data-table="${esc(ref)}">Table ${this.tables.get(ref)}</a>`;
         if (this.refs.has(ref)) return ` ${this.refLink(this.refs.get(ref))}`;
