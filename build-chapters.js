@@ -15,6 +15,10 @@
 // drops the chapter's algorithm with that id. They survive the next content
 // transfer, so edit them there, not in chapters/xml.
 //
+// Corrections to the text of a chapter file (e.g. a wrong reference) are kept in
+// chapter-corrections.json and made again on every build, so they survive the next content
+// transfer too; the build says when the text to correct is no longer in the file.
+//
 // Figure images (<graphic href="...">) are copied to chapters/images (file names in lower
 // case) from the chapter folder and the folders next to it (EE Algorithms, EE Figures Not
 // Algorithms); the app serves them at /api/chapters/images/.
@@ -60,6 +64,18 @@ function withAlgorithms(xml, cid) {
   return xml;
 }
 
+// The chapter's XML with its corrections (chapter-corrections.json) made.
+const CORRECTIONS = JSON.parse(fs.readFileSync(path.join(__dirname, 'chapter-corrections.json'), 'utf8'));
+function withCorrections(xml, cid) {
+  const crlf = xml.includes('\r\n'); // the file keeps its line endings
+  xml = xml.replace(/\r\n/g, '\n');
+  for (const c of CORRECTIONS.filter(x => x.chapter === cid)) {
+    if (c.replace.every(([from]) => xml.includes(from))) for (const [from, to] of c.replace) xml = xml.split(from).join(to);
+    else console.log(`  ${cid}: correction not made, its text is no longer in the file (fixed at the source?): ${c.note}`);
+  }
+  return crlf ? xml.replace(/\n/g, '\r\n') : xml;
+}
+
 function main() {
   let files;
   try {
@@ -79,7 +95,9 @@ function main() {
     let result, xml;
     try {
       xml = fs.readFileSync(path.join(SRC_DIR, f), 'utf8');
-      xml = withAlgorithms(xml, (/<topic_id>\s*([^<\s]+)/.exec(xml) || [])[1]?.toLowerCase() || path.basename(f, path.extname(f)).toLowerCase());
+      const fileId = (/<topic_id>\s*([^<\s]+)/.exec(xml) || [])[1]?.toLowerCase() || path.basename(f, path.extname(f)).toLowerCase();
+      if (CORRECTIONS.some(c => c.chapter === fileId)) xml = withCorrections(xml, fileId);
+      xml = withAlgorithms(xml, fileId);
       result = convertChapter(xml, calcLabels);
     } catch (err) {
       failed.push(`${f}: ${err.message}`);

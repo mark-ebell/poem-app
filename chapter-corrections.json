@@ -1,0 +1,11 @@
+[
+  {
+    "chapter": "eee0345",
+    "note": "Reference 6 (infectious proctitis by HIV status) was an unrelated IL-2 receptor paper, PMID 2427572. Corrected 2026-12-23.",
+    "replace": [
+      ["<authors>Kuo LM, Robb RJ.</authors>\n<title>Structure-function relationships for the IL 2-receptor system. I. Localization of a receptor binding site on IL 2.</title>\n<source>J Immunol</source>\n<pubdate>1986</pubdate>\n<volume>137</volume>\n<pages>1538&#x2013;1543</pages>", "<authors>Bissessor M, Fairley CK, Read T, Denham I, Bradshaw C, Chen M.</authors>\n<title>The etiology of infectious proctitis in men who have sex with men differs according to HIV status.</title>\n<source>Sex Transm Dis</source>\n<pubdate>2013</pubdate>\n<volume>40</volume>\n<pages>768&#x2013;770</pages>"],
+      ["pubmed2427572\"", "pubmed24275725\""],
+      ["info:pmid/2427572\"", "info:pmid/24275725\""]
+    ]
+  }
+]
