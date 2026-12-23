@@ -182,7 +182,7 @@
 <listitem>Consider pneumonia in patients with cough, dyspnea, or sputum production, especially if accompanied by fever, altered breath sounds, or rales. <evidence rating="C" system="SORT">C</evidence><xref ref="pubmed10987697" resource="acc013" /></listitem>
 <listitem>Perform a CXR to confirm the diagnosis of pneumonia. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>Lung ultrasound is increasingly available, especially in the inpatient and emergency department setting. A systematic review of 16 studies with 2359 participants found an area under the ROC curve of 0.93 (excellent discrimination), a positive LR of 6.0, and a negative LR of 0.12.<xref ref="poem190806" resource="acc060" /><evidence rating="B" system="SORT">B</evidence></listitem>
-<listitem>Routine diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment. <evidence rating="C" system="SORT">C</evidence><xref ref="rule5" resource="acc006" /></listitem>
+<listitem>Routine diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment. <evidence rating="C" system="SORT">C</evidence><xref ref="guideline10560" resource="acc004" /></listitem>
 <listitem>Sputum and blood culture, as well as legionella and pneumococcal antigen testing, are recommended primarily for patients with severe CAP and those being treated empirically for MRSA or pseudomonas, or in the event of a legionella outbreak. <evidence rating="C" system="SORT">C</evidence><xref ref="poem211219" resource="acc083" /></listitem>
 </list>
 </Diagnosis_BL>
@@ -212,7 +212,7 @@
 <History_physical>
 <list style="bulleted">
 <listitem>Consider pneumonia in patients with cough, dyspnea, or sputum production, especially if accompanied by fever, altered breath sounds, or rales.<xref ref="pubmed10987697" resource="acc013" /></listitem>
-<listitem>Fever, chills, abnormal vital signs, abnormal lung examination,<xref ref="hp31" resource="acc001" />and <xref ref="test234" resource="acc009" />leukocytosis all increase the likelihood of pneumonia. Most factors are relatively insensitive and are not good for ruling out pneumonia when absent.<xref ref="hp31" resource="acc001" /></listitem>
+<listitem>Fever, chills, abnormal vital signs, abnormal lung examination,<xref ref="hp31" resource="acc001" />and <xref ref="poem220518" resource="acc085" />leukocytosis all increase the likelihood of pneumonia. Most factors are relatively insensitive and are not good for ruling out pneumonia when absent.<xref ref="hp31" resource="acc001" /></listitem>
 <listitem>In a study of 1819 ED patients with cough, <resourceLink href="info:wiley/eep-hp/31">asymmetric breath sounds, egophony, and increased fremitus</resourceLink> best increased the likelihood of CAP in adults when present. A <resourceLink href="info:wiley/eep-hp/31">physician judgment</resourceLink> that the patient does not have CAP was best at ruling out (LR- 0.2).<xref ref="hp31" resource="acc001" /></listitem>
 <listitem>Misdiagnosis is relatively common. One study of 48 Michigan hospitals found that 12&#x0025; of older patients diagnosed and hospitalized with CAP actually did not meet the criteria for diagnosis.<xref ref="poem363888" resource="acc106" /></listitem>
 <listitem>A systematic review concluded that CAP is very unlikely in patients presenting with LRTI symptoms who have HR &lt;100, RR &#x2264;20, temperature &#x2264;101F&#x002F;38.3C, and normal lung exam (LR 0.10). Given an overall risk of CAP in patients with LRTI of 4&#x0025;, the risk in patients with normal vitals and lung exam is only 0.4&#x0025;.<xref ref="poem210529" resource="acc071" /></listitem>
@@ -228,9 +228,9 @@
 <listitem>Perform a CXR to confirm the diagnosis of pneumonia in any patient with acute RTI and at least one of the following abnormal vital signs: temperature higher than 100&#x00B0;F&#x002F;37.8&#x00B0;C, heart rate greater than 100 bpm, respiratory rate greater than 20 breaths&#x002F;min; and in any patient with at least two of the following clinical findings: decreased breath sounds, crackles&#x002F;rales, and absence of asthma.<xref ref="pubmed17853631" resource="acc014" /><xref ref="pubmed2745948" resource="acc015" /></listitem>
 <listitem>In contrast, a CXR for a community-dwelling patient is only recommended by the 2009 British Thoracic Society guideline on the management of CAP if the diagnosis is in doubt, progress is not evident during treatment for suspected CAP or the patient is at risk for underlying lung pathology. A CXR is recommended for hospitalized patients.<xref ref="web001" /></listitem>
 <listitem>In infants and children, one study suggested that the combination of a negative CXR in a patient with low clinical suspicion for pneumonia almost excludes the diagnosis of pneumonia and makes it safe to observe without antibiotic therapy.<xref ref="pubmed30154120" resource="acc079" /></listitem>
-<listitem>Pulse oximetry may be useful to identify patients with pneumonia lacking obvious signs and symptoms and to gauge severity. Other diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment.<xref ref="test234" resource="acc009" /></listitem>
+<listitem>Pulse oximetry may be useful to identify patients with pneumonia lacking obvious signs and symptoms and to gauge severity. Other diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment.<xref ref="guideline10560" resource="acc004" /></listitem>
 <listitem><strong>Biomarkers</strong></listitem>
-<listitem>The <resourceLink href="info:wiley/eep-dx/234">WBC, sedimentation rate, and CRP</resourceLink> are only modestly predictive of pneumonia.<xref ref="rule5" resource="acc006" /> The British Thoracic Society recommends obtaining a basic metabolic profile as part of the severity assessment and to calculate the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> (the <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink> does not require BUN and is similarly accurate). C-reactive protein (to aid diagnosis and as a baseline), a CBC and liver function for hospitalized patients with CAP.<xref ref="pubmed20157684" resource="acc017" /></listitem>
+<listitem>The <resourceLink href="info:wiley/eep-dx/234">WBC, sedimentation rate, and CRP</resourceLink> are only modestly predictive of pneumonia.<xref ref="poem220518" resource="acc085" /> The British Thoracic Society recommends obtaining a basic metabolic profile as part of the severity assessment and to calculate the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> (the <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink> does not require BUN and is similarly accurate). C-reactive protein (to aid diagnosis and as a baseline), a CBC and liver function for hospitalized patients with CAP.<xref ref="pubmed20157684" resource="acc017" /></listitem>
 <listitem>A meta-analysis in 2020 reviewed the available data on biomarkers and found CRP as the most useful and accurate biomarker for diagnosing CAP. Procalcitonin was found to have a good positive likelihood ratio, but a minimally useful negative likelihood ratio. Leukocytosis has only modest accuracy (LR+ &#x003D; 3.15).<xref ref="poem220518" resource="acc085" /> A second meta-analysis found 25 studies with 2864 children and concluded that procalcitonin was of limited value, with LR+ 2.3 and LR- 0.50.<xref ref="poem221012" resource="acc094" /></listitem>
 <listitem>Procalcitonin levels greater than 0.5 mcg&#x002F;L support a bacterial cause of RTI, whereas a value less than 0.1 mcg&#x002F;L makes it unlikely that the patient will benefit from antibiotics.<xref ref="poem60551" resource="acc027" /> A study found that in patients with dyspnea presenting to the ED, when the pretest probability was 13&#x0025;, a negative procalcitonin lowered the likelihood of pneumonia to 4&#x0025;.<xref ref="poem180307" resource="acc055" /> Another study concluded that a procalcitonin of &#x2265;0.25&#x200A;ng&#x002F;mL was a valuable predictor for pneumonia in patients with pulmonary infiltrates on CXR.<xref ref="pubmed30461655" resource="acc077" /> However, procalcitonin-guided use of antibiotics for treatment of suspected lower respiratory tract infection in patients presenting to the ED versus usual care did not decrease antibiotic use.<xref ref="pubmed29781385" resource="acc076" /> As a result, the 2019 IDSA guidelines do not recommend using procalcitonin to determine the need for antibiotics.<xref ref="poem211219" resource="acc083" /></listitem>
 <listitem><strong>Pathogen testing</strong></listitem>
@@ -252,7 +252,7 @@
 <listitem>A large European study (GRACE) identified nearly 3000 patients with acute cough in the primary care setting and obtained a chest radiograph in all of them. They developed <resourceLink href="info:wiley/eep-rule/550">a simple 7 item clinical decision rule</resourceLink>,<xref ref="pubmed23633005" resource="acc065" /> although it does incorporate c-reactive protein.<xref ref="pubmed23633005" resource="acc065" />A smaller risk score with only 3 items utilizing dyspnea, respiration rates &gt; 20&#x002F;min, and CRP &gt; 20 mg&#x002F;l found an area under curve of 0.851 for predicting pneumonia.<xref ref="pubmed36253753" resource="acc098" /></listitem>
 <listitem>Another <resourceLink href="info:wiley/eep-rule/125">risk score</resourceLink> has been developed to diagnose nursing home acquired pneumonia.<xref ref="pubmed11711008" resource="acc067" /></listitem>
 <listitem>The risk of pneumonia in children with acute cough can be estimated using the <resourceLink href="info:wiley/eep-rule/545">STARWAVE clinical rule</resourceLink>.<xref ref="pubmed27594440" resource="acc068" /> Several other prediction models exist for children, particularly in the emergency room.<xref ref="pubmed35748157" resource="acc099" /></listitem>
-<listitem>The Infectious Disease Society of America&#x002F;American Thoracic Society (IDSA&#x002F;ATS)<xref ref="poem211219" resource="acc083" /> and British Thoracic Society guidelines<xref ref="pubmed20157684" resource="acc017" /><xref ref="web001" /> recommend using a validated clinical rule such as the <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>, the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> or the simple <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink><xref ref="rule312" resource="acc005" /><xref ref="rule5" resource="acc006" /><xref ref="pubmed30993633" resource="acc084" /> along with physician judgment, to assist in site-of-care decisions (<xref ref="table001" />). Both tools have been prospectively validated, but the CURB-65 is easier for point of care use while the PSI is preferred by the IDSA 2019 guidelines.<xref ref="pubmed15808136" resource="acc011" /><xref ref="pubmed12728155" resource="acc016" /></listitem>
+<listitem>The Infectious Disease Society of America&#x002F;American Thoracic Society (IDSA&#x002F;ATS)<xref ref="poem211219" resource="acc083" /> and British Thoracic Society guidelines<xref ref="pubmed20157684" resource="acc017" /><xref ref="web001" /> recommend using a validated clinical rule such as the <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>, the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> or the simple <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink><xref ref="pubmed12728155" resource="acc016" /><xref ref="rule5" resource="acc006" /><xref ref="pubmed30993633" resource="acc084" /> along with physician judgment, to assist in site-of-care decisions (<xref ref="table001" />). Both tools have been prospectively validated, but the CURB-65 is easier for point of care use while the PSI is preferred by the IDSA 2019 guidelines.<xref ref="pubmed15808136" resource="acc011" /><xref ref="pubmed12728155" resource="acc016" /></listitem>
 <listitem>The <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink> omits BUN and is therefore more useful in primary care settings. It has 4 elements worth one point each and predicts mortality risk with CAP: age 65+ years, new confusion, respiratory rate &gt;20, and BP &lt;90&#x002F;60. Patients with 0 points are at low risk for death (LR- 0.1), while those with 3 or 4 points are at increased risk (LR+ 5.6).<xref ref="pubmed30993633" resource="acc084" /></listitem>
 <listitem>Clinical rules can also be used to determine the risk of<xref ref="pubmed24813862" resource="acc046" /> <resourceLink href="info:wiley/eep-rule/526">legionella pneumonia</resourceLink> and to identify<xref ref="pubmed22868746" resource="acc047" /> children with cough and fever who are at low risk for pneumonia.</listitem>
 <listitem>While <resourceLink href="info:wiley/eep-rule/568">qSOFA</resourceLink> relatively poor sensitivity, a qSOFA score &#x2265;2 is strongly associated with increased mortality in patients with pneumonia.<xref ref="pubmed30290639" resource="acc078" /></listitem>
@@ -261,7 +261,7 @@
 <Diagnostic_strategy>
 <list style="bulleted">
 <listitem>Perform a CXR in any patient with acute RTI and at least one of the following abnormal vital signs: temperature higher than 100&#x00B0;F&#x002F;37.8&#x00B0;C, heart rate greater than 100 bpm, respiratory rate greater than 20 breaths&#x002F;min; and in any patient with at least two of the following clinical findings: decreased breath sounds, crackles&#x002F;rales, and absence of asthma).<xref ref="pubmed17853631" resource="acc014" /><xref ref="pubmed2745948" resource="acc015" /></listitem>
-<listitem>Obtain a pulse oximetry test, and use the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink>, <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink>,<xref ref="rule312" resource="acc005" /> or<xref ref="rule5" resource="acc006" /> <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink> to determine the best site of care (outpatient or inpatient).<xref ref="guideline10560" resource="acc004" /></listitem>
+<listitem>Obtain a pulse oximetry test, and use the <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink>, <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink>,<xref ref="pubmed12728155" resource="acc016" /> or<xref ref="rule5" resource="acc006" /> <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink> to determine the best site of care (outpatient or inpatient).<xref ref="guideline10560" resource="acc004" /></listitem>
 <listitem>For those requiring inpatient care, obtain a sputum and blood culture in patients with severe disease and those being treated empirically for MRSA and <em>P. aeruginosa</em>. Additional diagnostic tests include urinary antigen tests for legionella and <em>Streptococcus pneumoniae</em> for patients with severe pneumonia, and thoracentesis for pleural effusion.<xref ref="poem211219" resource="acc083" /></listitem>
 </list>
 </Diagnostic_strategy>
@@ -277,11 +277,11 @@
 <Treatment>
 <Treatment_BL>
 <list style="bulleted">
-<listitem>The <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>, <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink>, and<xref ref="rule312" resource="acc005" /><xref ref="rule5" resource="acc006" /> <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> are validated prognostic models that may be used to help determine site of treatment in patients with CAP (<xref ref="table001" />). <evidence rating="A" system="SORT">A</evidence><xref ref="guideline10560" resource="acc004" /><xref ref="poem131223" resource="acc037" /><xref ref="poem130405" resource="acc036" /></listitem>
+<listitem>The <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>, <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink>, and<xref ref="pubmed12728155" resource="acc016" /><xref ref="rule5" resource="acc006" /> <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink> are validated prognostic models that may be used to help determine site of treatment in patients with CAP (<xref ref="table001" />). <evidence rating="A" system="SORT">A</evidence><xref ref="guideline10560" resource="acc004" /><xref ref="poem131223" resource="acc037" /><xref ref="poem130405" resource="acc036" /></listitem>
 <listitem>Administer antibiotic therapy as soon as possible after the diagnosis is made and before leaving the ED if the person is being admitted.<xref ref="poem180411" resource="acc053" /><evidence rating="C" system="SORT">C</evidence><xref ref="guideline10560" resource="acc004" /></listitem>
 <listitem>See <xref ref="table002" /> for detailed recommendations regarding antibiotic choice. Treat previously healthy outpatients with amoxicillin, doxycycline, or (if resistance &lt;25&#x0025;) a macrolide. For outpatients with comorbidities use (amoxiclav or a cephalosporin) plus (macrolide or doxycycline), OR a respiratory fluoroquinolone.<xref ref="poem211219" resource="acc083" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>For inpatients with nonsevere CAP and no risk factors for MRSA or <em>P. aeruginosa</em>, use combination therapy with a beta-lactam plus a macrolide or doxycycline, OR monotherapy with a respiratory fluoroquinolone. For inpatients with severe CAP and no risk factors for MRSA or <em>P. aeruginosa</em>, use a beta-lactam plus macrolide OR beta-lactam plus respiratory fluroquinolone.<xref ref="poem211219" resource="acc083" /><evidence rating="A" system="SORT">A</evidence></listitem>
-<listitem>For hospitalized patients with severe CAP, give a systemic corticosteroid which has been shown to reduce mortality, complications, and length of stay.<xref ref="poem359388" resource="acc108" /><xref ref="poem387707" resource="acc103" /><xref ref="pubmed36087797" resource="acc101" /><xref ref="poem211219" resource="acc083" /><xref ref="pubmed28756034" resource="acc061" /><xref ref="poem210819" resource="acc075" /><xref ref="pubmed30921179" resource="acc080" /><xref ref="pubmed31261585" resource="acc081" /><evidence rating="A" system="SORT">A</evidence></listitem>
+<listitem>For hospitalized patients with severe CAP, give a systemic corticosteroid which has been shown to reduce mortality, complications, and length of stay.<xref ref="poem359388" resource="acc108" /><xref ref="poem387707" resource="acc103" /><xref ref="pubmed36087797" resource="acc101" /><xref ref="pubmed40679934" resource="acc109" /><xref ref="pubmed28756034" resource="acc061" /><xref ref="poem210819" resource="acc075" /><xref ref="pubmed30921179" resource="acc080" /><xref ref="pubmed31261585" resource="acc081" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Treatment should last at least 5 days and should not be discontinued until the patient has been afebrile for 48 to 72 hours. If stable at 5 days and aferile the antibiotics may be discontinued. <evidence rating="A" system="SORT">A</evidence><xref ref="poem211219" resource="acc083" /></listitem>
 </list>
 </Treatment_BL>
@@ -301,7 +301,7 @@
 <listitem>A randomized trial of 774 adults admitted for CAP (but not to the ICU) compared omadacycline (an aminomethylcycline) to moxafloxacin and found that the new, much more expensive drug was non-inferior.<xref ref="poem210523" resource="acc069" /></listitem>
 <listitem>In a randomized trial of 738 hospitalized patients with CAP, the pleuromutilin antibiotic lefamulin was non-inferior to moxifloxacin. Adverse GI events were more common with lefamulin.<xref ref="poem220129" resource="acc082" /></listitem>
 <listitem><strong>Antibiotic route and duration</strong></listitem>
-<listitem>Based on updated IDSA&#x002F;ATS guidelines (2025) treatment should last at least 3 to 4 days and should not be discontinued until the patient has been clinically improved and stable. Treatment longer than 4 days in a patient who is clinically stable is not recommended.<xref ref="pubmed40679934" resource="acc109" /><xref ref="poem211219" resource="acc083" /></listitem>
+<listitem>Based on updated IDSA&#x002F;ATS guidelines (2025) treatment should last at least 3 to 4 days and should not be discontinued until the patient has been clinically improved and stable. Treatment longer than 4 days in a patient who is clinically stable is not recommended.<xref ref="pubmed40679934" resource="acc109" /></listitem>
 <listitem>A systematic review of studies comparing short (&#x2264; 6 days) with longer (&gt; 7 days) duration of antibiotics for CAP found no difference regarding the outcomes of clinical cure using the same antibiotic (5 studies, 1600 patients, RR 1.0, 95&#x0025; CI 0.97-1.02) or comparing different durations of different antibiotics (13 studies, 1695 patients, RR 1.0, 95&#x0025; CI 0.96-1.04). Mortality was actually lower with the shorter course in 7 studies with 2028 patients (RR 0.56, 95&#x0025; CI 0.35 - 0.90) and serious adverse events were less likely.<xref ref="poem210306" resource="acc070" /></listitem>
 <listitem>A cohort study identified that excessive treatment with antibiotics was associated with a greater number of patient-reported adverse events and did not improved mortality or readmission rates.<xref ref="poem2109118" resource="acc072" /></listitem>
 <listitem>An RCT of 302 patients with severe pneumonia (<xref ref="rule5" resource="acc006" /> <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink> 110 or higher) found that most patients (if clinically stable, with drop in temperature and able to take oral medications) could be switched safely to an oral antibiotic after 3 days and could leave the hospital an average of 2 days sooner.<xref ref="poem90254" resource="acc029" /> A second study by the same researchers of 119 adults admitted to the hospital with mild-moderate CAP (<xref ref="rule5" resource="acc006" />Pneumonia Severity Index &lt;110) found that if at 3 days patients had a temperature lower than 38&#x00B0;C, could take oral drugs, and had shown an improvement in symptoms they did just as well taking a placebo as taking an additional 5 days of amoxicillin. If replicated, these findings could guide care of patients with mild pneumonia who are rapidly improving.<xref ref="poem80853" resource="acc028" /></listitem>
@@ -357,7 +357,7 @@
 </Treatment_Duration>
 <Treatment_Referral>
 <list style="bulleted">
-<listitem>Use validated measures (<xref ref="rule5" resource="acc006" />Pneumonia Severity Index and<xref ref="rule312" resource="acc005" /> CURB-65) to aid in the decision to admit (see Clinical Decision Rules section and <xref ref="table001" />).</listitem>
+<listitem>Use validated measures (<xref ref="rule5" resource="acc006" />Pneumonia Severity Index and<xref ref="pubmed12728155" resource="acc016" /> CURB-65) to aid in the decision to admit (see Clinical Decision Rules section and <xref ref="table001" />).</listitem>
 <listitem>Admit patients with septic shock or acute respiratory failure to the ICU.</listitem>
 <listitem>Cases of pneumonia that should be reported to the state or local health department include legionnaires&#x2019; disease, psittacosis, severe acute respiratory syndrome (SARS), suspected terrorist agents (eg, plague, tularemia, or anthrax), and those cases not endemic to the area or those thought to be part of a cluster or outbreak.</listitem>
 </list>
@@ -393,7 +393,7 @@
 <Prognosis>
 <Prognosis_BL>
 <list style="bulleted">
-<listitem>The <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>,<xref ref="rule312" resource="acc005" /><xref ref="rule5" resource="acc006" />, <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink>, and <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink> (no labs required) are useful prognostic tools that can assist physicians in evaluating disease severity (<xref ref="table001" />). <evidence rating="A" system="SORT">A</evidence><xref ref="guideline10560" resource="acc004" /><xref ref="poem130405" resource="acc036" /><xref ref="poem131223" resource="acc037" /></listitem>
+<listitem>The <resourceLink href="info:wiley/eep-rule/5">Pneumonia Severity Index</resourceLink>,<xref ref="pubmed12728155" resource="acc016" /><xref ref="rule5" resource="acc006" />, <resourceLink href="info:wiley/eep-rule/312">CURB-65</resourceLink>, and <resourceLink href="info:wiley/eep-rule/597">CRB-65</resourceLink> (no labs required) are useful prognostic tools that can assist physicians in evaluating disease severity (<xref ref="table001" />). <evidence rating="A" system="SORT">A</evidence><xref ref="guideline10560" resource="acc004" /><xref ref="poem130405" resource="acc036" /><xref ref="poem131223" resource="acc037" /></listitem>
 <listitem>For outpatients younger than 65 years, improvement is expected within 48 to 72 hours with work return in 4 to 5 days and full improvement by 2 weeks. <evidence rating="C" system="SORT">C</evidence></listitem>
 </list>
 </Prognosis_BL>
@@ -475,16 +475,6 @@
 <volume>44</volume>
 <pages>S27&#x2013;S72.</pages>
 </reference>
-<reference id="rule312">
-<accessionId id="acc005" href="info:wiley/eep-rule/312" />
-<accessionId id="acc005b" href="info:pmid/16447233" />
-<authors>Rudwaleit M, Metter A, Listing J, Sieper J, Braun J.</authors>
-<title>Inflammatory back pain in ankylosing spondylitis: a reassessment of the clinical history for application as classification and diagnostic criteria.</title>
-<source>Arth Rheum</source>
-<pubdate>2006</pubdate>
-<volume>54</volume>
-<pages>569&#x2013;578.</pages>
-</reference>
 <reference id="rule5">
 <accessionId id="acc006" href="info:wiley/eep-rule/5" />
 <accessionId id="acc006b" href="info:pmid/8995086" />
@@ -514,16 +504,6 @@
 <pubdate>2004</pubdate>
 <volume>169</volume>
 <pages>342&#x2013;347.</pages>
-</reference>
-<reference id="test234">
-<accessionId id="acc009" href="info:wiley/eep-dx/234" />
-<accessionId id="acc009b" href="info:pmid/3928249" />
-<authors>Knaus WA, Draper EA, Wagner DP, Zimmerman JE.</authors>
-<title>APACHE II: a severity of disease classification system.</title>
-<source>Crit Care Med</source>
-<pubdate>1985</pubdate>
-<volume>13</volume>
-<pages>818&#x2013;829.</pages>
 </reference>
 <reference id="pubmed16850709">
 <accessionId id="acc010" href="info:pmid/16850709" />
@@ -581,6 +561,7 @@
 </reference>
 <reference id="pubmed12728155">
 <accessionId id="acc016" href="info:pmid/12728155" />
+<accessionId id="acc016z" href="info:wiley/eep-rule/312" />
 <authors>Lim WS, van der Eerden MM, Laing R, et al.</authors>
 <title>Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study.</title>
 <source>Thorax</source>
@@ -1261,6 +1242,7 @@
 <reference id="poem220518">
 <accessionId id="acc085" href="info:wiley/eep-poem/220518" />
 <accessionId id="acc085b" href="info:pmid/32100377" />
+<accessionId id="acc085z" href="info:wiley/eep-dx/234" />
 <authors>Ebell MH, Bentivegna M, Cai X, Hulme C, Kearney M.</authors>
 <title>Accuracy of biomarkers for the diagnosis of adult community-acquired pneumonia: a meta-analysis.</title>
 <source>Acad Emerg Med</source>

@@ -84,7 +84,7 @@
 <listitem>Delirium occurs in at-risk individuals with environmental stressors as precipitants. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>The risk of developing delirium can be predicted using a <resourceLink href="info:wiley/eep-rule/222">clinical decision rule</resourceLink>. <evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>One-third of delirium cases can be prevented by reducing risk factors. <evidence rating="B" system="SORT">B</evidence></listitem>
-<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref="poem201213" resource="acc042" />, <xref ref="poem191202" resource="acc043" />, <xref ref="poem171121" resource="acc044" />, <xref ref="poem160651" resource="acc045" /><evidence rating="A" system="SORT">A</evidence><xref ref="pubmed37930669" resource="acc048" /></listitem>
+<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref="poem201213" resource="acc042" />, <xref ref="poem211106" resource="acc028" />, <xref ref="pubmed31476770" resource="acc040" /><evidence rating="A" system="SORT">A</evidence><xref ref="pubmed37930669" resource="acc048" /></listitem>
 <listitem>For patients with comorbid dementia, ramelteon and dextromethorphan-quinidine may be effective based on single trials. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </BottomLine>
@@ -230,10 +230,10 @@
 <Treatment_BL>
 <list style="bulleted">
 <listitem>Treatment requires addressing the underlying cause of delirium. <evidence rating="C" system="SORT">C</evidence></listitem>
-<listitem>Reducing risk factors can improve cognition. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed2240918" resource="acc010" /><xref ref="pubmed10053175" resource="acc011" /></listitem>
+<listitem>Reducing risk factors can improve cognition. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed10053175" resource="acc011" /></listitem>
 <listitem>Supportive care is a large part of the treatment of delirium. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed10327941" resource="acc002" /><xref ref="pubmed10053175" resource="acc011" /></listitem>
-<listitem>Physical restraints should be discouraged. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed2240918" resource="acc010" /></listitem>
-<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref="poem201213" resource="acc042" />, <xref ref="poem191202" resource="acc043" />, <xref ref="poem171121" resource="acc044" />, <xref ref="poem160651" resource="acc045" /><evidence rating="A" system="SORT">A</evidence></listitem>
+<listitem>Physical restraints should be discouraged. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed29395692" resource="acc054" /></listitem>
+<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref="poem201213" resource="acc042" />, <xref ref="poem211106" resource="acc028" />, <xref ref="pubmed31476770" resource="acc040" />, <xref ref="pubmed37930669" resource="acc048" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>For patients with comorbid dementia, ramelteon and dextromethorphan-quinidine may be effective based on single trials. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </Treatment_BL>
@@ -275,7 +275,7 @@
 <list style="bulleted">
 <listitem>Caregivers should reduce environmental factors that may contribute, including isolation of patient and chaotic workplace.</listitem>
 <listitem>A systematic review of multicomponent interventions for the prevention of delirium found 7 studies with about 1700 patients. The found that multicomponent interventions, as heterogeneous as they are, decrease the rate of delirium in hospitalized elderly patients (NNT&#x003D;16) and decrease falls (NNT&#x003D;14). They don't, however, have any effect on length of stay or survival. <xref ref="pubmed25424450" resource="acc023" /></listitem>
-<listitem>Caregivers should avoid, if at all possible, chemical and physical restraints.<xref ref="pubmed22267831" resource="acc018" /></listitem>
+<listitem>Caregivers should avoid, if at all possible, chemical and physical restraints.<xref ref="pubmed29395692" resource="acc054" /></listitem>
 <listitem>In acute inpatient wards, a cluster randomized trial found that the implementation of a program promoting mobility, nutrition&#x002F;hydration, and cognitive engagement for older hospitalized patients decreased the incidence of delirium. However, it did not reduce length of stay nor improve hospital-associated disability, incontinence, falls, or pressure injuries.<xref ref="poem312484" resource="acc036" /></listitem>
 <listitem>For elderly, postoperative patients still in the hospital, a Chinese RCT with 281 patients found that asking family members and caregivers to deliver interventions intended to prevent delirium decreases the risk of postoperative delirium (POD). The active participation of family members was an essential factor of this program and may not be feasible in places where this is not the cultural norm.<xref ref="poem220312" resource="acc037" /></listitem>
 <listitem>Avoid perioperative gabapentin for pain control. Use of perioperative gabapentin in patients 65 years and older is associated with an increased likelihood of delirium following major surgery (RR 1.3).<xref ref="poem348897" resource="acc034" /></listitem>
@@ -849,6 +849,15 @@
 <pubdate>2025</pubdate>
 <volume>54</volume>
 <pages>afaf276.</pages>
+</reference>
+<reference id="pubmed29395692">
+<accessionId id="acc054" href="info:pmid/29395692" />
+<authors>Gottlieb M, Long B, Koyfman A.</authors>
+<title>Approach to the Agitated Emergency Department Patient.</title>
+<source>J Emerg Med</source>
+<pubdate>2018</pubdate>
+<volume>54</volume>
+<pages>447-457.</pages>
 </reference>
 </References>
 <Web_Sites />

@@ -3,9 +3,1090 @@
     "chapter": "eee0345",
     "note": "Reference 6 (infectious proctitis by HIV status) was an unrelated IL-2 receptor paper, PMID 2427572. Corrected 2026-12-23.",
     "replace": [
-      ["<authors>Kuo LM, Robb RJ.</authors>\n<title>Structure-function relationships for the IL 2-receptor system. I. Localization of a receptor binding site on IL 2.</title>\n<source>J Immunol</source>\n<pubdate>1986</pubdate>\n<volume>137</volume>\n<pages>1538&#x2013;1543</pages>", "<authors>Bissessor M, Fairley CK, Read T, Denham I, Bradshaw C, Chen M.</authors>\n<title>The etiology of infectious proctitis in men who have sex with men differs according to HIV status.</title>\n<source>Sex Transm Dis</source>\n<pubdate>2013</pubdate>\n<volume>40</volume>\n<pages>768&#x2013;770</pages>"],
-      ["pubmed2427572\"", "pubmed24275725\""],
-      ["info:pmid/2427572\"", "info:pmid/24275725\""]
+      [
+        "<authors>Kuo LM, Robb RJ.</authors>\n<title>Structure-function relationships for the IL 2-receptor system. I. Localization of a receptor binding site on IL 2.</title>\n<source>J Immunol</source>\n<pubdate>1986</pubdate>\n<volume>137</volume>\n<pages>1538&#x2013;1543</pages>",
+        "<authors>Bissessor M, Fairley CK, Read T, Denham I, Bradshaw C, Chen M.</authors>\n<title>The etiology of infectious proctitis in men who have sex with men differs according to HIV status.</title>\n<source>Sex Transm Dis</source>\n<pubdate>2013</pubdate>\n<volume>40</volume>\n<pages>768&#x2013;770</pages>"
+      ],
+      [
+        "pubmed2427572\"",
+        "pubmed24275725\""
+      ],
+      [
+        "info:pmid/2427572\"",
+        "info:pmid/24275725\""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: Routine diagnostic tests are optional for outpatients",
+    "replace": [
+      [
+        "<listitem>Routine diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"rule5\" resource=\"acc006\" /></listitem>",
+        "<listitem>Routine diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"guideline10560\" resource=\"acc004\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: >leukocytosis<",
+    "replace": [
+      [
+        "<listitem>Fever, chills, abnormal vital signs, abnormal lung examination,<xref ref=\"hp31\" resource=\"acc001\" />and <xref ref=\"test234\" resource=\"acc009\" />leukocytosis all increase the likelihood of pneumonia. Most factors are relatively insensitive and are not good for ruling out pneumonia when absent.<xref ref=\"hp31\" resource=\"acc001\" /></listitem>",
+        "<listitem>Fever, chills, abnormal vital signs, abnormal lung examination,<xref ref=\"hp31\" resource=\"acc001\" />and <xref ref=\"poem220518\" resource=\"acc085\" />leukocytosis all increase the likelihood of pneumonia. Most factors are relatively insensitive and are not good for ruling out pneumonia when absent.<xref ref=\"hp31\" resource=\"acc001\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: Other diagnostic tests are optional for outpatients",
+    "replace": [
+      [
+        "<listitem>Pulse oximetry may be useful to identify patients with pneumonia lacking obvious signs and symptoms and to gauge severity. Other diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment.<xref ref=\"test234\" resource=\"acc009\" /></listitem>",
+        "<listitem>Pulse oximetry may be useful to identify patients with pneumonia lacking obvious signs and symptoms and to gauge severity. Other diagnostic tests are optional for outpatients since most do well with empiric antibiotic treatment.<xref ref=\"guideline10560\" resource=\"acc004\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: WBC, sedimentation rate, and CRP",
+    "replace": [
+      [
+        "<listitem>The <resourceLink href=\"info:wiley/eep-dx/234\">WBC, sedimentation rate, and CRP</resourceLink> are only modestly predictive of pneumonia.<xref ref=\"rule5\" resource=\"acc006\" /> The British Thoracic Society recommends obtaining a basic metabolic profile as part of the severity assessment and to calculate the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> (the <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink> does not require BUN and is similarly accurate). C-reactive protein (to aid diagnosis and as a baseline), a CBC and liver function for hospitalized patients with CAP.<xref ref=\"pubmed20157684\" resource=\"acc017\" /></listitem>",
+        "<listitem>The <resourceLink href=\"info:wiley/eep-dx/234\">WBC, sedimentation rate, and CRP</resourceLink> are only modestly predictive of pneumonia.<xref ref=\"poem220518\" resource=\"acc085\" /> The British Thoracic Society recommends obtaining a basic metabolic profile as part of the severity assessment and to calculate the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> (the <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink> does not require BUN and is similarly accurate). C-reactive protein (to aid diagnosis and as a baseline), a CBC and liver function for hospitalized patients with CAP.<xref ref=\"pubmed20157684\" resource=\"acc017\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: as the Pneumonia",
+    "replace": [
+      [
+        "<listitem>The Infectious Disease Society of America&#x002F;American Thoracic Society (IDSA&#x002F;ATS)<xref ref=\"poem211219\" resource=\"acc083\" /> and British Thoracic Society guidelines<xref ref=\"pubmed20157684\" resource=\"acc017\" /><xref ref=\"web001\" /> recommend using a validated clinical rule such as the <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>, the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> or the simple <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink><xref ref=\"rule312\" resource=\"acc005\" /><xref ref=\"rule5\" resource=\"acc006\" /><xref ref=\"pubmed30993633\" resource=\"acc084\" /> along with physician judgment, to assist in site-of-care decisions (<xref ref=\"table001\" />). Both tools have been prospectively validated, but the CURB-65 is easier for point of care use while the PSI is preferred by the IDSA 2019 guidelines.<xref ref=\"pubmed15808136\" resource=\"acc011\" /><xref ref=\"pubmed12728155\" resource=\"acc016\" /></listitem>",
+        "<listitem>The Infectious Disease Society of America&#x002F;American Thoracic Society (IDSA&#x002F;ATS)<xref ref=\"poem211219\" resource=\"acc083\" /> and British Thoracic Society guidelines<xref ref=\"pubmed20157684\" resource=\"acc017\" /><xref ref=\"web001\" /> recommend using a validated clinical rule such as the <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>, the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> or the simple <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink><xref ref=\"pubmed12728155\" resource=\"acc016\" /><xref ref=\"rule5\" resource=\"acc006\" /><xref ref=\"pubmed30993633\" resource=\"acc084\" /> along with physician judgment, to assist in site-of-care decisions (<xref ref=\"table001\" />). Both tools have been prospectively validated, but the CURB-65 is easier for point of care use while the PSI is preferred by the IDSA 2019 guidelines.<xref ref=\"pubmed15808136\" resource=\"acc011\" /><xref ref=\"pubmed12728155\" resource=\"acc016\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: Obtain a pulse oximetry test",
+    "replace": [
+      [
+        "<listitem>Obtain a pulse oximetry test, and use the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink>, <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink>,<xref ref=\"rule312\" resource=\"acc005\" /> or<xref ref=\"rule5\" resource=\"acc006\" /> <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink> to determine the best site of care (outpatient or inpatient).<xref ref=\"guideline10560\" resource=\"acc004\" /></listitem>",
+        "<listitem>Obtain a pulse oximetry test, and use the <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink>, <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink>,<xref ref=\"pubmed12728155\" resource=\"acc016\" /> or<xref ref=\"rule5\" resource=\"acc006\" /> <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink> to determine the best site of care (outpatient or inpatient).<xref ref=\"guideline10560\" resource=\"acc004\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: are validated prognostic models",
+    "replace": [
+      [
+        "<listitem>The <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>, <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink>, and<xref ref=\"rule312\" resource=\"acc005\" /><xref ref=\"rule5\" resource=\"acc006\" /> <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> are validated prognostic models that may be used to help determine site of treatment in patients with CAP (<xref ref=\"table001\" />). <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"guideline10560\" resource=\"acc004\" /><xref ref=\"poem131223\" resource=\"acc037\" /><xref ref=\"poem130405\" resource=\"acc036\" /></listitem>",
+        "<listitem>The <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>, <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink>, and<xref ref=\"pubmed12728155\" resource=\"acc016\" /><xref ref=\"rule5\" resource=\"acc006\" /> <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink> are validated prognostic models that may be used to help determine site of treatment in patients with CAP (<xref ref=\"table001\" />). <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"guideline10560\" resource=\"acc004\" /><xref ref=\"poem131223\" resource=\"acc037\" /><xref ref=\"poem130405\" resource=\"acc036\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: Use validated measures",
+    "replace": [
+      [
+        "<listitem>Use validated measures (<xref ref=\"rule5\" resource=\"acc006\" />Pneumonia Severity Index and<xref ref=\"rule312\" resource=\"acc005\" /> CURB-65) to aid in the decision to admit (see Clinical Decision Rules section and <xref ref=\"table001\" />).</listitem>",
+        "<listitem>Use validated measures (<xref ref=\"rule5\" resource=\"acc006\" />Pneumonia Severity Index and<xref ref=\"pubmed12728155\" resource=\"acc016\" /> CURB-65) to aid in the decision to admit (see Clinical Decision Rules section and <xref ref=\"table001\" />).</listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: are useful prognostic tools",
+    "replace": [
+      [
+        "<listitem>The <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>,<xref ref=\"rule312\" resource=\"acc005\" /><xref ref=\"rule5\" resource=\"acc006\" />, <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink>, and <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink> (no labs required) are useful prognostic tools that can assist physicians in evaluating disease severity (<xref ref=\"table001\" />). <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"guideline10560\" resource=\"acc004\" /><xref ref=\"poem130405\" resource=\"acc036\" /><xref ref=\"poem131223\" resource=\"acc037\" /></listitem>",
+        "<listitem>The <resourceLink href=\"info:wiley/eep-rule/5\">Pneumonia Severity Index</resourceLink>,<xref ref=\"pubmed12728155\" resource=\"acc016\" /><xref ref=\"rule5\" resource=\"acc006\" />, <resourceLink href=\"info:wiley/eep-rule/312\">CURB-65</resourceLink>, and <resourceLink href=\"info:wiley/eep-rule/597\">CRB-65</resourceLink> (no labs required) are useful prognostic tools that can assist physicians in evaluating disease severity (<xref ref=\"table001\" />). <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"guideline10560\" resource=\"acc004\" /><xref ref=\"poem130405\" resource=\"acc036\" /><xref ref=\"poem131223\" resource=\"acc037\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: give a systemic corticosteroid which",
+    "replace": [
+      [
+        "<listitem>For hospitalized patients with severe CAP, give a systemic corticosteroid which has been shown to reduce mortality, complications, and length of stay.<xref ref=\"poem359388\" resource=\"acc108\" /><xref ref=\"poem387707\" resource=\"acc103\" /><xref ref=\"pubmed36087797\" resource=\"acc101\" /><xref ref=\"poem211219\" resource=\"acc083\" /><xref ref=\"pubmed28756034\" resource=\"acc061\" /><xref ref=\"poem210819\" resource=\"acc075\" /><xref ref=\"pubmed30921179\" resource=\"acc080\" /><xref ref=\"pubmed31261585\" resource=\"acc081\" /><evidence rating=\"A\" system=\"SORT\">A</evidence></listitem>",
+        "<listitem>For hospitalized patients with severe CAP, give a systemic corticosteroid which has been shown to reduce mortality, complications, and length of stay.<xref ref=\"poem359388\" resource=\"acc108\" /><xref ref=\"poem387707\" resource=\"acc103\" /><xref ref=\"pubmed36087797\" resource=\"acc101\" /><xref ref=\"pubmed40679934\" resource=\"acc109\" /><xref ref=\"pubmed28756034\" resource=\"acc061\" /><xref ref=\"poem210819\" resource=\"acc075\" /><xref ref=\"pubmed30921179\" resource=\"acc080\" /><xref ref=\"pubmed31261585\" resource=\"acc081\" /><evidence rating=\"A\" system=\"SORT\">A</evidence></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Citation corrected: Based on updated IDSA",
+    "replace": [
+      [
+        "<listitem>Based on updated IDSA&#x002F;ATS guidelines (2025) treatment should last at least 3 to 4 days and should not be discontinued until the patient has been clinically improved and stable. Treatment longer than 4 days in a patient who is clinically stable is not recommended.<xref ref=\"pubmed40679934\" resource=\"acc109\" /><xref ref=\"poem211219\" resource=\"acc083\" /></listitem>",
+        "<listitem>Based on updated IDSA&#x002F;ATS guidelines (2025) treatment should last at least 3 to 4 days and should not be discontinued until the patient has been clinically improved and stable. Treatment longer than 4 days in a patient who is clinically stable is not recommended.<xref ref=\"pubmed40679934\" resource=\"acc109\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Reference 5 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"rule312\">\n<accessionId id=\"acc005\" href=\"info:wiley/eep-rule/312\" />\n<accessionId id=\"acc005b\" href=\"info:pmid/16447233\" />\n<authors>Rudwaleit M, Metter A, Listing J, Sieper J, Braun J.</authors>\n<title>Inflammatory back pain in ankylosing spondylitis: a reassessment of the clinical history for application as classification and diagnostic criteria.</title>\n<source>Arth Rheum</source>\n<pubdate>2006</pubdate>\n<volume>54</volume>\n<pages>569&#x2013;578.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Reference 9 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"test234\">\n<accessionId id=\"acc009\" href=\"info:wiley/eep-dx/234\" />\n<accessionId id=\"acc009b\" href=\"info:pmid/3928249\" />\n<authors>Knaus WA, Draper EA, Wagner DP, Zimmerman JE.</authors>\n<title>APACHE II: a severity of disease classification system.</title>\n<source>Crit Care Med</source>\n<pubdate>1985</pubdate>\n<volume>13</volume>\n<pages>818&#x2013;829.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Reference 16: calculator link moved here from the reference removed",
+    "replace": [
+      [
+        "<reference id=\"pubmed12728155\">\n<accessionId id=\"acc016\" href=\"info:pmid/12728155\" />\n<authors>Lim WS, van der Eerden MM, Laing R, et al.</authors>\n<title>Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study.</title>\n<source>Thorax</source>\n<pubdate>2003</pubdate>\n<volume>58</volume>\n<pages>377&#x2013;382.</pages>\n</reference>",
+        "<reference id=\"pubmed12728155\">\n<accessionId id=\"acc016\" href=\"info:pmid/12728155\" />\n<accessionId id=\"acc016z\" href=\"info:wiley/eep-rule/312\" />\n<authors>Lim WS, van der Eerden MM, Laing R, et al.</authors>\n<title>Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study.</title>\n<source>Thorax</source>\n<pubdate>2003</pubdate>\n<volume>58</volume>\n<pages>377&#x2013;382.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0681",
+    "note": "Reference 85: calculator link moved here from the reference removed",
+    "replace": [
+      [
+        "<reference id=\"poem220518\">\n<accessionId id=\"acc085\" href=\"info:wiley/eep-poem/220518\" />\n<accessionId id=\"acc085b\" href=\"info:pmid/32100377\" />\n<authors>Ebell MH, Bentivegna M, Cai X, Hulme C, Kearney M.</authors>\n<title>Accuracy of biomarkers for the diagnosis of adult community-acquired pneumonia: a meta-analysis.</title>\n<source>Acad Emerg Med</source>\n<pubdate>2020</pubdate>\n<volume>27</volume>\n<pages>195&#x2013;206.</pages>\n</reference>",
+        "<reference id=\"poem220518\">\n<accessionId id=\"acc085\" href=\"info:wiley/eep-poem/220518\" />\n<accessionId id=\"acc085b\" href=\"info:pmid/32100377\" />\n<accessionId id=\"acc085z\" href=\"info:wiley/eep-dx/234\" />\n<authors>Ebell MH, Bentivegna M, Cai X, Hulme C, Kearney M.</authors>\n<title>Accuracy of biomarkers for the diagnosis of adult community-acquired pneumonia: a meta-analysis.</title>\n<source>Acad Emerg Med</source>\n<pubdate>2020</pubdate>\n<volume>27</volume>\n<pages>195&#x2013;206.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: Consider indefinite anticoagulation in patients with recurrent VTE",
+    "replace": [
+      [
+        "<listitem>Consider indefinite anticoagulation in patients with recurrent VTE, VTE with multiple ongoing risk factors, or a persistently abnormal D-dimer test after treatment.<xref ref=\"pubmed18574271\" resource=\"acc001\" /><xref ref=\"poem90101\" resource=\"acc032\" /></listitem>",
+        "<listitem>Consider indefinite anticoagulation in patients with recurrent VTE, VTE with multiple ongoing risk factors, or a persistently abnormal D-dimer test after treatment.<xref ref=\"pubmed18574260\" resource=\"acc002\" /><xref ref=\"poem90101\" resource=\"acc032\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: Do not screen routinely for asymptomatic DVT",
+    "replace": [
+      [
+        "<listitem>Do not screen routinely for asymptomatic DVT since it is not cost effective and has not been demonstrated to improve outcomes.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed7969340\" resource=\"acc006\" /><xref ref=\"pubmed18574271\" resource=\"acc001\" /></listitem>",
+        "<listitem>Do not screen routinely for asymptomatic DVT since it is not cost effective and has not been demonstrated to improve outcomes.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed9313000\" resource=\"acc040\" /><xref ref=\"pubmed18574271\" resource=\"acc001\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: occurs in about 28",
+    "replace": [
+      [
+        "<listitem>Postthrombotic (postphlebitic) syndrome (chronic dependent edema, pain, skin changes including discoloration) occurs in about 28&#x0025; of patients after 5 years.<xref ref=\"poem100192\" resource=\"acc009\" /></listitem>",
+        "<listitem>Postthrombotic (postphlebitic) syndrome (chronic dependent edema, pain, skin changes including discoloration) occurs in about 28&#x0025; of patients after 5 years.<xref ref=\"pubmed8644983\" resource=\"acc009\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: About one-fourth of patients go on",
+    "replace": [
+      [
+        "<listitem>About one-fourth of patients go on to develop the postthrombotic syndrome within 5 years.<xref ref=\"poem100192\" resource=\"acc009\" /></listitem>",
+        "<listitem>About one-fourth of patients go on to develop the postthrombotic syndrome within 5 years.<xref ref=\"pubmed8644983\" resource=\"acc009\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: the primary diagnostic tool is the ultrasound",
+    "replace": [
+      [
+        "<listitem>A diagnosis of DVT can be confirmed by venography, duplex Doppler ultrasonography, or impedence plethysmography, but the primary diagnostic tool is the ultrasound.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed12426286\" resource=\"acc036\" /></listitem>",
+        "<listitem>A diagnosis of DVT can be confirmed by venography, duplex Doppler ultrasonography, or impedence plethysmography, but the primary diagnostic tool is the ultrasound.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"test149\" resource=\"acc003\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: In high-risk surgical and orthopedic patients",
+    "replace": [
+      [
+        "<listitem>In high-risk surgical and orthopedic patients, consider LMWH, UFH, or fondaparinux.<xref ref=\"pubmed18574271\" resource=\"acc001\" /><xref ref=\"cochrane3747\" resource=\"acc049\" /> One study found that fondaparinux was more effective than enoxaparin in patients undergoing major orthopedic surgery.<xref ref=\"poem61003\" resource=\"acc038\" /> Continue prophylaxis for 4 weeks in cancer patients undergoing surgery.<xref ref=\"poem40710\" resource=\"acc037\" /> In patients undergoing hip replacement, 21 days of thromboprophylaxis is more effective than shorter course (with a higher risk of minor bleeding).<xref ref=\"poem140752\" resource=\"acc072\" /> Enoxaparin appears to be superior to aspirin for VTE prophylaxis after total hip arthroplasty or total knee replacement.<xref ref=\"poem396477\" resource=\"acc111\" /></listitem>",
+        "<listitem>In high-risk surgical and orthopedic patients, consider LMWH, UFH, or fondaparinux.<xref ref=\"pubmed18574271\" resource=\"acc001\" /> One study found that fondaparinux was more effective than enoxaparin in patients undergoing major orthopedic surgery.<xref ref=\"poem61003\" resource=\"acc038\" /> Continue prophylaxis for 4 weeks in cancer patients undergoing surgery.<xref ref=\"poem40710\" resource=\"acc037\" /> In patients undergoing hip replacement, 21 days of thromboprophylaxis is more effective than shorter course (with a higher risk of minor bleeding).<xref ref=\"poem140752\" resource=\"acc072\" /> Enoxaparin appears to be superior to aspirin for VTE prophylaxis after total hip arthroplasty or total knee replacement.<xref ref=\"poem396477\" resource=\"acc111\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: It is more effective than warfarin for patients with VTE and comorbid cancer",
+    "replace": [
+      [
+        "<listitem>LMWH can be used for long-term therapy if oral anticoagulation is contraindicated or unavailable.<xref ref=\"pubmed17167001\" resource=\"acc017\" /> It is more effective than warfarin for patients with VTE and comorbid cancer.<xref ref=\"poem51007\" resource=\"acc033\" /><xref ref=\"cochrane6649\" resource=\"acc054\" /></listitem>",
+        "<listitem>LMWH can be used for long-term therapy if oral anticoagulation is contraindicated or unavailable.<xref ref=\"pubmed17167001\" resource=\"acc017\" /> It is more effective than warfarin for patients with VTE and comorbid cancer.<xref ref=\"poem51007\" resource=\"acc033\" /><xref ref=\"cochrane6650\" resource=\"acc053\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: Extended anticoagulation with warfarin was similar",
+    "replace": [
+      [
+        "<listitem>Extended anticoagulation with warfarin was similar to dabigatran in the prevention of recurrent VTE.<xref ref=\"poem150402\" resource=\"acc070\" /><xref ref=\"poem150401\" resource=\"acc071\" /></listitem>",
+        "<listitem>Extended anticoagulation with warfarin was similar to dabigatran in the prevention of recurrent VTE.<xref ref=\"poem150402\" resource=\"acc070\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: elective knee arthroscopy",
+    "replace": [
+      [
+        "<listitem>Patients undergoing elective knee arthroscopy have a low rate of symptomatic VTE.<xref ref=\"poem140643\" resource=\"acc075\" /><xref ref=\"poem150342\" resource=\"acc077\" /></listitem>",
+        "<listitem>Patients undergoing elective knee arthroscopy have a low rate of symptomatic VTE.<xref ref=\"poem140643\" resource=\"acc075\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Citation corrected: limited data regarding prophylaxis in pregnant",
+    "replace": [
+      [
+        "<listitem>A systematic review also found limited data regarding prophylaxis in pregnant women.<xref ref=\"cochrane1689\" resource=\"acc048\" /><xref ref=\"PubMed1689\" resource=\"acc079\" /></listitem>",
+        "<listitem>A systematic review also found limited data regarding prophylaxis in pregnant women.<xref ref=\"cochrane1689\" resource=\"acc048\" /><xref ref=\"cochrane7801\" resource=\"acc052\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Statement removed: Once daily LMWH is equally as effective as BID",
+    "replace": [
+      [
+        "<listitem>Once daily LMWH is equally as effective as BID dosing in reducing the incidence of DVT.<xref ref=\"cochrane3074\" resource=\"acc081\" /></listitem>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 9 replaced: PMID 8644983",
+    "replace": [
+      [
+        "<reference id=\"poem100192\">\n<accessionId id=\"acc009\" href=\"info:wiley/eep-poem/100192\" />\n<accessionId id=\"acc009b\" href=\"info:pmid/17646239\" />\n<authors>Prandoni P, Lensing AW, Cogo A, et al.</authors>\n<title>The long-term clinical course of acute deep venous thrombosis.</title>\n<source>Ann Intern Med</source>\n<pubdate>1996</pubdate>\n<volume>125</volume>\n<pages>1&#x2013;7.</pages>\n</reference>",
+        "<reference id=\"pubmed8644983\">\n<accessionId id=\"acc009\" href=\"info:pmid/8644983\" />\n<authors>Prandoni P, Lensing AW, Cogo A, et al.</authors>\n<title>The long-term clinical course of acute deep venous thrombosis.</title>\n<source>Ann Intern Med</source>\n<pubdate>1996</pubdate>\n<volume>125</volume>\n<pages>1-7.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 51 replaced: PMID 19821386",
+    "replace": [
+      [
+        "<reference id=\"cochrane6771\">\n<accessionId id=\"acc051\" href=\"info:wiley/cochrane/CD006771\" />\n<chapter_authors>Su L-L, Samuel M, Chong Y-S.</chapter_authors>\n<chapter_title>Progestational agents for treating threatened or established preterm labour (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2010 Issue 1.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>",
+        "<reference id=\"cochrane6771\">\n<accessionId id=\"acc051\" href=\"info:wiley/cochrane/CD006771\" />\n<accessionId id=\"acc051b\" href=\"info:pmid/19821386\" />\n<authors>Vardi M, Zittan E, Bitterman H.</authors>\n<title>Subcutaneous unfractionated heparin for the initial treatment of venous thromboembolism.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2009</pubdate>\n<volume></volume>\n<pages>CD006771.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 6, no longer cited, replaced: PMID 17646239",
+    "replace": [
+      [
+        "<reference id=\"pubmed7969340\">\n<accessionId id=\"acc006\" href=\"info:pmid/7969340\" />\n<authors>Geerts WH, Code KI, Jay RM, Chen E, Szalai JP.</authors>\n<title>A prospective study of venous thromboembolism after major trauma.</title>\n<source>N Engl J Med</source>\n<pubdate>1994</pubdate>\n<volume>331</volume>\n<pages>1601&#x2013;1606.</pages>\n</reference>",
+        "<reference id=\"poem100192\">\n<accessionId id=\"acc126\" href=\"info:wiley/eep-poem/100192\" />\n<accessionId id=\"acc126b\" href=\"info:pmid/17646239\" />\n<authors>Morris TA, Castrejon S, Devendra G, Gamst AC.</authors>\n<title>No difference in risk for thrombocytopenia during treatment of pulmonary embolism and deep venous thrombosis with either low-molecular-weight heparin or unfractionated heparin: a metaanalysis.</title>\n<source>Chest</source>\n<pubdate>2007</pubdate>\n<volume>132</volume>\n<pages>1131-1139.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 49 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"cochrane3747\">\n<accessionId id=\"acc049\" href=\"info:wiley/cochrane/CD003747\" />\n<chapter_authors>Cundiff DK, Manyemba J, Pezzullo JC.</chapter_authors>\n<chapter_title>Anticoagulants versus non-steroidal anti-inflammatories or placebo for treatment of venous thromboembolism (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2008 Issue 3.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 54 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"cochrane6649\">\n<accessionId id=\"acc054\" href=\"info:wiley/cochrane/CD006649\" />\n<chapter_authors>Akl EA, Vasireddi SR, Gunukula S, Barba M, Sperati F, Terrenato I, Muti P, Sch&#x00FC;nemann H.</chapter_authors>\n<chapter_title>Anticoagulation for the initial treatment of venous thromboembolism in patients with cancer (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2011 Issue 6.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 71 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"poem150401\">\n<accessionId id=\"acc071\" href=\"info:wiley/eep-poem/150401\" />\n<accessionId id=\"acc071b\" href=\"info:pmid/23216615\" />\n<authors>Agnelli G, Buller HR, Cohen A, Curto M, Gallus AS, Johnson M, Porcari A, Raskob GE, Weitz JI.</authors>\n<title>Apixaban for extended treatment of venous thromboembolism.</title>\n<source>N Engl J Med</source>\n<pubdate>2013</pubdate>\n<volume>368</volume>\n<pages>699&#x2013;708.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 77 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"poem150342\">\n<accessionId id=\"acc077\" href=\"info:wiley/eep-poem/150342\" />\n<accessionId id=\"acc077b\" href=\"info:pmid/23188898\" />\n<authors>Pedersen AB, Johnsen SP, S&#x00F8;rensen HT.</authors>\n<title>Increased one-year risk of symptomatic venous thromboembolism following total hip replacement: a nationwide cohort study.</title>\n<source>J Bone Joint Surg Br</source>\n<pubdate>2012</pubdate>\n<volume>94</volume>\n<pages>1598&#x2013;1603.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 79 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"PubMed1689\">\n<accessionId id=\"acc079\" href=\"info:pmid/1689\" />\n<authors>Perez-Polo JR, Shooter EM.</authors>\n<title>The preparation and properties of nerve growth factor protein at alkaline pH.</title>\n<source>Neurobiology</source>\n<pubdate>1975</pubdate>\n<volume>5</volume>\n<pages>329&#x2013;338.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0028",
+    "note": "Reference 81 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"cochrane3074\">\n<accessionId id=\"acc081\" href=\"info:wiley/cochrane/CD003074\" />\n<chapter_authors>Bhutia S, Wong PF.</chapter_authors>\n<chapter_title>Once versus twice daily low molecular weight heparin for the initial treatment of venous thromboembolism.</chapter_title>\n<book_editors />\n<book_title>Cochrane Database of Systematic Reviews 2013, Issue 7.</book_title>\n<edition />\n<city_publisher />\n<year />\n<pages />\n<isbn>Art. No.: CD003074. DOI: 10.1002&#x002F;14651858.CD003074.pub3.</isbn>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Citation corrected: Reducing risk factors can improve cognition",
+    "replace": [
+      [
+        "<listitem>Reducing risk factors can improve cognition. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed2240918\" resource=\"acc010\" /><xref ref=\"pubmed10053175\" resource=\"acc011\" /></listitem>",
+        "<listitem>Reducing risk factors can improve cognition. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed10053175\" resource=\"acc011\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Citation corrected: Physical restraints should be discouraged",
+    "replace": [
+      [
+        "<listitem>Physical restraints should be discouraged. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed2240918\" resource=\"acc010\" /></listitem>",
+        "<listitem>Physical restraints should be discouraged. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed29395692\" resource=\"acc054\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Citation corrected: Caregivers should avoid, if at all possible",
+    "replace": [
+      [
+        "<listitem>Caregivers should avoid, if at all possible, chemical and physical restraints.<xref ref=\"pubmed22267831\" resource=\"acc018\" /></listitem>",
+        "<listitem>Caregivers should avoid, if at all possible, chemical and physical restraints.<xref ref=\"pubmed29395692\" resource=\"acc054\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Citation corrected: Antipsychotic drugs have not been shown to be more effective than placebo",
+    "replace": [
+      [
+        "<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref=\"poem201213\" resource=\"acc042\" />, <xref ref=\"poem191202\" resource=\"acc043\" />, <xref ref=\"poem171121\" resource=\"acc044\" />, <xref ref=\"poem160651\" resource=\"acc045\" /><evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed37930669\" resource=\"acc048\" /></listitem>",
+        "<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref=\"poem201213\" resource=\"acc042\" />, <xref ref=\"poem211106\" resource=\"acc028\" />, <xref ref=\"pubmed31476770\" resource=\"acc040\" /><evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed37930669\" resource=\"acc048\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Citation corrected: Antipsychotic drugs have not been shown to be more effective than placebo",
+    "replace": [
+      [
+        "<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref=\"poem201213\" resource=\"acc042\" />, <xref ref=\"poem191202\" resource=\"acc043\" />, <xref ref=\"poem171121\" resource=\"acc044\" />, <xref ref=\"poem160651\" resource=\"acc045\" /><evidence rating=\"A\" system=\"SORT\">A</evidence></listitem>",
+        "<listitem>Antipsychotic drugs have not been shown to be more effective than placebo for prevention or treatment of delirium, except for brexpiprazole for the treatment of agitation in patients with Alzheimer's dementia.<xref ref=\"poem201213\" resource=\"acc042\" />, <xref ref=\"poem211106\" resource=\"acc028\" />, <xref ref=\"pubmed31476770\" resource=\"acc040\" />, <xref ref=\"pubmed37930669\" resource=\"acc048\" /><evidence rating=\"A\" system=\"SORT\">A</evidence></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0425",
+    "note": "Reference added: PMID 29395692",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed29395692\">\n<accessionId id=\"acc054\" href=\"info:pmid/29395692\" />\n<authors>Gottlieb M, Long B, Koyfman A.</authors>\n<title>Approach to the Agitated Emergency Department Patient.</title>\n<source>J Emerg Med</source>\n<pubdate>2018</pubdate>\n<volume>54</volume>\n<pages>447-457.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0745",
+    "note": "Citation corrected: Although methotrexate, hydroxychloroquine",
+    "replace": [
+      [
+        "<listitem>Although methotrexate, hydroxychloroquine, dapsone, and phototherapy are being used for the treatment of cutaneous LP, no randomized, placebo-controlled trials have been published.<xref ref=\"pubmed26507510\" resource=\"acc010\" /><xref ref=\"cochrane1168\" resource=\"acc014\" /></listitem>",
+        "<listitem>Although methotrexate, hydroxychloroquine, dapsone, and phototherapy are being used for the treatment of cutaneous LP, no randomized, placebo-controlled trials have been published.<xref ref=\"pubmed26507510\" resource=\"acc010\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Citation corrected: Clinical decision rules such as the",
+    "replace": [
+      [
+        "<listitem>Clinical decision rules such as the <resourceLink href=\"info:wiley/eep-rule/263\">OST</resourceLink>,<resourceLink href=\"info:wiley/eep-rule/148\">SCORE, ORAI</resourceLink>,<resourceLink href=\"info:wiley/eep-poem/70681\">NOF</resourceLink>, and the <resourceLink href=\"info:wiley/eep-rule/130\">Dutch instrument</resourceLink> can help clinicians decide which patients should have bone density measured (see <xref ref=\"table002\" />).<xref ref=\"pubmed12364413\" resource=\"acc009\" /></listitem>",
+        "<listitem>Clinical decision rules such as the <resourceLink href=\"info:wiley/eep-rule/263\">OST</resourceLink>,<resourceLink href=\"info:wiley/eep-rule/148\">SCORE, ORAI</resourceLink>,<resourceLink href=\"info:wiley/eep-poem/70681\">NOF</resourceLink>, and the <resourceLink href=\"info:wiley/eep-rule/130\">Dutch instrument</resourceLink> can help clinicians decide which patients should have bone density measured (see <xref ref=\"table002\" />).<xref ref=\"pubmed11434827\" resource=\"acc006\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Citation corrected: Five percent of 50-year-old women",
+    "replace": [
+      [
+        "<listitem>Five percent of 50-year-old women and 25&#x0025; of 80-year-old women have had at least one vertebral fracture.<xref ref=\"pubmed21505219\" resource=\"acc049\" /></listitem>",
+        "<listitem>Five percent of 50-year-old women and 25&#x0025; of 80-year-old women have had at least one vertebral fracture.<xref ref=\"pubmed2784934\" resource=\"acc134\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Citation corrected: Denosumab is very expensive and should",
+    "replace": [
+      [
+        "<listitem>Risks of treatment include a higher incidence of deep-seated infections such as endocarditis, cancer, and skin rash.<xref ref=\"pubmed21678700\" resource=\"acc053\" /> Denosumab is very expensive and should be reserved for patients who are not tolerating bisphosphonates.<xref ref=\"poem111001\" resource=\"acc044\" /></listitem>",
+        "<listitem>Risks of treatment include a higher incidence of deep-seated infections such as endocarditis, cancer, and skin rash.<xref ref=\"pubmed21678700\" resource=\"acc053\" /> Denosumab is very expensive and should be reserved for patients who are not tolerating bisphosphonates.<xref ref=\"poem111001\" resource=\"acc044\" /><xref ref=\"pubmed21854080\" resource=\"acc135\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Reference 33 replaced: PMID 17943849",
+    "replace": [
+      [
+        "<reference id=\"cochrane5324\">\n<accessionId id=\"acc033\" href=\"info:wiley/cochrane/CD005324\" />\n<chapter_authors>Bellamy N, Campbell J, Welch V, Gee TL, Bourne R, Wells GA.</chapter_authors>\n<chapter_title>Viscosupplementation for the treatment of osteoarthritis of the knee (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2010 Issue 7.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>",
+        "<reference id=\"cochrane5324\">\n<accessionId id=\"acc033\" href=\"info:wiley/cochrane/CD005324\" />\n<accessionId id=\"acc033b\" href=\"info:pmid/17943849\" />\n<authors>Ward L, Tricco AC, Phuong P, et al.</authors>\n<title>Bisphosphonate therapy for children and adolescents with secondary osteoporosis.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2007</pubdate>\n<volume>2007</volume>\n<pages>CD005324.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Reference 9, no longer cited, replaced: PMID 2784934",
+    "replace": [
+      [
+        "<reference id=\"pubmed12364413\">\n<accessionId id=\"acc009\" href=\"info:pmid/12364413\" />\n<authors>Tannenbaum C, Clark J, Schwartzman K, et al.</authors>\n<title>Yeild of laboratory testing to identify secondary contributors to osteoporosis in otherwise healthy women.</title>\n<source>J Clin Endocrinol Metab</source>\n<pubdate>2002</pubdate>\n<volume>87</volume>\n<pages>4431&#x2013;4437.</pages>\n</reference>",
+        "<reference id=\"pubmed2784934\">\n<accessionId id=\"acc134\" href=\"info:pmid/2784934\" />\n<authors>Melton LJ 3rd, Kan SH, Frye MA, Wahner HW, O'Fallon WM, Riggs BL.</authors>\n<title>Epidemiology of vertebral fractures in women.</title>\n<source>Am J Epidemiol</source>\n<pubdate>1989</pubdate>\n<volume>129</volume>\n<pages>1000-1011.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Reference added: PMID 21854080",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed21854080\">\n<accessionId id=\"acc135\" href=\"info:pmid/21854080\" />\n<authors>Scotland G, Waugh N, Royle P, McNamee P, Henderson R, Hollick R.</authors>\n<title>Denosumab for the prevention of osteoporotic fractures in post-menopausal women: a NICE single technology appraisal.</title>\n<source>Pharmacoeconomics</source>\n<pubdate>2011</pubdate>\n<volume>29</volume>\n<pages>951-961.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0389",
+    "note": "Citation corrected: While surgery was often routinely performed for meniscal",
+    "replace": [
+      [
+        "<listitem>While surgery was often routinely performed for meniscal injury in the past, it is increasingly clear that many patients do not require surgery and benefit equally from physical therapy when comparing pain, function, and quality of life.<xref ref=\"poem320931\" resource=\"acc034\" /></listitem>",
+        "<listitem>While surgery was often routinely performed for meniscal injury in the past, it is increasingly clear that many patients do not require surgery and benefit equally from physical therapy when comparing pain, function, and quality of life.<xref ref=\"pubmed30285177\" resource=\"acc030\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0389",
+    "note": "Citation corrected: Exercise-based physical therapy was noninferior",
+    "replace": [
+      [
+        "<listitem>Exercise-based physical therapy was noninferior to arthroscopic partial meniscectomy for patient-reported knee function in mild to moderate degenerative meniscal tears, suggesting that physical therapy is the preferred treatment.<xref ref=\"poem160302\" resource=\"acc023\" /><xref ref=\"pubmed28808951\" resource=\"acc029\" /><xref ref=\"pubmed40262127\" resource=\"acc038\" /></listitem>",
+        "<listitem>Exercise-based physical therapy was noninferior to arthroscopic partial meniscectomy for patient-reported knee function in mild to moderate degenerative meniscal tears, suggesting that physical therapy is the preferred treatment.<xref ref=\"poem160302\" resource=\"acc023\" /><xref ref=\"pubmed30285177\" resource=\"acc030\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0389",
+    "note": "Citation corrected: smaller ACL size, increased tibial slope",
+    "replace": [
+      [
+        "<listitem>Some associated anatomical risk factors are associated with ACL injury, including a smaller ACL size, increased tibial slope, a smaller tibial eminence, presence of intercondylar notch stenosis, and varied sagittal condylar shape<xref ref=\"pubmed3197782\" resource=\"acc033\" />.</listitem>",
+        "<listitem>Some associated anatomical risk factors are associated with ACL injury, including a smaller ACL size, increased tibial slope, a smaller tibial eminence, presence of intercondylar notch stenosis, and varied sagittal condylar shape<xref ref=\"pubmed31977822\" resource=\"acc033\" />.</listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0389",
+    "note": "Reference 33 replaced: PMID 31977822",
+    "replace": [
+      [
+        "<reference id=\"pubmed3197782\">\n<accessionId id=\"acc033\" href=\"info:pmid/3197782\" />\n<authors>Harrison DE, Archer JR.</authors>\n<title>Biomarkers of aging: Tissue markers. Future research needs, strategies, directions and priorities.</title>\n<source>Exp Gerontol</source>\n<pubdate>1988</pubdate>\n<volume>23</volume>\n<pages>309&#x2013;25.</pages>\n</reference>",
+        "<reference id=\"pubmed31977822\">\n<accessionId id=\"acc033\" href=\"info:pmid/31977822\" />\n<authors>Bayer S, Meredith SJ, Wilson KW, et al.</authors>\n<title>Knee Morphological Risk Factors for Anterior Cruciate Ligament Injury: A Systematic Review.</title>\n<source>J Bone Joint Surg Am</source>\n<pubdate>2020</pubdate>\n<volume>102</volume>\n<pages>703-718.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: Indications for polysomnography include",
+    "replace": [
+      [
+        "<listitem>Indications for polysomnography include suspected obstructive sleep apnea or periodic limb movement disorder. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"cochrane1520\" resource=\"acc029\" /></listitem>",
+        "<listitem>Indications for polysomnography include suspected obstructive sleep apnea or periodic limb movement disorder. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"pubmed14572131\" resource=\"acc077\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: Most patients do not require diagnostic testing",
+    "replace": [
+      [
+        "<listitem>Most patients do not require diagnostic testing. Consider polysomnography if obstructive sleep apnea or periodic limb movement disorder is suspected. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"cochrane1520\" resource=\"acc029\" /></listitem>",
+        "<listitem>Most patients do not require diagnostic testing. Consider polysomnography if obstructive sleep apnea or periodic limb movement disorder is suspected. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"pubmed14572131\" resource=\"acc077\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: may be used to evaluate the patient for an underlying sleep disorder",
+    "replace": [
+      [
+        "<listitem>If the cause of insomnia is not obvious from the history, an overnight sleep study (polysomnography) may be used to evaluate the patient for an underlying sleep disorder, such as obstructive sleep apnea or narcolepsy. Other indications for polysomnography include any patient with sleep-related breathing disorders, periodic limb movements, when the diagnosis is uncertain, or if initial treatment fails.<xref ref=\"cochrane1520\" resource=\"acc029\" /></listitem>",
+        "<listitem>If the cause of insomnia is not obvious from the history, an overnight sleep study (polysomnography) may be used to evaluate the patient for an underlying sleep disorder, such as obstructive sleep apnea or narcolepsy. Other indications for polysomnography include any patient with sleep-related breathing disorders, periodic limb movements, when the diagnosis is uncertain, or if initial treatment fails.<xref ref=\"pubmed14572131\" resource=\"acc077\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: If narcolepsy is suspected",
+    "replace": [
+      [
+        "<listitem>If narcolepsy is suspected, consider the multiple sleep latency test to confirm diagnosis and&#x002F;or assess the response to treatment.<xref ref=\"cochrane5472\" resource=\"acc030\" /></listitem>",
+        "<listitem>If narcolepsy is suspected, consider the multiple sleep latency test to confirm diagnosis and&#x002F;or assess the response to treatment.<xref ref=\"pubmed15700727\" resource=\"acc078\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: helping those patients fall asleep 39 minutes faster",
+    "replace": [
+      [
+        "<listitem>A meta-analysis found that melatonin is effective for adults and children with difficulty falling asleep. It helped adults fall asleep 11 minutes faster, and children 17 minutes faster. It is particularly effective in patients with delayed sleep phase disorder (e.g. due to jet lag or shift work), helping those patients fall asleep 39 minutes faster.<xref ref=\"cochrane1520\" resource=\"acc029\" /></listitem>",
+        "<listitem>A meta-analysis found that melatonin is effective for adults and children with difficulty falling asleep. It helped adults fall asleep 11 minutes faster, and children 17 minutes faster. It is particularly effective in patients with delayed sleep phase disorder (e.g. due to jet lag or shift work), helping those patients fall asleep 39 minutes faster.<xref ref=\"poem70554\" resource=\"acc010\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: Avoid use of the bed for activities other than sleep",
+    "replace": [
+      [
+        "<listitem>Avoid use of the bed for activities other than sleep (e.g. television watching, reading, studying, snacking, thinking, planning).<xref ref=\"pubmed17138773\" resource=\"acc019\" /></listitem>",
+        "<listitem>Avoid use of the bed for activities other than sleep (e.g. television watching, reading, studying, snacking, thinking, planning).<xref ref=\"pubmed16840413\" resource=\"acc005\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Citation corrected: However, a study in asthmatic women found",
+    "replace": [
+      [
+        "<listitem>Melatonin has been found effective in several subgroup of patients, including stable schizophrenic patients with insomnia<xref ref=\"pubmed17335321\" resource=\"acc022\" /> and adults with cognitive impairment.<xref ref=\"pubmed41240058\" resource=\"acc075\" /> However, a study in asthmatic women found no clinically meaningful benefit.<xref ref=\"poem70143\" resource=\"acc023\" /></listitem>",
+        "<listitem>Melatonin has been found effective in several subgroup of patients, including stable schizophrenic patients with insomnia<xref ref=\"pubmed17335321\" resource=\"acc022\" /> and adults with cognitive impairment.<xref ref=\"pubmed41240058\" resource=\"acc075\" /> However, a small study in asthmatic women found a small benefit.<xref ref=\"poem70143\" resource=\"acc023\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Reference added: PMID 14572131",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed14572131\">\n<accessionId id=\"acc077\" href=\"info:pmid/14572131\" />\n<authors>Littner M, Hirshkowitz M, Kramer M, et al.</authors>\n<title>Practice parameters for using polysomnography to evaluate insomnia: an update.</title>\n<source>Sleep</source>\n<pubdate>2003</pubdate>\n<volume>26</volume>\n<pages>754-760.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Reference added: PMID 15700727",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed15700727\">\n<accessionId id=\"acc078\" href=\"info:pmid/15700727\" />\n<authors>Littner MR, Kushida C, Wise M, et al.</authors>\n<title>Practice parameters for clinical use of the multiple sleep latency test and the maintenance of wakefulness test.</title>\n<source>Sleep</source>\n<pubdate>2005</pubdate>\n<volume>28</volume>\n<pages>113-121.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "Reference 3: pages corrected",
+    "replace": [
+      [
+        "<reference id=\"pubmed16453977\">\n<accessionId id=\"acc003\" href=\"info:pmid/16453977\" />\n<authors>Zhang B, Wing YK.</authors>\n<title>Sex differences in insomnia: a meta-analysis.</title>\n<source>Sleep</source>\n<pubdate>2006</pubdate>\n<volume>29</volume>\n<pages>21&#x2013;22.</pages>\n</reference>",
+        "<reference id=\"pubmed16453977\">\n<accessionId id=\"acc003\" href=\"info:pmid/16453977\" />\n<authors>Zhang B, Wing YK.</authors>\n<title>Sex differences in insomnia: a meta-analysis.</title>\n<source>Sleep</source>\n<pubdate>2006</pubdate>\n<volume>29</volume>\n<pages>85&#x2013;93.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0443",
+    "note": "References 3 and 12: PubMed IDs corrected",
+    "replace": [
+      [
+        "pubmed16453977\"",
+        "pubmed16453985\""
+      ],
+      [
+        "info:pmid/16453977\"",
+        "info:pmid/16453985\""
+      ],
+      [
+        "pubmed17910756\"",
+        "pubmed17711589\""
+      ],
+      [
+        "info:pmid/17910756\"",
+        "info:pmid/17711589\""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: first-line for neuropsychiatric symptoms of AD",
+    "replace": [
+      [
+        "<listitem>Some atypical antipsychotics for neuropsychiatric symptoms of AD are effective but may increase mortality. Brexpiprazole significantly improves agitation scores in demented patients with agitation.<xref ref=\"poem341782\" resource=\"acc169\" /><evidence rating=\"A\" system=\"SORT\">A</evidence> Case management and other non-pharmacologic treatments are first-line for neuropsychiatric symptoms of AD.<xref ref=\"pubmed34000250\" resource=\"acc140\" /></listitem>",
+        "<listitem>Some atypical antipsychotics for neuropsychiatric symptoms of AD are effective but may increase mortality. Brexpiprazole significantly improves agitation scores in demented patients with agitation.<xref ref=\"poem341782\" resource=\"acc169\" /><evidence rating=\"A\" system=\"SORT\">A</evidence> Case management and other non-pharmacologic treatments are first-line for neuropsychiatric symptoms of AD.<xref ref=\"pubmed34380424\" resource=\"acc142\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: DSM-5 Criteria for the Diagnosis",
+    "replace": [
+      [
+        "<listitem>See &#x201C;DSM-5 Criteria for the Diagnosis of Alzheimer's Disease.&#x201D;<xref ref=\"book9780890420621\" /></listitem>",
+        "<listitem>See &#x201C;DSM-5 Criteria for the Diagnosis of Alzheimer's Disease.&#x201D;<xref ref=\"book9780890420622\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: concordant with the amyloid cascade",
+    "replace": [
+      [
+        "<listitem>In 2024 a working group for the Alzheimer&#x2019;s Association re-defined Alzheimer&#x2019;s disease as a disorder of amyloid deposition independent of current or future cognition.<xref ref=\"pubmed38934362\" resource=\"acc178\" /> However, a subsequent analysis found only weak associations between amyloid deposition and future diagnosis of dementia. The authors determined that between 31&#x0025; and 36&#x0025; of the cohort were concordant with the amyloid cascade. They also estimated that between 6&#x0025; and 52&#x0025; of those predicted to develop dementia did not. Between 17&#x0025; and 63&#x0025; of those at low risk of developing dementia based on the amyloid cascade actually developed it.<xref ref=\"pubmed343872\" resource=\"acc179\" /></listitem>",
+        "<listitem>In 2024 a working group for the Alzheimer&#x2019;s Association re-defined Alzheimer&#x2019;s disease as a disorder of amyloid deposition independent of current or future cognition.<xref ref=\"pubmed38934362\" resource=\"acc178\" /> However, a subsequent analysis found only weak associations between amyloid deposition and future diagnosis of dementia. The authors determined that between 31&#x0025; and 36&#x0025; of the cohort were concordant with the amyloid cascade. They also estimated that between 6&#x0025; and 52&#x0025; of those predicted to develop dementia did not. Between 17&#x0025; and 63&#x0025; of those at low risk of developing dementia based on the amyloid cascade actually developed it.<xref ref=\"poem343872\" resource=\"acc179\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: The American Academy of Neurology recommends neuroimaging",
+    "replace": [
+      [
+        "<listitem>The American Academy of Neurology recommends neuroimaging in the initial workup for possible AD, including CT, MRI, or <xref ref=\"test146\" resource=\"acc016\">PET</xref> scanning.</listitem>",
+        "<listitem>The American Academy of Neurology recommends neuroimaging in the initial workup for possible AD, including CT, MRI, or PET scanning.<xref ref=\"pubmed11342678\" resource=\"acc016\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Antipsychotics increase total mortality",
+    "replace": [
+      [
+        "<listitem>Antipsychotics increase total mortality and may worsen cognition.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"cochrane147\" resource=\"acc023\" /><xref ref=\"cochrane2955\" resource=\"acc063\" /></listitem>",
+        "<listitem>Antipsychotics increase total mortality and may worsen cognition.<evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"poem71226\" resource=\"acc020\" /><xref ref=\"cochrane3476\" resource=\"acc067\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: An overview of several common treatment options",
+    "replace": [
+      [
+        "<listitem>An overview of several common treatment options is provided in Table 1. Several cholinesterase inhibitors and memantine demonstrate a slower decline in cognition compared with placebo, but their effect size for improvement in patient-oriented outcomes is modest at best.<xref ref=\"cochrane442\" resource=\"acc021\" /><xref ref=\"poem110721\" resource=\"acc061\" /><xref ref=\"poem131022\" resource=\"acc062\" /><xref ref=\"pubmed23968943\" resource=\"acc069\" /><xref ref=\"cochrane3154\" resource=\"acc124\" /></listitem>",
+        "<listitem>An overview of several common treatment options is provided in Table 1. Several cholinesterase inhibitors and memantine demonstrate a slower decline in cognition compared with placebo, but their effect size for improvement in patient-oriented outcomes is modest at best.<xref ref=\"poem374678\" resource=\"acc163\" /><xref ref=\"cochrane1190\" resource=\"acc111\" /><xref ref=\"cochrane5593\" resource=\"acc182\" /><xref ref=\"cochrane3154\" resource=\"acc124\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Donepezil, rivastigmine, and galantamine all are effective",
+    "replace": [
+      [
+        "<listitem>Donepezil, rivastigmine, and galantamine all are effective for mild to moderate Alzheimer's disease for the outcomes of: activities of daily living, behavior global clinical ratings, and improved cognitive function on standardized memory tests.<xref ref=\"cochrane442\" resource=\"acc021\" /></listitem>",
+        "<listitem>Donepezil, rivastigmine, and galantamine all are effective for mild to moderate Alzheimer's disease for the outcomes of: activities of daily living, behavior global clinical ratings, and improved cognitive function on standardized memory tests.<xref ref=\"cochrane5593\" resource=\"acc182\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: limited quality evidence of a small benefit for selegiline",
+    "replace": [
+      [
+        "<listitem>There is limited quality evidence of a small benefit for selegiline for memory,<xref ref=\"cochrane3799\" resource=\"acc024\" /> nicergoline for cognition and behavior,<xref ref=\"poem60825\" resource=\"acc025\" />nimodipine (short-term only),<xref ref=\"poem50922\" resource=\"acc026\" /> naftidrofuryl (cognition, behavior, and mood),<xref ref=\"pubmed23902701\" resource=\"acc068\" /> and hydergine for global function.<xref ref=\"poem70942\" resource=\"acc027\" /></listitem>",
+        "<listitem>There is limited quality evidence of a small benefit for selegiline for memory,<xref ref=\"cochrane442\" resource=\"acc021\" /> nicergoline for cognition and behavior,<xref ref=\"cochrane3159\" resource=\"acc022\" />nimodipine (short-term only),<xref ref=\"cochrane147\" resource=\"acc023\" /> naftidrofuryl (cognition, behavior, and mood),<xref ref=\"cochrane2955\" resource=\"acc063\" /> and hydergine for global function.<xref ref=\"cochrane359\" resource=\"acc027\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: slight worsening of disease from estrogen",
+    "replace": [
+      [
+        "<listitem>A large RCT suggest a slight worsening of disease from estrogen replacement therapy or HRT.<xref ref=\"poem50926\" resource=\"acc028\" /></listitem>",
+        "<listitem>A large RCT suggest a slight worsening of disease from estrogen replacement therapy or HRT.<xref ref=\"pubmed10697060\" resource=\"acc028\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: NSAIDs are not effective in prevention",
+    "replace": [
+      [
+        "<listitem>NSAIDs are not effective in prevention of AD.<xref ref=\"poem40308\" resource=\"acc029\" /><xref ref=\"pubmed12672860\" resource=\"acc064\" /></listitem>",
+        "<listitem>NSAIDs are not effective in prevention of AD.<xref ref=\"pubmed17460158\" resource=\"acc029\" /><xref ref=\"pubmed23562431\" resource=\"acc064\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: more harm than benefit for metrifonate",
+    "replace": [
+      [
+        "<listitem>There appears to be more harm than benefit for metrifonate<xref ref=\"cochrane3945\" resource=\"acc030\" />, receptor for advanced glycation end products (RAGE)<xref ref=\"pubmed24696507\" resource=\"acc099\" />, and physostigmine.<xref ref=\"cochrane4990\" resource=\"acc031\" /></listitem>",
+        "<listitem>There appears to be more harm than benefit for metrifonate<xref ref=\"cochrane3155\" resource=\"acc183\" />, receptor for advanced glycation end products (RAGE)<xref ref=\"pubmed24696507\" resource=\"acc099\" />, and physostigmine.<xref ref=\"cochrane1499\" resource=\"acc184\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: insufficient data regarding testosterone",
+    "replace": [
+      [
+        "<listitem>Cochrane systematic reviews concluded that there is insufficient data regarding testosterone<xref ref=\"cochrane2853\" resource=\"acc032\" />, SSRIs for depression in AD<xref ref=\"cochrane3802\" resource=\"acc033\" /><xref ref=\"cochrane5380\" resource=\"acc065\" />, valproate for agitation<xref ref=\"cochrane3153\" resource=\"acc034\" />, trazodone<xref ref=\"cochrane1011\" resource=\"acc035\" />, propentofylline<xref ref=\"poem21004\" resource=\"acc036\" />, melatonin<xref ref=\"cochrane3150\" resource=\"acc037\" />, D-cycloserine<xref ref=\"pubmed17060346\" resource=\"acc038\" />, and piracetam.<xref ref=\"cochrane3946\" resource=\"acc039\" /></listitem>",
+        "<listitem>Cochrane systematic reviews concluded that there is insufficient data regarding testosterone, SSRIs for depression in AD<xref ref=\"cochrane3944\" resource=\"acc185\" /><xref ref=\"pubmed39163819\" resource=\"acc186\" />, valproate for agitation<xref ref=\"cochrane3945\" resource=\"acc030\" />, trazodone<xref ref=\"cochrane4990\" resource=\"acc031\" />, propentofylline<xref ref=\"cochrane2853\" resource=\"acc032\" />, melatonin<xref ref=\"cochrane3802\" resource=\"acc033\" />, D-cycloserine<xref ref=\"cochrane3153\" resource=\"acc034\" />, and piracetam.<xref ref=\"cochrane1011\" resource=\"acc035\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: extrapyramidal symptoms, and stroke",
+    "replace": [
+      [
+        "<listitem>Risperidone and olanzapine both have demonstrated efficacy in decreasing aggression in Alzhemier's disease, and risperidone has efficacy in reducing psychosis. However treated patients have higher rates of mortality, extrapyramidal symptoms, and stroke.<xref ref=\"pubmed23507120\" resource=\"acc073\" /></listitem>",
+        "<listitem>Risperidone and olanzapine both have demonstrated efficacy in decreasing aggression in Alzhemier's disease, and risperidone has efficacy in reducing psychosis. However treated patients have higher rates of mortality, extrapyramidal symptoms, and stroke.<xref ref=\"cochrane3476\" resource=\"acc067\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Haloperidol has efficacy in decreasing aggression",
+    "replace": [
+      [
+        "<listitem>Haloperidol has efficacy in decreasing aggression in patients with Alzheimer's disease, however there is little evidence for its use in managing other manifestations of agitation (e.g., wandering, crying out). It may also increase mortality.<xref ref=\"pubmed16502756\" resource=\"acc059\" /></listitem>",
+        "<listitem>Haloperidol has efficacy in decreasing aggression in patients with Alzheimer's disease, however there is little evidence for its use in managing other manifestations of agitation (e.g., wandering, crying out). It may also increase mortality.<xref ref=\"cochrane2852\" resource=\"acc057\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Percutaneous endoscopic gastrostomy (PEG) tube placement is not",
+    "replace": [
+      [
+        "<listitem>Percutaneous endoscopic gastrostomy (PEG) tube placement is not recommended for patients with AD. Of 103 patients, 54&#x0025; died within 1 month, and 90&#x0025; died within 1 year.<xref ref=\"cochrane3119\" resource=\"acc040\" /></listitem>",
+        "<listitem>Percutaneous endoscopic gastrostomy (PEG) tube placement is not recommended for patients with AD. Of 103 patients, 54&#x0025; died within 1 month, and 90&#x0025; died within 1 year.<xref ref=\"poem21004\" resource=\"acc036\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Gingko biloba slightly improves",
+    "replace": [
+      [
+        "<listitem>Gingko biloba slightly improves cognition, mood, ADLs, and global function. However, the benefit was greatest in early trials that were poorly designed, small, and potentially subject to publication bias.<xref ref=\"pubmed32658034\" resource=\"acc148\" /><xref ref=\"cochrane3159\" resource=\"acc022\" /></listitem>",
+        "<listitem>Gingko biloba slightly improves cognition, mood, ADLs, and global function. However, the benefit was greatest in early trials that were poorly designed, small, and potentially subject to publication bias.<xref ref=\"pubmed32658034\" resource=\"acc148\" /><xref ref=\"cochrane3120\" resource=\"acc018\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: plus alpha-lipoic acid or co-enzyme Q were no better",
+    "replace": [
+      [
+        "<listitem>Vitamin E, plus Vitamin C, plus alpha-lipoic acid or co-enzyme Q were no better than placebo in slowing cognitive decline in a 16 week trial.<xref ref=\"pubmed24381967\" resource=\"acc089\" /></listitem>",
+        "<listitem>Vitamin E, plus Vitamin C, plus alpha-lipoic acid or co-enzyme Q were no better than placebo in slowing cognitive decline in a 16 week trial.<xref ref=\"poem140947\" resource=\"acc187\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Therapeutic touch: benefit",
+    "replace": [
+      [
+        "<listitem>Therapeutic touch: benefit is found in severe dementia, i.e., less vocalization and \"purposeless movement.\"<xref ref=\"pubmed17242334\" resource=\"acc050\" /></listitem>",
+        "<listitem>Therapeutic touch: benefit is found in severe dementia, i.e., less vocalization and \"purposeless movement.\"<xref ref=\"pubmed15712768\" resource=\"acc050\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Multifactorial caregiver support programs",
+    "replace": [
+      [
+        "<listitem>Multifactorial caregiver support programs in one moderate-sized RCT produced a significant reduction in nursing home placement,<xref ref=\"poem60885\" resource=\"acc051\" /> but in another RCT, such a program only reduced caregiver depression.<xref ref=\"pubmed16620452\" resource=\"acc052\" /></listitem>",
+        "<listitem>Multifactorial caregiver support programs in one moderate-sized RCT produced a significant reduction in nursing home placement,<xref ref=\"pubmed8940320\" resource=\"acc051\" /> but in another RCT, such a program only reduced caregiver depression.<xref ref=\"pubmed16620452\" resource=\"acc052\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Antioxidant intake does not prevent",
+    "replace": [
+      [
+        "<listitem>Antioxidant intake does not prevent development of AD.<xref ref=\"pubmed17260584\" resource=\"acc053\" /></listitem>",
+        "<listitem>Antioxidant intake does not prevent development of AD.<xref ref=\"poem50568\" resource=\"acc053\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Withdrawal of anticholinergic drugs",
+    "replace": [
+      [
+        "<listitem>Withdrawal of anticholinergic drugs can improve apparent dementia.<xref ref=\"pubmed17132976\" resource=\"acc054\" /></listitem>",
+        "<listitem>Withdrawal of anticholinergic drugs can improve apparent dementia.<xref ref=\"pubmed24526293\" resource=\"acc054\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: associated with sleep-disordered breathing and hypoxia",
+    "replace": [
+      [
+        "<listitem>Dementia may be associated with sleep-disordered breathing and hypoxia, but there are no trials demonstrating whether treatment of such hypoxia improves or prevents dementia.<xref ref=\"cochrane3476\" resource=\"acc067\" /></listitem>",
+        "<listitem>Dementia may be associated with sleep-disordered breathing and hypoxia, but there are no trials demonstrating whether treatment of such hypoxia improves or prevents dementia.<xref ref=\"poem131022\" resource=\"acc062\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation corrected: Consider hospitalization for complications such as anorexia",
+    "replace": [
+      [
+        "<listitem>Consider hospitalization for complications such as anorexia with decubitus ulcers or for severe agitation.<xref ref=\"pubmed11342677\" resource=\"acc055\" /></listitem>",
+        "<listitem>Consider hospitalization for complications such as anorexia with decubitus ulcers or for severe agitation.</listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 16 replaced: PMID 11342678",
+    "replace": [
+      [
+        "<reference id=\"test146\">\n<accessionId id=\"acc016\" href=\"info:wiley/eep-dx/146\" />\n<accessionId id=\"acc016b\" href=\"info:pmid/9468467\" />\n<authors>Mayeux R, Saunders AM, Shea S, et al.</authors>\n<title>Utility of the apolipoprotein E genotype in the diagnosis of Alzheimer's disease. Alzheimer's Disease Centers Consortium on Apolipoprotein E and Alzheimer&#x2019;s Disease.</title>\n<source>N Engl J Med</source>\n<pubdate>1998</pubdate>\n<volume>338</volume>\n<pages>506&#x2013;511.</pages>\n</reference>",
+        "<reference id=\"pubmed11342678\">\n<accessionId id=\"acc016\" href=\"info:wiley/eep-dx/146\" />\n<accessionId id=\"acc016b\" href=\"info:pmid/11342678\" />\n<authors>Knopman DS, DeKosky ST, Cummings JL, et al.</authors>\n<title>Practice parameter: diagnosis of dementia (an evidence-based review). Report of the Quality Standards Subcommittee of the American Academy of Neurology.</title>\n<source>Neurology</source>\n<pubdate>2001</pubdate>\n<volume>56</volume>\n<pages>1143-1153.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 27 replaced: PMID 11405961",
+    "replace": [
+      [
+        "<reference id=\"poem70942\">\n<accessionId id=\"acc027\" href=\"info:wiley/eep-poem/70942\" />\n<accessionId id=\"acc027b\" href=\"info:pmid/16009757\" />\n<authors>Rea TD, Breitner JC, Psaty BM, et al.</authors>\n<title>Statin use and the risk of incident dementia: The cardiovascular health study.</title>\n<source>Arch Neurol</source>\n<pubdate>2005</pubdate>\n<volume>62</volume>\n<pages>1047&#x2013;1051.</pages>\n</reference>",
+        "<reference id=\"cochrane359\">\n<accessionId id=\"acc027\" href=\"info:wiley/cochrane/CD000359\" />\n<accessionId id=\"acc027b\" href=\"info:pmid/11405961\" />\n<authors>Olin J, Schneider L, Novit A, Luczak S.</authors>\n<title>Hydergine for dementia.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2001</pubdate>\n<volume></volume>\n<pages>CD000359.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 28 replaced: PMID 10697060",
+    "replace": [
+      [
+        "<reference id=\"poem50926\">\n<accessionId id=\"acc028\" href=\"info:wiley/eep-poem/50926\" />\n<accessionId id=\"acc028b\" href=\"info:pmid/12783912\" />\n<authors>Aisen PS, Schafer KA, Grundman M, et al.; for the Alzheimer&#x2019;s Disease Cooperative Study.</authors>\n<title>Effects of rofecoxib or naproxen vs placebo on Alzheimer disease progression: A randomized controlled trial.</title>\n<source>JAMA</source>\n<pubdate>2003</pubdate>\n<volume>289</volume>\n<pages>2819&#x2013;2826.</pages>\n</reference>",
+        "<reference id=\"pubmed10697060\">\n<accessionId id=\"acc028\" href=\"info:pmid/10697060\" />\n<authors>Mulnard RA, Cotman CW, Kawas C, et al.</authors>\n<title>Estrogen replacement therapy for treatment of mild to moderate Alzheimer disease: a randomized controlled trial. Alzheimer's Disease Cooperative Study.</title>\n<source>JAMA</source>\n<pubdate>2000</pubdate>\n<volume>283</volume>\n<pages>1007-1015.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 29 replaced: PMID 17460158",
+    "replace": [
+      [
+        "<reference id=\"poem40308\">\n<accessionId id=\"acc029\" href=\"info:wiley/eep-poem/40308\" />\n<accessionId id=\"acc029b\" href=\"info:pmid/12655530\" />\n<authors>Muscat JE, Chen SQ, Richie JP, Jr., et al.</authors>\n<title>Risk of lung carcinoma among users of nonsteroidal antiinflammatory drugs.</title>\n<source>Cancer</source>\n<pubdate>2003</pubdate>\n<volume>97</volume>\n<pages>1732&#x2013;1736.</pages>\n</reference>",
+        "<reference id=\"pubmed17460158\">\n<accessionId id=\"acc029\" href=\"info:pmid/17460158\" />\n<authors>ADAPT Research Group, Lyketsos CG, Breitner JC, et al.</authors>\n<title>Naproxen and celecoxib do not prevent AD in early results from a randomized controlled trial.</title>\n<source>Neurology</source>\n<pubdate>2007</pubdate>\n<volume>68</volume>\n<pages>1800-1808.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 64 replaced: PMID 23562431",
+    "replace": [
+      [
+        "<reference id=\"pubmed12672860\">\n<accessionId id=\"acc064\" href=\"info:pmid/12672860\" />\n<authors>Reisberg B, Doody R, St&#x00F6;ffler A, et al.; Memantine Study Group.</authors>\n<title>Memantine in moderate-to-severe Alzheimer&#x2019;s disease.</title>\n<source>N Engl J Med</source>\n<pubdate>2003</pubdate>\n<volume>348</volume>\n<pages>1333&#x2013;1341.</pages>\n</reference>",
+        "<reference id=\"pubmed23562431\">\n<accessionId id=\"acc064\" href=\"info:pmid/23562431\" />\n<authors>Alzheimer's Disease Anti-inflammatory Prevention Trial Research Group.</authors>\n<title>Results of a follow-up study to the randomized Alzheimer's Disease Anti-inflammatory Prevention Trial (ADAPT).</title>\n<source>Alzheimers Dement</source>\n<pubdate>2013</pubdate>\n<volume>9</volume>\n<pages>714-723.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 50 replaced: PMID 15712768",
+    "replace": [
+      [
+        "<reference id=\"pubmed17242334\">\n<accessionId id=\"acc050\" href=\"info:pmid/17242334\" />\n<authors>Fischer P, Jungwirth S, Zehetmayer S, et al.</authors>\n<title>Conversion from subtypes of mild cognitive impairment to Alzheimer dementia.</title>\n<source>Neurology</source>\n<pubdate>2007</pubdate>\n<volume>68</volume>\n<pages>288&#x2013;291.</pages>\n</reference>",
+        "<reference id=\"pubmed15712768\">\n<accessionId id=\"acc050\" href=\"info:pmid/15712768\" />\n<authors>Woods DL, Craven RF, Whitney J.</authors>\n<title>The effect of therapeutic touch on behavioral symptoms of persons with dementia.</title>\n<source>Altern Ther Health Med</source>\n<pubdate>2005</pubdate>\n<volume>11</volume>\n<pages>66-74.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 51 replaced: PMID 8940320",
+    "replace": [
+      [
+        "<reference id=\"poem60885\">\n<accessionId id=\"acc051\" href=\"info:wiley/eep-poem/60885\" />\n<accessionId id=\"acc051b\" href=\"info:pmid/15068977\" />\n<authors>Larson EB, Shadlen MF, Wang L, et al.</authors>\n<title>Survival after initial diagnosis of Alzheimer disease.</title>\n<source>Ann Intern Med</source>\n<pubdate>2004</pubdate>\n<volume>140</volume>\n<pages>501&#x2013;509.</pages>\n</reference>",
+        "<reference id=\"pubmed8940320\">\n<accessionId id=\"acc051\" href=\"info:pmid/8940320\" />\n<authors>Mittelman MS, Ferris SH, Shulman E, Steinberg G, Levin B.</authors>\n<title>A family intervention to delay nursing home placement of patients with Alzheimer disease. A randomized controlled trial.</title>\n<source>JAMA</source>\n<pubdate>1996</pubdate>\n<volume>276</volume>\n<pages>1725-1731.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 53 replaced: PMID 12580704",
+    "replace": [
+      [
+        "<reference id=\"pubmed17260584\">\n<accessionId id=\"acc053\" href=\"info:pmid/17260584\" />\n<authors>Zhou X, Xu J, Zhao Y.</authors>\n<title>Machine learning methods for anticipating the psychological distress in patients with Alzheimer's disease.</title>\n<source>Australas Phys Eng Sci Med</source>\n<pubdate>2006</pubdate>\n<volume>29</volume>\n<pages>303&#x2013;309.</pages>\n</reference>",
+        "<reference id=\"poem50568\">\n<accessionId id=\"acc053\" href=\"info:wiley/eep-poem/50568\" />\n<accessionId id=\"acc053b\" href=\"info:pmid/12580704\" />\n<authors>Luchsinger JA, Tang MX, Shea S, Mayeux R.</authors>\n<title>Antioxidant vitamin intake and risk of Alzheimer disease.</title>\n<source>Arch Neurol</source>\n<pubdate>2003</pubdate>\n<volume>60</volume>\n<pages>203-208.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 54 replaced: PMID 24526293",
+    "replace": [
+      [
+        "<reference id=\"pubmed17132976\">\n<accessionId id=\"acc054\" href=\"info:pmid/17132976\" />\n<authors>Molnar FJ, Patel A, Marshall SC, Man-Son-Hing M, Wilson KG.</authors>\n<title>Systematic review of the optimal frequency of follow-up in persons with mild dementia who continue to drive.</title>\n<source>Alzheimer Dis Assoc Disord</source>\n<pubdate>2006</pubdate>\n<volume>20</volume>\n<pages>295&#x2013;297.</pages>\n</reference>",
+        "<reference id=\"pubmed24526293\">\n<accessionId id=\"acc054\" href=\"info:pmid/24526293\" />\n<authors>Salahudeen MS, Duffull SB, Nishtala PS.</authors>\n<title>Impact of anticholinergic discontinuation on cognitive outcomes in older people: a systematic review.</title>\n<source>Drugs Aging</source>\n<pubdate>2014</pubdate>\n<volume>31</volume>\n<pages>185-192.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 178 replaced: PMID 40359457",
+    "replace": [
+      [
+        "<reference id=\"pubmed343872\">\n<accessionId id=\"acc179\" href=\"info:pmid/343872\" />\n<authors>Leijh PC, van der Meer JW, van Furth R.</authors>\n<title>Testing monocyte function.</title>\n<source>Br Med J</source>\n<pubdate>1978</pubdate>\n<volume>1</volume>\n<pages>783.</pages>\n</reference>",
+        "<reference id=\"poem343872\">\n<accessionId id=\"acc179\" href=\"info:wiley/eep-poem/343872\" />\n<accessionId id=\"acc179b\" href=\"info:pmid/40359457\" />\n<authors>Mendes AJ, Ribaldi F, Pievani M, et al.</authors>\n<title>Validating the Amyloid Cascade Through the Revised Criteria of Alzheimer's Association Workgroup 2024 for Alzheimer Disease.</title>\n<source>Neurology</source>\n<pubdate>2025</pubdate>\n<volume>104</volume>\n<pages>e213675.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 9, no longer cited, replaced: PMID 16437532",
+    "replace": [
+      [
+        "<reference id=\"book9780890420621\">\n<chapter_authors />\n<chapter_title />\n<book_editors>American Psychiatric Association</book_editors>\n<book_title>Diagnostic and Statistical Manual of Mental Disorders.</book_title>\n<edition>4th ed.</edition>\n<city_publisher>Arlington, VA: American Psychiatric Association</city_publisher>\n<year>1998</year>\n<pages />\n<isbn />\n</reference>",
+        "<reference id=\"cochrane5593\">\n<accessionId id=\"acc182\" href=\"info:wiley/cochrane/CD005593\" />\n<accessionId id=\"acc182b\" href=\"info:pmid/16437532\" />\n<authors>Birks J.</authors>\n<title>Cholinesterase inhibitors for Alzheimer's disease.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2006</pubdate>\n<volume>2006</volume>\n<pages>CD005593.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 24, no longer cited, replaced: PMID 16625573",
+    "replace": [
+      [
+        "<reference id=\"cochrane3799\">\n<accessionId id=\"acc024\" href=\"info:wiley/cochrane/CD003799\" />\n<chapter_authors>Hogervorst E, Yaffe K, Richards M, Huppert F.</chapter_authors>\n<chapter_title>Hormone replacement therapy to maintain cognitive function in women with dementia (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2009 Issue 1.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>",
+        "<reference id=\"cochrane3155\">\n<accessionId id=\"acc183\" href=\"info:wiley/cochrane/CD003155\" />\n<accessionId id=\"acc183b\" href=\"info:pmid/16625573\" />\n<authors>L&#x00F3;pez-Arrieta JM, Schneider L.</authors>\n<title>Metrifonate for Alzheimer's disease.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2006</pubdate>\n<volume>2006</volume>\n<pages>CD003155.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 25, no longer cited, replaced: PMID 11405996",
+    "replace": [
+      [
+        "<reference id=\"poem60825\">\n<accessionId id=\"acc025\" href=\"info:wiley/eep-poem/60825\" />\n<accessionId id=\"acc025b\" href=\"info:wiley/eep-poem/50921\" />\n<accessionId id=\"acc025c\" href=\"info:pmid/12771112\" />\n<authors>Shumaker SA, Legault C, Rapp SR, et al.; for the WHIMS Investigators.</authors>\n<title>Estrogen plus progestin and the incidence of dementia and mild cognitive impairment in postmenopausal women: The Women's Health Initiative Memory Study: A randomized controlled trial.</title>\n<source>JAMA</source>\n<pubdate>2003</pubdate>\n<volume>289</volume>\n<pages>2651&#x2013;2662.</pages>\n</reference>",
+        "<reference id=\"cochrane1499\">\n<accessionId id=\"acc184\" href=\"info:wiley/cochrane/CD001499\" />\n<accessionId id=\"acc184b\" href=\"info:pmid/11405996\" />\n<authors>Coelho F, Birks J.</authors>\n<title>Physostigmine for Alzheimer's disease.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2001</pubdate>\n<volume>2001</volume>\n<pages>CD001499.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 26, no longer cited, replaced: PMID 30168578",
+    "replace": [
+      [
+        "<reference id=\"poem50922\">\n<accessionId id=\"acc026\" href=\"info:wiley/eep-poem/50922\" />\n<accessionId id=\"acc026b\" href=\"info:pmid/12771113\" />\n<authors>Rapp SR, Espeland MA, Shumaker SA, et al.; for the WHIMS Investigators.</authors>\n<title>Effect of estrogen plus progestin on global cognitive function in postmenopausal women: The Women&#x2019;s Health Initiative Memory Study: A randomized controlled trial.</title>\n<source>JAMA</source>\n<pubdate>2003</pubdate>\n<volume>289</volume>\n<pages>2663&#x2013;2672.</pages>\n</reference>",
+        "<reference id=\"cochrane3944\">\n<accessionId id=\"acc185\" href=\"info:wiley/cochrane/CD003944\" />\n<accessionId id=\"acc185b\" href=\"info:pmid/30168578\" />\n<authors>Dudas R, Malouf R, McCleery J, Dening T.</authors>\n<title>Antidepressants for treating depression in dementia.</title>\n<source>Cochrane Database Syst Rev</source>\n<pubdate>2018</pubdate>\n<volume>8</volume>\n<pages>CD003944.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 38, no longer cited, replaced: PMID 39163819",
+    "replace": [
+      [
+        "<reference id=\"pubmed17060346\">\n<accessionId id=\"acc038\" href=\"info:pmid/17060346\" />\n<authors>Burns A, O&#x2019;Brien J, Auriacombe S, et al.; for the British Association for Psychopharmacology Dementia Consensus Group.</authors>\n<title>Clinical practice with anti-dementia drugs: A consensus statement from British Association for Psychopharmacology.</title>\n<source>J Psychopharmacol</source>\n<pubdate>2006</pubdate>\n<volume>20</volume>\n<pages>732&#x2013;755.</pages>\n</reference>",
+        "<reference id=\"pubmed39163819\">\n<accessionId id=\"acc186\" href=\"info:pmid/39163819\" />\n<authors>Lenouvel E, Tobias S, M&#x00FC;hlbauer V, et al.</authors>\n<title>Antidepressants for treating depression among older adults with dementia: A systematic review and meta-analysis.</title>\n<source>Psychiatry Res</source>\n<pubdate>2024</pubdate>\n<volume>340</volume>\n<pages>116114.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 40, no longer cited, replaced: PMID 22431837",
+    "replace": [
+      [
+        "<reference id=\"cochrane3119\">\n<accessionId id=\"acc040\" href=\"info:wiley/cochrane/CD003119\" />\n<chapter_authors>Szatmari S, Whitehouse PJ.</chapter_authors>\n<chapter_title>Vinpocetine for cognitive impairment and dementia (Cochrane Review).</chapter_title>\n<book_editors />\n<book_title>The Cochrane Library 2009 Issue 3.</book_title>\n<edition />\n<city_publisher>Chichester, UK: John Wiley and Sons, Ltd.</city_publisher>\n<year />\n<pages />\n<isbn />\n</reference>",
+        "<reference id=\"poem140947\">\n<accessionId id=\"acc187\" href=\"info:wiley/eep-poem/140947\" />\n<accessionId id=\"acc187b\" href=\"info:pmid/22431837\" />\n<authors>Galasko DR, Peskind E, Clark CM, et al.</authors>\n<title>Antioxidants for Alzheimer disease: a randomized clinical trial with cerebrospinal fluid biomarker measures.</title>\n<source>Arch Neurol</source>\n<pubdate>2012</pubdate>\n<volume>69</volume>\n<pages>836-841.</pages>\n</reference>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 59 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"pubmed16502756\">\n<accessionId id=\"acc059\" href=\"info:pmid/16502756\" />\n<authors>McGonigal-Kenny ML, Schutte DL.</authors>\n<title>Nonpharmacologic management of agitated behaviors in persons with Alzheimer disease and other chronic dementing conditions.</title>\n<source>J Gerontol Nurs</source>\n<pubdate>2006</pubdate>\n<volume>32</volume>\n<pages>9&#x2013;14.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 61 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"poem110721\">\n<accessionId id=\"acc061\" href=\"info:wiley/eep-poem/110721\" />\n<accessionId id=\"acc061b\" href=\"info:pmid/19490197\" />\n<authors>Lee MS, Shin BC, Ernst E.</authors>\n<title>Acupuncture for Alzheimer&#x2019;s disease: A systematic review.</title>\n<source>Int J Clin Pract</source>\n<pubdate>2009</pubdate>\n<volume>63</volume>\n<pages>874&#x2013;879.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 68 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"pubmed23902701\">\n<accessionId id=\"acc068\" href=\"info:pmid/23902701\" />\n<authors>Imfeld P, Bodmer M, Schuerch M, Jick SS, Meier CR.</authors>\n<title>Risk of incident stroke in patients with Alzheimer disease or vascular dementia.</title>\n<source>Neurology</source>\n<pubdate>2013</pubdate>\n<volume>81</volume>\n<pages>910&#x2013;919.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 140 removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"pubmed34000250\">\n<accessionId id=\"acc140\" href=\"info:pmid/34000250\" />\n<authors>Isla AG, Balleza-Tapia H, Fisahn A.</authors>\n<title>Efficacy of preclinical pharmacological interventions against alterations of neuronal network oscillations in Alzheimer's disease: A systematic review.</title>\n<source>Exp Neurol</source>\n<pubdate>2021</pubdate>\n<volume>343</volume>\n<pages>113743.</pages>\n</reference>\n",
+        ""
+      ]
     ]
   }
 ]
