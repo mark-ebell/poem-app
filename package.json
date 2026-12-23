@@ -16,6 +16,7 @@
     "build-chapters": "node build-chapters.js",
     "build-calculators": "node calculator-build.js",
     "chapter-batch": "node chapter-batch.js",
+    "check-refs": "node chapter-ref-check.js",
     "undo-import": "node undo-import.js",
     "chapter-assignments": "node import-chapter-assignments.js",
     "best-bets": "node best-bets.js",
