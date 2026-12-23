@@ -1098,5 +1098,55 @@
         "A systematic review identified 15 RCTs with 3054 participants and concluded that subcutaneous UFH cannot be considered non-inferior to other treatments, with non-significant trends favoring SC LMWH or IV UFH."
       ]
     ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Citation corrected: USPSTF 2025 recommendation",
+    "replace": [
+      [
+        "<listitem>The USPSTF (2025) recommends screening for osteoporosis in women 65 years of age and older and postmenopausal women younger than age 65 years at increased risk of osteoporosis, as determined by a formal clinical risk assesment tool (eg, those with a baseline risk similar to a 65-year-old which is 9.3&#x0025; risk over 10 years on the FRAX fracture risk assessment tool) (2018).<xref ref=\"poem200831\" resource=\"acc077\" /><evidence rating=\"B\" system=\"SORT\">B</evidence></listitem>",
+        "<listitem>The USPSTF (2025) recommends screening for osteoporosis in women 65 years of age and older and postmenopausal women younger than age 65 years at increased risk of osteoporosis, as determined by a formal clinical risk assesment tool (eg, those with a baseline risk similar to a 65-year-old which is 9.3&#x0025; risk over 10 years on the FRAX fracture risk assessment tool).<xref ref=\"poem362234\" resource=\"acc136\" /><evidence rating=\"B\" system=\"SORT\">B</evidence></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Citation moved: ACP, not NICE, on raloxifene",
+    "replace": [
+      [
+        "<listitem>The Endocrine Society recommends either raloxifene or bazedoxifene for postmenopausal women at high fracture risk who also have a low risk of deep vein thrombosis and for whom bisphosphonates or denosumab are not appropriate, or with a high risk of breast cancer.<xref ref=\"pubmed30907953\" resource=\"acc101\" /> NICE recommends against use of raloxifene for preventing fractures in postmenopausal women with osteoporosis who have not had a fracture,<xref ref=\"poem191017\" resource=\"acc072\" /> and ACP recommends against use of raloxifene for women with osteoporosis. AACE considers this a third-line agent.</listitem>",
+        "<listitem>The Endocrine Society recommends either raloxifene or bazedoxifene for postmenopausal women at high fracture risk who also have a low risk of deep vein thrombosis and for whom bisphosphonates or denosumab are not appropriate, or with a high risk of breast cancer.<xref ref=\"pubmed30907953\" resource=\"acc101\" /> NICE recommends against use of raloxifene for preventing fractures in postmenopausal women with osteoporosis who have not had a fracture, and ACP recommends against use of raloxifene for women with osteoporosis.<xref ref=\"poem191017\" resource=\"acc072\" /> AACE considers this a third-line agent.</listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0400",
+    "note": "Reference added: PMID 39808425",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"poem362234\">\n<accessionId id=\"acc136\" href=\"info:wiley/eep-poem/362234\" />\n<accessionId id=\"acc136b\" href=\"info:pmid/39808425\" />\n<authors>US Preventive Services Task Force, Nicholson WK, Silverstein M, et al.</authors>\n<title>Screening for Osteoporosis to Prevent Fractures: US Preventive Services Task Force Recommendation Statement.</title>\n<source>JAMA</source>\n<pubdate>2025</pubdate>\n<volume>333</volume>\n<pages>498-508.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Citation removed: Palmer, preclinical dementia",
+    "replace": [
+      [
+        "<listitem>The most common presentation of Alzheimer&#x2019;s disease is a caregiver&#x002F;family member report of either <xref ref=\"hp115\" resource=\"acc010\">significant memory deficits or impaired function</xref>, suggesting loss of executive function. The AD8 (<resourceLink href=\"http://alzheimer.wustl.edu/About_Us/PDFs/AD8form2005.pdf\">http:&#x002F;&#x002F;alzheimer.wustl.edu&#x002F;About&#x005F;Us&#x002F;PDFs&#x002F;AD8form2005.pdf</resourceLink>) is a validated questionnaire, administered to the caregiver&#x002F;family member, with sensitivity 74&#x0025;&#x002F;specificity 86&#x0025; in patients with very early AD; sensitivity increases to 85&#x0025; with at least mild AD.<xref ref=\"pubmed16116116\" resource=\"acc093\" /></listitem>",
+        "<listitem>The most common presentation of Alzheimer&#x2019;s disease is a caregiver&#x002F;family member report of either significant memory deficits or impaired function, suggesting loss of executive function. The AD8 (<resourceLink href=\"http://alzheimer.wustl.edu/About_Us/PDFs/AD8form2005.pdf\">http:&#x002F;&#x002F;alzheimer.wustl.edu&#x002F;About&#x005F;Us&#x002F;PDFs&#x002F;AD8form2005.pdf</resourceLink>) is a validated questionnaire, administered to the caregiver&#x002F;family member, with sensitivity 74&#x0025;&#x002F;specificity 86&#x0025; in patients with very early AD; sensitivity increases to 85&#x0025; with at least mild AD.<xref ref=\"pubmed16116116\" resource=\"acc093\" /></listitem>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0426",
+    "note": "Reference 10 (Palmer) removed, no longer cited",
+    "replace": [
+      [
+        "<reference id=\"hp115\">\n<accessionId id=\"acc010\" href=\"info:wiley/eep-hp/115\" />\n<accessionId id=\"acc010b\" href=\"info:pmid/12560271\" />\n<authors>Palmer K, Backman L, Winblad B, Fratiglioni L.</authors>\n<title>Detection of Alzheimer's disease and dementia in the preclinical phase: Population based cohort study.</title>\n<source>BMJ</source>\n<pubdate>2003</pubdate>\n<volume>326</volume>\n<pages>245.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
   }
 ]

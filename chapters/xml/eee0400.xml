@@ -167,7 +167,7 @@
 <Screening_Prevention>
 <Screening_BL>
 <list style="bulleted">
-<listitem>The USPSTF (2025) recommends screening for osteoporosis in women 65 years of age and older and postmenopausal women younger than age 65 years at increased risk of osteoporosis, as determined by a formal clinical risk assesment tool (eg, those with a baseline risk similar to a 65-year-old which is 9.3&#x0025; risk over 10 years on the FRAX fracture risk assessment tool) (2018).<xref ref="poem200831" resource="acc077" /><evidence rating="B" system="SORT">B</evidence></listitem>
+<listitem>The USPSTF (2025) recommends screening for osteoporosis in women 65 years of age and older and postmenopausal women younger than age 65 years at increased risk of osteoporosis, as determined by a formal clinical risk assesment tool (eg, those with a baseline risk similar to a 65-year-old which is 9.3&#x0025; risk over 10 years on the FRAX fracture risk assessment tool).<xref ref="poem362234" resource="acc136" /><evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>The USPSTF (2018) found insufficient evidence to recommend daily supplementation with doses &gt;400 IU of vitamin D and &gt;1000 mg of calcium for the primary prevention of fractures in community-dwelling, postmenopausal women and recommend against use of daily supplementation of lower amounts of vitamin D and calcium for these women.<xref ref="pubmed29677309" resource="acc081" /><evidence rating="A" system="SORT">A</evidence> These recommendations do not apply to persons with a history of osteoporotic fractures, increased risk for falls, or a diagnosis of osteoporosis or vitamin D deficiency.</listitem>
 <listitem>Screening decisions should be individualized for all other groups;<xref ref="poem200831" resource="acc077" /> screening for men over age 75 years with risk factors is recommended by National Institute for Health and Clinical Excellence (NICE 2017, update), American Association of Clinical Endocrinologists (AACE) and the National Osteoporosis Foundation (NOF). <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>Dual-energy X-ray absorptiometry (DEXA) is the accepted gold standard for measuring bone density.<xref ref="poem200831" resource="acc077" /><evidence rating="C" system="SORT">C</evidence></listitem>
@@ -350,7 +350,7 @@
 <listitem><strong>Selective Estrogen Receptor Modulator (SERM)</strong></listitem>
 <listitem>Raloxifene at both 60 mg&#x002F;day and 120 mg&#x002F;day was effective for reducing vertebral fractures (RR 0.7; 95&#x0025; CI 0.5-0.8 and RR, 0.5; 95&#x0025; CI 0.4-0.7, respectively) and increasing BMD at the femoral neck, but not reducing non-vertebral fractures in a 3-year RCT of 6828 women.<xref ref="pubmed10517716" resource="acc103" /></listitem>
 <listitem>The SERM lasofoxifene is moderately effective at preventing fracture but increases the risk of venous thromboembolism (VTE); the effect on all-cause mortality was unclear.<xref ref="poem120402" resource="acc046" /> A third-generation SERM bazedoxifene reduced risk of vertebral fracture [risk risks (RR &#x200A;0.69; 95&#x0025; CI &#x200A;0.52-0.93) based on 4 RCT with no reported increase in VTE or other serious adverse events.</listitem>
-<listitem>The Endocrine Society recommends either raloxifene or bazedoxifene for postmenopausal women at high fracture risk who also have a low risk of deep vein thrombosis and for whom bisphosphonates or denosumab are not appropriate, or with a high risk of breast cancer.<xref ref="pubmed30907953" resource="acc101" /> NICE recommends against use of raloxifene for preventing fractures in postmenopausal women with osteoporosis who have not had a fracture,<xref ref="poem191017" resource="acc072" /> and ACP recommends against use of raloxifene for women with osteoporosis. AACE considers this a third-line agent.</listitem>
+<listitem>The Endocrine Society recommends either raloxifene or bazedoxifene for postmenopausal women at high fracture risk who also have a low risk of deep vein thrombosis and for whom bisphosphonates or denosumab are not appropriate, or with a high risk of breast cancer.<xref ref="pubmed30907953" resource="acc101" /> NICE recommends against use of raloxifene for preventing fractures in postmenopausal women with osteoporosis who have not had a fracture, and ACP recommends against use of raloxifene for women with osteoporosis.<xref ref="poem191017" resource="acc072" /> AACE considers this a third-line agent.</listitem>
 <listitem><strong>Calcitonin</strong></listitem>
 <listitem>Calcitonin nasal spray can be considered for women with osteoporosis at high risk of fracture who can&#x2019;t tolerate other agents.<xref ref="pubmed30907953" resource="acc101" /></listitem>
 <listitem>Calcitonin nasal spray use for 28 days was shown to significantly reduce spine pain in a small RCT including both men and women with nontraumatic osteoporotic vertebral crush fracture.<xref ref="pubmed9385283" resource="acc104" /></listitem>
@@ -1718,6 +1718,16 @@
 <pubdate>2011</pubdate>
 <volume>29</volume>
 <pages>951-961.</pages>
+</reference>
+<reference id="poem362234">
+<accessionId id="acc136" href="info:wiley/eep-poem/362234" />
+<accessionId id="acc136b" href="info:pmid/39808425" />
+<authors>US Preventive Services Task Force, Nicholson WK, Silverstein M, et al.</authors>
+<title>Screening for Osteoporosis to Prevent Fractures: US Preventive Services Task Force Recommendation Statement.</title>
+<source>JAMA</source>
+<pubdate>2025</pubdate>
+<volume>333</volume>
+<pages>498-508.</pages>
 </reference>
 </References>
 <Web_Sites />
