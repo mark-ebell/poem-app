@@ -14,6 +14,7 @@ const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const db = require('./db');
 const { sendMail } = require('./mail');
+const { validPoets } = require('./poem-model');
 const { verifyHuman, turnstileEnabled } = require('./turnstile');
 
 const router = express.Router();
@@ -181,6 +182,7 @@ function publicUser(user) {
     dailyEmail: !!user.daily_email,
     mustChangePassword: !!user.must_change_password,
     email: user.role === 'editor' ? user.email || '' : undefined,
+    poets: user.role === 'editor' ? validPoets() : undefined, // the authors a POEM can have
     dermExpert: dermExpertOpen(user),
     askAi: askAiOpen(user)
   };

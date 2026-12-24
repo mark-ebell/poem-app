@@ -252,6 +252,24 @@
         <div id="chapterPromptHistory"></div>
       </details>
 
+      <details id="editorAdmin" class="card hidden">
+        <summary>Administrator: editor accounts and passwords</summary>
+        <p class="hint">Enter a name to create an editor account with a temporary password. If the user name already has an account, you can make a new password for it instead.</p>
+        <form id="editorAdminForm" autocomplete="off">
+          <div class="field-row evidence-fields">
+            <label>Full name and degrees
+              <input type="text" id="editorAdminName" maxlength="100" placeholder="Jane Smith, MD">
+            </label>
+            <label>User name
+              <input type="text" id="editorAdminUser" maxlength="30" autocapitalize="none" spellcheck="false" required>
+            </label>
+          </div>
+          <div class="evidence-actions"><button type="submit" id="editorAdminCreate">Create password</button></div>
+        </form>
+        <div id="editorAdminResult" aria-live="polite"></div>
+        <div id="editorAdminList"><p class="hint">Loading…</p></div>
+      </details>
+
       <details id="readerAdmin" class="card hidden">
         <summary>Administrator: reader accounts</summary>
         <div id="readerAdminBody"><p class="hint">Loading…</p></div>

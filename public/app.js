@@ -7,6 +7,7 @@ import { loadTools, openTool } from './tools.js';
 import { loadDerm } from './derm.js';
 import { loadCalculatorUpload } from './calculator-upload.js';
 import { loadReaderAdmin } from './reader-admin.js';
+import { loadEditorAdmin } from './editor-admin.js';
 import { loadPromptAdmin } from './prompt-admin.js';
 import { loadChapterPromptAdmin } from './chapter-prompt-admin.js';
 import { loadAiSearchAdmin } from './ai-search-admin.js';
@@ -2003,6 +2004,13 @@ const MAIN_AUTHORS = ['Barry', 'Ebell', 'Shaughnessy', 'Slawson', 'Speer', 'Shri
 const NEWER_AUTHORS = ['Rowland', 'Rayala', 'Ferenchick', 'Kurotschka', 'Sexton', 'Lin', 'Tunink', 'LeFevre', 'Trahearn', 'Wilkes', 'Vlasak'];
 const NAMED_AUTHORS = new Set([...MAIN_AUTHORS, ...NEWER_AUTHORS]);
 const OTHER_AUTHORS = '__other__';
+// Editors added on the site (Upload tab, editor accounts) join the author lists here.
+function addAuthors(poets) {
+  for (const name of poets || []) {
+    if (!NAMED_AUTHORS.has(name)) { NAMED_AUTHORS.add(name); NEWER_AUTHORS.push(name); }
+    if (![...els.poetSelect.options].some(o => o.value === name)) els.poetSelect.add(new Option(name, name));
+  }
+}
 let browseInitialized = false;
 function updateBrowseFilters() {
   const dated = poemsCache.filter(p => /^\d{4}-\d{2}$/.test(p.publicationDate || ''));
@@ -3199,8 +3207,9 @@ function applyRole() {
 async function init(user) {
   joinPlan = null;
   currentUser = user;
+  addAuthors(user.poets);
   els.wordImport.classList.toggle('hidden', user.username !== 'ebell');
-  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadPromptAdmin(api); loadChapterPromptAdmin(api); loadAiSearchAdmin(api); }
+  if (user.username === 'ebell') { loadCalculatorUpload(api, showLogin); loadReaderAdmin(api); loadEditorAdmin(api, user.username, addAuthors); loadPromptAdmin(api); loadChapterPromptAdmin(api); loadAiSearchAdmin(api); }
   askAiBtn.classList.toggle('hidden', !user.askAi);
   showApp(user);
   applyRole();

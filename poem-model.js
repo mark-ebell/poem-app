@@ -3,6 +3,7 @@
 // the old single-HTML-blob POEMs into separate fields.
 
 const crypto = require('crypto');
+const db = require('./db');
 
 const PUBMED_BASE = 'https://pubmed.ncbi.nlm.nih.gov/';
 
@@ -36,7 +37,10 @@ const POET_FULL_NAMES = {
   Wilkes: 'Mike Wilkes, MD',
   Vlasak: 'Maria Vlasak'
 };
-const poetFullName = poet => POET_FULL_NAMES[poet] || poet;
+// Editors added on the site (editor-accounts.js) are authors too, by the names on their accounts.
+const addedEditors = () => db.prepare("SELECT display_name, full_name FROM users WHERE role = 'editor' AND full_name IS NOT NULL").all();
+const validPoets = () => [...new Set([...VALID_POETS, ...addedEditors().map(u => u.display_name)])];
+const poetFullName = poet => POET_FULL_NAMES[poet] || (addedEditors().find(u => u.display_name === poet) || {}).full_name || poet;
 const INITIALS_BY_POET = { Barry: 'HB', Ebell: 'ME', Shaughnessy: 'AS', Slawson: 'DS', Speer: 'LS', Shrikant: 'NS' };
 
 const AGE_CODE_BY_LABEL = {
@@ -313,7 +317,7 @@ function normalizePoemBody(body, existing) {
 
   const poet = String(b.poet || '').trim();
   const poetUnchanged = existing && poet === existing.poet;
-  if (!poet || (!VALID_POETS.includes(poet) && !poetUnchanged)) return { error: 'A valid POET is required.' };
+  if (!poet || (!validPoets().includes(poet) && !poetUnchanged)) return { error: 'A valid POET is required.' };
 
   const publicationDate = String(b.publicationDate || '').trim();
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(publicationDate)) return { error: 'A valid publication date is required.' };
@@ -419,7 +423,7 @@ function toListItem(row) {
 }
 
 module.exports = {
-  VALID_POETS, POEM_STATUSES, REASSIGN_POETS, POET_BY_INITIALS, INITIALS_BY_POET, POET_FULL_NAMES, poetFullName, PUBMED_BASE,
+  validPoets, POEM_STATUSES, REASSIGN_POETS, POET_BY_INITIALS, INITIALS_BY_POET, POET_FULL_NAMES, poetFullName, PUBMED_BASE,
   escapeHtml, decodeEntities, htmlToText, sanitizeHtml, textToHtml,
   generatePoemId, pubmedUrlFor, poetFromInitials, ageCodeFromLabel,
   parseLegacyHtml, normalizePoemBody, toClient, toListItem

@@ -9,7 +9,7 @@
 const mammoth = require('mammoth');
 const pm = require('./pubmed');
 const {
-  textToHtml, htmlToText, sanitizeHtml, pubmedUrlFor, POET_BY_INITIALS, INITIALS_BY_POET, VALID_POETS
+  textToHtml, htmlToText, sanitizeHtml, pubmedUrlFor, POET_BY_INITIALS, INITIALS_BY_POET, validPoets
 } = require('./poem-model');
 const { SUPERTYPES } = require('./evidence-summary');
 
@@ -129,7 +129,7 @@ function poetName(value) {
   const v = String(value || '').trim();
   const byInitials = POET_BY_INITIALS[v.toUpperCase()];
   if (byInitials) return { poet: byInitials, initials: v.toUpperCase() };
-  const full = VALID_POETS.find(n => n.toLowerCase() === v.toLowerCase());
+  const full = validPoets().find(n => n.toLowerCase() === v.toLowerCase());
   if (full) return { poet: full, initials: INITIALS_BY_POET[full] || null };
   return { poet: v, initials: v || null };
 }

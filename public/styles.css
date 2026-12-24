@@ -1263,3 +1263,5 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
   body.print-chapter .figure-image { max-width: 100%; }
   body.print-chapter .chapter-print-foot { margin-top: 14pt; }
 }
+.editor-admin-password { border: 1px solid var(--border); border-radius: 8px; padding: 4px 14px; margin: 12px 0; }
+.editor-admin-password code { font-size: 1.05rem; user-select: all; }

@@ -60,4 +60,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { seedDefaultUsers, POETS };
+module.exports = { seedDefaultUsers, POETS, randomPassword };

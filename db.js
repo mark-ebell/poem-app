@@ -44,6 +44,8 @@ addUserColumn('access_request_note', 'TEXT');
 addUserColumn('daily_email', 'INTEGER NOT NULL DEFAULT 0');
 // Editors only (a reader's email is the username): where "Forgot password?" sends the reset link.
 addUserColumn('email', 'TEXT');
+// Editors made on the site (editor-accounts.js): full name and degrees, as POEMs show their author.
+addUserColumn('full_name', 'TEXT');
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email) WHERE email IS NOT NULL');
 
 db.exec(`

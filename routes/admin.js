@@ -358,6 +358,28 @@ router.post('/poem-prompt', requireAdmin, (req, res) => {
   res.json(promptState());
 });
 
+// ---------- Editor accounts (administrator; editor-accounts.js) ----------
+const editorAccounts = require('../editor-accounts');
+router.get('/editors', requireAdmin, (req, res) => res.json({ editors: editorAccounts.list() }));
+
+// The reply holds the temporary password: the only time it is seen.
+const accountReply = (res, make) => {
+  try {
+    res.json(make());
+  } catch (err) {
+    if (!err.status) throw err;
+    res.status(err.status).json({ error: err.message });
+  }
+};
+// Body: { name, username }.
+router.post('/editors', requireAdmin, (req, res) => accountReply(res, () => editorAccounts.create(req.body || {})));
+// Body: { username }. The administrator's own password is changed from the menu instead.
+router.post('/editors/password', requireAdmin, (req, res) => accountReply(res, () => {
+  const username = String((req.body || {}).username || '').trim().toLowerCase();
+  if (username === req.session.username) throw Object.assign(new Error('Use Change password in the menu for your own account.'), { status: 400 });
+  return editorAccounts.newPassword(username);
+}));
+
 // ---------- The prompt that updates chapters (administrator; chapter-prompt.js) ----------
 const chapterPromptState = () => ({ ...chapterPrompt.current(), required: chapterPrompt.REQUIRED_WORDS, history: chapterPrompt.history() });
 router.get('/chapter-prompt', requireAdmin, (req, res) => res.json(chapterPromptState()));
