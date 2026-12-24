@@ -20,7 +20,8 @@ const POETS = [
   { username: 'tunink', displayName: 'Tunink' },
   { username: 'lefevre', displayName: 'LeFevre' },
   { username: 'trahearn', displayName: 'Trahearn' },
-  { username: 'wilkes', displayName: 'Wilkes' }
+  { username: 'wilkes', displayName: 'Wilkes' },
+  { username: 'vlasak', displayName: 'Vlasak' }
 ];
 
 function randomPassword() {
