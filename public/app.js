@@ -1850,6 +1850,17 @@ function resetTrackingState() {
   updateTrackButtonsState();
 }
 
+// A POEM saved with tracked changes still pending: shows them again, with tracking on.
+function restoreTrackedChanges(doc) {
+  const bases = [doc.synopsisBase, doc.bottomLineBase];
+  if (bases.every(b => b === null || b === undefined)) return;
+  els.trackChangesToggle.checked = true;
+  richEditors.forEach((ed, i) => {
+    ed.baseline = bases[i] ?? ed.el.innerHTML;
+    renderTrackedDiff(ed);
+  });
+}
+
 function clearForm() {
   currentDocId = null;
   currentPubmedUrl = null;
@@ -1892,6 +1903,7 @@ async function openDoc(id) {
   els.bottomLineEditor.innerHTML = doc.bottomLine || '';
   updatePubmedUrlDisplay();
   resetTrackingState();
+  restoreTrackedChanges(doc);
   els.saveStatus.textContent = '';
   formHistory.reset();
   switchTab('edit');
@@ -1928,9 +1940,10 @@ async function saveCurrentDoc() {
     return false;
   }
 
-  // Any tracked changes still pending are accepted into the saved text.
+  // Tracked changes stay pending: the edited text is saved with the text before the changes,
+  // and both stay marked here and when the POEM is next opened.
   const [synopsisEd, bottomEd] = richEditors;
-  richEditors.forEach(ed => clearTimeout(ed.timer));
+  richEditors.forEach(ed => { clearTimeout(ed.timer); renderTrackedDiff(ed); });
   const hadPending = hasPendingTrackedMarks();
   const body = {
     title, poet, publicationDate,
@@ -1946,7 +1959,9 @@ async function saveCurrentDoc() {
     loe: els.loeSelect.value,
     pubmedId: els.pubmedIdInput.value,
     synopsis: acceptedHtml(synopsisEd),
-    bottomLine: acceptedHtml(bottomEd)
+    bottomLine: acceptedHtml(bottomEd),
+    synopsisBase: hadPending ? synopsisEd.baseline : null,
+    bottomLineBase: hadPending ? bottomEd.baseline : null
   };
 
   try {
@@ -1961,11 +1976,8 @@ async function saveCurrentDoc() {
     els.poemNumberInput.value = saved.poemId || '';
     els.pubmedIdInput.value = saved.pubmedId || '';
     updatePubmedUrlDisplay();
-    if (hadPending) {
-      richEditors.forEach(acceptAllChanges);
-    }
     formHistory.refresh();
-    els.saveStatus.textContent = hadPending ? 'Saved (pending tracked changes were accepted).' : 'Saved.';
+    els.saveStatus.textContent = hadPending ? 'Saved. Your tracked changes are still marked.' : 'Saved.';
     setTimeout(() => { els.saveStatus.textContent = ''; }, 3000);
     await refreshLibrary();
     return true;

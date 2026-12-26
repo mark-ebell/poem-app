@@ -345,7 +345,11 @@ function normalizePoemBody(body, existing) {
 
   const synopsis = sanitizeHtml(b.synopsis, { tables: true });
   const bottomLine = sanitizeHtml(b.bottomLine);
-  if (synopsis.length > 100000 || bottomLine.length > 50000) return { error: 'Synopsis or bottom line is too long.' };
+  // The text before the tracked changes still pending (null: none; not sent: left as it is).
+  const base = (sent, column, options) => (sent === undefined ? (existing ? existing[column] : null) : sent === null ? null : sanitizeHtml(sent, options));
+  const synopsisBase = base(b.synopsisBase, 'synopsis_base', { tables: true });
+  const bottomLineBase = base(b.bottomLineBase, 'bottom_line_base');
+  if (synopsis.length > 100000 || bottomLine.length > 50000 || (synopsisBase || '').length > 100000 || (bottomLineBase || '').length > 50000) return { error: 'Synopsis or bottom line is too long.' };
 
   return {
     fields: {
@@ -365,6 +369,8 @@ function normalizePoemBody(body, existing) {
       supertype: optText(b.supertype, LIMITS.supertype),
       synopsis,
       bottom_line: bottomLine,
+      synopsis_base: synopsisBase,
+      bottom_line_base: bottomLineBase,
       pubmed_id: pubmedId,
       pubmed_url: pubmedUrl
     }
@@ -395,6 +401,8 @@ function toClient(row) {
     category: row.category,
     synopsis: row.synopsis,
     bottomLine: row.bottom_line,
+    synopsisBase: row.synopsis_base, // before the tracked changes still pending (null: none)
+    bottomLineBase: row.bottom_line_base,
     pubmedId: row.pubmed_id,
     pubmedUrl: row.pubmed_url,
     source: row.source,

@@ -169,6 +169,12 @@ if (!db.prepare("PRAGMA table_info('poems')").all().some(c => c.name === 'status
 // edit -> Ready for final edit. Runs at every start; does nothing once they are renamed.
 db.exec("UPDATE poems SET status = 'Initial authoring' WHERE status = 'Being edited'");
 db.exec("UPDATE poems SET status = 'Ready for final edit' WHERE status = 'Ready for copy edit'");
+// Track changes in Edit POEMs: the Synopsis and Bottom-line as they were before the changes not
+// yet accepted or rejected (NULL when there are none). The synopsis and bottom_line columns hold
+// the edited text, without marks; the editor compares the two to show the changes again.
+for (const col of ['synopsis_base', 'bottom_line_base']) {
+  if (!db.prepare("PRAGMA table_info('poems')").all().some(c => c.name === col)) db.exec(`ALTER TABLE poems ADD COLUMN ${col} TEXT`);
+}
 // MeSH headings of the article each POEM summarizes, from PubMed (mesh.js): all of them, the
 // major topics, and when they were last looked up. They are searched with the POEM's text.
 for (const col of ['mesh_terms', 'mesh_major', 'mesh_checked_at']) {
