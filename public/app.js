@@ -761,7 +761,7 @@ els.generateBtn.addEventListener('click', async () => {
   }
 
   els.generateBtn.disabled = true;
-  els.generateStatus.textContent = 'Generating draft with Claude... this can take up to a minute.';
+  els.generateStatus.textContent = 'Generating draft with Claude... this can take a few minutes for a long article.';
 
   try {
     const { draft, pmidCheck, style } = await api('/generate', { method: 'POST', body: { text: extractedText } });
