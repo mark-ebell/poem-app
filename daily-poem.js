@@ -100,10 +100,9 @@ function assignMissingDailyDates() {
 const FONT = "font-family: Arial, Helvetica, sans-serif;";
 // The copyright line under the POEM, with the year the email is sent.
 const copyright = sendDate => `Copyright ${sendDate.slice(0, 4)}, Center for Primary Care Evidence Inc.`;
-// The top of every email: the Primary Care POEMs name and stethoscope, as at the top of
-// inforetriever.org/poems (public/logo-poems.png on a white background, so it stays readable
-// in dark mode). The alt text, in the same blue, shows if a mail program blocks images.
-const emailLogo = () => `<a href="${siteUrl()}/poems" style="text-decoration: none;"><img src="${siteUrl()}/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs: Patient-Oriented Evidence that Matters" style="display: block; width: 300px; max-width: 100%; height: auto; border: 0; ${FONT} font-size: 18px; line-height: 1.3; font-weight: bold; color: #2b5fbd;"></a>`;
+// The top of every email: the Primary Care POEMs logo Mark supplied on 2026-12-30, on a white
+// background so it stays readable in dark mode. (Emails sent before then use primary-care-poems.png.) The alt text, in the same blue, shows if a mail program blocks images.
+const emailLogo = () => `<a href="${siteUrl()}/poems" style="text-decoration: none;"><img src="${siteUrl()}/email/primary-care-poems-logo.png" width="440" height="114" alt="Primary Care POEMs: Patient-Oriented Evidence that Matters" style="display: block; width: 440px; max-width: 100%; height: auto; border: 0; ${FONT} font-size: 18px; line-height: 1.3; font-weight: bold; color: #1d355e;"></a>`;
 const TEXT_HEADING = ['Primary Care POEMs', 'Patient-Oriented Evidence that Matters'];
 // The Primary Care Update podcast on Apple Podcasts, linked at the bottom of the email.
 const PODCAST_URL = 'https://podcasts.apple.com/us/podcast/primary-care-update/id1434235197';

@@ -12,6 +12,11 @@
 //   npm run announce                    how many it would go to, and its text (sends nothing)
 //   npm run announce -- test <address>  send one copy, marked [Test]
 //   npm run announce -- send            send it to everyone on the list not yet sent a link
+// The reminder, to those who have not pressed the button (nobody gets one within a day of
+// their last link, or within a week of their last reminder):
+//   npm run announce -- remind                 how many, and its text (sends nothing)
+//   npm run announce -- remind test <address>  send one copy, marked [Test]
+//   npm run announce -- remind send            send it
 if (require.main === module) require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const crypto = require('crypto');
 const express = require('express');
@@ -90,6 +95,22 @@ const announcementEmail = (email, token) => buildStartEmail({
     PRICE,
     'We will never share or sell your email addresses. They are only used to send the POEMs and news about your subscription.',
     'If you do not press the button, you will not receive the daily POEMs.'
+  ]
+});
+
+// To the people who have the link but have not pressed the button.
+const reminderEmail = (email, token) => buildStartEmail({
+  to: email, token, subject: begun() ? 'Reminder: confirm your daily Primary Care POEMs' : 'Reminder: confirm your daily Primary Care POEMs, beginning January 1',
+  paragraphs: [
+    'You gave us your email address to receive daily Primary Care POEMs, but you have not confirmed yet that you want them.',
+    begun() ? 'The daily POEMs have begun. Press the button to start receiving them. There is no password to choose and no form to fill in.'
+      : 'The first one goes out on January 1, 2027. Press the button to start yours. There is no password to choose and no form to fill in.'
+  ],
+  after: [
+    'POEMs (Patient Oriented Evidence that Matters) are short, critical summaries of new research that matters to primary care clinicians and their patients.',
+    PRICE,
+    'We will never share or sell your email addresses. They are only used to send the POEMs and news about your subscription.',
+    'If you do not press the button, you will not receive the daily POEMs. If you no longer want them, you can ignore this email or use the link below to leave the list.'
   ]
 });
 
@@ -177,19 +198,32 @@ const toAnnounce = () => db.prepare(`SELECT email FROM poem_interest i WHERE lin
   AND NOT EXISTS (SELECT 1 FROM users u WHERE u.username = i.email AND u.role = 'reader' AND u.email_verified = 1 AND u.daily_email = 1)
   ORDER BY created_at, email`).all().map(r => r.email);
 
-async function sendAnnouncement() {
-  const list = toAnnounce();
-  const mark = db.prepare('UPDATE poem_interest SET link_sent_at = ? WHERE email = ?');
+// Everyone who has not started or asked to be removed, except those emailed a link in the last
+// day or reminded in the last week (so a stopped run can be run again without repeats).
+const toRemind = () => db.prepare(`SELECT email FROM poem_interest i WHERE removed_at IS NULL AND started_at IS NULL
+  AND created_at < @day AND (link_sent_at IS NULL OR link_sent_at < @day) AND (reminded_at IS NULL OR reminded_at < @week)
+  AND NOT EXISTS (SELECT 1 FROM users u WHERE u.username = i.email AND u.role = 'reader' AND u.email_verified = 1 AND u.daily_email = 1)
+  ORDER BY created_at, email`).all({ day: new Date(Date.now() - 864e5).toISOString(), week: new Date(Date.now() - 7 * 864e5).toISOString() }).map(r => r.email);
+
+const MAILINGS = {
+  announce: { name: 'announcement', args: '', email: announcementEmail, list: toAnnounce, mark: 'UPDATE poem_interest SET link_sent_at = @now WHERE email = @email' },
+  remind: { name: 'reminder', args: 'remind ', email: reminderEmail, list: toRemind, mark: 'UPDATE poem_interest SET reminded_at = @now, link_sent_at = @now WHERE email = @email' }
+};
+
+async function sendMailing(kind) {
+  const list = MAILINGS[kind].list();
+  const stmt = db.prepare(MAILINGS[kind].mark);
+  const mark = email => stmt.run({ now: new Date().toISOString(), email });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const failed = [];
   let sent = 0;
   for (let i = 0; i < list.length; i += BATCH_SIZE) {
     const chunk = list.slice(i, i + BATCH_SIZE);
-    const emails = chunk.map(email => announcementEmail(email, tokenOf(email)));
-    const key = 'announce-' + crypto.createHash('sha256').update(chunk.join(',')).digest('hex').slice(0, 32);
+    const emails = chunk.map(email => MAILINGS[kind].email(email, tokenOf(email)));
+    const key = `${kind}-` + crypto.createHash('sha256').update(chunk.join(',')).digest('hex').slice(0, 32);
     try {
       await sendBatch(emails, { idempotencyKey: key });
-      db.transaction(() => chunk.forEach(e => mark.run(new Date().toISOString(), e)))();
+      db.transaction(() => chunk.forEach(mark))();
       sent += chunk.length;
     } catch (err) {
       // Resend refuses a whole batch for one bad address: send that batch one at a time. Anything else stops.
@@ -201,7 +235,7 @@ async function sendAnnouncement() {
           failed.push(email.to);
           continue;
         }
-        mark.run(new Date().toISOString(), email.to);
+        mark(email.to);
         sent++;
       }
     }
@@ -211,24 +245,29 @@ async function sendAnnouncement() {
   return { sent, failed };
 }
 
-module.exports = { router, sendConfirmation };
+module.exports = { router, sendConfirmation, sendMailing, toRemind };
 
 if (require.main === module) {
-  const [cmd, address] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const kind = args[0] === 'remind' ? 'remind' : 'announce';
+  if (kind === 'remind') args.shift();
+  const [cmd, address] = args;
+  const mailing = MAILINGS[kind];
   (async () => {
     if (cmd === 'test' && /@/.test(address || '')) {
-      const m = announcementEmail(address, 'test');
+      const m = mailing.email(address, 'test');
       await sendMail({ ...m, subject: `[Test] ${m.subject}` });
-      console.log(`Sent a test announcement to ${address}`);
+      console.log(`Sent a test ${mailing.name} to ${address}`);
     } else if (cmd === 'send') {
-      const { sent, failed } = await sendAnnouncement();
-      console.log(`Done: the announcement went to ${sent} address(es).`);
+      const { sent, failed } = await sendMailing(kind);
+      console.log(`Done: the ${mailing.name} went to ${sent} address(es).`);
       if (failed.length) console.log(`Not accepted (probably mistyped): ${failed.join(', ')}`);
     } else if (!cmd) {
-      const m = announcementEmail('name@example.org', 'test');
-      console.log(`Subject: ${m.subject}\n\n${m.text}\n\n---\nIt would go to ${toAnnounce().length} address(es). Nothing has been sent.\nTo send a test: npm run announce -- test you@example.org\nTo send it to everyone: npm run announce -- send`);
+      const m = mailing.email('name@example.org', 'test');
+      const run = `npm run announce -- ${mailing.args}`;
+      console.log(`Subject: ${m.subject}\n\n${m.text}\n\n---\nIt would go to ${mailing.list().length} address(es). Nothing has been sent.\nTo send a test: ${run}test you@example.org\nTo send it to everyone: ${run}send`);
     } else {
-      console.log('Usage: npm run announce | npm run announce -- test <address> | npm run announce -- send');
+      console.log('Usage: npm run announce | npm run announce -- test <address> | npm run announce -- send (or: remind, remind test <address>, remind send)');
       process.exit(1);
     }
   })().catch(err => { console.error(err.message); process.exit(1); });

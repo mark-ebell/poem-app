@@ -238,8 +238,8 @@ if (!db.prepare('PRAGMA table_info(best_bets)').all().some(c => c.name === 'posi
 // email addresses, which become accounts once their owner presses "Start my daily POEM". email is lower case.
 db.exec(`CREATE TABLE IF NOT EXISTS poem_interest (email TEXT PRIMARY KEY, created_at TEXT NOT NULL)`);
 // Each address's private "Start my daily POEM" link (start-daily.js), when the link was emailed,
-// and when they started the daily POEM or asked to be taken off the list.
-for (const col of ['token', 'link_sent_at', 'started_at', 'removed_at']) {
+// when they started the daily POEM or asked to be taken off the list, and when they were last reminded.
+for (const col of ['token', 'link_sent_at', 'started_at', 'removed_at', 'reminded_at']) {
   if (!db.prepare('PRAGMA table_info(poem_interest)').all().some(c => c.name === col)) db.exec(`ALTER TABLE poem_interest ADD COLUMN ${col} TEXT`);
 }
 db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_poem_interest_token ON poem_interest(token)');

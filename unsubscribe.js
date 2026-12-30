@@ -40,7 +40,7 @@ function page(title, body) {
   img { display: block; margin-bottom: 16px; max-width: 100%; height: auto; }
   @media (max-width: 520px) { main { margin: 16px; } }
 </style></head>
-<body><main><img src="/email/primary-care-poems.png" width="300" height="78" alt="Primary Care POEMs">
+<body><main><img src="/email/primary-care-poems-logo.png" width="300" height="78" alt="Primary Care POEMs">
 <h1>${escapeHtml(title)}</h1>${body}</main></body></html>`;
 }
 
