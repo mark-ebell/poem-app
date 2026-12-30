@@ -9,7 +9,7 @@ if (fs.existsSync(out)) { console.error(`${out} already exists.`); process.exit(
 const { exportContent } = require('../content-export');
 const store = require('../chapter-store');
 
-const chapters = ['eee0001', 'eee0021', 'eee0028', 'eee0427', 'eee0662'];
+const chapters = ['eee0001', 'eee0471', 'eee0028', 'eee0427', 'eee0662'];
 const links = { diagnosticTests: new Set(), signsSymptoms: new Set() };
 for (const id of chapters) {
   const xml = store.liveXml(id).xml;
