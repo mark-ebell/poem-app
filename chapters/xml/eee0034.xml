@@ -295,6 +295,7 @@
 <Treatment_BL>
 <list style="bulleted">
 <listitem>Lifestyle modification (eg, smoking cessation, sodium restriction, exercise, weight control) lowers BP and should be encouraged in all patients with all stages of hypertension. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed12709466" resource="acc008" /><xref ref="cochrane4937" resource="acc018" /></listitem>
+<listitem>The American Academy of Family Physicians (2022) recommends a standard target of less than 140&#x002F;90 for adults with hypertension, since lower targets did not further reduce mortality. <evidence rating="A" system="SORT">A</evidence> Consider a target of less than 135&#x002F;85, based on patient preference, for a small additional reduction in myocardial infarction (NNT &#x003D; 137 over 3.7 years) at the cost of more hypotension and syncope (NNH &#x003D; 33). <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed36521481" resource="acc110" /></listitem>
 <listitem>ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most hypertensive adults including those with diabetes, CKD, or &gt;10&#x0025; 10 year CV risk.<xref ref="pubmed40811516" resource="acc109" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Initial therapy options include a low dose of a thiazide diuretic or calcium channel blocker (CCB), paired with an angiotensin converting enzyme (ACE) inhibitor or angiotensin receptor blocker in a single pill.<xref ref="pubmed40811516" resource="acc109" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Patients with chronic kidney disease should receive an ACE or ARB, while those with heart failure should receive a thiazide and ACE inhibitor preferentially over a CCB.<xref ref="poem160223" resource="acc055" /><evidence rating="A" system="SORT">A</evidence></listitem>
@@ -1584,6 +1585,15 @@
 <volume>82</volume>
 <pages>e212&#x2013;e316.</pages>
 </reference>
+<reference id="pubmed36521481">
+<accessionId id="acc110" href="info:pmid/36521481" />
+<authors>Coles S, Fisher L, Lin KW, Lyon C, Vosooney AA, Bird MD.</authors>
+<title>Blood pressure targets in adults with hypertension: A clinical practice guideline from the AAFP.</title>
+<source>Am Fam Physician</source>
+<pubdate>2022</pubdate>
+<volume>106</volume>
+<pages>722A&#x2013;722K.</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines />
@@ -1608,33 +1618,30 @@
 <path target="cell-11">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Average 2 or more readings on 2 or more occasions; confirm with home or ambulatory BP. Healthy lifestyle for all. Category?</label>
-<path target="cell-13">Normal: under 120 and under 80</path>
-<path target="cell-14">Elevated: 120 to 129 and under 80</path>
-<path target="cell-4">Stage 1: 130 to 139 or 80 to 89</path>
-<path target="cell-7">Stage 2: 140 or more, or 90 or more</path>
-</cell>
-<cell type="decision" id="cell-4">
-<label>Baseline evaluation (see note). Cardiovascular disease, diabetes, chronic kidney disease, or 10-year PREVENT risk of 7.5% or more?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-5">No</path>
-</cell>
-<cell type="decision" id="cell-5">
-<label>Lifestyle changes for 3 to 6 months. Average BP now?</label>
-<path target="cell-15">Under 130 and under 80</path>
-<path target="cell-6">130 to 139 or 80 to 89</path>
+<label>Average 2 or more readings on 2 or more occasions; confirm with home or ambulatory BP. Average BP?</label>
+<path target="cell-13">Under 130 and under 80</path>
+<path target="cell-4">130 to 139 or 80 to 89</path>
 <path target="cell-7">140 or more, or 90 or more</path>
 </cell>
-<cell type="decision" id="cell-6">
-<label>Start one first-line drug: thiazide-type diuretic, long-acting dihydropyridine calcium channel blocker, ACE inhibitor, or ARB.</label>
-<path target="cell-8"></path>
+<cell type="decision" id="cell-4">
+<label>Lifestyle changes for all; below the AAFP threshold for hypertension. AHA/ACC calls this stage 1. Cardiovascular disease, diabetes, chronic kidney disease, or 10-year PREVENT risk of 7.5% or more?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>AHA/ACC advises drug treatment to below 130/80; the AAFP goal is already met. Discuss benefits and harms. Does the patient want drug treatment?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="action" id="cell-6">
+<label>Baseline evaluation (see note). Start one first-line drug: thiazide-type diuretic, long-acting dihydropyridine calcium channel blocker, ACE inhibitor, or ARB. Reassess monthly until at the agreed goal.</label>
 </cell>
 <cell type="decision" id="cell-7">
-<label>Baseline evaluation (see note), lifestyle changes, and two first-line drugs of different classes, ideally in one pill.</label>
+<label>Hypertension: baseline evaluation (see note), lifestyle changes, and drug treatment. Two first-line drugs of different classes at low dose, ideally in one pill; consider starting with one if frail or prone to low BP.</label>
 <path target="cell-8"></path>
 </cell>
 <cell type="decision" id="cell-8">
-<label>Reassess monthly until controlled. Below 130/80?</label>
+<label>Reassess monthly until controlled. Below 140/90, the standard AAFP goal?</label>
 <path target="cell-16">Yes</path>
 <path target="cell-9">No</path>
 </cell>
@@ -1654,28 +1661,34 @@
 <label>Hypertensive emergency: hospital now, intensive care, usually IV therapy.</label>
 </cell>
 <cell type="action" id="cell-13">
-<label>Recheck in 1 year.</label>
+<label>Healthy lifestyle. Recheck in 1 year, or in 3 to 6 months if systolic is 120 to 129.</label>
 </cell>
 <cell type="action" id="cell-14">
-<label>Lifestyle changes. Recheck in 3 to 6 months.</label>
+<label>Continue lifestyle changes. Recheck in 3 to 6 months; treat as hypertension if the average reaches 140 systolic or 90 diastolic.</label>
+</cell>
+<cell type="decision" id="cell-16">
+<label>Discuss a lower goal: AAFP, consider below 135/85; AHA/ACC, below 130/80 for most. Fewer heart attacks, but more low BP and syncope, and usually one more drug. Does the patient want a lower goal?</label>
+<path target="cell-18">Yes</path>
+<path target="cell-15">No</path>
 </cell>
 <cell type="action" id="cell-15">
-<label>Continue lifestyle changes. Recheck every 3 to 6 months.</label>
-</cell>
-<cell type="action" id="cell-16">
 <label>Continue. Recheck every 3 to 6 months.</label>
 </cell>
 <cell type="action" id="cell-17">
 <label>Raise the dose or add another first-line class. Reassess monthly.</label>
 </cell>
+<cell type="action" id="cell-18">
+<label>Adjust treatment to the agreed goal. Watch for dizziness, falls, low sodium or potassium, and falling kidney function.</label>
+</cell>
 <footnotes>
-<footnote uid="fn1">All values are mm Hg. If systolic and diastolic fall in different categories, use the higher category.</footnote>
+<footnote uid="fn1">All values are mm Hg. If systolic and diastolic fall in different ranges, use the higher range.</footnote>
 <footnote uid="fn2">Baseline evaluation: blood count, sodium, potassium, calcium, creatinine with eGFR, lipids, glucose or A1c, TSH, urinalysis, urine albumin-creatinine ratio, and ECG. Look for organ damage and clues to a secondary cause.</footnote>
-<footnote uid="fn3">Secondary causes: sleep apnea, chronic kidney disease, renal artery stenosis, primary aldosteronism, Cushing syndrome, pheochromocytoma, thyroid disease, and coarctation. Interfering drugs: NSAIDs, decongestants, stimulants, corticosteroids, estrogens, cyclosporine, and alcohol. Screen for primary aldosteronism in resistant hypertension, low potassium, sleep apnea, or adrenal mass; consider it in stage 2.</footnote>
+<footnote uid="fn3">Secondary causes: sleep apnea, chronic kidney disease, renal artery stenosis, primary aldosteronism, Cushing syndrome, pheochromocytoma, thyroid disease, and coarctation. Interfering drugs: NSAIDs, decongestants, stimulants, corticosteroids, estrogens, cyclosporine, and alcohol. Screen for primary aldosteronism in resistant hypertension, low potassium, sleep apnea, or adrenal mass; AHA/ACC also suggests considering it at 140/90 or above.</footnote>
 <footnote uid="fn4">Prefer an ACE inhibitor or ARB in chronic kidney disease with albuminuria of 30 mg/g or more; never combine the two. Do not use either in pregnancy or if pregnancy is planned.</footnote>
-<footnote uid="fn5">Goals: below 130/80, with systolic below 120 encouraged if tolerated. Individualize with limited life expectancy, institutional care, or symptomatic orthostatic hypotension. The American Academy of Family Physicians (2022) instead advises below 140/90 as the standard target, and considering below 135/85.</footnote>
-<footnote uid="fn6">ACE = angiotensin-converting enzyme; ARB = angiotensin receptor blocker; BP = blood pressure; eGFR = estimated glomerular filtration rate (mL/min/1.73 m²); NSAID = nonsteroidal anti-inflammatory drug; PREVENT = Predicting Risk of Cardiovascular Disease Events; TSH = thyroid-stimulating hormone.</footnote>
-<footnote uid="fn7">Updated December 2026 to reflect Jones DW, et al. Circulation 2025;152(11):e114-e218.</footnote>
+<footnote uid="fn5">Goals: the American Academy of Family Physicians (AAFP, 2022) strongly recommends below 140/90, because lower goals did not reduce deaths further, and gives a weak recommendation to consider below 135/85 to prevent myocardial infarction (number needed to treat 137 over 3.7 years; number needed to harm 33 for effects such as syncope and hypotension). AHA/ACC (2025) recommends below 130/80 for most adults, with systolic below 120 encouraged if tolerated. Individualize with limited life expectancy, institutional care, or symptomatic orthostatic hypotension.</footnote>
+<footnote uid="fn6">The AAFP guideline covers goals only; advice on evaluation and drug choice follows AHA/ACC.</footnote>
+<footnote uid="fn7">AAFP = American Academy of Family Physicians; ACE = angiotensin-converting enzyme; AHA/ACC = American Heart Association/American College of Cardiology; ARB = angiotensin receptor blocker; BP = blood pressure; eGFR = estimated glomerular filtration rate (mL/min/1.73 m²); NSAID = nonsteroidal anti-inflammatory drug; PREVENT = Predicting Risk of Cardiovascular Disease Events; TSH = thyroid-stimulating hormone.</footnote>
+<footnote uid="fn8">Updated December 2026 to reflect Coles S, et al. Am Fam Physician 2022;106(6):722A-722K, and Jones DW, et al. Circulation 2025;152(11):e114-e218.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

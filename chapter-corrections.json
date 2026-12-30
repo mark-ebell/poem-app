@@ -1868,5 +1868,19 @@
         ""
       ]
     ]
+  },
+  {
+    "chapter": "eee0034",
+    "note": "Mark Ebell, 2026-12-30: lead with the AAFP blood pressure target and give both; AAFP guideline added to the references",
+    "replace": [
+      [
+        "<listitem>ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most",
+        "<listitem>The American Academy of Family Physicians (2022) recommends a standard target of less than 140&#x002F;90 for adults with hypertension, since lower targets did not further reduce mortality. <evidence rating=\"A\" system=\"SORT\">A</evidence> Consider a target of less than 135&#x002F;85, based on patient preference, for a small additional reduction in myocardial infarction (NNT &#x003D; 137 over 3.7 years) at the cost of more hypotension and syncope (NNH &#x003D; 33). <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed36521481\" resource=\"acc110\" /></listitem>\n<listitem>ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most"
+      ],
+      [
+        "e212&#x2013;e316.</pages>\n</reference>\n</References>",
+        "e212&#x2013;e316.</pages>\n</reference>\n<reference id=\"pubmed36521481\">\n<accessionId id=\"acc110\" href=\"info:pmid/36521481\" />\n<authors>Coles S, Fisher L, Lin KW, Lyon C, Vosooney AA, Bird MD.</authors>\n<title>Blood pressure targets in adults with hypertension: A clinical practice guideline from the AAFP.</title>\n<source>Am Fam Physician</source>\n<pubdate>2022</pubdate>\n<volume>106</volume>\n<pages>722A&#x2013;722K.</pages>\n</reference>\n</References>"
+      ]
+    ]
   }
 ]

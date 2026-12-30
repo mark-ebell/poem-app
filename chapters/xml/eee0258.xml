@@ -822,56 +822,85 @@
 <algorithm_group>
 <algorithm id="fig001">
 <meta>
-<id />
-<supertype />
-<last_update />
+<id>258.1</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Anemia (Iron Deficiency): Diagnosis.</title>
+<title>Iron Deficiency Anemia in Adults: Diagnosis, Evaluation, and Treatment.</title>
 <cell type="start" id="cell-1">
-<label>Patient with anemia, MCV &lt;95</label>
-<path target="cell-2"></path>
+<label>Nonpregnant adult with anemia: hemoglobin under 13 g/dL in men or under 12 g/dL in women, especially with low MCV. Check ferritin. Chronic inflammation (heart failure, chronic kidney disease, inflammatory bowel disease, infection, autoimmune disease)?</label>
+<path target="cell-2">No</path>
+<path target="cell-3">Yes</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Check ferritin level</label>
-<path target="cell-12">Ferritin ≤45 ng/mL (LR+ 11)</path>
-<path target="cell-7">Ferritin 46 to 99 ng/mL (LR+ 0.5)</path>
-<path target="cell-17">Ferritin ≥100 ng/mL (LR+ 0.1)</path>
+<label>Ferritin?</label>
+<path target="cell-5">Under 45 ng/mL</path>
+<path target="cell-4">45 to 99 ng/mL</path>
+<path target="cell-15">100 ng/mL or more</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Ferritin?</label>
+<path target="cell-5">Under 100 ng/mL</path>
+<path target="cell-15">100 ng/mL or more (see note)</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Transferrin saturation?</label>
+<path target="cell-5">Under 20%</path>
+<path target="cell-15">20% or more</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Iron deficiency anemia. Start iron and look for the cause: bleeding, diet, NSAIDs, blood donation, bariatric surgery. Offer a noninvasive H. pylori test and celiac serology. Who is the patient?</label>
+<path target="cell-6">Man or postmenopausal woman, or anyone with GI symptoms or bleeding</path>
+<path target="cell-7">Premenopausal woman without GI symptoms</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Upper endoscopy and colonoscopy, preferably at the same visit. Treat any cause found, and replace iron.</label>
+<path target="cell-8"></path>
 </cell>
 <cell type="decision" id="cell-7">
-<label>Order TIBC, serum Fe, transferrin saturation</label>
-<path target="cell-12">Increased TIBC, decreased Fe, decreased transferrin saturation</path>
-<path target="cell-9">Any other result</path>
-<path target="cell-17">Decreased TIBC, increased Fe, increased transferrin saturation</path>
+<label>Likely cause that is not GI, such as heavy menstrual bleeding?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-10">No</path>
 </cell>
-<cell type="action" id="cell-9">
-<label>Order TfR.</label>
-<path target="cell-12">Increased TfR</path>
-<path target="cell-10">Any other result</path>
-<path target="cell-17">Decreased TfR</path>
-</cell>
-<cell type="action" id="cell-12">
-<label>Iron deficiency anemia</label>
-<path target="cell-13"></path>
-</cell>
-<cell type="action" id="cell-13">
-<label>Treatment algorithm for iron deficiency anemia</label>
+<cell type="decision" id="cell-9">
+<label>Treat the cause and replace iron. Endoscopy if the anemia does not respond or returns.</label>
+<path target="cell-8"></path>
 </cell>
 <cell type="decision" id="cell-10">
-<label>If suspicion persists, may consider bone marrow biopsy for definitive diagnosis</label>
-<path target="cell-12">Low bone marrow iron</path>
-<path target="cell-16">Normal bone marrow iron</path>
+<label>Discuss endoscopy (cancer found in about 1%) or a trial of iron first.</label>
+<path target="cell-8"></path>
 </cell>
-<cell type="action" id="cell-16">
-<label>Workup for other causes of anemia</label>
+<cell type="decision" id="cell-8">
+<label>Heart failure, or oral iron unlikely to be absorbed (bariatric surgery, active inflammatory bowel disease)?</label>
+<path target="cell-12">Yes</path>
+<path target="cell-11">No</path>
 </cell>
-<cell type="action" id="cell-17">
-<label>No iron deficiency anemia</label>
-<path target="cell-16"></path>
+<cell type="decision" id="cell-11">
+<label>Oral iron: one dose with about 65 mg elemental iron, such as ferrous sulfate 325 mg, every other day or once a day. Check hemoglobin at 2 to 4 weeks. Tolerated, and up by at least 1 g/dL by 4 weeks?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="action" id="cell-12">
+<label>Intravenous iron, preferably a product that replaces the deficit in 1 or 2 infusions. Recheck hemoglobin and ferritin.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Continue until hemoglobin is normal, then about 3 more months to refill stores. Recheck if symptoms or anemia return.</label>
+</cell>
+<cell type="decision" id="cell-14">
+<label>Check adherence, ongoing bleeding, malabsorption, and the diagnosis. If endoscopy was negative or not done, refer to gastroenterology (endoscopy, or capsule endoscopy of the small bowel).</label>
+<path target="cell-12">Iron deficiency still likely</path>
+<path target="cell-15">Iron deficiency doubtful</path>
+</cell>
+<cell type="action" id="cell-15">
+<label>Iron deficiency unlikely: look for other causes, such as thalassemia trait, chronic disease, kidney disease, or B12 or folate deficiency.</label>
 </cell>
 <footnotes>
-<footnote>Diagnostic algorithm for iron deficiency anemia: MCV, mean corpuscular volume; LR+, positive likelihood ratio; TIBC, total iron-binding capacity; FE, serum iron; TfR, serum transferrin receptor.</footnote>
-<footnote>Adapted with permission from Ioannou GN, Spector J, Scott K, Rockey DC. Prospective evaluation of a clinical guideline for the diagnosis and management of iron deficiency anemia. <em>Am J Med</em> 2002;<strong>113</strong>:281&#x2013;287.<xref ref="pubmed12361813" resource="acc001" />
-</footnote>
+<footnote uid="fn1">Ferritin: 45 ng/mL has a sensitivity of 85% and specificity of 92% for iron deficiency in people with anemia. Inflammation raises ferritin. In heart failure, ferritin of 100 to 299 ng/mL with transferrin saturation under 20% is also treated as iron deficiency.</footnote>
+<footnote uid="fn2">Endoscopy: in men and postmenopausal women with iron deficiency anemia, colon cancer is found in about 9% and upper GI cancer in about 2%.</footnote>
+<footnote uid="fn3">Oral iron: no product is better than another, and more than one dose a day adds side effects without benefit. Every-other-day doses are absorbed better. Sources disagree on vitamin C; a randomized trial found no benefit.</footnote>
+<footnote uid="fn4">Severe symptoms or an unstable patient: hospital care and consider transfusion. For children and pregnancy, see the chapter text.</footnote>
+<footnote uid="fn5">GI = gastrointestinal; MCV = mean corpuscular volume; NSAID = nonsteroidal anti-inflammatory drug.</footnote>
+<footnote uid="fn6">Drawn December 2026 from Latimer K, et al. Am Fam Physician 2025;112(5):538-545; Ko CW, et al. Gastroenterology 2020;159(3):1085-1094; and DeLoughery TG, et al. Clin Gastroenterol Hepatol 2024 (PMID 38864796).</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>
