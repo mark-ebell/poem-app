@@ -701,45 +701,95 @@
 <meta>
 <id>322</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Lead Poisoning.</title>
-<graphic href="eee0594-w0001.gif" />
 <cell type="start" id="cell-1">
-<label>Is patient at high risk, low risk with symptoms, or is screening mandated by law*?</label>
-<path target="cell-2">Yes</path>
-<path target="cell-3">No</path>
+<label>Child or adult with a risk factor for lead exposure, symptoms of lead toxicity, or a required screening test*?</label>
+<path target="cell-2">Yes, child or adolescent</path>
+<path target="cell-6">Yes, adult</path>
+<path target="cell-7">No</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Draw blood lead level.</label>
-<path target="cell-5">&lt;10 mcg/dL</path>
-<path target="cell-7">10-19 mcg/dL</path>
-<path target="cell-9">20-44 mcg/dL</path>
-<path target="cell-11">45-69 mcg/dL</path>
-<path target="cell-13">≥70 mcg/dL</path>
+<label>Child: measure blood lead. A venous sample needs no confirmation. Confirm a capillary level of 3.5 mcg/dL or more with a venous sample: within 3 months if 3.5–9, 1 month if 10–19, 2 weeks if 20–44, and 48 hours if 45 or more. Confirmed level?</label>
+<path target="cell-8">Below 3.5 mcg/dL</path>
+<path target="cell-3">3.5 to under 20 mcg/dL</path>
+<path target="cell-4">20 to under 45 mcg/dL</path>
+<path target="cell-5">45 mcg/dL or more</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>No further evaluation needed.</label>
+<cell type="decision" id="cell-3">
+<label>Report to the health department. Find and remove the source of exposure. Test for and treat iron deficiency; ensure enough calcium and iron in the diet. Check development and refer as needed. Level?</label>
+<path target="cell-9">3.5 to under 10 mcg/dL</path>
+<path target="cell-10">10 to under 20 mcg/dL</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Do all the steps for 3.5–19 mcg/dL. Also: full history and examination for symptoms, home investigation and lead hazard reduction, and consider an abdominal X-ray (bowel decontamination if lead is seen). Call a PEHSU or poison control (1-800-222-1222). Symptoms of lead toxicity?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-12">No</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Urgent. Do all the steps for 20–44 mcg/dL, with a neurologic examination and abdominal X-ray, and call a toxicologist, PEHSU, or poison control now. Repeat the venous level as soon as possible. Any symptoms, level of 70 mcg/dL or more, or no lead-safe home?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Adult: measure venous blood lead. Look for exposure at work, hobbies, traditional remedies, cookware, and retained bullets. Report as the state requires. Level?</label>
+<path target="cell-15">Below 3.5 mcg/dL</path>
+<path target="cell-16">3.5 to under 10 mcg/dL</path>
+<path target="cell-17">10 to under 20 mcg/dL</path>
+<path target="cell-18">20 to under 30 mcg/dL</path>
+<path target="cell-19">30 to under 80 mcg/dL</path>
+<path target="cell-20">80 mcg/dL or more</path>
 </cell>
 <cell type="action" id="cell-7">
-<label>Identify and remove environmental lead exposures, order CBC, and peripheral smear.</label>
+<label>No testing now. Ask about lead exposure again at well visits or when circumstances change.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Teach the family about lead sources, and check development and diet. Retest at the ages required by Medicaid or the state, or sooner if risk changes.</label>
 </cell>
 <cell type="action" id="cell-9">
-<label>Avoid occupational exposures. Stabilize lead-based paint and replace building components.</label>
+<label>Repeat venous level in 3 months; when falling, every 6–9 months.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Repeat venous level in 1–3 months; when falling, every 3–6 months.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Chelation therapy for children and symptomatic adults. Strict avoidance of exposures.</label>
+<label>Get urgent expert advice; consider hospital admission.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Repeat venous level in 2 weeks to 1 month; when falling, every 1–3 months. Chelation is not recommended routinely.</label>
 </cell>
 <cell type="action" id="cell-13">
-<label>Hospitalization for chelation therapy and expert consultation.</label>
+<label>Admit now for chelation with expert guidance. With encephalopathy, give dimercaprol before edetate calcium disodium (never edetate disodium).</label>
 </cell>
-<cell type="action" id="cell-3">
-<label>No testing indicated.</label>
+<cell type="action" id="cell-14">
+<label>Chelation (usually oral succimer) with expert guidance, in a lead-safe home only.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>No action needed. Monitor if exposure continues.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Discuss risks, minimize exposure, and monitor. Consider removal from exposure if pregnant or with certain medical conditions.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Reduce exposure and monitor. Remove from exposure if pregnant; consider removal with certain medical conditions or if the level stays at 10 or more.</label>
+</cell>
+<cell type="action" id="cell-18">
+<label>Repeat in 4 weeks; remove from exposure if still 20 or more. If pregnant, remove now.</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Remove from exposure, with prompt medical evaluation. At 50 or more with significant symptoms, consider chelation with expert advice.</label>
+</cell>
+<cell type="action" id="cell-20">
+<label>Remove from exposure, with urgent medical evaluation. Chelation may be indicated; get expert advice.</label>
 </cell>
 <footnotes>
-<footnote>*Children enrolled in state or federal health care programs may require routine screening.</footnote>
-<footnote>Adapted from Committee on Environmental Health. Screening for elevated blood lead levels. <em>Pediatrics</em> 1998;<strong>101</strong>:1072&#x2013;1078.<xref ref="pubmed9614424" resource="acc005" />
-</footnote>
+<footnote uid="fn1">*Medicaid requires a test at 12 and 24 months, or at 24–72 months if never tested. State and local rules vary.</footnote>
+<footnote uid="fn2">A patient of any age with encephalopathy (confusion, seizures, or coma) needs emergency care and an immediate call to poison control, whatever the level. If there are symptoms or a capillary level of 45 mcg/dL or more, start the evaluation and call for advice without waiting for the confirmatory result.</footnote>
+<footnote uid="fn3">The CDC blood lead reference value for children, 3.5 mcg/dL, marks children with more lead than most others; it is not a safe level.</footnote>
+<footnote uid="fn4">Never chelate while exposure continues.</footnote>
+<footnote uid="fn5">Abbreviations: CDC, Centers for Disease Control and Prevention; PEHSU, Pediatric Environmental Health Specialty Unit.</footnote>
+<footnote uid="fn6">Originally adapted from Committee on Environmental Health. Pediatrics 1998;101:1072–1078. Updated December 2026 to reflect CDC clinical guidance on childhood blood lead levels (cdc.gov/lead-prevention, reviewed November 2026) and the Council of State and Territorial Epidemiologists management guidelines for adults (2013), with 3.5 mcg/dL as the current adult reference value.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

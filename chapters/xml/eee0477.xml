@@ -2376,47 +2376,92 @@
 <meta>
 <id>394</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Suspected Preterm Labor: Management.</title>
-<graphic href="eee0477-w001.gif" />
+<title>Suspected Preterm Labor: Management</title>
 <cell type="start" id="cell-1">
-<label>Patient presents with regular preterm (&lt;37 weeks) contractions, vaginal bleeding, preterm premature rupture of membranes, cramping, low back pain, pelvic pressure, or change in vaginal discharge.</label>
+<label>20 0/7 to 36 6/7 weeks with regular contractions, cramping, low back pain, pelvic pressure, bleeding, or change in discharge. Confirm gestational age. Check vital signs, fetal heart rate and contractions, urinalysis and culture. Ultrasound for placenta and fetal position.</label>
 <path target="cell-2"></path>
 </cell>
-<cell type="action" id="cell-2">
-<label>Assess fetal well-being (e.g., non-stress test); if abnormal, consult. Monitor for uterine contractions. Perform urinalysis and treat if positive. Perform sterile speculum examination for pooling, cervical smear for wet prep and culture (trichomonas, gonorrhea, chlamydia, bacterial vaginosis, and GBS), fetal fibronectin and for dilation of cervix. Do digital cervical check once rupture of membranes has been ruled out.</label>
-<path target="cell-3"></path>
+<cell type="decision" id="cell-2">
+<label>Nonreassuring fetal status, heavy bleeding or suspected abruption, suspected intraamniotic infection, or severe preeclampsia?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-3">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Cervix &#x2265;3 cm and&#x002F;or 80&#x0025; effaced?</label>
-<path target="cell-5">Yes</path>
+<label>Sterile speculum exam before any digital exam: look for ruptured membranes; take a fetal fibronectin swab first, then a GBS culture (if none in the past 5 weeks) and STI tests if at risk. Membranes ruptured?</label>
+<path target="cell-10">Yes</path>
 <path target="cell-4">No</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>Monitor contractions; recheck cervix in 2 hours. If positive wet prep; treat infection. Progressive cervical change?</label>
-<path target="cell-5">Yes</path>
-<path target="cell-6">No</path>
+<label>Digital exam if no placenta previa. Regular contractions with cervix dilated 2 cm or more, or progressive cervical change?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-11">No, before 24 0/7 weeks</path>
+<path target="cell-5">No, 24 0/7 to 33 6/7 weeks</path>
+<path target="cell-7">No, 34 0/7 weeks or later</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Transvaginal ultrasound cervical length</label>
+<path target="cell-12">30 mm or more</path>
+<path target="cell-6">15 to 29 mm, or ultrasound not available</path>
+<path target="cell-7">Less than 15 mm</path>
 </cell>
 <cell type="decision" id="cell-6">
-<label>Consider cervical ultrasonography; cervical length &gt;30 mm?</label>
-<path target="cell-7">Yes</path>
-<path target="cell-8">No</path>
+<label>Fetal fibronectin</label>
+<path target="cell-13">Negative</path>
+<path target="cell-7">Positive, or not available</path>
 </cell>
 <cell type="decision" id="cell-7">
-<label>Fetal fibronectin negative?</label>
-<path target="cell-9">Yes</path>
-<path target="cell-8">No</path>
+<label>Observe, consult obstetrics, and recheck the cervix in about 2 hours. Progressive cervical change?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Preterm labor likely. Admit, or transfer to a hospital with the right level of newborn care. Give GBS prophylaxis unless a culture in the past 5 weeks was negative. Gestational age?</label>
+<path target="cell-15">Before 24 0/7 weeks</path>
+<path target="cell-16">24 0/7 to 31 6/7 weeks</path>
+<path target="cell-17">32 0/7 to 33 6/7 weeks</path>
+<path target="cell-18">34 0/7 to 36 6/7 weeks</path>
 </cell>
 <cell type="action" id="cell-9">
-<label>Follow up per routine or sooner if recurrent contractions.</label>
+<label>Urgent obstetric care. Do not give tocolytics.</label>
 </cell>
-<cell type="action" id="cell-8">
-<label>Follow up in 1 week or sooner if recurrent contractions. May give progesterone (250 mg IM weekly or 200 mg vaginally, daily) if &lt;37 weeks for patients with history of prior preterm delivery, especially with a short cervix (&lt;15 mm at 22-26 weeks gestation). Consider cervical ultrasonography.</label>
+<cell type="action" id="cell-10">
+<label>Manage as preterm prelabor rupture of membranes: admit or transfer, avoid digital exams, and consult obstetrics about latency antibiotics, steroids, magnesium, GBS prophylaxis, and timing of delivery.</label>
 </cell>
-<cell type="action" id="cell-5">
-<label>Begin tocolytic agent (beta-mimetic or calcium channel blocker); treat for 48 hours (in order to complete steroid series). Give corticosteroids (betamethasone 12 mg IM every 24 hours for 2 doses or dexamethasone 6 mg IM every 12 hours for 4 doses). Do not give repeated doses. Begin antibiotics for group B streptococcal (GBS) prophylaxis. If imminent delivery, consider antenatal magnesium sulphate administration for women &#x003D;31 + 6 weeks' gestation.</label>
+<cell type="action" id="cell-11">
+<label>Measure transvaginal cervical length. If 25 mm or less, prompt obstetric consultation about vaginal progesterone or cerclage. If longer, send home with return precautions and follow up in 1 week.</label>
 </cell>
+<cell type="action" id="cell-12">
+<label>Delivery within 7 days is unlikely. Avoid tocolytics and steroids. Send home with return precautions; follow up in 1 to 2 weeks, sooner if contractions recur.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Delivery within 7 days is unlikely. Avoid tocolytics and steroids. Send home with return precautions; follow up in 1 week, sooner if contractions recur.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Before 34 0/7 weeks (cervix under 15 mm, or fibronectin positive or not available): decide on admission and steroids with obstetrics. At 34 0/7 weeks or later: send home with return precautions and follow up in 1 week.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Consult maternal-fetal medicine and neonatology. Base steroids (may be considered from 22 0/7 weeks), magnesium, and tocolysis on the family’s decision about resuscitation.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Steroid course. Tocolysis for up to 48 hours: nifedipine or indomethacin. Magnesium sulfate for fetal neuroprotection if birth seems imminent.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Steroid course. Tocolysis for up to 48 hours: nifedipine. Avoid indomethacin (ductus arteriosus). Magnesium for neuroprotection is not indicated.</label>
+</cell>
+<cell type="action" id="cell-18">
+<label>No tocolysis or magnesium. Offer one course of betamethasone if singleton, birth is likely within 7 days, no earlier steroid course, and no pregestational diabetes. Discuss the risk of newborn hypoglycemia.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">Steroid course: betamethasone 12 mg IM every 24 hours for 2 doses, or dexamethasone 6 mg IM every 12 hours for 4 doses. Consider one repeat course before 34 0/7 weeks if birth is again likely within 7 days and the first course was more than 14 days ago (as early as 7 days if needed).</footnote>
+<footnote uid="fn2">Tocolytics only buy time for steroids and transfer. Typical doses: nifedipine 30 mg orally, then 10 to 20 mg every 4 to 6 hours (avoid with hypotension); indomethacin 50 to 100 mg orally or rectally, then 25 to 50 mg every 4 to 6 hours, for no more than 48 hours. ACOG names no single first-line drug. Beta-agonists have more side effects: do not use oral terbutaline, or injected terbutaline beyond 48 to 72 hours.</footnote>
+<footnote uid="fn3">Do not continue tocolytics as maintenance treatment. Give magnesium by local protocol, with extra caution alongside nifedipine or terbutaline; do not give it in myasthenia gravis.</footnote>
+<footnote uid="fn4">Do not use 17-hydroxyprogesterone caproate; the FDA withdrew its approval in 2023. Progesterone does not treat preterm labor. Vaginal progesterone is for prevention in a singleton pregnancy with a short cervix (25 mm or less) found before 24 weeks.</footnote>
+<footnote uid="fn5">Fetal fibronectin is unreliable after intercourse in the past 48 hours or with more than light bleeding. A positive result or a short cervix alone should not decide treatment.</footnote>
+<footnote uid="fn6">ACOG = American College of Obstetricians and Gynecologists; FDA = Food and Drug Administration; GBS = group B streptococcus; IM = intramuscularly; STI = sexually transmitted infection.</footnote>
+<footnote uid="fn7">Updated December 2026 to reflect ACOG Practice Bulletin No. 171. Obstet Gynecol 2016;128(4):e155-e164; ACOG Committee Opinion No. 713. Obstet Gynecol 2017;130(2):e102-e109; SMFM Consult Series No. 58. Am J Obstet Gynecol 2021;225(5):B36-B42; SMFM Statement. Am J Obstet Gynecol 2023;229(1):B2-B6; SMFM Consult Series No. 70. Am J Obstet Gynecol 2024;231(2):B2-B13; and van Baaren GJ, et al. Obstet Gynecol 2014;123(6):1185-1192 (cervical length and fibronectin cutoffs).</footnote>
+</footnotes>
 </algorithm>
 </algorithm_group>
 </topic>

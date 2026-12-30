@@ -4,41 +4,83 @@
 <meta>
 <id>066</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Management of Posttraumatic Stress Disorder (PTSD) in the Primary Care Setting.<sup>a</sup>
-</title>
-<graphic href="eee0830-w0001.gif" />
+<title>Management of Posttraumatic Stress Disorder (PTSD) in the Primary Care Setting</title>
 <cell type="start" id="cell-1">
-<label>Patient at increased risk for PTSD</label>
-<path target="cell-2"></path>
+<label>Adult with past trauma and mental health, sleep, or unexplained physical symptoms, or otherwise at increased risk. Give the 5-item PC-PTSD-5 screen.</label>
+<path target="cell-10">Negative (usually 0 to 3)</path>
+<path target="cell-2">Positive (usually 4 or 5; consider 3 or more in women)</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Administer brief PTSD screen.</label>
-<path target="cell-3">Negative</path>
-<path target="cell-4">Positive</path>
+<label>Clinical assessment: trauma history, function, mood, substance use, medical causes, and suicide risk. Imminent danger to self or others, or medically unstable?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-3">No</path>
 </cell>
-<cell type="action" id="cell-3">
-<label>Routine care; consider rescreening in future if symptoms persist or worsen.</label>
+<cell type="decision" id="cell-3">
+<label>How long have symptoms lasted since the trauma?</label>
+<path target="cell-12">Less than 1 month</path>
+<path target="cell-4">1 month or more</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>Structured interview by experienced clinician.</label>
-<path target="cell-3">Nondiagnostic</path>
-<path target="cell-5">Diagnosis of PTSD</path>
+<label>Confirm DSM-5-TR criteria, preferably with a structured interview (CAPS-5 or PSS-I-5). Record a baseline PCL-5 score. PTSD?</label>
+<path target="cell-13">No</path>
+<path target="cell-5">Yes</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>Provide primary care-based PTSD treatment: &#x2022; SSRI &#x2022; CBT or EMDR &#x2022; Collaborative care model if available &#x2022; Monitor response using longer symptoms scales.</label>
-<path target="cell-6"></path>
+<cell type="decision" id="cell-5">
+<label>Educate patient and family; treat other conditions at the same time (substance use is not a reason to delay PTSD treatment). Trauma-focused psychotherapy is preferred over medication. Shared decision:</label>
+<path target="cell-6">Psychotherapy available and acceptable</path>
+<path target="cell-7">Psychotherapy unavailable or declined</path>
+<path target="cell-8">Neither of these feasible or wanted</path>
 </cell>
-<cell type="action" id="cell-6">
-<label>Second-line treatments: &#x2022; Other antidepressants &#x2022; Anxiolytics &#x2022; Mood stabilizers &#x2022; Atypical antipsychotic &#x2022; Other psychotherapy.</label>
-<path target="cell-7"></path>
+<cell type="decision" id="cell-6">
+<label>Individual trauma-focused psychotherapy, in person or by secure video: prolonged exposure (PE), cognitive processing therapy (CPT), or eye movement desensitization and reprocessing (EMDR). Usually weekly.</label>
+<path target="cell-9"></path>
 </cell>
-<cell type="action" id="cell-7">
-<label>Consider referral or hospitalization if: &#x2022; Patient preference &#x2022; Patient needs exceed current setting &#x2022; Suicidality &#x2022; Alcohol or other drug withdrawal.</label>
+<cell type="decision" id="cell-7">
+<label>Medication: sertraline 25 to 50 mg daily (range 50 to 200 mg); OR paroxetine 10 to 20 mg daily (range 20 to 50 mg); OR venlafaxine XR 37.5 mg daily (range 75 to 300 mg). Raise the dose by response and tolerability.</label>
+<path target="cell-9"></path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Offer written exposure therapy, present-centered therapy, cognitive therapy for PTSD, or mindfulness-based stress reduction.</label>
+<path target="cell-9"></path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Reassess after 8 to 12 weeks of adequate treatment: PCL-5, function, side effects, and suicide risk.</label>
+<path target="cell-14">Remission</path>
+<path target="cell-15">Improving, not in remission</path>
+<path target="cell-16">Not improving</path>
+</cell>
+<cell type="action" id="cell-10">
+<label>Routine care. Rescreen if symptoms persist or worsen.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Emergency care or hospitalization; address access to firearms and other lethal means. Return to this pathway once stable.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Acute stress disorder: offer brief trauma-focused cognitive behavioral therapy. Milder reaction: education and support. No drug is proven to prevent PTSD. Reassess at 1 month.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Look for depression, anxiety, substance use, or another cause. Treat, and follow up as needed.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Agree on a maintenance and relapse plan. Taper medication slowly when the patient is ready; do not stop abruptly.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Continue and optimize dose or session frequency. Address adherence, other conditions, and social stressors. Reassess.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Address adherence, dose, side effects, and other conditions. Change to a recommended treatment not yet tried, and refer to mental health.</label>
 </cell>
 <footnotes>
-<footnote>Cognitive behavioral therapy (CBT) has several variants that are empirically validated as effective treatments for PTSD (cognitive therapy, exposure-based therapy, and stress inoculation therapy). From Practice guidelines ID #5187, 6850, and 5954; also Foa EB, Keane TM, Friedman MJ, eds. <em>Effective Treatment for PTSD: Practice Guidelines from the International Society for Traumatic Stress Studies.</em> New York: Guilford Press; 2000.</footnote>
+<footnote uid="fn1">Do not use benzodiazepines or cannabis for PTSD. The guideline also suggests against ketamine, risperidone, divalproex, and adding an antipsychotic.</footnote>
+<footnote uid="fn2">Prazosin may be considered for PTSD nightmares (start 1 mg at bedtime; warn about fainting after the first dose) but not as treatment for PTSD itself.</footnote>
+<footnote>Collaborative care (a care manager and mental health consultation in primary care) can help deliver this treatment.</footnote>
+<footnote uid="fn3">Refer to mental health at any stage for patient preference, diagnostic doubt, suicidality, or needs beyond primary care. Severe alcohol or drug withdrawal needs urgent care.</footnote>
+<footnote uid="fn4">Antidepressants carry a boxed warning for suicidality up to age 24. Venlafaxine can raise blood pressure. The doses shown are starting doses, with the usual range in parentheses.</footnote>
+<footnote uid="fn5">No single PC-PTSD-5 cutoff suits every setting, and a positive screen is not a diagnosis.</footnote>
+<footnote uid="fn6">CAPS-5 = Clinician-Administered PTSD Scale for DSM-5; DSM-5-TR = Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision; PC-PTSD-5 = Primary Care PTSD Screen for DSM-5; PCL-5 = PTSD Checklist for DSM-5; PSS-I-5 = PTSD Symptom Scale Interview for DSM-5; XR = extended release.</footnote>
+<footnote uid="fn7">Originally adapted from Foa EB, Keane TM, Friedman MJ, eds. Effective Treatments for PTSD. New York: Guilford Press; 2000. Updated December 2026 to reflect the 2023 VA/DoD Clinical Practice Guideline: Schnurr PP, et al. Ann Intern Med 2024;177(3):363-374.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

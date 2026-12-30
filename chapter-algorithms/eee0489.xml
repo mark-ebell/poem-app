@@ -4,62 +4,72 @@
 <meta>
 <id>eee0489-1</id>
 <supertype>AbCd</supertype>
-<last_update>2026-11-10</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Surveillance and evaluation of liver nodules in patients with hepatitis B or cirrhosis</title>
-<graphic href="eee0489-w001.gif" />
 <cell type="start" id="cell-1">
-<label>Patients with known hepatitis B or cirrhosis: ultrasound every 6 months. Nodule detected?</label>
-<path target="cell-6">No nodules</path>
-<path target="cell-2">&lt;1-cm nodule</path>
-<path target="cell-3">1-2-cm nodule</path>
-<path target="cell-4">&gt;2-cm nodule</path>
+<label>Cirrhosis, or hepatitis B at increased risk (a): ultrasound plus AFP about every 6 months. Result?</label>
+<path target="cell-6">No lesion, AFP below 20 ng/mL and not rising</path>
+<path target="cell-2">Lesion smaller than 1 cm, AFP below 20 ng/mL and not rising</path>
+<path target="cell-3">Lesion 1 cm or larger, or AFP 20 ng/mL or higher or rising</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Repeat ultrasound and AFP every 3-4 months.</label>
-<path target="cell-7">Increase in size</path>
-<path target="cell-8">Stable for 12 to 18 months</path>
+<label>Repeat ultrasound and AFP every 3 to 6 months</label>
+<path target="cell-7">Gone, or stable on 2 repeat examinations</path>
+<path target="cell-3">Grows to 1 cm or larger, or AFP 20 ng/mL or higher or rising</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Typical vascular pattern (a) seen on two coincident imaging techniques (b)?</label>
-<path target="cell-9">Yes</path>
-<path target="cell-5">No</path>
+<label>Multiphase contrast CT or MRI of the liver, reported with LI-RADS (b)</label>
+<path target="cell-8">No lesion (c), LR-1, or LR-2</path>
+<path target="cell-9">LR-3 (intermediate)</path>
+<path target="cell-4">LR-4 (probably HCC)</path>
+<path target="cell-10">LR-5 (definite HCC)</path>
+<path target="cell-5">LR-M or tumor in vein</path>
+<path target="cell-11">Not categorizable (poor images)</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>AFP &gt;200 ng/mL and typical vascular pattern (a) seen on one imaging technique (b), OR typical vascular pattern seen on two coincident imaging techniques?</label>
-<path target="cell-10">Yes</path>
-<path target="cell-5">No</path>
+<label>Multidisciplinary review: is biopsy needed now?</label>
+<path target="cell-5">Yes, result would change management</path>
+<path target="cell-12">No</path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Liver biopsy.</label>
-<path target="cell-11">Positive</path>
-<path target="cell-12">Nondiagnostic or alternate diagnosis</path>
+<label>Refer; image-guided biopsy</label>
+<path target="cell-13">HCC or other cancer</path>
+<path target="cell-14">Negative or nondiagnostic</path>
 </cell>
 <cell type="action" id="cell-6">
-<label>Repeat ultrasound in 6 months. Consider CT if alpha-fetoprotein (AFP) is increased or rising.</label>
+<label>Repeat ultrasound and AFP in 6 months.</label>
 </cell>
 <cell type="action" id="cell-7">
-<label>Proceed according to size of nodule.</label>
+<label>Return to surveillance every 6 months.</label>
 </cell>
 <cell type="action" id="cell-8">
-<label>Ultrasound every 6 months.</label>
+<label>Benign or probably benign. Return to surveillance every 6 months; for LR-2, consider repeat CT or MRI within 6 months.</label>
 </cell>
 <cell type="action" id="cell-9">
-<label>Hepatocellular carcinoma.</label>
+<label>Repeat CT or MRI in 3 to 6 months.</label>
 </cell>
 <cell type="action" id="cell-10">
-<label>Hepatocellular carcinoma.</label>
+<label>Hepatocellular carcinoma; biopsy not required. Refer to a multidisciplinary liver cancer team.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Hepatocellular carcinoma.</label>
+<label>Repeat CT or MRI, or use the other test, within 3 months.</label>
 </cell>
 <cell type="action" id="cell-12">
-<label>Repeat CT or MRI every 3-4 months.</label>
+<label>Repeat CT or MRI within 3 months.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Treat with a multidisciplinary liver cancer team.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Cancer not excluded. Continue close CT or MRI follow-up; repeat biopsy if inconclusive, growing, or enhancement changes.</label>
 </cell>
 <footnotes>
-<footnote uid="fn1">(a) Typical vascular pattern: the lesion is hypervascular in the arterial phase and washes out in the portal/venous phase. All other patterns are considered atypical.</footnote>
-<footnote uid="fn2">(b) Imaging techniques include ultrasound, CT, MRI, or hepatic arteriogram.</footnote>
-<footnote uid="fn3">Adapted from Bruix J, Sherman M. AASLD Practice Guideline: Management of Hepatocellular Carcinoma. Hepatology 2005;42:1208-1236.</footnote>
+<footnote uid="fn1">(a) Child-Pugh A or B cirrhosis of any cause; Child-Pugh C only if a transplant candidate. Hepatitis B without cirrhosis: men over 40 and women over 50 from endemic countries, people from Africa (starting in their 20s), family history of HCC, or PAGE-B score of 10 or higher.</footnote>
+<footnote uid="fn2">(b) LI-RADS applies only to patients with cirrhosis or chronic hepatitis B. Typical HCC is 1 cm or larger, enhances in the arterial phase, and washes out later.</footnote>
+<footnote uid="fn3">(c) If AFP is 200 ng/mL or higher or keeps rising without a visible lesion, do not return to routine surveillance: repeat liver imaging with the other test, image the chest and pelvis, and refer.</footnote>
+<footnote uid="fn4">Abbreviations: AFP, alpha-fetoprotein; HCC, hepatocellular carcinoma; LI-RADS (LR), Liver Imaging Reporting and Data System; LR-M, probably or definitely malignant but not specific for HCC.</footnote>
+<footnote uid="fn5">Originally adapted from Bruix J, Sherman M. Hepatology 2005;42(5):1208-1236. Updated December 2026 to reflect Singal AG, et al. Hepatology 2023;78(6):1922-1965.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

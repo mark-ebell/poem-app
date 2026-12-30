@@ -20,8 +20,10 @@
 // transfer too; the build says when the text to correct is no longer in the file.
 //
 // Figure images (<graphic href="...">) are copied to chapters/images (file names in lower
-// case) from the chapter folder and the folders next to it (EE Algorithms, EE Figures Not
-// Algorithms); the app serves them at /api/chapters/images/.
+// case) from chapter-figures (pictures that replace the chapter's own) and from the chapter
+// folder and the folders next to it (EE Algorithms, EE Figures Not Algorithms); the app serves
+// them at /api/chapters/images/. An algorithm the app draws has no image: its <graphic> is
+// dropped here, and the original file stays only in ../EEPlus chapters (Mark, 2026-12-30).
 //
 // A chapter edited in the Edit Chapter tab is kept in the app's database and shown
 // instead of its file; the tab flags it when a newer file arrives (chapter-store.js).
@@ -40,7 +42,7 @@ const ALG_DIR = path.join(__dirname, 'chapter-algorithms');
 function imageFiles() {
   const found = new Map();
   const parent = path.dirname(SRC_DIR);
-  const dirs = [SRC_DIR, parent, ...fs.readdirSync(parent, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => path.join(parent, d.name))];
+  const dirs = [path.join(__dirname, 'chapter-figures'), SRC_DIR, parent, ...fs.readdirSync(parent, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => path.join(parent, d.name))];
   for (const dir of dirs) {
     let names = [];
     try { names = fs.readdirSync(dir); } catch { continue; }
@@ -62,6 +64,11 @@ function withAlgorithms(xml, cid) {
     else xml = xml.replace(/<\/topic_text>/, () => `</topic_text>\n<algorithm_group>\n${alg}\n</algorithm_group>`);
   }
   return xml;
+}
+
+// The chapter's XML without the image of any algorithm in the list of ids.
+function withoutImages(xml, ids) {
+  return xml.replace(/<algorithm\b[^>]*\bid="([^"]+)"[\s\S]*?<\/algorithm>/g, (alg, id) => (ids.has(id) ? alg.replace(/<graphic\b[^>]*?(\/>|>\s*<\/graphic>)\r?\n?/g, '') : alg));
 }
 
 // The chapter's XML with its corrections (chapter-corrections.json) made.
@@ -99,6 +106,8 @@ function main() {
       if (CORRECTIONS.some(c => c.chapter === fileId)) xml = withCorrections(xml, fileId);
       xml = withAlgorithms(xml, fileId);
       result = convertChapter(xml, calcLabels);
+      const drawn = new Set(result.chapter.figures.filter(x => x.drawable && x.image).map(x => x.id));
+      if (drawn.size) result = convertChapter(xml = withoutImages(xml, drawn), calcLabels);
     } catch (err) {
       failed.push(`${f}: ${err.message}`);
       continue;

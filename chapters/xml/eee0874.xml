@@ -114,8 +114,8 @@
 <incidence>
 <list style="bulleted">
 <listitem>Cutaneous leishmaniasis (CL) is the most common form, with an estimated 700,000 to 1.2 million new cases annually. <xref ref="bib70_107_1614451751971" /><xref ref="bib71_521_1614451951870" /></listitem>
-<listitem>CL cases are roughly divided by one-third each in South&#x002F;Central America, the Mediterranean region, and Western Asia. Worldwide incidence by country based on WHO data is shown in <xref ref="fig001" /></listitem>
-<listitem>Visceral leishmaniasis (VL), or Kala-Azar, is less common with 50,000-90,000 new cases annually. <xref ref="bib71_521_1614451951870" /> Worldwide incidence by country is shown in <xref ref="fig002" /> .</listitem>
+<listitem>CL cases are roughly divided by one-third each in South&#x002F;Central America, the Mediterranean region, and Western Asia. Approximately 93&#x0025; of new cutaneous leishmaniasis cases occurred in 12 countries: Afghanistan, Algeria, Brazil, Colombia, Peru, Iraq, Iran, Pakistan, Sri Lanka, Syria, Tunisia, and Yemen.</listitem>
+<listitem>Visceral leishmaniasis (VL), or Kala-Azar, is less common with 50,000-90,000 new cases annually. <xref ref="bib71_521_1614451951870" /></listitem>
 <listitem>More than 90&#x0025; of VL cases are in India, Bangladesh, Sudan, South Sudan, Ethiopia, and Brazil, with sporadic cases elsewhere.<xref ref="bib71_521_1614451951870" /></listitem>
 </list>
 </incidence>
@@ -142,7 +142,7 @@
 <listitem>The clinical manifestations of leishmaniasis depend on complex interactions between the parasite virulence factors and the cell-mediated immune system of the host. Leishmania evade the immune system by resisting complement attack, maniupulating toll-like receptors (TLRs) and through modulation of cytokines and chemokines.<xref ref="pubmed25368612" resource="acc007" /></listitem>
 <listitem>Promastigotes resist complement attack. They can alter certain toll-like receptors (TLRs) on the cells of the immune system to reduce recognition of the parasite and inhibit killing by macrophages. Amastigotes survive in the phagosome by producing various virulence factors and altering host cell signaling. Leishmania also evade detection by T-lymphocytes and interfere with macrophage antigen presentation.<xref ref="pubmed23415155" resource="acc008" /></listitem>
 <listitem>Amastigotes can either remain in the skin (CL), or disseminate to give rise to diffuse cutaneous leishmaniasis (DCL) or to the mucosa (ML). Some species invade the reticuloendothelial system, liver, and spleen (often without any skin lesion) to cause visceral leishmaniasis (VL). The incubation period is usually 2 weeks to 3 months, but can be much longer.</listitem>
-<listitem>See <xref ref="fig003" /> for the life cycle.</listitem>
+<listitem>See <xref ref="fig002" /> for the life cycle.</listitem>
 </list>
 </pathophysiology>
 <Risk_Factors>
@@ -305,11 +305,11 @@
 <Diagnostic_criteria />
 <History_physical>
 <list style="bulleted">
-<listitem>Are usually on areas of exposed skin and may be solitary or contain multiple satellite lesions. (see <xref ref="fig004" /> and <xref ref="fig005" />).</listitem>
+<listitem>Are usually on areas of exposed skin and may be solitary or contain multiple satellite lesions. (see <xref ref="fig004" />).</listitem>
 <listitem><strong>Cutaneous Lieshmanisis (CL)</strong></listitem>
 <listitem>Are usually on areas of exposed skin and may be solitary or contain multiple satellite lesions.</listitem>
 <listitem>Lesions begin as small pink or red papules and enlarges into a nodule or plaque-like sore.</listitem>
-<listitem>Central ulceration is common and may have indurated margins. Lesions are often painless (see <xref ref="fig004" /> and <xref ref="fig005" />).</listitem>
+<listitem>Central ulceration is common and may have indurated margins. Lesions are often painless (see <xref ref="fig004" />).</listitem>
 <listitem>Rarer cutaneous forms include the following:</listitem>
 <listitem>Diffuse cutaneous (DCL): diffuse nodular non-ulcerating lesions that occur over the body after an initial cutaneous lesion. It can persist for years and is usually associated with <em>L. mexicana</em> in the Americas and <em>L. aethiopica</em> in Africa. Likely due to defective cellular response to Leishmania antigens.</listitem>
 <listitem>Leishmaniasis recidivans (LR): nodules and ulcerating lesions occurring at the border of a healed primary ulcer&#x002F;scar. It can last for years and is usually associated with <em>L. tropica</em> infection.</listitem>
@@ -336,7 +336,7 @@
 <Decision_rules />
 <Diagnostic_strategy>
 <list style="bulleted">
-<listitem>See the algorithms for a recommended approach to evaluation of the patient with suspected cutaneous or mucosal leishmaniasis in <xref ref="fig006" /> or visceral leishmaniasis in <xref ref="fig007" />.</listitem>
+<listitem>See the algorithms for a recommended approach to evaluation of the patient with suspected cutaneous or mucosal leishmaniasis in <xref ref="fig005" /> or visceral leishmaniasis in <xref ref="fig006" />.</listitem>
 <listitem>Recommend testing through reference laboratories: Center for Disease Control and Prevention in Atlanta, Georgia (404-718-4745), or the Leishmania Diagnostic Laboratory at the Walter Reed Army Institute of Research in Silver Spring, Maryland (240-595-7353) for US service members and their beneficiaries, and DOD civilian employees only.</listitem>
 </list>
 </Diagnostic_strategy>
@@ -1134,49 +1134,27 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>874</id>
-<supertype />
-<last_update>2024-06-06</last_update>
-</meta>
-<title>Worldwide status of endemicity of cutaneous Leishmaniasis in 2022 as <resourceLink href="https://www.who.int/health-topics/leishmaniasis/the-global-epidemiology-of-leishmaniasis">reported by WHO</resourceLink>.<xref ref="bib69_414_1614451547658" /></title>
-<graphic href="eee0874-w0001.gif" />
-<cell type="start" id="cell-123">
-<label />
-</cell>
-</algorithm>
+
 <algorithm id="fig002">
 <meta>
 <id>874</id>
 <supertype />
 <last_update>2024-06-06</last_update>
 </meta>
-<title>Worldwide status of endemicity of visceral Leishmaniasis in 2022 as reported by WHO.<xref ref="pubmed29988004" resource="acc052" /></title>
+<title>Lifecycle of leishmaniasis</title>
 <graphic href="eee0874-w0002.gif" />
 <cell type="start" id="cell-124">
 <label />
 </cell>
 </algorithm>
-<algorithm id="fig003">
-<meta>
-<id>874</id>
-<supertype />
-<last_update />
-</meta>
-<title>Life Cycle of Leishmaniasis Infection in Humans.</title>
-<graphic href="eee0874-w0003.gif" />
-<cell type="start" id="cell-125">
-<label />
-</cell>
-</algorithm>
+
 <algorithm id="fig004">
 <meta>
 <id>874</id>
 <supertype />
 <last_update />
 </meta>
-<title>Cutaneous Leishmaniasis in a Honduran Child.</title>
+<title>Cutaneous Leishmaniasis in an Adult Hand.</title>
 <graphic href="eee0874-w0004.gif" />
 <cell type="start" id="cell-126">
 <label />
@@ -1184,40 +1162,63 @@
 </algorithm>
 <algorithm id="fig005">
 <meta>
-<id>874</id>
-<supertype />
-<last_update />
+<id>eee0874.5</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Cutaneous Leishmaniasis in an Adult Hand.</title>
-<graphic href="eee0874-w0005.gif" />
-<cell type="start" id="cell-127">
-<label />
+<title>Evaluation of suspected cutaneous leishmaniasis</title>
+<cell type="start" id="cell-1">
+<label>Biopsy or skin sampling, with DNA assay (PCR), histology, and leishmania culture</label>
+<path target="cell-2">Positive for leishmaniasis</path>
+<path target="cell-3">Negative</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Is treatment necessary?</label>
+<path target="cell-4">No</path>
+<path target="cell-5">Yes</path>
+</cell>
+<cell type="action" id="cell-3">
+<label>Search for other causes of the skin lesion(s), and manage appropriately.</label>
+</cell>
+<cell type="action" id="cell-4">
+<label>Observe for healing.</label>
+</cell>
+<cell type="action" id="cell-5">
+<label>Treat (local, oral, or parenteral).</label>
 </cell>
 </algorithm>
 <algorithm id="fig006">
 <meta>
-<id>874</id>
-<supertype />
-<last_update />
+<id>eee0874.6</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Evaluation of the Patient with Lesion(s) Suspicious for Cutaneous or Mucosal Leishmaniasis.</title>
-<graphic href="eee0874-w0006.gif" />
-<cell type="start" id="cell-128">
-<label />
+<title>Evaluation of suspected visceral leishmaniasis</title>
+<cell type="start" id="cell-1">
+<label>Biopsy, preferably of bone marrow, with DNA assay (PCR) and histology, with or without leishmania culture</label>
+<path target="cell-5">Positive for leishmaniasis</path>
+<path target="cell-2">Negative</path>
+<path target="cell-4">Positive for another disease process</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Serologic tests (antibody to rK39)</label>
+<path target="cell-5">Positive</path>
+<path target="cell-3">Negative, and clinical suspicion is high</path>
+<path target="cell-4">Negative, and clinical suspicion is not high</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Consider biopsy of liver or lymph nodes</label>
+<path target="cell-5">Positive</path>
+<path target="cell-4">Negative</path>
+</cell>
+<cell type="action" id="cell-4">
+<label>Investigate for other causes, and manage appropriately.</label>
+</cell>
+<cell type="action" id="cell-5">
+<label>Treat (parenteral, oral, or combination).</label>
 </cell>
 </algorithm>
-<algorithm id="fig007">
-<meta>
-<id>874</id>
-<supertype />
-<last_update />
-</meta>
-<title>Evaluation of the Patient with Symptoms Suspicious for Visceral Leishmaniasis.</title>
-<graphic href="eee0874-w0007.gif" />
-<cell type="start" id="cell-129">
-<label />
-</cell>
-</algorithm>
+
 </algorithm_group>
 <feature_group>
 <feature id="table001">

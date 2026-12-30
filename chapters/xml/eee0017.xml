@@ -756,110 +756,154 @@
 <meta>
 <id>042.1</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Patients with Suspected Tachycardia: Diagnosis.</title>
-<graphic href="eee0017-w0001-y.gif" />
+<title>Patients with Suspected Tachycardia: Diagnosis.</title>
 <cell type="start" id="cell-1">
-<label>Palpitations. Order 12-lead ECG. Pre-excitation present?</label>
-<path target="cell-2">Yes</path>
-<path target="cell-3">No</path>
+<label>Palpitations or suspected tachycardia. Unstable now (hypotension, shock, altered mental status, ischemic chest pain, acute heart failure)?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-2">No</path>
 </cell>
-<cell type="action" id="cell-2">
-<label>Suspect AVRT.</label>
-<path target="cell-4"></path>
-</cell>
-<cell type="action" id="cell-4">
-<label>Refer to arrhythmia specialist.</label>
+<cell type="decision" id="cell-2">
+<label>12-lead ECG, during symptoms if possible. Result?</label>
+<path target="cell-7">Pre-excitation (short PR, delta wave)</path>
+<path target="cell-8">Regular tachycardia, or any wide-QRS tachycardia</path>
+<path target="cell-9">Irregular narrow-QRS tachycardia, or atrial flutter</path>
+<path target="cell-3">Sinus rhythm, sinus tachycardia, or not diagnostic</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Assess arrhythmia pattern by clinical history. History of syncope?</label>
-<path target="cell-4">Yes</path>
-<path target="cell-5">No</path>
+<label>Any warning sign? Syncope, symptoms on exertion, structural or ischemic heart disease, or family history of sudden death.</label>
+<path target="cell-10">Yes</path>
+<path target="cell-4">No</path>
 </cell>
-<cell type="decision" id="cell-5">
-<label>Type of palpitations.</label>
-<path target="cell-4">Sustained regular</path>
-<path target="cell-6">Irregular palpitations</path>
+<cell type="decision" id="cell-4">
+<label>Look for triggers: caffeine, alcohol, stimulants, other drugs, anemia, thyroid disease, anxiety. Ambulatory ECG monitor matched to symptom frequency. Result?</label>
+<path target="cell-5">Sustained regular supraventricular tachycardia</path>
+<path target="cell-11">Atrial fibrillation, atrial flutter, or multifocal atrial tachycardia</path>
+<path target="cell-12">Ventricular tachycardia</path>
+<path target="cell-13">Sinus rhythm, sinus tachycardia, or occasional ectopic beats during symptoms</path>
+<path target="cell-14">No symptoms during monitoring</path>
+</cell>
+<cell type="action" id="cell-5">
+<label>Echocardiogram. Teach vagal maneuvers. Refer to discuss catheter ablation or drug therapy.</label>
 </cell>
 <cell type="action" id="cell-6">
-<label>Suspect atrial fibrillation, multifocal atrial tachycardia, or atrial flutter with with variable AV conduction.</label>
-<path target="cell-7"></path>
+<label>Emergency care. Synchronized cardioversion if tachycardia is the cause.</label>
 </cell>
 <cell type="action" id="cell-7">
-<label>Event monitor and follow-up.</label>
+<label>Suspect AVRT. Refer to arrhythmia specialist. Avoid AV-nodal blocking drugs until seen.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Treat now as in Figure 2. Refer to arrhythmia specialist; same day if QRS is wide.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Atrial fibrillation, atrial flutter, or multifocal atrial tachycardia: manage that rhythm.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Echocardiogram and prompt referral to cardiology or arrhythmia specialist.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Manage that rhythm.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Urgent referral to cardiology.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Treat triggers and reassure.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Monitor longer. Refer if episodes are sustained, regular, or disabling.</label>
 </cell>
 <footnotes>
-<footnote>Adapted from Blomstrom-Lundqvist C, Scheinman MM, Aliot EM, et al.; European Society of Cardiology Committee, NASPE-Heart Rhythm Society. ACC&#x002F;AHA&#x002F;ESC guidelines for the management of patients with supraventricular arrhythmias--executive summary. <em>J Am Coll Cardiol</em> 2003;<strong>42</strong>:1493-1531.<xref ref="pubmed14563598" resource="acc003" />
-</footnote>
+<footnote uid="fn1">Monitor choice: 24- to 48-hour Holter for daily symptoms; 14- to 21-day patch for weekly symptoms; event monitor or implanted loop recorder for less frequent symptoms.</footnote>
+<footnote uid="fn2">Sudden onset and offset of a regular rapid heartbeat suggests paroxysmal supraventricular tachycardia. Gradual onset suggests sinus tachycardia.</footnote>
+<footnote uid="fn3">AV = atrioventricular; AVRT = atrioventricular reentrant tachycardia.</footnote>
+<footnote uid="fn4">Originally adapted from Blomstrom-Lundqvist C, et al. J Am Coll Cardiol 2003;42(8):1493-1531. Updated December 2026 to reflect Page RL, et al. Circulation 2016;133(14):e506-e574, and Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig002">
 <meta>
 <id>042.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Hemodynamically Stable Tachycardia: Management.</title>
-<graphic href="eee0017-w0002-y.gif" />
-<cell type="start" id="cell-8">
-<label>Hemodynamically stable regular tachycardia</label>
-<path target="cell-12">Narrow QRS</path>
-<path target="cell-18">Wide QRS, definite SVT</path>
-<path target="cell-19">Wide QRS, VT or unknown</path>
+<title>Hemodynamically Stable Tachycardia: Management.</title>
+<cell type="start" id="cell-1">
+<label>Stable tachycardia with a pulse. Monitor, IV access, 12-lead ECG. If unstable at any point: synchronized cardioversion (unsynchronized shock if polymorphic or pulseless). QRS and rhythm?</label>
+<path target="cell-2">Narrow QRS (under 0.12 s), regular</path>
+<path target="cell-9">Narrow QRS, irregular</path>
+<path target="cell-5">Wide QRS (0.12 s or more), regular</path>
+<path target="cell-8">Wide QRS, irregular</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Vagal maneuver (modified Valsalva preferred). If it fails: adenosine 6 mg rapid IV push with flush; then 12 mg if needed. Tachycardia ended?</label>
+<path target="cell-10">Yes</path>
+<path target="cell-3">No</path>
+<path target="cell-4">No, and earlier ECG showed pre-excitation</path>
+<path target="cell-11">Atrial flutter or atrial tachycardia revealed</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Give ONE: diltiazem 0.25 mg/kg IV over 2 min; verapamil 5 to 10 mg IV over 2 min; or metoprolol 2.5 to 5 mg IV over 2 min (up to 3 doses, 10 min apart). Ended?</label>
+<path target="cell-12">Yes</path>
+<path target="cell-4">No</path>
+</cell>
+<cell type="action" id="cell-4">
+<label>Synchronized cardioversion with sedation. Consult cardiology.</label>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Is it certain to be SVT with aberrant conduction (for example, QRS identical to known bundle branch block)?</label>
+<path target="cell-2">Yes, and no pre-excitation</path>
+<path target="cell-6">No, unsure, or pre-excitation</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Treat as ventricular tachycardia; get expert help. Give ONE: procainamide 20 to 50 mg/min IV (maximum 17 mg/kg) or amiodarone 150 mg IV over 10 min. Or go straight to cardioversion. Ended?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-7">No</path>
+</cell>
+<cell type="action" id="cell-7">
+<label>Synchronized cardioversion with sedation. Admit and consult cardiology.</label>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Never give adenosine, diltiazem, verapamil, or a beta-blocker unless pre-excitation is excluded. Get expert help. Likely rhythm?</label>
+<path target="cell-14">Pre-excited atrial fibrillation (very fast, QRS varies)</path>
+<path target="cell-15">Polymorphic ventricular tachycardia</path>
+<path target="cell-16">Atrial fibrillation with known bundle branch block</path>
+<path target="cell-17">Uncertain</path>
+</cell>
+<cell type="action" id="cell-9">
+<label>Likely atrial fibrillation, atrial flutter, or multifocal atrial tachycardia: manage that rhythm.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Record ECG in sinus rhythm; refer if pre-excitation. Plan prevention.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Manage that rhythm.</label>
 </cell>
 <cell type="action" id="cell-12">
-<label>SVT</label>
-<path target="cell-13"></path>
+<label>Record ECG in sinus rhythm. Plan prevention.</label>
 </cell>
 <cell type="action" id="cell-13">
-<label>Vagal maneuvers IV adenosine IV verapamil&#x002F;diltiazem IV beta blocker</label>
-<path target="cell-14"></path>
+<label>Admit and consult cardiology; look for ischemia, electrolyte, and drug causes.</label>
 </cell>
-<cell type="decision" id="cell-14">
-<label>Termination?</label>
-<path target="cell-15">Yes</path>
-<path target="cell-16">No</path>
+<cell type="action" id="cell-14">
+<label>Procainamide or ibutilide IV, or synchronized cardioversion. Also avoid digoxin and IV amiodarone.</label>
 </cell>
 <cell type="action" id="cell-15">
-<label>Done</label>
+<label>If sustained: immediate unsynchronized shock. If it recurs: consider magnesium when QT is long; amiodarone or lidocaine, and treatment of ischemia, when QT is normal.</label>
 </cell>
 <cell type="action" id="cell-16">
-<label>Persistent tachycardia with AV block</label>
-<path target="cell-17"></path>
+<label>Manage as atrial fibrillation.</label>
 </cell>
 <cell type="action" id="cell-17">
-<label>AV-nodal blocking agent plus one of the following: IV ibutilide (if 60 kg: 0.01 mg&#x002F;kg over 10 min; if &#x2265; 60 kg, 1 mg over 10 min), or IV procainamide, or IV flecainide (2 mg&#x002F;kg over 10 min), or overdrive pacing&#x002F;DC cardioversion</label>
-</cell>
-<cell type="decision" id="cell-18">
-<label>Pre-excitation?</label>
-<path target="cell-12">No</path>
-<path target="cell-17">Yes</path>
-</cell>
-<cell type="decision" id="cell-19">
-<label>Medical treatment or DC cardioversion</label>
-<path target="cell-20">Medical</path>
-<path target="cell-23">DC cardioversion</path>
-</cell>
-<cell type="action" id="cell-20">
-<label>IV procainamide (30 mg&#x002F;min continuous infusion to max. of 17 mg&#x002F;kg) IV lidocaine (load 1 mg&#x002F;kg; repeat 0.5 mg&#x002F;kg q 10 min up to 3 mg&#x002F;kg; maintenance 1-4 mg&#x002F;min) IV amiodarone in patients with poor LV function (load 150 mg bolus; then 1 mg&#x002F;min for 6 hrs; then 0.5 mg&#x002F;min)</label>
-<path target="cell-21"></path>
-</cell>
-<cell type="decision" id="cell-21">
-<label>Termination?</label>
-<path target="cell-22">Yes</path>
-<path target="cell-23">No</path>
-</cell>
-<cell type="action" id="cell-22">
-<label>Done</label>
-</cell>
-<cell type="action" id="cell-23">
-<label>DC cardioversion</label>
+<label>Do not give AV-nodal blockers. Synchronized cardioversion if the rate is fast or the patient deteriorates.</label>
 </cell>
 <footnotes>
-<footnote>Adapted from Blomstrom-Lundqvist C, Scheinman MM, Aliot EM, et al. European Society of Cardiology Committee, NASPE-Heart Rhythm Society. ACC&#x002F;AHA&#x002F;ESC guidelines for the management of patients with supraventricular arrhythmias--executive summary. <em>J Am Coll Cardiol</em> 2003;<strong>42</strong>:1493-531.<xref ref="pubmed14563598" resource="acc003" />
-</footnote>
-<footnote>See text for dose.</footnote>
+<footnote uid="fn1">Adenosine: avoid in asthma. Use 1 mg for a central line or transplanted heart. Keep a defibrillator ready. It may be considered in regular, monomorphic wide-QRS tachycardia of uncertain cause, never if irregular, polymorphic, pre-excited, or unstable.</footnote>
+<footnote uid="fn2">Diltiazem and verapamil: avoid in reduced ejection fraction or suspected heart failure, pre-excitation, and any tachycardia that could be ventricular. Do not combine IV calcium channel blocker with IV beta-blocker. Avoid beta-blocker in decompensated heart failure or active bronchospasm.</footnote>
+<footnote uid="fn3">Procainamide: stop if arrhythmia ends, hypotension occurs, QRS widens by more than 50%, or maximum dose is reached; then 1 to 4 mg/min. Avoid in heart failure or prolonged QT. Amiodarone: may repeat 150 mg; then 1 mg/min for 6 hours. Do not combine the two. If pre-excitation is present, use procainamide, not amiodarone.</footnote>
+<footnote uid="fn4">Ibutilide: 1 mg IV over 10 min (0.01 mg/kg if under 60 kg); may repeat once. Avoid if QTc is over 440 ms. Watch for torsades de pointes.</footnote>
+<footnote uid="fn5">AV = atrioventricular; IV = intravenous; SVT = supraventricular tachycardia.</footnote>
+<footnote uid="fn6">Originally adapted from Blomstrom-Lundqvist C, et al. J Am Coll Cardiol 2003;42(8):1493-1531. Updated December 2026 to reflect Page RL, et al. Circulation 2016;133(14):e506-e574, and Wigginton JG, et al. Circulation 2025;152(16_suppl_2):S538-S577.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig003">
@@ -869,7 +913,6 @@
 <last_update>2007-09-13</last_update>
 </meta>
 <title> Paroxysmal Supraventricular Tachycardia: Management.</title>
-<graphic href="eee0017-w0003-y.gif" />
 <cell type="start" id="cell-24">
 <label>Patient with PSVT. Pre-excitation or severe symptoms?</label>
 <path target="cell-25">No</path>

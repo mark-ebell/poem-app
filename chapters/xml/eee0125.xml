@@ -318,77 +318,80 @@
 <meta>
 <id>125</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Hyperosmolar Hyperglycemic States: Management.</title>
-<graphic href="eee0125-w001.gif" />
 <cell type="start" id="cell-1">
-<label>Complete initial evaluation. Start IV fluids: 1.0 L of 0.9&#x0025; NaCl per hour initially</label>
-<path target="cell-5">IV fluids</path>
-<path target="cell-17">Insulin</path>
-<path target="cell-21">Potassium: initial serum K+ under 3.3 mEq/L</path>
-<path target="cell-23">Potassium: initial serum K+ 3.3 to under 5.0 mEq/L</path>
-<path target="cell-22">Potassium: initial serum K+ 5.0 mEq/L or more</path>
+<label>Adult with HHS: glucose 600 mg/dL or higher; effective osmolality above 300 mOsm/kg (or total above 320); pH 7.3 or higher and bicarbonate 15 mEq/L or higher; little or no ketosis. Admit to intensive care, look for the trigger, and start IV fluids first.</label>
+<path target="cell-2">IV fluids</path>
+<path target="cell-7">Potassium, then insulin</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>How severe is the volume loss?</label>
+<path target="cell-3">Severe hypovolemia or shock</path>
+<path target="cell-4">Mild to moderate hypovolemia</path>
+<path target="cell-5">Heart failure, kidney failure, or frail older adult</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Isotonic saline (0.9%) or balanced crystalloid, 1 L per hour until perfusion improves.</label>
+<path target="cell-6"></path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Isotonic saline or balanced crystalloid, 500 to 1,000 mL per hour for the first 2 to 4 hours.</label>
+<path target="cell-6"></path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Determine hydration status</label>
-<path target="cell-9">Hypovolemic shock</path>
-<path target="cell-10">Mild hypotension</path>
-<path target="cell-16">Cardiogenic shock</path>
+<label>Small boluses (such as 250 mL), reassessing after each. Hemodynamic monitoring; vasopressors if needed.</label>
+<path target="cell-6"></path>
 </cell>
-<cell type="action" id="cell-9">
-<label>Administer 0.9&#x0025; NaCl (1.0 L&#x002F;h) and&#x002F;or plasma expanders</label>
+<cell type="decision" id="cell-6">
+<label>Continue isotonic fluid. Aim to replace half the deficit in 8 to 12 hours and the rest within 24 to 48 hours, more slowly with heart or kidney failure. Use 0.45% saline only if osmolality is not falling despite enough fluid and insulin.</label>
+<path target="cell-12"></path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Confirm urine output (about 0.5 mL/kg per hour). Serum potassium?</label>
+<path target="cell-8">Below 3.5 mEq/L</path>
+<path target="cell-9">3.5 to 5.0 mEq/L</path>
+<path target="cell-10">Above 5.0 mEq/L</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Hold insulin. Give potassium 10 mEq per hour IV (up to 20 with cardiac monitoring) and recheck often. Start insulin only when potassium is above 3.5 mEq/L.</label>
+<path target="cell-9">Potassium above 3.5 mEq/L</path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Add potassium to each liter of IV fluid (usually 20 mEq, range 10 to 30) to keep serum potassium at 4 to 5 mEq/L. Total usually no more than 10 to 20 mEq per hour.</label>
+<path target="cell-11"></path>
 </cell>
 <cell type="decision" id="cell-10">
-<label>Evaluate corrected serum sodium</label>
-<path target="cell-11">High or normal</path>
-<path target="cell-13">Low</path>
+<label>Give no potassium. Recheck every 2 hours, and add it when the level falls to 5.0 mEq/L or below.</label>
+<path target="cell-11"></path>
 </cell>
 <cell type="decision" id="cell-11">
-<label>0.45&#x0025; NaCl (4-14 mL &#x2022; kg<sup>-1</sup> &#x2022; h<sup>-1</sup>) depending on state of hydration</label>
-<path target="cell-14"></path>
+<label>Regular insulin by fixed-rate IV infusion, 0.05 units/kg per hour, without a bolus. For mixed DKA and HHS (beta-hydroxybutyrate 3.0 mmol/L or higher, pH below 7.3, or bicarbonate below 18 mEq/L), use 0.1 units/kg per hour.</label>
+<path target="cell-12"></path>
 </cell>
-<cell type="decision" id="cell-14">
-<label>When serum glucose reaches 300 mg&#x002F;dL</label>
-<path target="cell-15"></path>
-</cell>
-<cell type="decision" id="cell-15">
-<label>Change to 5&#x0025; dextrose with 0.45&#x0025; NaCl and decrease insulin to 0.05-0.1 unit &#x2022; kg<sup>-1</sup> &#x2022; h<sup>-1</sup> to maintain serum glucose between 250 and 300 mg&#x002F;dL until plasma osmolality is &#x2264;315 mOsm&#x002F;kg and patient is mentally alert</label>
-<path target="cell-20">Then</path>
+<cell type="decision" id="cell-12">
+<label>Check glucose every 1 to 2 hours, and electrolytes, creatinine, and osmolality every 2 to 4 hours. Avoid falls faster than: glucose 90 to 120 mg/dL per hour; osmolality 3 to 8 mOsm/kg per hour; sodium 10 mEq/L in 24 hours. If glucose is not falling, check fluid balance and the infusion, then consider more insulin.</label>
+<path target="cell-13">Glucose below 250 mg/dL</path>
 </cell>
 <cell type="decision" id="cell-13">
-<label>0.9&#x0025; NaCl (4-14 mL &#x2022; kg<sup>-1</sup> &#x2022; h<sup>-1</sup>) depending on state of hydration</label>
-<path target="cell-14"></path>
+<label>Add 5% or 10% dextrose to the IV fluid. Run insulin at 0.05 units/kg per hour and adjust to keep glucose at 200 to 250 mg/dL. Resolved (osmolality below 300 mOsm/kg, urine output above 0.5 mL/kg per hour, and mental status improved)?</label>
+<path target="cell-14">No</path>
+<path target="cell-15">Yes</path>
 </cell>
-<cell type="action" id="cell-16">
-<label>Hemodynamic monitoring</label>
+<cell type="action" id="cell-14">
+<label>Continue treatment and monitoring; look again for the trigger or another cause of altered mental status.</label>
 </cell>
-<cell type="decision" id="cell-17">
-<label>Regular, 0.15 units&#x002F;kg as IV bolus</label>
-<path target="cell-18"></path>
-</cell>
-<cell type="decision" id="cell-18">
-<label>0.1 unit &#x2022; kg<sup>-1</sup> &#x2022; h<sup>-1</sup> IV insulin infusion</label>
-<path target="cell-19"></path>
-</cell>
-<cell type="action" id="cell-19">
-<label>Check serum glucose hourly. If serum glucose does not fail by at least 50 mg&#x002F;dL in first hour, then double insulin dose hourly until glucose fails at a steady hour rate of 50-70 mg&#x002F;dL</label>
-</cell>
-<cell type="action" id="cell-20">
-<label>Check electrolytes, BUN, creatinine, and glucose every 2-4 h until stable. After resolution of HHS, if the patient is NPO, continue IV insulin and supplement with SC regular insulin as needed. When the patient can eat, initiate SC insulin or previous treatment regimen and assess metabolic control. Continue to look for precipitating cause(s)</label>
-</cell>
-<cell type="action" id="cell-21">
-<label>If initial serum K<sup>+</sup> is &lt;3.3 mEq&#x002F;L, hold insulin and give 40 mEq K<sup>+</sup> (2&#x002F;3 as KCl and 1&#x002F;3 KPO<sub>4</sub>) until K<sup>+</sup> &#x2265;3.3 mEq&#x002F;L</label>
-</cell>
-<cell type="action" id="cell-22">
-<label>If initial serum K<sup>+</sup> &#x2265;5.0 mEq&#x002F;L, do not give K<sup>+</sup> but check potassium every 2 h</label>
-</cell>
-<cell type="action" id="cell-23">
-<label>If initial serum K<sup>+</sup> &#x2265;3.3 but &lt;5.0 mEq&#x002F;L, give 20-30 mEq K<sup>+</sup> in each liter of IV fluid (2&#x002F;3 as KCl and 1&#x002F;3 KPO<sub>4</sub>) to keep serum K<sup>+</sup> at 4-5 mEq&#x002F;L</label>
+<cell type="action" id="cell-15">
+<label>When the patient can eat, start subcutaneous basal-bolus insulin and continue the IV infusion for another 1 to 2 hours. Plan prevention and follow-up.</label>
 </cell>
 <footnotes>
-<footnote>BUN denotes blood urea nitrogen; IV: intravenous; NPO: L. nil per os (nothing by mouth); SC: subcutaneous.</footnote>
-<footnote>Adapted from Kitabchi AE, Umpierrez GE, Murphy MB, et al. Hyperglycemic crises in diabetes. <em>Diabetes Care</em> 2004;<strong>27</strong>(suppl 1):S97.</footnote>
+<footnote uid="fn1">A rise in measured sodium as glucose falls is expected (about 1.6 mEq/L per 100 mg/dL) and is not by itself a reason for hypotonic fluid.</footnote>
+<footnote uid="fn2">Some experts hold insulin until glucose stops falling with fluids alone, unless there is significant ketosis. Continue any basal insulin the patient already takes.</footnote>
+<footnote uid="fn3">Bicarbonate and phosphate are not given routinely. Use prophylactic-dose low-molecular-weight heparin unless contraindicated. For children, consult a pediatric specialist; this algorithm is for adults.</footnote>
+<footnote uid="fn4">Effective osmolality = 2 x sodium (mEq/L) + glucose (mg/dL)/18.</footnote>
+<footnote uid="fn5">Abbreviations: DKA, diabetic ketoacidosis; HHS, hyperosmolar hyperglycemic state; IV, intravenous.</footnote>
+<footnote uid="fn6">Originally adapted from Kitabchi AE, et al. Diabetes Care 2004;27(Suppl 1):S94-S102. Updated December 2026 to reflect Umpierrez GE, et al. Diabetes Care 2024;47(8):1257-1275.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

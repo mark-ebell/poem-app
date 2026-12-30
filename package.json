@@ -13,6 +13,7 @@
     "announce": "node start-daily.js",
     "mesh": "node mesh.js",
     "mesh-synonyms": "node build-mesh-synonyms.js",
+    "saved-figures": "node scripts/saved-figures.js",
     "build-chapters": "node build-chapters.js",
     "build-calculators": "node calculator-build.js",
     "chapter-batch": "node chapter-batch.js",

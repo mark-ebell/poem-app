@@ -4,45 +4,64 @@
 <meta>
 <id>213.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Immune Thrombocytopenia Purpura (ITP): Management.</title>
-<graphic href="eee0266-w0001.gif" />
+<title>Immune Thrombocytopenia (ITP) in Adults: Management</title>
 <cell type="start" id="cell-1">
-<label>Diagnosis of ITP based on suggestive history, CBC, and PBS</label>
-<path target="cell-5">Profound mucocutaneous bleeding or platelets &lt;20,000</path>
-<path target="cell-6">Platelets 20,000 to 30,000 and no profound bleeding</path>
-<path target="cell-11">Platelets &gt;30,000</path>
+<label>Probable primary ITP: isolated low platelets, no other cause on history, examination, CBC, or blood smear; HIV and hepatitis C tested (a). Life-threatening, organ, or heavy mucosal bleeding?</label>
+<path target="cell-7">Yes, at any platelet count</path>
+<path target="cell-2">No, or only minor skin or mucosal bleeding</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>Hospitalization and treatment.</label>
+<cell type="decision" id="cell-2">
+<label>Platelet count?</label>
+<path target="cell-8">30,000/µL or higher</path>
+<path target="cell-4">20,000 to 29,999/µL</path>
+<path target="cell-3">Below 20,000/µL</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>New diagnosis: consider hospital admission. Established ITP: usually outpatient</label>
+<path target="cell-4"></path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Hematology visit within 24 to 72 hours. Corticosteroid (b), preferably combined with a thrombopoietic agent (c) or rituximab; IVIG can be added. Stop the corticosteroid by 6 weeks, including taper. Result?</label>
+<path target="cell-9">Platelets stay at 30,000/µL or higher without bleeding</path>
+<path target="cell-5">No response, relapse, or cannot stop corticosteroid</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Second-line: thrombopoietic agent preferred (switch to another if one has failed); rituximab if long-term drugs are unwanted or not tolerated. Response?</label>
+<path target="cell-10">Yes</path>
+<path target="cell-6">No, or not suitable, and treatment still needed</path>
 </cell>
 <cell type="decision" id="cell-6">
-<label>Individualize therapy; outpatient regimens include: prednisone 1 mg&#x002F;kg&#x002F;d by mouth; WinRho IV; IVIG IV; or dexamethasone burst. Platelet response?</label>
-<path target="cell-7">Platelets &lt;20,000 to 30,000</path>
-<path target="cell-8">Platelets &gt;30,000</path>
+<label>BTK inhibitor (rilzabrutinib), SYK inhibitor (fostamatinib), or mycophenolate. Response?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-12">No</path>
 </cell>
-<cell type="decision" id="cell-7">
-<label>Consider: cytoxan, Cellcept, or rituxan.</label>
-<path target="cell-9">Platelets &lt;20,000 to 30,000 after a 3- to 12-month trial</path>
-<path target="cell-10">Platelets &gt;30,000</path>
-</cell>
-<cell type="action" id="cell-9">
-<label>Consider splenectomy.</label>
-</cell>
-<cell type="action" id="cell-10">
-<label>Maintain therapy, consider taper and observation.</label>
+<cell type="action" id="cell-7">
+<label>Emergency hospital care with hematology: IV corticosteroid plus IVIG; add platelet transfusion if life-threatening.</label>
 </cell>
 <cell type="action" id="cell-8">
-<label>No therapy necessary, observation only.</label>
+<label>Observe with repeat counts; no drug treatment. Consider treatment if near 30,000 with age over 60, anticoagulant or antiplatelet use, or planned surgery.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Taper treatment as hematology advises, then observe.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Continue as needed; taper if stable.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>No therapy necessary; observation.</label>
+<label>Continue as needed; monitor for adverse effects.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Consider splenectomy, if possible at least 1 year after diagnosis. Give pneumococcal, meningococcal, and Hib vaccines at least 2 weeks before.</label>
 </cell>
 <footnotes>
-<footnote>If bleeding is not present, outpatient therapy may be initiated.</footnote>
-<footnote>Data from The American Society of Hematology ITP Practice Guideline Panel. Diagnosis and treatment of idiopathic thrombocytopenic purpura: recommendations of the American Society of Hematology. <em>Ann Intern Med</em> 1997;<strong>126</strong>:319-326;<xref ref="pubmed9036806" resource="acc014" /> and Cines DB, Bussel JB. How I treat idiopathic thrombocytopenic purpura (ITP). <em>Blood</em> 2005;<strong>106</strong>:2244-2251.<xref ref="pubmed15941913" resource="acc002" />
-</footnote>
+<footnote uid="fn1">For adults who are not pregnant. Most children with no or mild bleeding can be observed whatever the platelet count.</footnote>
+<footnote uid="fn2">(a) Exclude platelet clumping (repeat the count in a citrate tube) and drug causes. Test for hepatitis B before rituximab.</footnote>
+<footnote uid="fn3">(b) Prednisone 0.5 to 2 mg/kg/day, or dexamethasone 40 mg/day for 4 days (1 to 3 cycles). A corticosteroid alone for up to 2 weeks is reasonable while the diagnosis is confirmed, or if the other drugs are not available.</footnote>
+<footnote uid="fn4">(c) Thrombopoietic agents: romiplostim, eltrombopag, avatrombopag.</footnote>
+<footnote uid="fn5">Abbreviations: BTK, Bruton tyrosine kinase; Hib, Haemophilus influenzae type b; IVIG, intravenous immunoglobulin; SYK, spleen tyrosine kinase.</footnote>
+<footnote uid="fn6">Originally adapted from American Society of Hematology ITP Practice Guideline Panel. Ann Intern Med 1997;126:319-326, and Cines DB, Bussel JB. Blood 2005;106:2244-2251. Updated December 2026 to reflect Cuker A, et al. Blood Adv 2026;10(20):7076-7097; Neunert C, et al. Blood Adv 2019;3(23):3829-3866; and Provan D, et al. Blood Adv 2019;3(22):3780-3817.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

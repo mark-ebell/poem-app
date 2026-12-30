@@ -3260,29 +3260,80 @@
 <algorithm_group>
 <algorithm id="fig001">
 <meta>
-<id />
-<supertype />
-<last_update />
+<id>127</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Diabetes Mellitus (Type 2): Treatment.</title>
-<graphic href="eee0127-w001.gif" />
 <cell type="start" id="cell-1">
-<label>All patients with type 2 diabetes: smoking cessation; blood pressure control (&lt;140/90, possibly &lt;130/80); lipid lowering with a moderate- or high-intensity statin; metformin (independent of blood sugars, especially if obese)</label>
+<label>All adults with type 2 diabetes: diabetes self-management education, nutrition, physical activity, weight management, and smoking cessation. Blood pressure below 130/80 mm Hg if it can be reached safely; otherwise below 140/90.</label>
+<path target="cell-2"></path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Statin: moderate intensity at age 40 to 75; high intensity with ASCVD or additional ASCVD risk factors. Over 75, continue, or discuss starting. Age 20 to 39 with risk factors, consider.</label>
+<path target="cell-3"></path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>ACE inhibitor or ARB if albuminuria, or if hypertension with coronary artery disease or CKD; also consider at age 55 or older with ASCVD or several risk factors. Aspirin (75 to 162 mg daily) for established ASCVD if bleeding risk is acceptable. Do not use aspirin routinely for primary prevention.</label>
+<path target="cell-4"></path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Symptoms of severe hyperglycemia (such as weight loss), A1C above 10%, or glucose 300 mg/dL or higher?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-6">No</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Rule out a hyperglycemic crisis and consider type 1 diabetes. Consider starting basal insulin now, along with the drugs below; reduce or stop it once glucose is controlled.</label>
 <path target="cell-6"></path>
 </cell>
 <cell type="decision" id="cell-6">
-<label>Strongly consider aspirin (if cardiovascular disease and at low risk of bleeding) and an ACE inhibitor (even if normotensive)</label>
-<path target="cell-9"></path>
+<label>Heart failure, CKD, or ASCVD? Choose these drugs whatever the A1C, with or without metformin.</label>
+<path target="cell-7">Heart failure (with or without the others)</path>
+<path target="cell-8">CKD, without heart failure</path>
+<path target="cell-9">ASCVD or high cardiovascular risk only</path>
+<path target="cell-10">None</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>SGLT2 inhibitor (if eGFR is 20 or higher). If the patient also has ASCVD or CKD, or has obesity with symptomatic HFpEF, add a GLP-1 RA (or, for HFpEF with obesity, tirzepatide).</label>
+<path target="cell-10"></path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>SGLT2 inhibitor (if eGFR is 20 or higher), GLP-1 RA with proven benefit, or both. If eGFR is below 30, a GLP-1 RA is preferred for lowering glucose. If albuminuria persists on a full-dose ACE inhibitor or ARB, consider finerenone.</label>
+<path target="cell-10"></path>
 </cell>
 <cell type="decision" id="cell-9">
-<label>Additional treatment goal: reasonable blood glucose control</label>
+<label>GLP-1 RA or SGLT2 inhibitor with proven cardiovascular benefit, or both.</label>
+<path target="cell-10"></path>
+</cell>
+<cell type="decision" id="cell-10">
+<label>Metformin for most patients. Do not start if eGFR is below 45; stop if below 30. Recheck A1C in about 3 months. At the individual goal? (Usually 7% to 8%; below 7% if healthy and it can be reached safely.)</label>
+<path target="cell-12">Yes</path>
+<path target="cell-11">No</path>
+</cell>
+<cell type="decision" id="cell-11">
+<label>Add a drug the patient is not yet taking, and recheck A1C about 3 months after each change. Main need?</label>
+<path target="cell-13">Weight loss or fatty liver disease</path>
+<path target="cell-14">Low cost</path>
+<path target="cell-15">Greater glucose lowering, or still above goal</path>
+</cell>
+<cell type="action" id="cell-12">
+<label>Continue; review every 3 to 6 months. Reduce treatment if there is hypoglycemia, or if A1C is below 6.5% on a sulfonylurea or insulin.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>GLP-1 RA or tirzepatide.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Sulfonylurea (hypoglycemia, weight gain) or pioglitazone (not in heart failure).</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>GLP-1 RA or tirzepatide before insulin. If not enough or not suitable, add basal insulin, 0.1 to 0.2 units/kg daily, and adjust.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ACE, angiotensin-converting enzyme; LDL, low-density lipoprotein.</footnote>
-<footnote>a {POEM 730}.</footnote>
-<footnote>b {Hovens et al. Cochrane protocol}.</footnote>
-<footnote>c {POEM 20356}.</footnote>
-<footnote>d {Cochrane 6257}.</footnote>
+<footnote uid="fn1">Goals: LDL cholesterol below 70 mg/dL with additional ASCVD risk factors, and below 55 mg/dL with ASCVD (American Diabetes Association, ADA). The ADA also encourages a systolic pressure below 120 mm Hg in people at high cardiovascular or kidney risk; trial results are mixed and adverse effects are more common.</footnote>
+<footnote uid="fn2">A1C goal: the American College of Physicians suggests 7% to 8% for most adults; the ADA suggests below 7% for many adults, and less strict goals with frailty, serious illness, or a high risk of hypoglycemia.</footnote>
+<footnote uid="fn3">Do not combine a DPP-4 inhibitor with a GLP-1 RA or tirzepatide. When adding a drug to a sulfonylurea or insulin, consider lowering the sulfonylurea or insulin dose. Hold SGLT2 inhibitors during acute illness or fasting and before surgery (ketoacidosis). ACE inhibitors, ARBs, statins, and most glucose-lowering drugs need review before pregnancy.</footnote>
+<footnote uid="fn4">Abbreviations: ACE, angiotensin-converting enzyme; ARB, angiotensin receptor blocker; ASCVD, atherosclerotic cardiovascular disease; CKD, chronic kidney disease; DPP-4, dipeptidyl peptidase-4; eGFR, estimated glomerular filtration rate (mL/min/1.73 m²); GLP-1 RA, glucagon-like peptide-1 receptor agonist; HFpEF, heart failure with preserved ejection fraction; LDL, low-density lipoprotein; SGLT2, sodium-glucose cotransporter-2.</footnote>
+<footnote uid="fn5">Updated December 2026 to reflect the American Diabetes Association Standards of Care in Diabetes-2026: Diabetes Care 2026;49(Suppl 1):S183-S215 and S216-S245.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

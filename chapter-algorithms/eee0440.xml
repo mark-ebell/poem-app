@@ -1,0 +1,57 @@
+<algorithms>
+<algorithm id="fig001">
+<meta>
+<id>eee0440.1</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Diagnosis and Management of Tension-Type Headache</title>
+<cell type="start" id="cell-1">
+<label>Adult with headache</label>
+<path target="cell-2"></path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Take a history and do a physical examination (<xref ref="table001" />). Any red flags (<xref ref="table002" />)?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-3">No</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Does the patient meet criteria for a secondary headache (<xref ref="table003" />), or have a complicated headache or more than one type?</label>
+<path target="cell-7">Yes</path>
+<path target="cell-4">No</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Which primary headache criteria does the patient meet?</label>
+<path target="cell-8">Migraine (<xref ref="table004" /> and <xref ref="table005" />)</path>
+<path target="cell-5">Tension-type headache (<xref ref="table006" />)</path>
+<path target="cell-9">Cluster headache (<xref ref="table007" />)</path>
+<path target="cell-10">None of these</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Give medication for tension-type headache (<xref ref="table008" />). Is the patient at risk for medication overuse headache (<xref ref="table009" />)?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-12">No</path>
+</cell>
+<cell type="action" id="cell-6">
+<label>Refer for emergent or urgent evaluation, including imaging.</label>
+</cell>
+<cell type="action" id="cell-7">
+<label>Refer for urgent evaluation.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Migraine-specific treatment.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Treatment for cluster headache.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Revisit the history and physical examination (serial exams). Ask the patient to keep a headache diary. Consider alternate or unusual diagnoses, imaging, and specialty referral.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Treat medication overuse headache.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Offer nonmedicinal treatments (<xref ref="table010" />), education on general self-care and avoidance of triggers, and medication management.</label>
+</cell>
+</algorithm>
+</algorithms>

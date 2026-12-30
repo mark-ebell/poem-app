@@ -184,7 +184,7 @@
 <Decision_rules />
 <Diagnostic_strategy>
 <list style="bulleted">
-<listitem>See <xref ref="fig001" /> for a suggested approach to management.</listitem>
+
 </list>
 </Diagnostic_strategy>
 <Other_Test_Data />
@@ -206,7 +206,7 @@
 </Treatment_BL>
 <Treatment_Drug>
 <list style="bulleted">
-<listitem>Fluids, insulin, potassium, and bicarbonate for selected patients are the mainstays of treatment. See algorithm in <xref ref="fig001" />.<xref ref="pubmed17130218" resource="acc007" /> A protocol can improve patient outcomes.<xref ref="pubmed17095944" resource="acc009" /></listitem>
+<listitem>Fluids, insulin, potassium, and bicarbonate for selected patients are the mainstays of treatment.<xref ref="pubmed17130218" resource="acc007" /> A protocol can improve patient outcomes.<xref ref="pubmed17095944" resource="acc009" /></listitem>
 <listitem>If the patient is in shock, fluids should be given rapidly to stabilize the patient. Give pressors and conduct hemodynamic monitoring, as indicated.</listitem>
 <listitem>During the first hour, give 15 mL to 20 mL per kg 0.9&#x0025; NaCl. Subsequently, give 4 mL to 14 mL per kg per hour 0.45&#x0025; NaCl for normal or high corrected sodium and 0.9&#x0025; NaCl for low corrected sodium. It should be noted that a large, recent multicenter RCT randomized children experiencing 1389 episodes of DKA to 0.9&#x0025; or 0.45&#x0025; NaCL in the IV fluid, and to rapid versus slow administration in a 2 x 2 or "Latin square" design. There was no difference in any neurologic outcomes between groups.<xref ref="bib15_235_1531784528879" resource="acc015" /></listitem>
 <listitem>Give intravenous insulin for severe ketoacidosis; it may be given subcutaneously using rapid-acting insulin for mild cases. Start intravenous insulin with a 0.1 units per kg bolus and follow with 0.1 units per kg per hour continuous infusion. Double the dose if the serum glucose does not fall by 50 mg&#x002F;dL to 70 mg&#x002F;dL in the first hour.</listitem>
@@ -451,17 +451,6 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>193</id>
-<supertype>AbCd</supertype>
-<last_update>2019-08-12</last_update>
-</meta>
-<title>Diabetic Ketoacidosis: Management.</title>
-<graphic href="eee0124-w0001.jpg" />
-<cell type="start" id="cell-123">
-<label />
-</cell>
-</algorithm>
+
 </algorithm_group>
 </topic>

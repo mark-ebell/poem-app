@@ -3,7 +3,8 @@
 //   exportContent(outDir, pick, { sample }) writes
 //     chapters/<id>.xml           the live chapter (saved edits included), same format and ids;
 //                                 authors' contact details are emptied
-//     chapters/images/            the figures those chapters use
+//     chapters/images/            the pictures those chapters use
+//     chapters/algorithms/<id>-<fig>.html   each algorithm as one self-contained web page
 //     poems/poem<ID>.xml          Published POEMs only
 //     calculators/calculators.json   the Bayesian calculators, and test-cases.json
 //     decision-tools/*.html       each tool as one self-contained web page
@@ -18,7 +19,7 @@ const db = require('./db');
 const chapterStore = require('./chapter-store');
 const calculatorData = require('./calculator-data');
 const { poetFullName } = require('./poem-model');
-const { parseXml } = require('./chapter-convert');
+const { parseXml, convertChapter, loadCalculatorLabels } = require('./chapter-convert');
 const { tools } = require('./routes/tools');
 const excluded = require('./decision-tools/excluded.json');
 
@@ -40,6 +41,63 @@ const PRIVATE = ['author_email', 'author_phone_office', 'author_phone_home', 'au
 const withoutContacts = xml => PRIVATE.reduce((x, tag) => x.replace(new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`, 'g'), `<${tag} />`), xml);
 const graphicsOf = xml => [...new Set([...xml.matchAll(/<graphic\b[^>]*\bhref="([^"]+)"/g)].map(m => path.basename(m[1])))];
 const rulesOf = xml => [...new Set([...xml.matchAll(/info:wiley\/eep-rule\/(\d+)/g)].map(m => m[1]))];
+
+// ---------- Algorithms ----------
+// The chapters' algorithms have no image: they are boxes and arrows (<cell>, <path>) in the
+// XML. Each is also written as a web page, drawn by the same code as in the app (cut out of
+// public/chapters.js). Links inside the boxes (references, tables, other figures) become text.
+const cutFrom = (file, from, to) => {
+  const src = fs.readFileSync(path.join(DIR, 'public', file), 'utf8'), a = src.indexOf(from), b = src.indexOf(to, a);
+  if (a < 0 || b < 0) throw new Error(`public/${file} has changed: "${from}" or "${to}" not found (content-export.js).`);
+  return src.slice(a, b);
+};
+const FLOW_VIEW = [['function layoutFigure', '// The figure\'s image (a picture'], ['function appendNotes', 'function showFigureImage'],
+  ['export function flowBody', '// ---------- Chapter list']].map(([a, b]) => cutFrom('chapters.js', a, b).replace(/^export /, '')).join('\n');
+const plainLinks = html => String(html || '')
+  .replace(/<button\b[^>]*>[\s\S]*?<\/button>/g, '')
+  .replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (m, attrs, words) => {
+    if (/\bdata-ref=/.test(attrs)) return ''; // a reference number: the list is in the chapter
+    const web = /\bhref="(https?:[^"]*)"/.exec(attrs);
+    return web ? `<a href="${web[1]}">${words}</a>` : words;
+  });
+function algorithmPage(fig, chapterTitle) {
+  const data = { title: fig.title, cells: fig.cells.map(c => ({ ...c, html: plainLinks(c.html), paths: c.paths.map(p => ({ ...p, html: plainLinks(p.html) })) })), notes: fig.notes.map(plainLinks) };
+  const flow = fs.readFileSync(path.join(DIR, 'public', 'styles.css'), 'utf8').split('\n').filter(l => /^\.flow[ -]/.test(l)).join('\n');
+  const script = `(function () {
+'use strict';
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const tr = (s, v) => s.replace(/\\{(\\w+)\\}/g, (m, k) => (v && k in v ? v[k] : m));
+const fig = ${JSON.stringify(data).replace(/</g, '\\u003c')};
+${FLOW_VIEW}
+document.getElementById('algorithm').appendChild(flowBody(fig));
+document.addEventListener('click', onFlowJump);
+})();`.replace(/<\/script/gi, '<\\/script');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${xmlText(fig.title)}</title>
+<style>
+${CSS}
+h1 { font-size: 1.25rem; max-width: 620px; margin: 0 auto 4px; } h1 + p { max-width: 620px; margin: 0 auto 16px; }
+${flow}
+</style>
+</head>
+<body>
+<main>
+<h1>${xmlText(fig.title)}</h1>
+<p class="hint">${xmlText(chapterTitle)}</p>
+<div id="algorithm"></div>
+<p class="card tool-credit">${xmlText(CREDIT)}</p>
+</main>
+<script>
+${script}
+</script>
+</body>
+</html>
+`;
+}
 
 // ---------- POEMs ----------
 const AGE = { 1: 'Adults', 2: 'Children', 3: 'Both adults and children' };
@@ -219,7 +277,7 @@ function exportContent(outDir, pick) {
     const buf = Buffer.isBuffer(body) ? body : Buffer.from(body);
     files.push([type, id, title, 'new', updated, file, buf.length, crypto.createHash('sha256').update(buf).digest('hex'), credit]);
   };
-  const problems = [], rules = new Set(), images = new Map();
+  const problems = [], rules = new Set(), images = new Map(), calcLabels = loadCalculatorLabels();
 
   for (const id of pick.chapters) {
     const live = chapterStore.liveXml(id);
@@ -229,6 +287,9 @@ function exportContent(outDir, pick) {
     write('chapter', id, info.title, info.updated, `chapters/${id}.xml`, xml, CREDIT);
     rulesOf(xml).forEach(r => rules.add(r));
     for (const g of graphicsOf(xml)) images.set(g.toLowerCase(), id);
+    for (const fig of convertChapter(xml, calcLabels).chapter.figures.filter(f => f.drawable)) {
+      write('algorithm', `${id} ${fig.id}`, fig.title, info.updated, `chapters/algorithms/${id}-${fig.id}.html`, algorithmPage(fig, info.title), CREDIT);
+    }
   }
   for (const [g, id] of images) {
     const src = path.join(DIR, 'chapters', 'images', g);
@@ -265,4 +326,4 @@ function exportContent(outDir, pick) {
   return { files, problems, records };
 }
 
-module.exports = { exportContent, toolScript, toolPage, postTest, ratios, calculatorRecord, tools, graphicsOf, rulesOf };
+module.exports = { exportContent, toolScript, toolPage, algorithmPage, postTest, ratios, calculatorRecord, tools, graphicsOf, rulesOf };

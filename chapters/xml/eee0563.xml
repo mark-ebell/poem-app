@@ -210,7 +210,7 @@
 <list style="bulleted">
 <listitem>Newborn infants should be evaluated every 8 to 12 hours for the presence of jaundice. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="poem111253" resource="acc012" /></listitem>
-<listitem>Prior to discharge from the hospital, all infants should either have a TcB and&#x002F;or TSB measured (and plotted on a nomogram, <xref ref="fig002" />, <xref ref="fig003" />, and <xref ref="fig004" />) and&#x002F;or be assessed for the presence of jaundice and risk factors for severe hyperbilirubinemia. <evidence rating="C" system="SORT"> C </evidence>
+<listitem>Prior to discharge from the hospital, all infants should either have a TcB and&#x002F;or TSB measured (and interpreted by age in hours) and&#x002F;or be assessed for the presence of jaundice and risk factors for severe hyperbilirubinemia. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="poem111253" resource="acc012" /></listitem>
 <listitem>Infants who are jaundiced before 24 hours of life are at increased risk for severe hyperbilirubinemia and should have further evaluation with either TSB or TcB. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="poem111253" resource="acc012" /></listitem>
@@ -319,7 +319,7 @@
 <listitem>Transcutaneous devices are less accurate at higher levels of bilirubin.</listitem>
 <listitem>Transcutaneous bilirubin measurement is not currently recommended in infants less than 35 weeks gestation.</listitem>
 <listitem>TSB measurements should be done at higher bilirubin levels, in infants receiving phototherapy, and in any infant for whom the TcB level is not thought to be accurate.</listitem>
-<listitem>All bilirubin measurements should be interpreted according to the infant's age in hours on the nomogram (see algorithm in <xref ref="fig001" /> and nomograms in <xref ref="fig002" /> and <xref ref="fig003" />).</listitem>
+<listitem>All bilirubin measurements should be interpreted according to the infant's age in hours (see algorithm in <xref ref="fig001" />). An online tool for decision-making about phototherapy and exchange thresholds is here: <resourceLink href="info:wiley/eep-rule/348">Newborn jaundice: AAP 2022 phototherapy and exchange thresholds</resourceLink>.</listitem>
 <listitem>Consider obtaining a urinalysis&#x002F;urine culture in all infants with an elevated direct bilirubin level. Infants who appear sick should have a full rule-out sepsis work-up (ie, urine, blood, CSF).</listitem>
 <listitem>Consider checking G6PD in infants with a positive family history, an ethnic background at high risk for G6PD, or a poor response to phototherapy.</listitem>
 <listitem>Get a total&#x002F;direct bilirubin measurement to check for cholestasis in infants older than 3 weeks with persistent jaundice. Also check the infant's newborn screening results for galactosemia and thyroid hormone level.</listitem>
@@ -335,8 +335,8 @@
 </Decision_rules>
 <Diagnostic_strategy>
 <list style="bulleted">
-<listitem>See the algorithm in <xref ref="fig001" /> and nomograms in <xref ref="fig002" />, <xref ref="fig003" />, and <xref ref="fig004" />.</listitem>
-<listitem>See <xref ref="fig004" /> and <xref ref="fig005" /> for guidance regarding initiation of therapy.</listitem>
+<listitem>See the algorithm in <xref ref="fig001" />.</listitem>
+<listitem>An online tool for decision-making about phototherapy and exchange thresholds is here: <resourceLink href="info:wiley/eep-rule/348">Newborn jaundice: AAP 2022 phototherapy and exchange thresholds</resourceLink>.</listitem>
 </list>
 </Diagnostic_strategy>
 <Other_Test_Data />
@@ -354,7 +354,7 @@
 <xref ref="poem111253" resource="acc012" /></listitem>
 <listitem>Routine supplementation of nondehydrated breast-fed infants with dextrose water is not recommended. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="poem111253" resource="acc012" /></listitem>
-<listitem>Phototherapy and&#x002F;or exchange tranfusion should be considered for infants on the basis of risk assessment using the appropriate nomogram (see <xref ref="fig004" /> and <xref ref="fig005" />). <evidence rating="C" system="SORT"> C </evidence>
+<listitem>Phototherapy and&#x002F;or exchange tranfusion should be considered for infants on the basis of risk assessment using hour-specific thresholds. An online tool for decision-making about phototherapy and exchange thresholds is here: <resourceLink href="info:wiley/eep-rule/348">Newborn jaundice: AAP 2022 phototherapy and exchange thresholds</resourceLink>. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="poem111253" resource="acc012" /></listitem>
 <listitem>A clinical prediction rule can quantify an infant's risk for rebound hyperbilirubinemia following inpatient phototherapy using gestational age and total serum bilirubin relative to the treatment threshold at phototherapy termination. Score &#x003D; 15.5 (if gestational age &lt;38 wks) &#x2212; 4.3 x (AAP phototherapy threshold &#x2212; Total serum bilirubin at phototherapy termination). If score &lt;0, the infant has &lt;5&#x0025; chance of having rebound phototherapy and phototherapy may be terminated. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="bib28_619_1599096741817" resource="acc027" /></listitem>
@@ -375,7 +375,7 @@
 <Treatment_Other>
 <list style="bulleted">
 <listitem>See algorithm in <xref ref="fig001" />.</listitem>
-<listitem>Phototherapy is the first-line therapy for hyperbilirubinemia (<xref ref="fig004" />). The need for phototherapy is based on an infant's gestational age in weeks, TSB, and neurotoxicity risk factors.</listitem>
+<listitem>Phototherapy is the first-line therapy for hyperbilirubinemia. The need for phototherapy is based on an infant's gestational age in weeks, TSB, and neurotoxicity risk factors.</listitem>
 <listitem>Keep neonates close to phototherapy lights (20 cm). There is a linear relationship between light irradiance and TSB; the closer an infant is to phototherapy between 20 and 47 cm, the larger the decrease in TSB in 24 hours.<xref ref="pubmed22802603" resource="acc015" /></listitem>
 <listitem>Fiberoptic phototherapy is not as effective as traditional phototherapy. If 2 fiberoptic devices were used, it could have an additive effect to traditional phototherapy. There is no evidence that fiberoptic devices interfere less with infant care or parent-child bonding.<xref ref="cochrane2060" resource="acc010" /></listitem>
 <listitem>In areas where conventional phototherapy is unavailable, an RCT in African neonates found that filtered sunlight was non-inferior to conventional phototherapy.<xref ref="bib16_778_1477594873378" resource="acc016" /></listitem>
@@ -392,19 +392,19 @@
 <Treatment_Referral>
 <list style="bulleted">
 <listitem>Hospitalize the patient when intensive phototherapy or exchange transfusion is required.</listitem>
-<listitem>Some infants with hyperbilirubinemia may be managed with outpatient phototherapy. However, outpatient phototherapy does not provide intensive phototherapy and should be reserved for infants in the "optional phototherapy" group. See nomograms in <xref ref="fig002" /> and <xref ref="fig003" />.</listitem>
+<listitem>Some infants with hyperbilirubinemia may be managed with outpatient phototherapy. However, outpatient phototherapy does not provide intensive phototherapy and should be reserved for infants in the "optional phototherapy" group.</listitem>
 </list>
 </Treatment_Referral>
 <Treatment_complications>
 <list style="bulleted">
-<listitem>Infants with a bilirubin level at or above the exchange transfusion level (<xref ref="fig004" />) should be admitted immediately to receive intensive phototherapy until an exchange transfusion can be performed at a neonatal intensive care unit.</listitem>
+<listitem>Infants with a bilirubin level at or above the exchange transfusion level should be admitted immediately to receive intensive phototherapy until an exchange transfusion can be performed at a neonatal intensive care unit.</listitem>
 </list>
 </Treatment_complications>
 <Treatment_Hospital>
 <list style="bulleted">
 <listitem>Initial laboratory tests for hospitalized patients: TSB; direct bilirubin; blood type (ABO, Rh); Coombs' test; albumin; CBC with differential and smear; reticulocyte count; end tidal carbon monoxide, if available; G6PD, if suggested by ethnic origin, family history, or poor response to phototherapy; and urine reducing substances.</listitem>
-<listitem>Utilize <xref ref="fig004" /> to determine thresholds for initiating phototherapy in infants &#x003E; 35 weeks gestational age, according to hour-specific TSB and neurotoxicity risk factors. Follow up TSB should be obtained within 6-8 hours of initiating phototherapy to ensure a downward trend.</listitem>
-<listitem>For infants approaching exchange transfusion thresholds shown in <xref ref="fig005" />, obtain a type and cross in preparation for exchange transfusion in case TSB does not decrease with intensive phototherapy. In these infants, follow TSB closely at least every 3 hours.</listitem>
+<listitem>Use the <resourceLink href="info:wiley/eep-rule/348">AAP 2022 thresholds tool</resourceLink> to determine thresholds for initiating phototherapy in infants &#x003E; 35 weeks gestational age, according to hour-specific TSB and neurotoxicity risk factors. Follow up TSB should be obtained within 6-8 hours of initiating phototherapy to ensure a downward trend.</listitem>
+<listitem>For infants approaching exchange transfusion thresholds, obtain a type and cross in preparation for exchange transfusion in case TSB does not decrease with intensive phototherapy. In these infants, follow TSB closely at least every 3 hours.</listitem>
 <listitem>Once TSB is falling, follow up TSB every 8 to 12 hours.</listitem>
 </list>
 </Treatment_Hospital>
@@ -752,7 +752,6 @@
 <last_update>2007-09-13</last_update>
 </meta>
 <title> Algorithmic Approach to Neonatal Jaundice (from AAP).</title>
-<graphic href="eee0563-w0001.gif" />
 <cell type="start" id="cell-1">
 <label>Newborn infant</label>
 <path target="cell-2"></path>
@@ -843,74 +842,6 @@
 <footnotes>
 <footnote>*Provide information and written guidelines about jaundice to parents of all newborns at discharge.</footnote>
 <footnote>From Management of hyperbilirubinemia in the newborn infant 35 or more weeks of gestation. Subcommittee on Hyperbilirubinemia. <em>Pediatrics</em> 2004;<strong>114</strong>:297-316.<xref ref="pubmed15231951" resource="acc007" />
-</footnote>
-</footnotes>
-</algorithm>
-<algorithm id="fig002">
-<meta>
-<id>194</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Hyperbilirubinemia Risk Nomogram by Hour-Specific Serum Total Bilirubin Concentration in Healthy Term and Near-Term Newborns.</title>
-<graphic href="eee0563-w0002a.gif" />
-<cell type="start" id="cell-123">
-<label />
-</cell>
-<footnotes>
-<footnote>The red, blue, and green lines denote the 95th, 75th, and 40th percentiles, respectively. Risk zones are designated according to percentile: high (serum total bilirubin or STB 95th), high intermediate (95th &#x003E;STB 75th), low intermediate (75th &#x003E;STB 40th), and low (STB &lt;40th). Infants with values in the high risk zone are at increased risk for the development of clinically significant hyperbilirubinemia requiring intervention.</footnote>
-<footnote>From Bhutani VK, Johnson L, Sivieri EM. Predictive ability of a predischarge hour-specific serum bilirubin for subsequent significant hyperbilirubinemia in healthy term and near-term newborns. <em>Pediatrics</em> 1999;<strong>103</strong>:6-14.<xref ref="rule348" resource="acc002" />
-</footnote>
-</footnotes>
-</algorithm>
-<algorithm id="fig003">
-<meta>
-<id>194</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title> Nomogram of Hour-Specific Transcutaneous Bilirubin Measurements (mg&#x002F;dL) for Healthy Fullterm Newborns.</title>
-<graphic href="eee0563-w0002b.gif" />
-<cell type="start" id="cell-124">
-<label />
-</cell>
-<footnotes>
-<footnote>Nomogram showing 5th, 25th, 50th, 75th, and 95th percentile for transcutaneous bilirubin measurements. Data are based upon measurements from 9337 healthy term infants (gestational age 35 weeks). The number of infants studied at each interval is shown in parentheses.</footnote>
-<footnote>From Maisels MJ, Kring E. Transcutaneous bilirubin levels in the first 96 hours in a normal newborn population of &#x003E; or &#x003D;35 weeks' gestation. <em>Pediatrics</em> 2006;<strong>117</strong>:1169-1173.<xref ref="pubmed16585312" resource="acc008" />
-</footnote>
-</footnotes>
-</algorithm>
-<algorithm id="fig004">
-<meta>
-<id>194</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Guidelines for Phototherapy in Hospitalized Infants of 35 or More Weeks&#x2019; Gestation.</title>
-<graphic href="eee0563-w0003.gif" />
-<cell type="start" id="cell-125">
-<label />
-</cell>
-<footnotes>
-<footnote>Use total bilirubin. Do not subtract direct reacting or conjugated bilirubin. Risk factors include isoimmune hemolytic diseases, G6PD deficiency, asphyxia, significant lethargy, temperature instability, sepsis, acidosis, or albumin &lt;3.0 g&#x002F;dL (if measured). For well infants 35-37 6&#x002F;7 wk can adjust TSB levels for intervention around the medium risk line. It is an option to intervene at lower TSB levels for infants closer to 35 wks and at higher TSB levels for those closer to 37 6&#x002F;7 wk. It is an option to provide conventional phototherapy in hospital or at home at TSB levels 2-3 mg&#x002F;dL (35-50 mmol&#x002F;L) below those shown but home phototherapy should not be used in any infant with risk factors. Note: These guidelines are based on limited evidence and the levels shown are approximations. The guidelines refer to the use of intensive phototherapy which should be used when the TSB exceeds the line indicated for each category. Infants are designated as "higher risk" because of the potential negative effects of the conditions listed on albumin binding of bilirubin, the blood-brain barrier, and the susceptibility of the brain cells to damage by bilirubin.</footnote>
-<footnote>From American Academy of Pediatrics Subcommittee on Hyperbilirubinemia. Management of hyperbilirubinemia in the newborn infant 35 or more weeks of gestation. <em>Pediatrics</em> 2004;<strong>114</strong>:297-316.<xref ref="pubmed15231951" resource="acc007" />
-</footnote>
-</footnotes>
-</algorithm>
-<algorithm id="fig005">
-<meta>
-<id>194</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title> Guidelines for Exchange Transfusion in Infants 35 or More Weeks of Gestation.</title>
-<graphic href="eee0563-w0004.gif" />
-<cell type="start" id="cell-126">
-<label />
-</cell>
-<footnotes>
-<footnote>The dashed lines for the first 24 hours indicate uncertainty due to a wide range of clinical circumstances and a range of responses to phototherapy. Immediate exchange transfusion is recommended if infant shows signs of acute bilirubin encephalopathy (hypertonia, arching, retrocollis, opisthotonos, fever, or high-pitched cry) or if TSB is &#x2265;5 mg&#x002F;dL (85 &#x03BC;mol&#x002F;L) above these lines. Risk factors include isoimmune hemolytic disease, G6PD deficiency, asphyxia, significant lethargy, temperature instability, sepsis, acidosis. Measure serum albumin and calculate B&#x002F;A ratio. Use total bilirubin. Do not subtract direct reacting or conjugated bilirubin. If infant is well and 35-37 6&#x002F;7 wk (median risk), you can individualize TSB levels for exchange based on actual gestational age. Note that these suggested levels represent a consensus of most of the committee members but are based on limited evidence, and the levels shown are approximations. During birth hospitalization, exchange transfusion is recommended if the TSB rises to these levels despite intensive phototherapy. For readmitted infants, if the TSB level is above the exchange level, repeat TSB measurement every 2 to 3 hours and consider exchange if the TSB remains above the levels indicated after intensive phototherapy for 6 hours.</footnote>
-<footnote>From American Academy of Pediatrics Subcommittee on Hyperbilirubinemia. Management of hyperbilirubinemia in the newborn infant 35 or more weeks of gestation. <em>Pediatrics</em> 2004;<strong>114</strong>:297-316.<xref ref="pubmed15231951" resource="acc007" />
 </footnote>
 </footnotes>
 </algorithm>

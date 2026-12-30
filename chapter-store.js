@@ -106,13 +106,20 @@ function latestVersion(id) {
   return db.prepare('SELECT * FROM chapter_versions WHERE chapter_id = ? ORDER BY id DESC LIMIT 1').get(id) || null;
 }
 
+// Algorithms are drawn by the app and their images are deleted, as are pictures the editor
+// dropped. A version saved before that still names the image: that <graphic> goes when the
+// file is gone.
+const IMAGE_DIR = path.join(DIR, 'images');
+const withoutDeletedImages = xml => xml.replace(/<graphic\b[^>]*?\bhref="([^"]+)"[^>]*?(\/>|>\s*<\/graphic>)\r?\n?/g,
+  (g, href) => (fs.existsSync(path.join(IMAGE_DIR, path.basename(href).toLowerCase())) ? g : ''));
+
 // The live XML: the newest saved version, else the file, without links to retired decision
-// tools. { xml, raw (as stored), source: 'version'|'file', version }
+// tools or deleted images. { xml, raw (as stored), source: 'version'|'file', version }
 function liveXml(id) {
   const v = latestVersion(id);
   const raw = v ? v.xml : fileXml(id);
   if (!raw) return null;
-  return { xml: withoutRetiredLinks(raw), raw, source: v ? 'version' : 'file', version: v };
+  return { xml: withoutDeletedImages(withoutRetiredLinks(raw)), raw, source: v ? 'version' : 'file', version: v };
 }
 
 // Converted chapters, newest use last (a small cache: chapters are about 100 KB each).

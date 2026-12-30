@@ -1872,39 +1872,74 @@
 <meta>
 <id>eee0831-1</id>
 <supertype>AbCd</supertype>
-<last_update>2026-11-10</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Intrapartum antibiotic prophylaxis for group B streptococcus (GBS)</title>
-<graphic href="eee0831-w001.gif" />
 <cell type="start" id="cell-1">
-<label>Positive GBS culture at 35-37 weeks' gestation. Penicillin allergic?</label>
-<path target="cell-4">No</path>
-<path target="cell-2">Yes</path>
+<label>Is this a planned cesarean before labor, with intact membranes?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-2">No</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>High risk for anaphylaxis?</label>
-<path target="cell-5">No</path>
-<path target="cell-3">Yes</path>
+<label>GBS bacteriuria at any time in this pregnancy (any colony count), or a previous infant with invasive GBS disease?</label>
+<path target="cell-5">Yes (no culture needed)</path>
+<path target="cell-3">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>GBS resistant to clindamycin or erythromycin, or sensitivity unknown?</label>
+<label>Vaginal-rectal GBS culture, done at 36 0/7 to 37 6/7 weeks, or earlier for threatened preterm labor or ruptured membranes</label>
+<path target="cell-5">Positive</path>
+<path target="cell-9">Negative in the past 5 weeks</path>
+<path target="cell-4">Not done, result unknown, or negative more than 5 weeks ago</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Any of: labor or ruptured membranes before 37 0/7 weeks; membranes ruptured 18 hours or more; temperature 38.0 °C (100.4 °F) or higher; positive intrapartum GBS nucleic acid test?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-5">No, but GBS colonization in a previous pregnancy: offer prophylaxis (shared decision)</path>
+<path target="cell-10">None of these</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Prophylaxis indicated: start at onset of labor or rupture of membranes. Penicillin allergy?</label>
+<path target="cell-11">No</path>
 <path target="cell-6">Yes</path>
-<path target="cell-7">No</path>
 </cell>
-<cell type="action" id="cell-4">
-<label>Penicillin G 5 million U load, then 2.5 million U every 4 hours, OR ampicillin 2 g IV load, then 1 g IV every 4 hours until delivery.</label>
+<cell type="decision" id="cell-6">
+<label>How likely is a severe reaction (anaphylaxis)?</label>
+<path target="cell-12">Low risk or uncertain severity</path>
+<path target="cell-7">High risk</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>Cefazolin 2 g IV initial dose, then 1 g every 8 hours until delivery.</label>
+<cell type="decision" id="cell-7">
+<label>Is the GBS isolate susceptible to clindamycin?</label>
+<path target="cell-13">Yes, confirmed</path>
+<path target="cell-14">Resistant or not known</path>
 </cell>
-<cell type="action" id="cell-6">
-<label>Vancomycin 1 g every 12 hours until delivery.</label>
+<cell type="action" id="cell-8">
+<label>No GBS prophylaxis, even if the culture was positive. Give the usual preoperative antibiotic dose.</label>
 </cell>
-<cell type="action" id="cell-7">
-<label>Check sensitivities and start clindamycin 900 mg IV every 8 hours until delivery OR erythromycin 500 mg every 6 hours until delivery.</label>
+<cell type="action" id="cell-9">
+<label>No GBS prophylaxis, even if other risk factors develop.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>No prophylaxis for now. Start it if a risk factor develops, even if an intrapartum nucleic acid test was negative.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Penicillin G 5 million units IV, then 3 million units IV every 4 hours until delivery, OR ampicillin 2 g IV, then 1 g IV every 4 hours until delivery.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Cefazolin 2 g IV, then 1 g IV every 8 hours until delivery.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Clindamycin 900 mg IV every 8 hours until delivery.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Vancomycin 20 mg/kg IV every 8 hours until delivery (maximum 2 g per dose). Adjust for renal function. Infuse over at least 1 hour; for doses above 1 g, no faster than 500 mg per 30 minutes.</label>
 </cell>
 <footnotes>
-<footnote uid="fn1">Adapted from Morin CA, White K, Schuchat A, Danila RN, Lynfield R. Perinatal group B streptococcal disease prevention, Minnesota. Emerg Infect Dis. 2005;11:1467-9.</footnote>
+<footnote uid="fn1">High risk: hives, intense itching, angioedema, respiratory distress, hypotension, immediate flushing, or anaphylaxis; a severe delayed reaction (such as Stevens-Johnson syndrome or DRESS); recurrent reactions or reactions to several beta-lactams; or a positive penicillin skin test. Low risk: nonspecific symptoms such as nausea, a non-hive rash without systemic symptoms, or family history only.</footnote>
+<footnote uid="fn2">If the allergy is high risk, write it on the culture request so that the laboratory tests clindamycin susceptibility. Penicillin allergy testing is safe in pregnancy. Do not use erythromycin: resistance is common and fetal levels are low.</footnote>
+<footnote uid="fn3">If intraamniotic infection is suspected, replace prophylaxis with broad-spectrum treatment that covers GBS. In threatened preterm labor, stop prophylaxis if true labor does not develop.</footnote>
+<footnote uid="fn4">At least 4 hours of antibiotics before birth is best, but do not delay needed obstetric care to reach 4 hours.</footnote>
+<footnote uid="fn5">DRESS = drug reaction with eosinophilia and systemic symptoms; GBS = group B streptococcus; IV = intravenous.</footnote>
+<footnote uid="fn6">Originally adapted from Morin CA, et al. Emerg Infect Dis 2005;11(9):1467-1469. Updated December 2026 to reflect ACOG Committee Opinion No. 797. Obstet Gynecol 2020;135(2):e51-e72.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

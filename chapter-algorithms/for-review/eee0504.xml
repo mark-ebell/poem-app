@@ -1,0 +1,86 @@
+<algorithms>
+<!-- Drafted 2026-12-30 for Mark Ebell to review. Not used by the build. -->
+<algorithm id="fig001">
+<meta>
+<id>380.2</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Multiple Myeloma: Management</title>
+<cell type="start" id="cell-1">
+<label>Suspected myeloma: bone pain, unexplained anemia, high calcium, kidney dysfunction, or recurrent infections. New leg weakness, numbness, gait change, or bladder or bowel problems (possible spinal cord compression)?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-3">No</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Emergency: MRI of the whole spine now (CT if MRI not possible) and same-day hospital and oncology care; high-dose dexamethasone; radiation or surgery if confirmed</label>
+<path target="cell-3">Continue workup</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>CBC, creatinine, calcium, albumin; serum protein electrophoresis with immunofixation, serum free light chains, 24-hour urine protein electrophoresis with immunofixation (a). Monoclonal protein or abnormal free light chain ratio?</label>
+<path target="cell-9">No</path>
+<path target="cell-4">Yes</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Hematology referral. Bone marrow biopsy with FISH; whole-body low-dose CT or PET-CT, then whole-body MRI if negative; beta-2 microglobulin, LDH. Diagnosis?</label>
+<path target="cell-10">MGUS: M protein below 3 g/dL, marrow plasma cells below 10%, no myeloma-defining event (b)</path>
+<path target="cell-5">Smoldering: serum M protein 3 g/dL or higher, urine M protein 500 mg/24 h or higher, or plasma cells 10% to 59%, no myeloma-defining event (b)</path>
+<path target="cell-11">Single plasmacytoma, no other disease</path>
+<path target="cell-6">Myeloma: plasma cells 10% or higher or biopsy-proven plasmacytoma, plus a myeloma-defining event (b)</path>
+<path target="cell-12">None of these</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>High risk of progression, as judged by hematology?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Start treatment promptly, with supportive care (c). Refer to a transplant center unless clearly ineligible. Fit for autologous stem cell transplant (judge by health, frailty, and comorbidity, not age alone)?</label>
+<path target="cell-7">Yes</path>
+<path target="cell-8">No</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Four-drug induction for about 4 months: daratumumab or isatuximab, plus bortezomib, lenalidomide, and dexamethasone (VRd)</label>
+<path target="cell-15">Then</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Frail, or unlikely to tolerate four drugs?</label>
+<path target="cell-16">No</path>
+<path target="cell-17">Yes</path>
+</cell>
+<cell type="action" id="cell-9">
+<label>Myeloma unlikely; look for other causes. If lytic lesions or strong suspicion remain, refer (nonsecretory myeloma is rare).</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>No treatment. Repeat blood and urine tests at 6 months, then usually yearly.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Radiation therapy, then monitor for progression to myeloma.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Consider light chain (AL) amyloidosis, monoclonal gammopathy with kidney disease, or lymphoma, including Waldenström macroglobulinemia.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Active monitoring, or daratumumab for up to 36 months; shared decision.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>No treatment. Blood and urine tests every 3 to 4 months at first.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>High-dose melphalan and autologous stem cell transplant, then lenalidomide maintenance (daratumumab or carfilzomib may be added).</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Daratumumab or isatuximab plus VRd, then continued maintenance treatment.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Daratumumab, lenalidomide, and dexamethasone, or VRd, with doses adjusted to tolerance.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">(a) Severe hypercalcemia, kidney failure, or hyperviscosity (bleeding, visual or neurologic symptoms) needs same-day hospital care.</footnote>
+<footnote uid="fn2">(b) Myeloma-defining events (one is enough): calcium above 11 mg/dL (or more than 1 mg/dL above normal); creatinine above 2 mg/dL or clearance below 40 mL/min; hemoglobin below 10 g/dL (or more than 2 g/dL below normal); one or more lytic bone lesions; marrow plasma cells 60% or higher; involved-to-uninvolved free light chain ratio of 100 or higher (involved chain at least 100 mg/L); more than one focal lesion of 5 mm or larger on MRI.</footnote>
+<footnote uid="fn3">(c) Bisphosphonate or denosumab after a dental check, thromboprophylaxis with lenalidomide, shingles prophylaxis with bortezomib or an anti-CD38 antibody, and vaccines. Avoid NSAIDs and dehydration.</footnote>
+<footnote uid="fn4">Abbreviations: FISH, fluorescence in situ hybridization; LDH, lactate dehydrogenase; M protein, monoclonal protein; MGUS, monoclonal gammopathy of undetermined significance.</footnote>
+<footnote uid="fn5">Updated December 2026 to reflect Hicks LK, et al. J Clin Oncol 2026;44(10):914-941; Rajkumar SV, et al. Lancet Oncol 2014;15(12):e538-e548; and Hillengass J, et al. Lancet Oncol 2019;20(6):e302-e312.</footnote>
+</footnotes>
+</algorithm>
+</algorithms>

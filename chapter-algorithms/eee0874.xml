@@ -1,0 +1,63 @@
+<algorithms>
+<algorithm id="fig001" remove="yes"></algorithm>
+<algorithm id="fig003" remove="yes"></algorithm>
+<algorithm id="fig007" remove="yes"></algorithm>
+<algorithm id="fig005">
+<meta>
+<id>eee0874.5</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Evaluation of suspected cutaneous leishmaniasis</title>
+<cell type="start" id="cell-1">
+<label>Biopsy or skin sampling, with DNA assay (PCR), histology, and leishmania culture</label>
+<path target="cell-2">Positive for leishmaniasis</path>
+<path target="cell-3">Negative</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Is treatment necessary?</label>
+<path target="cell-4">No</path>
+<path target="cell-5">Yes</path>
+</cell>
+<cell type="action" id="cell-3">
+<label>Search for other causes of the skin lesion(s), and manage appropriately.</label>
+</cell>
+<cell type="action" id="cell-4">
+<label>Observe for healing.</label>
+</cell>
+<cell type="action" id="cell-5">
+<label>Treat (local, oral, or parenteral).</label>
+</cell>
+</algorithm>
+<algorithm id="fig006">
+<meta>
+<id>eee0874.6</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Evaluation of suspected visceral leishmaniasis</title>
+<cell type="start" id="cell-1">
+<label>Biopsy, preferably of bone marrow, with DNA assay (PCR) and histology, with or without leishmania culture</label>
+<path target="cell-5">Positive for leishmaniasis</path>
+<path target="cell-2">Negative</path>
+<path target="cell-4">Positive for another disease process</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Serologic tests (antibody to rK39)</label>
+<path target="cell-5">Positive</path>
+<path target="cell-3">Negative, and clinical suspicion is high</path>
+<path target="cell-4">Negative, and clinical suspicion is not high</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Consider biopsy of liver or lymph nodes</label>
+<path target="cell-5">Positive</path>
+<path target="cell-4">Negative</path>
+</cell>
+<cell type="action" id="cell-4">
+<label>Investigate for other causes, and manage appropriately.</label>
+</cell>
+<cell type="action" id="cell-5">
+<label>Treat (parenteral, oral, or combination).</label>
+</cell>
+</algorithm>
+</algorithms>

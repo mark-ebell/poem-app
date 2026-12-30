@@ -481,78 +481,102 @@
 <meta>
 <id>873</id>
 <supertype>AbCd</supertype>
-<last_update>2016-02-16</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Evaluation and Management of Pregnant Women with Possible or Known Exposure.</title>
-<graphic href="eee0872-w0001.gif" />
+<title>Evaluation and Management of Pregnant Women with Possible or Known Exposure to Zika Virus</title>
 <cell type="start" id="cell-1">
-<label>Pregnant woman with history of travel to an area with Zika virus transmission (http:&#x002F;&#x002F;wwwnc.cdc.gov&#x002F;travel&#x002F;notices&#x002F;).</label>
-<path target="cell-2">Clinical illness</path>
-<path target="cell-3">No clinical illness</path>
+<label>Pregnant, and lived in or traveled to an area with Zika, or had sex with a partner who did. Check the CDC website for active Zika travel health notices. Does fetal ultrasound suggest congenital Zika infection?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-3">No, or not yet done</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Pregnant woman reports clinical illness consistent with Zika virus disease during or within 2 weeks of travel.</label>
-<path target="cell-101"></path>
+<label>Serum: Zika NAAT and IgM. Urine: Zika NAAT. Refer to maternal-fetal medicine.</label>
+<path target="cell-8">Results</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Pregnant woman does NOT report clinical illness consistent with Zika virus disease during or within 2 weeks of travel.</label>
-<path target="cell-109"></path>
+<label>Symptoms of Zika (fever, rash, joint pain, conjunctivitis) during exposure or within 2 weeks after it?</label>
+<path target="cell-4">Yes, began in the past 12 weeks</path>
+<path target="cell-7">No, or began more than 12 weeks ago</path>
 </cell>
-<cell type="decision" id="cell-101">
-<label>Test for Zika virus infection.</label>
-<path target="cell-102">Positive or inconclusive</path>
-<path target="cell-103">Negative</path>
+<cell type="decision" id="cell-4">
+<label>Test as soon as possible. Which exposure?</label>
+<path target="cell-5">Area with an active CDC Zika notice (own travel or partner)</path>
+<path target="cell-6">Lived in or traveled to an area with current or past Zika, no active notice</path>
+<path target="cell-12">Only through a partner from such an area, no active notice</path>
 </cell>
-<cell type="decision" id="cell-102">
-<label>Positive or inconclusive test for Zika virus infection.</label>
-<path target="cell-104"></path>
+<cell type="decision" id="cell-5">
+<label>Serum: dengue and Zika NAAT and IgM. Urine: Zika NAAT.</label>
+<path target="cell-8">Results</path>
 </cell>
-<cell type="action" id="cell-103">
-<label>Negative test(s) for Zika virus infection.</label>
-<path target="cell-105"></path>
+<cell type="decision" id="cell-6">
+<label>Serum: dengue and Zika NAAT, and dengue IgM (not Zika IgM). Urine: Zika NAAT.</label>
+<path target="cell-9">Zika NAAT positive</path>
+<path target="cell-13">Zika NAAT negative, dengue NAAT or IgM positive</path>
+<path target="cell-14">All negative</path>
 </cell>
-<cell type="action" id="cell-104">
-<label>Fetal ultrasound to detect microcephaly or intracranial calcifications. Offer amniocentesis for Zika virus testing.</label>
+<cell type="decision" id="cell-7">
+<label>No recent symptoms. In the past 12 weeks, was she in an area with an active CDC Zika notice?</label>
+<path target="cell-15">Yes</path>
+<path target="cell-16">No</path>
 </cell>
-<cell type="action" id="cell-105">
-<label>Fetal ultrasound to detect microcephaly or intracranial calcifications.</label>
-<path target="cell-106">Either finding present</path>
-<path target="cell-107">No finding present</path>
+<cell type="decision" id="cell-8">
+<label>Zika test results</label>
+<path target="cell-9">Zika NAAT positive</path>
+<path target="cell-17">Zika NAAT negative, dengue NAAT positive</path>
+<path target="cell-10">NAATs negative, Zika or dengue IgM positive</path>
+<path target="cell-18">All negative</path>
 </cell>
-<cell type="action" id="cell-106">
-<label>Either finding present.</label>
-<path target="cell-108"></path>
+<cell type="decision" id="cell-9">
+<label>Zika IgM also positive, or NAAT positive again on newly extracted RNA from the same specimen?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-19">No</path>
 </cell>
-<cell type="action" id="cell-107">
-<label>No finding present.</label>
+<cell type="decision" id="cell-10">
+<label>Confirm with PRNT for Zika and dengue (and other local flaviviruses).</label>
+<path target="cell-11">Zika, or Zika cannot be excluded</path>
+<path target="cell-20">Dengue or another flavivirus only</path>
+<path target="cell-21">Negative</path>
 </cell>
-<cell type="action" id="cell-108">
-<label>Consider amniocentesis for Zika virus testing.</label>
+<cell type="action" id="cell-11">
+<label>Zika infection confirmed or possible. Report to the health department and involve maternal-fetal medicine. Consider ultrasound every 3 to 4 weeks for fetal anatomy and growth. Discuss amniocentesis individually (not before 15 weeks). Alert the newborn team before birth.</label>
 </cell>
-<cell type="action" id="cell-109">
-<label>Fetal ultrasound to detect microcephaly or intracranial calcifications.</label>
-<path target="cell-110">Either finding present</path>
-<path target="cell-111">No finding present</path>
+<cell type="action" id="cell-12">
+<label>Zika NAAT only. If positive, repeat on newly extracted RNA from the same specimen; if positive again, manage as Zika infection.</label>
 </cell>
-<cell type="action" id="cell-110">
-<label>Either finding present.</label>
-<path target="cell-112"></path>
+<cell type="action" id="cell-13">
+<label>Dengue. Treat as dengue; no further testing needed.</label>
 </cell>
-<cell type="action" id="cell-111">
-<label>No findings present.</label>
-<path target="cell-113"></path>
+<cell type="action" id="cell-14">
+<label>Zika and dengue less likely, but negative tests do not rule out recent infection. Look for other causes of the symptoms.</label>
 </cell>
-<cell type="action" id="cell-112">
-<label>Test pregnant woman for Zika virus infection. Consider amniocentesis for Zika virus testing.</label>
+<cell type="action" id="cell-15">
+<label>Consider Zika NAAT after discussing the limits of testing. If positive, repeat it to confirm; if confirmed, manage as Zika infection. Otherwise usual prenatal care.</label>
 </cell>
-<cell type="action" id="cell-113">
-<label>Consider serial ultrasounds to detect development of microcephaly or intracranial calcifications.</label>
-<path target="cell-114"></path>
+<cell type="action" id="cell-16">
+<label>Routine testing not recommended. Usual prenatal care and ultrasound. Test if symptoms or suspicious fetal findings appear.</label>
 </cell>
-<cell type="action" id="cell-114">
-<label>Either finding develops.</label>
-<path target="cell-112"></path>
+<cell type="action" id="cell-17">
+<label>Dengue. Treat as dengue; ask the health department whether more Zika testing is needed.</label>
 </cell>
+<cell type="action" id="cell-18">
+<label>Zika less likely, but a negative NAAT does not rule out recent infection. If fetal findings are abnormal, look for other causes.</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Possible false positive. Interpret with the health department.</label>
+</cell>
+<cell type="action" id="cell-20">
+<label>Manage that infection; Zika not supported.</label>
+</cell>
+<cell type="action" id="cell-21">
+<label>IgM was probably a false positive.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">Treatment is supportive. Use acetaminophen; avoid aspirin and NSAIDs until dengue is ruled out.</footnote>
+<footnote uid="fn2">IgM can stay positive for months to years and cross-reacts with other flaviviruses, so it does not date the infection. NAAT can also be falsely positive.</footnote>
+<footnote uid="fn3">Routine testing is not recommended for women without symptoms whose only exposure was in the United States or its territories; no confirmed cases have been found there since 2018. The health department can advise on testing and specimens.</footnote>
+<footnote uid="fn4">CDC = Centers for Disease Control and Prevention; IgM = immunoglobulin M; NAAT = nucleic acid amplification test (such as PCR); NSAIDs = nonsteroidal anti-inflammatory drugs; PRNT = plaque reduction neutralization test.</footnote>
+<footnote uid="fn5">Updated December 2026 to reflect CDC. Clinical Testing and Diagnosis for Zika Virus Disease (updated November 19, 2025) and CDC clinical guidance for pregnant patients with Zika, cdc.gov/zika.</footnote>
+</footnotes>
 </algorithm>
 </algorithm_group>
 </topic>

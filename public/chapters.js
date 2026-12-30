@@ -229,6 +229,7 @@ function showTable(id) {
   markCiteRuns(body);
   const title = el('div');
   title.innerHTML = t.caption;
+  title.querySelectorAll('[data-ref]').forEach(x => x.remove()); // a reference number is unclear in plain text
   openInfo(`${tr('Table {n}.', { n: t.n })} ${title.textContent}`, body);
 }
 

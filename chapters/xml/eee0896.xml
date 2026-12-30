@@ -69,7 +69,7 @@
 </ICD9_Codes>
 <incidence>
 <list style="bulleted">
-<listitem>MSF is uncommon in the United States; less than 50 imported cases have been clinically and serologically identified by the Centers for Disease Control and Prevention (CDC). This may be attributed to the non-reportability of the disease as well as inadequate recognition of the disease.<xref ref="pubmed28191378" resource="acc003" /> Figure 1 shows the distribution of MSF around the world.</listitem>
+<listitem>MSF is uncommon in the United States; less than 50 imported cases have been clinically and serologically identified by the Centers for Disease Control and Prevention (CDC). This may be attributed to the non-reportability of the disease as well as inadequate recognition of the disease.<xref ref="pubmed28191378" resource="acc003" /></listitem>
 <listitem>
 <em>R. conorii</em> infection occurs in countries and regions adjacent to the Mediterranean Sea, as well as in sub-Saharan Africa, Greece, India, areas around the Black Sea such as Turkey, Bulgaria, and Ukraine, and in Croatia bordering the Adriatic Sea. Sporadic cases have been described in non-endemic regions either in travelers or in patients who had contact with dogs infected from endemic areas.<xref ref="pubmed24092850" resource="acc001" />
 <xref ref="pubmed27404664" resource="acc002" /></listitem>
@@ -97,7 +97,7 @@
 <causes>
 <list style="bulleted">
 <listitem>
-<em>Rhipicephalus sanguineus</em>, (Figure 2) the brown dog tick (kennel tick, pantropical dog tick), is the main tick vector and reservoir for <em>R. conorii</em> in Europe and North Africa.</listitem>
+<em>Rhipicephalus sanguineus</em>, (<xref ref="fig002" />) the brown dog tick (kennel tick, pantropical dog tick), is the main tick vector and reservoir for <em>R. conorii</em> in Europe and North Africa.</listitem>
 <listitem>
 <em>R. sanguineus</em> probably has the most widespread distribution of all ixodid ticks.</listitem>
 <listitem>Its distribution is confined to localities that have domestic dogs and human dwelling or man-made structures.</listitem>
@@ -107,7 +107,7 @@
 <pathophysiology>
 <list style="bulleted">
 <listitem>
-<em>Rickettsia conorii</em>, (Figure 3) an obligate intracellular gram-negative bacterium, when transmitted to a susceptible human host, multiplies in endothelial cells of small to medium vessels, causing vasculitis that is responsible for the clinical and laboratory abnormalities that occur.<xref ref="pubmed18755388" resource="acc004" /></listitem>
+<em>Rickettsia conorii</em>, (<xref ref="fig003" />) an obligate intracellular gram-negative bacterium, when transmitted to a susceptible human host, multiplies in endothelial cells of small to medium vessels, causing vasculitis that is responsible for the clinical and laboratory abnormalities that occur.<xref ref="pubmed18755388" resource="acc004" /></listitem>
 <listitem>Proliferation of rickettsiae at the site of the tick bite results in focal epidermal and dermal necrosis called &#x201C;tache noire&#x201D; (&#x201C;black stain&#x201D;). Rickettsiae then spread via lymphatic vessels to the regional lymph nodes and via the bloodstream to skin, brain, lungs, heart, liver, spleen, and kidneys.</listitem>
 <listitem>The pathogen invades and proliferates in the endothelial cells of small vessels, destroying them and spreading the infection to the endothelia of the vascular tree. The damage of the endothelium and the subsequent endothelial dysfunction is followed by the activation of acute phase responses. This results in changes in the coagulation and in the cytokine network, together with a transient immune dysregulation characterized by the reduction in peripheral CD4+ T lymphocytes.<xref ref="pubmed18597706" resource="acc006" /></listitem>
 <listitem>After an incubation period of approximately 6 days (1-16 days), the onset of MSF is abrupt.<xref ref="pubmed18755388" resource="acc004" />
@@ -213,7 +213,7 @@
 <History_physical>
 <list style="bulleted">
 <listitem>The duration of illness is typically 12 to 20 days.<xref ref="pubmed18755388" resource="acc004" /></listitem>
-<listitem>Patients usually present with high fever &#x003E;39 &#x00B0;C (94&#x0025;-100&#x0025;), flu-like symptoms including headache, chills, and arthromyalgias (78&#x0025;), a black eschar (Figure 4) at the tick bite site known as the pathognomonic &#x201C;tache noir&#x201D; (53&#x0025;-77&#x0025;), and a rash spreading to the palms and soles (87&#x0025; to 96&#x0025;) that is either maculopapular (94&#x0025;) or petechial (6&#x0025;).<xref ref="pubmed24092850" resource="acc001" /></listitem>
+<listitem>Patients usually present with high fever &#x003E;39 &#x00B0;C (94&#x0025;-100&#x0025;), flu-like symptoms including headache, chills, and arthromyalgias (78&#x0025;), a black eschar (<xref ref="fig004" />) at the tick bite site known as the pathognomonic &#x201C;tache noir&#x201D; (53&#x0025;-77&#x0025;), and a rash spreading to the palms and soles (87&#x0025; to 96&#x0025;) that is either maculopapular (94&#x0025;) or petechial (6&#x0025;).<xref ref="pubmed24092850" resource="acc001" /></listitem>
 <listitem>The rash typically follows the fever within 2 to 3 days, although rarely it is delayed until the fifth day.<xref ref="pubmed18755388" resource="acc004" /></listitem>
 <listitem>Gastrointestinal symptoms are present in approximately 30&#x0025; of patients.<xref ref="pubmed18755388" resource="acc004" /></listitem>
 <listitem>In patients with persistent fever, lasting for 7 days or more, in or traveling from endemic tropical areas, ricketsiossis accounts for a substantial portion of cases (2.3&#x0025;). Elevated level of alanine transaminase is a moderate predictor of rickettsiosis in these cases, but the usefulness of this feature in clinical practice is questionable due to its nonspecifity and the presence of elevations in other ubiquitous tropical infections.<xref ref="pubmed35491421" resource="acc030" /></listitem>
@@ -648,22 +648,6 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>123</id>
-<supertype>AbCd</supertype>
-<last_update>01/04/2019</last_update>
-</meta>
-<title>Distribution of <em>Rickettsia conorii conorii</em> in the world.</title>
-<graphic href="eee0896-w0001.gif" />
-<cell type="start" id="cell-123">
-<label />
-</cell>
-<footnotes>
-<footnote>Image reused from Rovery C and Raoult D. Mediterranean spotted fever. <em>Infect Dis Clin North Am.</em> 2008;<strong>22(3)</strong>:515-30.<xref ref="pubmed18755388" resource="acc004" />
-</footnote>
-</footnotes>
-</algorithm>
 <algorithm id="fig002">
 <meta>
 <id>124</id>

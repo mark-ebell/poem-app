@@ -669,59 +669,57 @@
 <meta>
 <id>062</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Algorithm for the<xref ref="table001" /> Diagnosis of Chronic Fatigue Syndrome.</title>
-<graphic href="eee0421-w0001.gif" />
+<title>Diagnosis of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS)</title>
 <cell type="start" id="cell-1">
-<label>Fatigue, unrelieved by rest, for at least 6 months?</label>
+<label>Substantial drop in ability to do usual work, school, social, or personal activities, with profound fatigue that is new (not lifelong), not due to ongoing exertion, and not much relieved by rest?</label>
 <path target="cell-2">Yes</path>
-<path target="cell-3">No</path>
-</cell>
-<cell type="decision" id="cell-2">
-<label>Fatigue had definite beginning?</label>
-<path target="cell-4">Yes</path>
-<path target="cell-3">No</path>
-</cell>
-<cell type="action" id="cell-3">
-<label>Does not meet definition of CFS.</label>
-</cell>
-<cell type="decision" id="cell-4">
-<label>At least four of the following are present: &#x2022; Substantial impairment in short-term memory or concentration &#x2022; Sore throat &#x2022; Tender lymph nodes &#x2022; Muscle pain &#x2022; Multijoint pain without swelling or redness &#x2022; Headaches of a new type, pattern, or severity &#x2022; Unrefreshing sleep &#x2022; Postexertional malaise lasting for more than 24 h that started with or after the fatigue?</label>
-<path target="cell-5">Yes</path>
-<path target="cell-3">No</path>
-</cell>
-<cell type="decision" id="cell-5">
-<label>Other medical explanation (eg, hypothyroidism, sleep apnea)?</label>
-<path target="cell-7">Yes</path>
 <path target="cell-6">No</path>
 </cell>
-<cell type="decision" id="cell-6">
-<label>Relapse of preexisting condition (eg, malignancy, hepatitis)?</label>
+<cell type="decision" id="cell-2">
+<label>History, medication review, physical and mental health examination. CBC, metabolic panel, TSH, ESR or CRP, ferritin, urinalysis; other tests guided by history (e.g., HIV, hepatitis B and C, celiac serology, sleep study). Another condition that fully explains the illness (a)?</label>
 <path target="cell-7">Yes</path>
+<path target="cell-3">No, or only partly</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Both of these, at least half the time and at least moderate in severity: postexertional malaise (b) and unrefreshing sleep?</label>
+<path target="cell-4">Yes</path>
 <path target="cell-8">No</path>
 </cell>
-<cell type="action" id="cell-7">
-<label>Alternative explanation for symptoms.</label>
-</cell>
-<cell type="decision" id="cell-8">
-<label>Current or prior diagnosis of: &#x2022; Major depressive disorder with psychotic or melancholic features &#x2022; Bipolar affective disorders &#x2022; Schizophrenia of any subtype &#x2022; Delusional disorders of any subtype &#x2022; Dementias of any subtype &#x2022; Anorexia nervosa or bulimia nervosa.</label>
-<path target="cell-7">Yes</path>
+<cell type="decision" id="cell-4">
+<label>At least one of these: cognitive impairment, or orthostatic intolerance (worse upright, better lying down; check heart rate and blood pressure lying and standing)?</label>
+<path target="cell-5">Yes</path>
 <path target="cell-9">No</path>
 </cell>
-<cell type="decision" id="cell-9">
-<label>Alcohol&#x002F;substance abuse at any time after 2 y before onset of fatigue?</label>
-<path target="cell-7">Yes</path>
-<path target="cell-10">No</path>
-</cell>
-<cell type="decision" id="cell-10">
-<label>BMI &gt;45?</label>
-<path target="cell-7">Yes</path>
+<cell type="decision" id="cell-5">
+<label>Present for at least 6 months?</label>
+<path target="cell-10">Yes</path>
 <path target="cell-11">No</path>
 </cell>
-<cell type="action" id="cell-11">
-<label>Myalgic encephalitis &#x002F; Chronic fatigue syndrome.</label>
+<cell type="action" id="cell-6">
+<label>Criteria for ME/CFS not met. Look for other causes of fatigue. If disabling symptoms remain unexplained, manage them in the same way and reassess.</label>
 </cell>
+<cell type="action" id="cell-7">
+<label>Treat it. Reassess for ME/CFS if symptoms persist despite treatment.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Criteria for ME/CFS not met. Look for other causes of fatigue. If disabling symptoms remain unexplained, manage them in the same way and reassess.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Criteria for ME/CFS not met. Look for other causes of fatigue. If disabling symptoms remain unexplained, manage them in the same way and reassess.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>ME/CFS. Explain the diagnosis, teach pacing to stay within energy limits, treat the most troublesome symptoms and coexisting conditions, and arrange regular follow-up.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Possible ME/CFS. Start symptom treatment and pacing now; follow up and reassess at 6 months.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">(a) Examples: anemia, thyroid disease, adrenal insufficiency, sleep apnea, celiac disease, chronic infection, cancer, multiple sclerosis, drug effects. Depression, fibromyalgia, or a sleep disorder can coexist and does not rule out ME/CFS.</footnote>
+<footnote uid="fn2">(b) Postexertional malaise: symptoms worsen, often for days, after physical, mental, or emotional effort that was tolerated before the illness.</footnote>
+<footnote uid="fn3">Updated December 2026 to reflect Institute of Medicine. Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness. National Academies Press; 2015, and Bateman L, et al. Mayo Clin Proc 2021;96(11):2861-2878.</footnote>
+</footnotes>
 </algorithm>
 </algorithm_group>
 <feature_group>

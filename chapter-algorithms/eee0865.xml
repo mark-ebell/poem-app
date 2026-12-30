@@ -84,188 +84,231 @@
 <meta>
 <id>865</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Management of Patients with High Cardiovascular&#x002F;Congestive Heart Disease (CV&#x002F;CHD) Risk.</title>
-<graphic href="eee0865-w0003.gif" />
-<cell type="start" id="cell-14">
-<label>Patients with high CV&#x002F;CHD risk (6 weeks after MI, PCI, BMS, CABG; 6 months after same if complications; 12 months after high-risk drug-eluting stent; 2 weeks after stroke who require surgery.</label>
-<path target="cell-15">Low surgical hemorrhagic risk</path>
-<path target="cell-16">Intermediate surgical hemorrhagic risk</path>
-<path target="cell-17">High surgical hemorrhagic risk</path>
+<title>Management of Patients with High Cardiovascular/Congestive Heart Disease (CV/CHD) Risk.</title>
+<cell type="start" id="cell-1">
+<label>Patient on antiplatelet therapy who needs noncardiac surgery and is at high CV/CHD risk because of any of these: MI within 60 days; bare metal stent within 30 days; drug-eluting stent within 6 months (within 12 months if placed for ACS or a complex PCI); stroke or TIA within 3 months; CABG within 6 weeks. How urgent is the surgery?</label>
+<path target="cell-9">Elective</path>
+<path target="cell-2">Time-sensitive (can wait more than 24 hours, but not beyond about 3 months)</path>
+<path target="cell-3">Urgent or emergency (within 24 hours)</path>
 </cell>
-<cell type="action" id="cell-15">
-<label>Low Surgical Hemorrhagic Risk &#x2022; Peripheral, plastic, general, biopsies; minor orthopedic, ENT, endoscopy; eye anterior chamber; dental extraction and surgery &#x2022; Transfusion seldom required.</label>
-<path target="cell-18"></path>
+<cell type="decision" id="cell-2">
+<label>Weigh the harm of delay against cardiac and stroke risk with surgery, anesthesia, and cardiology (or neurology). If possible, wait at least 30 days after any stent and 3 months after a drug-eluting stent. Once surgery cannot wait any longer, go on.</label>
+<path target="cell-3"></path>
 </cell>
-<cell type="action" id="cell-18">
-<label>Postpone elective surgery; proceed with vital or emergency surgery; maintain aspirin and clopidogrel. <evidence rating="C" system="SORT">C</evidence>
-</label>
+<cell type="decision" id="cell-3">
+<label>Surgery goes ahead. Surgical bleeding risk?</label>
+<path target="cell-10">Minimal (minor dental or skin procedure, cataract surgery)</path>
+<path target="cell-4">Low, moderate, or high, but not in a closed space</path>
+<path target="cell-5">Closed space (intracranial, spinal canal, posterior chamber of the eye)</path>
 </cell>
-<cell type="action" id="cell-16">
-<label>Intermediate Surgical Hemorrhagic Risk &#x2022; Visceral; CV; Major orthopedic, ENT, reconstructive; endoscopic urology &#x2022; Transfusion often required.</label>
-<path target="cell-19"></path>
+<cell type="decision" id="cell-4">
+<label>Any stent within 30 days, or drug-eluting stent within 3 months?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-7">No</path>
 </cell>
-<cell type="action" id="cell-19">
-<label>Postpone elective surgery; proceed with vital or emergency surgery; maintain aspirin and clopidogrel. <evidence rating="C" system="SORT">C</evidence>
-</label>
+<cell type="decision" id="cell-5">
+<label>Decide with the surgeon and cardiologist. Usually stop the P2Y12 inhibitor if time allows. Continue aspirin if the surgeon accepts the bleeding risk; otherwise stop it up to 7 days before. A recent stent needs an individual plan.</label>
+<path target="cell-8"></path>
 </cell>
-<cell type="action" id="cell-17">
-<label>High Surgical Hemorrhagic Risk &#x2022; Possible bleeding in closed space; intracranial neurosurgery; spinal canal surgery; eye posterior chamber surgery.</label>
-<path target="cell-20"></path>
+<cell type="decision" id="cell-6">
+<label>Continue both aspirin and the P2Y12 inhibitor if the bleeding risk is acceptable. If one must be stopped, stop the P2Y12 inhibitor and keep aspirin.</label>
+<path target="cell-8"></path>
 </cell>
-<cell type="action" id="cell-20">
-<label>Proceed only with vital or emergency surgery; maintain aspirin; bridge with tirofiban&#x002F;eptifibatide (Aggrastat&#x002F;Integrilin) and heparin. <evidence rating="C" system="SORT">C</evidence>
-</label>
+<cell type="decision" id="cell-7">
+<label>Continue aspirin. If time allows, stop the P2Y12 inhibitor before surgery: ticagrelor 3 to 5 days, clopidogrel 5 days, prasugrel 7 days. Do not delay an emergency for this.</label>
+<path target="cell-8"></path>
+</cell>
+<cell type="action" id="cell-8">
+<label>No routine heparin or IV antiplatelet bridging. After surgery, resume any stopped antiplatelet drug within 24 hours if hemostasis is secure; after closed-space surgery, agree on the time with the surgeon.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Postpone until the high-risk period listed above has passed, and continue antiplatelet therapy as prescribed. Then reassess risk.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Continue aspirin and the P2Y12 inhibitor.</label>
 </cell>
 <footnotes>
-<footnote>Adapted from Di Minno MN, Prisco D, Ruocco AL, et al. Perioperative handling of patients on antiplatelet therapy with need for surgery. <em>Intern Emerg Med</em> 2009;<strong>4</strong>:279&#x2013;288.</footnote>
+<footnote uid="fn1">P2Y12 inhibitors: clopidogrel, prasugrel, ticagrelor. If the patient takes a P2Y12 inhibitor without aspirin, ask the prescriber whether aspirin should be used while it is stopped.</footnote>
+<footnote uid="fn2">For patients who also take an anticoagulant, see the sections on vitamin K antagonists and direct oral anticoagulants.</footnote>
+<footnote uid="fn3">Abbreviations: ACS, acute coronary syndrome; CABG, coronary artery bypass graft; IV, intravenous; MI, myocardial infarction; PCI, percutaneous coronary intervention; TIA, transient ischemic attack.</footnote>
+<footnote uid="fn4">Originally adapted from Di Minno MN, et al. Intern Emerg Med 2009;4:279-288. Updated December 2026 to reflect Thompson A, et al. (AHA/ACC) Circulation 2024;150(19):e351-e442 and Douketis JD, et al. Chest 2022;162(5):e207-e243.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig004">
 <meta>
 <id>865</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Vitamin K Antagonist Bridging.</title>
-<graphic href="eee0865-w0004.gif" />
-<cell type="start" id="cell-21">
-<label>Patient with required INR monitoring.</label>
-<path target="cell-22"></path>
+<cell type="start" id="cell-1">
+<label>Patient taking a VKA (usually warfarin) who needs an elective procedure or surgery. Bleeding risk of the procedure?</label>
+<path target="cell-8">Minimal (minor dental or skin procedure, cataract surgery), or pacemaker or ICD implantation</path>
+<path target="cell-2">Low to moderate, or high</path>
 </cell>
-<cell type="decision" id="cell-22">
-<label>Assess need for bridging anticoagulation (high thrombotic risk) with therapeutic-dose SC LMWH or IV UFH.</label>
-<path target="cell-24">Yes</path>
-<path target="cell-23">No</path>
+<cell type="decision" id="cell-2">
+<label>Stop warfarin at least 5 days before surgery. Is the patient at high risk of thromboembolism (criteria in Figure 5)?</label>
+<path target="cell-3">Yes</path>
+<path target="cell-4">No</path>
 </cell>
-<cell type="action" id="cell-23">
-<label>Stop VKA approximately 5 days (at a minimum) before surgery to allow for INR to normalize (Grade 1B). <evidence rating="B" system="SORT">B</evidence>
-</label>
-<path target="cell-25"></path>
+<cell type="decision" id="cell-3">
+<label>Consider heparin bridging. See Figure 5 for doses and timing.</label>
+<path target="cell-5"></path>
 </cell>
-<cell type="action" id="cell-25">
-<label>If INR remains elevated (&#x2265;1.5) 1 to 2 days prior to surgery, administer low-dose oral vitamin K (1-2 mg) to normalize INR (Grade 2C).</label>
-<path target="cell-26"></path>
+<cell type="decision" id="cell-4">
+<label>No heparin bridging.</label>
+<path target="cell-5"></path>
 </cell>
-<cell type="action" id="cell-26">
-<label>Resume VKAs approximately 12-24 hours after surgery when adequate hemostasis is achieved (Grade 1C).</label>
+<cell type="decision" id="cell-5">
+<label>Check the INR 1 to 2 days before surgery. INR above 1.5?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-7">No</path>
 </cell>
-<cell type="action" id="cell-24">
-<label>Proceed to <xref ref="fig005" />.</label>
+<cell type="decision" id="cell-6">
+<label>Do not give vitamin K routinely. Recheck the INR before surgery; if it is still raised, decide with the surgeon whether to proceed, postpone, or treat.</label>
+<path target="cell-7"></path>
+</cell>
+<cell type="action" id="cell-7">
+<label>Resume warfarin at the usual dose within 24 hours after surgery, once hemostasis is adequate. If the patient was bridged, restart heparin as in Figure 5 and continue until the INR is in range.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Continue the VKA; no bridging. Check the INR beforehand (below 3.0 for pacemaker or ICD implantation). Consider a local prohemostatic agent for dental procedures.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: INR, international normalized ratio; SC LMWH, subcutaneous low molecular weight heparin; intravenous UFH, intravenous unfractionated heparin; VKA, vitamin K antagonists.</footnote>
-<footnote>Adapted from Douketis JD, Berger PB, Dunn AS, et al. The perioperative management of antithrombotic therapy. American College of Chest Physicians Evidence-Based Clinical Practice Guidelines (8th Edition). <em>Chest</em> 2008;<strong>133</strong>(6 Suppl):299s&#x2013;339s.</footnote>
+<footnote uid="fn1">A longer interruption may be needed in older patients, with a very low warfarin dose, or with a higher INR target. Other VKAs need different intervals: acenocoumarol 2 to 3 days, phenprocoumon 10 to 12 days.</footnote>
+<footnote uid="fn2">For elective surgery only. Urgent surgery may need reversal of the VKA; see the text. Direct oral anticoagulants generally do not need bridging.</footnote>
+<footnote uid="fn3">Abbreviations: ICD, implantable cardioverter-defibrillator; INR, international normalized ratio; VKA, vitamin K antagonist.</footnote>
+<footnote uid="fn4">Originally adapted from Douketis JD, et al. Chest 2008;133(6 Suppl):299S-339S. Updated December 2026 to reflect Douketis JD, et al. Chest 2022;162(5):e207-e243.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig005">
 <meta>
 <id>865</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Management of Patients with Mechanical Valves, Atrial-Fibrillation, or Venous Thromboembolism (VTE).</title>
-<graphic href="eee0865-w0005.gif" />
-<cell type="start" id="cell-27">
-<label>For patients with mechanical heart valves, atrial fibrillation, VTE.</label>
-<path target="cell-28">High risk for thromboembolism</path>
-<path target="cell-29">Moderate risk for thromboembolism</path>
-<path target="cell-30">Low risk for thromboembolism</path>
+<title>Management of Patients with Mechanical Valves, Atrial Fibrillation, or Venous Thromboembolism (VTE).</title>
+<cell type="start" id="cell-1">
+<label>VKA must be interrupted for elective surgery. Why is the patient taking it? (If more than one reason, use the highest risk.)</label>
+<path target="cell-2">Mechanical heart valve</path>
+<path target="cell-3">Atrial fibrillation</path>
+<path target="cell-4">VTE</path>
 </cell>
-<cell type="action" id="cell-28">
-<label>HIGH RISK for thromboembolism.</label>
-<path target="cell-31"></path>
+<cell type="decision" id="cell-2">
+<label>Any of: mechanical mitral valve; caged-ball or tilting-disc aortic valve; bileaflet aortic valve with another risk factor (atrial fibrillation, reduced ejection fraction, prior thromboembolism); stroke or TIA within 3 months?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-6">No</path>
 </cell>
-<cell type="action" id="cell-31">
-<label>Bridging anticoagulation with therapeutic-dose SC LMWH or IV UFH (SC LMWH preferred over IV UFH) (Grade 1C, <evidence rating="C" system="SORT">C</evidence> ).</label>
-<path target="cell-47"></path>
+<cell type="decision" id="cell-3">
+<label>Any of: CHA2DS2-VASc score 7 or higher; CHADS2 score 5 or 6; stroke or TIA within 3 months; rheumatic valvular heart disease?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-6">No</path>
 </cell>
-<cell type="action" id="cell-29">
-<label>MODERATE RISK for thromboembolism.</label>
-<path target="cell-32"></path>
+<cell type="decision" id="cell-4">
+<label>Any of: VTE within 3 months; severe or multiple thrombophilias (such as antiphospholipid syndrome or protein C, protein S, or antithrombin deficiency); active cancer with high VTE risk?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-6">No</path>
 </cell>
-<cell type="action" id="cell-32">
-<label>Bridging anticoagulation with therapeutic-dose SC LMWH or IV UFH (SC LMWH preferred over IV UFH) or low-dose SC LMWH (Grade 2C, <evidence rating="C" system="SORT">C</evidence> ).</label>
-<path target="cell-47"></path>
+<cell type="decision" id="cell-5">
+<label>HIGH RISK. Postpone elective surgery until at least 3 months after a stroke, TIA, or VTE, if possible. If surgery goes ahead, consider bridging with therapeutic-dose heparin, weighing clotting against bleeding.</label>
+<path target="cell-7">Bridging chosen</path>
+<path target="cell-6">No bridging</path>
 </cell>
-<cell type="action" id="cell-30">
-<label>LOW RISK for thromboembolism.</label>
-<path target="cell-33"></path>
+<cell type="action" id="cell-6">
+<label>No therapeutic-dose bridging. After surgery, give the usual low-dose VTE prophylaxis if indicated, and resume the VKA as in Figure 4.</label>
 </cell>
-<cell type="action" id="cell-33">
-<label>Low-dose SC LMWH or no bridging (Grade 2C, <evidence rating="C" system="SORT">C</evidence> ).</label>
+<cell type="decision" id="cell-7">
+<label>Before surgery: start therapeutic-dose SC LMWH about 3 days before (such as enoxaparin 1 mg/kg twice daily with normal kidney function). Give the last dose 24 hours before surgery, at half the total daily dose. If IV UFH is used instead, stop it at least 4 hours before.</label>
+<path target="cell-8"></path>
 </cell>
-<cell type="action" id="cell-47">
-<label>Therapeutic-dose SC LMWH: last preoperative dose 24 hours before surgery. IV UFH: last preoperative dose 4 to 6 hours before surgery.</label>
+<cell type="decision" id="cell-8">
+<label>After surgery: was the bleeding risk of the surgery high?</label>
+<path target="cell-9">No</path>
+<path target="cell-10">Yes</path>
+</cell>
+<cell type="action" id="cell-9">
+<label>Restart therapeutic-dose heparin at least 24 hours after surgery. Continue until the INR is in range.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Wait 48 to 72 hours before therapeutic-dose heparin. Consider low-dose LMWH prophylaxis in the meantime. Continue heparin until the INR is in range.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: SC LMWH, subcutaneous low molecular weight heparin; intravenous UFH, intravenous unfractionated heparin; VKA, vitamin K antagonists; VTE, venous thromboembolism.</footnote>
-<footnote>Adapted from Douketis JD, Berger PB, Dunn AS, et al. The perioperative management of antithrombotic therapy. American College of Chest Physicians Evidence-Based Clinical Practice Guidelines (8th Edition). <em>Chest</em> 2008;<strong>133</strong>(6 Suppl):299s&#x2013;339s.</footnote>
+<footnote uid="fn1">High risk means roughly more than 10% per year for arterial thromboembolism, or more than 10% per month for VTE. For most patients with atrial fibrillation, bridging increases bleeding without preventing stroke.</footnote>
+<footnote uid="fn2">LMWH accumulates in kidney failure; adjust the dose or use IV UFH.</footnote>
+<footnote uid="fn3">Abbreviations: INR, international normalized ratio; IV UFH, intravenous unfractionated heparin; SC LMWH, subcutaneous low-molecular-weight heparin; TIA, transient ischemic attack; VKA, vitamin K antagonist.</footnote>
+<footnote uid="fn4">Originally adapted from Douketis JD, et al. Chest 2008;133(6 Suppl):299S-339S. Updated December 2026 to reflect Douketis JD, et al. Chest 2022;162(5):e207-e243. Aortic valve risk factors also follow the 2020 ACC/AHA valvular heart disease guideline.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig006">
 <meta>
 <id>865</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Management of Patient Taking Aspirin and&#x002F;or P2Y<sub>12 </sub> Agent.</title>
-<graphic href="eee0865-w0006.gif" />
-<cell type="start" id="cell-34">
-<label>Patient taking aspirin and&#x002F;or clopidogrel.</label>
-<path target="cell-35">Not at high risk of cardiac event</path>
-<path target="cell-36">High risk of cardiac event, noncardiac surgery</path>
-<path target="cell-37">Scheduled for CABG</path>
-<path target="cell-38">Scheduled for PCI</path>
-<path target="cell-39">Bare metal stent within 6 weeks</path>
-<path target="cell-40">Drug-eluting stent within 12 months</path>
+<title>Management of Patient Taking Aspirin and/or P2Y12 Agent.</title>
+<cell type="start" id="cell-1">
+<label>Patient taking aspirin, a P2Y12 inhibitor, or both. What is planned?</label>
+<path target="cell-8">Minor dental or skin procedure, or cataract surgery</path>
+<path target="cell-9">CABG</path>
+<path target="cell-10">PCI</path>
+<path target="cell-2">Other surgery</path>
 </cell>
-<cell type="action" id="cell-35">
-<label>Not at high risk of cardiac event.</label>
-<path target="cell-41"></path>
+<cell type="decision" id="cell-2">
+<label>Coronary stent placed recently? Bare metal: less than 30 days ago. Drug-eluting: less than 6 months ago, or less than 12 months if placed for ACS or a complex PCI.</label>
+<path target="cell-3">Yes</path>
+<path target="cell-5">No, or no stent</path>
 </cell>
-<cell type="action" id="cell-41">
-<label>Interruption of antiplatelet drugs (Grade 1C,<evidence rating="C" system="SORT">C</evidence>). Stop aspirin 7 to 10 days before surgery.</label>
+<cell type="decision" id="cell-3">
+<label>Can surgery be postponed safely until that period is over?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-4">No</path>
 </cell>
-<cell type="action" id="cell-36">
-<label>At high risk of cardiac event (exclusive of coronary stents) scheduled for noncardiac surgery.</label>
-<path target="cell-42"></path>
+<cell type="decision" id="cell-4">
+<label>How recent is the stent?</label>
+<path target="cell-12">Bare metal under 30 days, or drug-eluting under 3 months</path>
+<path target="cell-6">Drug-eluting, 3 months or more</path>
 </cell>
-<cell type="action" id="cell-42">
-<label>Continue aspirin up to and beyond time of surgery (Grade 2C, <evidence rating="C" system="SORT">C</evidence> ) Interruption of clopidogrel at least 5 days and preferably 10 days prior to surgery (Grade 2C, <evidence rating="C" system="SORT">C</evidence> ).</label>
+<cell type="decision" id="cell-5">
+<label>Which drug?</label>
+<path target="cell-6">P2Y12 inhibitor, with or without aspirin</path>
+<path target="cell-13">Aspirin only, for known cardiovascular disease</path>
+<path target="cell-14">Aspirin only, for primary prevention</path>
 </cell>
-<cell type="action" id="cell-37">
-<label>Scheduled for CABG.</label>
-<path target="cell-43"></path>
+<cell type="decision" id="cell-6">
+<label>Stop the P2Y12 inhibitor before surgery: ticagrelor 3 to 5 days, clopidogrel 5 days, prasugrel 7 days. If the patient also takes aspirin, continue it; for surgery in a closed space (intracranial, spinal canal, posterior chamber of the eye), decide on aspirin with the surgeon. No routine bridging.</label>
+<path target="cell-7"></path>
 </cell>
-<cell type="action" id="cell-43">
-<label>Continue aspirin up to and beyond time of surgery and restart 6-48 hours after surgery (Grade 1C, <evidence rating="C" system="SORT">C</evidence> ) Interruption of clopidogrel at least 5 days and preferably 10 days prior to surgery (Grade 1C, <evidence rating="C" system="SORT">C</evidence> ).</label>
+<cell type="action" id="cell-7">
+<label>Resume the stopped drug within 24 hours after surgery, once hemostasis is secure.</label>
 </cell>
-<cell type="action" id="cell-38">
-<label>Scheduled for PCI.</label>
-<path target="cell-44"></path>
+<cell type="action" id="cell-8">
+<label>Continue antiplatelet therapy; use local hemostasis.</label>
 </cell>
-<cell type="action" id="cell-44">
-<label>Continue aspirin up to and beyond time of surgery (Grade 2C) If clopidogrel is interrupted prior to PCI, recommend resuming with loading dose of 300-600 mg (Grade 2C).</label>
+<cell type="action" id="cell-9">
+<label>Continue aspirin. Before elective CABG, stop ticagrelor 3 days, clopidogrel 5 days, or prasugrel 7 days ahead. For urgent CABG, the heart team decides on timing.</label>
 </cell>
-<cell type="action" id="cell-39">
-<label>Bare metal coronary stent placement within 6 weeks of surgery.</label>
-<path target="cell-45"></path>
+<cell type="action" id="cell-10">
+<label>Do not interrupt aspirin or the P2Y12 inhibitor. If the P2Y12 inhibitor was interrupted, the interventional cardiologist gives a new loading dose.</label>
 </cell>
-<cell type="action" id="cell-45">
-<label>Continue aspirin and clopidogrel in the perioperative period (Grade 1C, <evidence rating="C" system="SORT">C</evidence> ).</label>
+<cell type="action" id="cell-11">
+<label>Postpone surgery and continue both drugs.</label>
 </cell>
-<cell type="action" id="cell-40">
-<label>Drug-eluting coronary stent placement within 12 months of surgery.</label>
-<path target="cell-46"></path>
+<cell type="action" id="cell-12">
+<label>Continue both drugs if the bleeding risk is acceptable. If one must be stopped, stop the P2Y12 inhibitor and keep aspirin. Decide with cardiology.</label>
 </cell>
-<cell type="action" id="cell-46">
-<label>Continue aspirin and clopidogrel in the perioperative period (Grade 1C, <evidence rating="C" system="SORT">C</evidence> ).</label>
+<cell type="action" id="cell-13">
+<label>Continue aspirin through surgery. For closed-space surgery (intracranial, spinal canal, posterior chamber of the eye) or very high bleeding risk, stop it up to 7 days before.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Stop aspirin up to 7 days before surgery (continue it for carotid surgery). Review whether it is still needed.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: CABG, coronary artery bypass graft; PCI, percutaneous intervention.</footnote>
-<footnote>Adapted from Douketis JD, Berger PB, Dunn AS, et al. The perioperative management of antithrombotic therapy. American College of Chest Physicians Evidence-Based Clinical Practice Guidelines (8th Edition). <em>Chest</em> 2008;<strong>133</strong>(6 Suppl):299s&#x2013;339s.</footnote>
+<footnote uid="fn1">P2Y12 inhibitors: clopidogrel, prasugrel, ticagrelor. If a P2Y12 inhibitor is taken without aspirin, ask the prescriber whether aspirin should be used while it is stopped.</footnote>
+<footnote uid="fn2">Routine platelet function testing before surgery is not recommended. If aspirin was stopped, also resume it within 24 hours.</footnote>
+<footnote uid="fn3">Abbreviations: ACS, acute coronary syndrome; CABG, coronary artery bypass graft; PCI, percutaneous coronary intervention.</footnote>
+<footnote uid="fn4">Originally adapted from Douketis JD, et al. Chest 2008;133(6 Suppl):299S-339S. Updated December 2026 to reflect Douketis JD, et al. Chest 2022;162(5):e207-e243, and Thompson A, et al. (AHA/ACC) Circulation 2024;150(19):e351-e442.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

@@ -37,7 +37,7 @@ fs.writeFileSync(path.join(out, 'Start here.html'), `<!DOCTYPE html>
 <p>Center for Primary Care Evidence Inc. This sample shows the proposed format for the content files. It is for evaluation only, not for publication.</p>
 <h2>What is in it</h2>
 <table><tr><th>Folder</th><th>Contents</th></tr>
-<tr><td><code>chapters</code></td><td>One XML file per chapter, in the same format and with the same ID numbers as before. Figures are in <code>chapters/images</code>; their names are in lower case, although some chapters refer to them in capitals. The authors' phone numbers, email and street addresses have been emptied.</td></tr>
+<tr><td><code>chapters</code></td><td>One XML file per chapter, in the same format and with the same ID numbers as before. Pictures are in <code>chapters/images</code>; their names are in lower case, although some chapters refer to them in capitals. Algorithms are no longer images: their boxes and arrows are in the XML (<code>&lt;cell&gt;</code> and <code>&lt;path&gt;</code>), and each is also a web page in <code>chapters/algorithms</code>, named by its chapter and figure ID (for example <code>eee0028-fig001.html</code>), that needs nothing else. The authors' phone numbers, email and street addresses have been emptied.</td></tr>
 <tr><td><code>poems</code></td><td>One XML file per POEM, named by its ID number. The synopsis and bottom line are HTML.</td></tr>
 <tr><td><code>calculators</code></td><td>One JSON file with the ${records.length} calculators the sample chapters link to, and a file of expected results.</td></tr>
 <tr><td><code>decision-tools</code></td><td>Each tool is one web page that needs nothing else: no server, database or internet connection. <code>tool-links.csv</code> shows which page each chapter link opens.</td></tr>
@@ -55,6 +55,7 @@ fs.writeFileSync(path.join(out, 'Start here.html'), `<!DOCTYPE html>
 <p><code>odds = p / (1 - p) &times; LR</code><br><code>post-test probability = odds / (1 + odds)</code></p>
 <p>A <code>binary</code> calculator has a positive and a negative likelihood ratio. A <code>multilevel</code> one has a likelihood ratio for each result. The user can change the pretest probability, which starts at <code>defaultPretestPercent</code>. Limit <i>p</i> to between 0.0001 and 0.9999. The IDs beginning DT and SS are placeholders in this sample; the first full delivery will have permanent ones.</p>
 <h2>Chapters</h2><ul>${list('chapter')}</ul>
+<h2>Algorithms</h2><ul>${list('algorithm')}</ul>
 <h2>POEMs</h2><ul>${list('poem')}</ul>
 <h2>Decision support tools</h2><ul>${list('decision tool')}</ul>
 <h2>Questions for you</h2>

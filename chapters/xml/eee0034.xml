@@ -1589,10 +1589,94 @@
 <Guidelines />
 </Misc>
 </topic_text>
-<figure_group>
-<figure id="fig001">
-<caption><strong>Approach to the Patient with Hypertension.</strong></caption>
-<graphic href="eee0034-w0001.jpg" />
-</figure>
-</figure_group>
+<algorithm_group>
+<algorithm id="fig001">
+<meta>
+<id>034.1</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Approach to the Patient with Hypertension.</title>
+<cell type="start" id="cell-1">
+<label>Nonpregnant adult with raised office BP, measured correctly and repeated. Over 180 systolic or over 120 diastolic?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-3">No</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Acute organ damage (stroke or encephalopathy, pulmonary edema, myocardial ischemia, aortic dissection, acute kidney injury)?</label>
+<path target="cell-12">Yes</path>
+<path target="cell-11">No</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Average 2 or more readings on 2 or more occasions; confirm with home or ambulatory BP. Healthy lifestyle for all. Category?</label>
+<path target="cell-13">Normal: under 120 and under 80</path>
+<path target="cell-14">Elevated: 120 to 129 and under 80</path>
+<path target="cell-4">Stage 1: 130 to 139 or 80 to 89</path>
+<path target="cell-7">Stage 2: 140 or more, or 90 or more</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Baseline evaluation (see note). Cardiovascular disease, diabetes, chronic kidney disease, or 10-year PREVENT risk of 7.5% or more?</label>
+<path target="cell-6">Yes</path>
+<path target="cell-5">No</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Lifestyle changes for 3 to 6 months. Average BP now?</label>
+<path target="cell-15">Under 130 and under 80</path>
+<path target="cell-6">130 to 139 or 80 to 89</path>
+<path target="cell-7">140 or more, or 90 or more</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Start one first-line drug: thiazide-type diuretic, long-acting dihydropyridine calcium channel blocker, ACE inhibitor, or ARB.</label>
+<path target="cell-8"></path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Baseline evaluation (see note), lifestyle changes, and two first-line drugs of different classes, ideally in one pill.</label>
+<path target="cell-8"></path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Reassess monthly until controlled. Below 130/80?</label>
+<path target="cell-16">Yes</path>
+<path target="cell-9">No</path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Check adherence, home BP, and interfering drugs. Still above goal on full tolerated doses of 3 drugs, including a diuretic?</label>
+<path target="cell-17">No</path>
+<path target="cell-10">Yes</path>
+</cell>
+<cell type="action" id="cell-10">
+<label>Resistant hypertension: look for secondary causes, including aldosterone and renin. Add spironolactone if potassium and kidney function allow (eGFR 45 or more). Consider referral.</label>
+</cell>
+<cell type="decision" id="cell-11">
+<label>Severe hypertension: start, restart, or increase oral drugs promptly as an outpatient. No rapid lowering, IV drugs, or as-needed doses. Recheck soon.</label>
+<path target="cell-7"></path>
+</cell>
+<cell type="action" id="cell-12">
+<label>Hypertensive emergency: hospital now, intensive care, usually IV therapy.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Recheck in 1 year.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Lifestyle changes. Recheck in 3 to 6 months.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Continue lifestyle changes. Recheck every 3 to 6 months.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Continue. Recheck every 3 to 6 months.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Raise the dose or add another first-line class. Reassess monthly.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">All values are mm Hg. If systolic and diastolic fall in different categories, use the higher category.</footnote>
+<footnote uid="fn2">Baseline evaluation: blood count, sodium, potassium, calcium, creatinine with eGFR, lipids, glucose or A1c, TSH, urinalysis, urine albumin-creatinine ratio, and ECG. Look for organ damage and clues to a secondary cause.</footnote>
+<footnote uid="fn3">Secondary causes: sleep apnea, chronic kidney disease, renal artery stenosis, primary aldosteronism, Cushing syndrome, pheochromocytoma, thyroid disease, and coarctation. Interfering drugs: NSAIDs, decongestants, stimulants, corticosteroids, estrogens, cyclosporine, and alcohol. Screen for primary aldosteronism in resistant hypertension, low potassium, sleep apnea, or adrenal mass; consider it in stage 2.</footnote>
+<footnote uid="fn4">Prefer an ACE inhibitor or ARB in chronic kidney disease with albuminuria of 30 mg/g or more; never combine the two. Do not use either in pregnancy or if pregnancy is planned.</footnote>
+<footnote uid="fn5">Goals: below 130/80, with systolic below 120 encouraged if tolerated. Individualize with limited life expectancy, institutional care, or symptomatic orthostatic hypotension. The American Academy of Family Physicians (2022) instead advises below 140/90 as the standard target, and considering below 135/85.</footnote>
+<footnote uid="fn6">ACE = angiotensin-converting enzyme; ARB = angiotensin receptor blocker; BP = blood pressure; eGFR = estimated glomerular filtration rate (mL/min/1.73 m²); NSAID = nonsteroidal anti-inflammatory drug; PREVENT = Predicting Risk of Cardiovascular Disease Events; TSH = thyroid-stimulating hormone.</footnote>
+<footnote uid="fn7">Updated December 2026 to reflect Jones DW, et al. Circulation 2025;152(11):e114-e218.</footnote>
+</footnotes>
+</algorithm>
+</algorithm_group>
 </topic>

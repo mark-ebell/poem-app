@@ -4,63 +4,80 @@
 <meta>
 <id>162.4</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Kawasaki Disease: Management.</title>
-<graphic href="eee0849-w0001.gif" />
 <cell type="start" id="cell-1">
-<label>Fever for &#x2265;5 days; assess patient for features of Kawasaki disease (<xref ref="table001" />).</label>
-<path target="cell-2">Fewer than 2 criteria</path>
-<path target="cell-3">2 or 3 criteria present</path>
+<label>Unexplained fever and suspected Kawasaki disease. How many principal features (Table 1) have been present at any time in this illness?</label>
+<path target="cell-5">4 or 5 features, and fever for at least 4 days*</path>
+<path target="cell-2">Fewer than 4 features, but either 2 or 3 features with fever for 5 days or more, or an infant with fever for 7 days or more</path>
+<path target="cell-9">Neither, or fever too short so far</path>
 </cell>
-<cell type="action" id="cell-2">
-<label>Consider other diagnosis.</label>
+<cell type="decision" id="cell-2">
+<label>Possible incomplete Kawasaki disease: check the laboratory tests in Table 2. CRP of 3 mg/dL or more, or ESR of 40 mm/h or more?</label>
+<path target="cell-3">Yes</path>
+<path target="cell-4">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Principal laboratory results (<xref ref="table002" />) consistent with systemic inflammation.</label>
-<path target="cell-4">Yes</path>
-<path target="cell-5">No</path>
+<label>Echocardiogram. Either 3 or more supplemental laboratory criteria (Table 2), or a positive echocardiogram†?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-4">No</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>3 or more supplemental laboratory criteria (<xref ref="table002" />) present.</label>
+<label>Re-examine daily while fever lasts, and consider other diagnoses. What happens?</label>
+<path target="cell-10">Fever persists</path>
+<path target="cell-11">Fever resolves, then typical peeling at the fingertips or toes</path>
+<path target="cell-12">Fever resolves, no peeling</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Admit and treat as soon as possible, within 10 days of fever onset: IVIG 2 g/kg once over 8–12 hours, plus aspirin 30–50 mg/kg/day divided every 6 hours.‡ ECG and echocardiogram, but do not delay treatment for them. High risk: age 6 months or younger, or LAD or RCA Z score of 2.5 or more?</label>
 <path target="cell-6">Yes</path>
 <path target="cell-7">No</path>
 </cell>
-<cell type="action" id="cell-6">
-<label>Treat patient and order echocardiogram.</label>
+<cell type="decision" id="cell-6">
+<label>Consider adding a corticosteroid or infliximab to the first IVIG dose, with the Kawasaki disease team. Repeat the echocardiogram every 2–3 days, or as cardiology advises.</label>
+<path target="cell-7"></path>
 </cell>
 <cell type="decision" id="cell-7">
-<label>Echocardiogram.</label>
-<path target="cell-8">Positive</path>
-<path target="cell-9">Negative</path>
+<label>Fever of 38 °C or higher that persists or returns at least 36 hours after the end of the IVIG infusion?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-8">No</path>
 </cell>
-<cell type="action" id="cell-8">
-<label>Treat patient.</label>
+<cell type="decision" id="cell-8">
+<label>Once afebrile for 48–72 hours, reduce aspirin to 3–5 mg/kg once a day. Repeat the echocardiogram 1–2 weeks after discharge, or within 1 week if high risk. Largest LAD or RCA Z score?</label>
+<path target="cell-14">Below 2.5 (normal or dilation only)</path>
+<path target="cell-15">2.5 or higher (aneurysm)</path>
 </cell>
 <cell type="action" id="cell-9">
-<label>Repeat echocardiogram if fever persists; if fever resolves, consider other diagnosis.</label>
+<label>Look for other causes. Re-examine daily while fever lasts; features may appear one after another. If 4 or more features are present before day 4, call an expert now.</label>
 </cell>
-<cell type="decision" id="cell-5">
-<label>Daily followup.</label>
-<path target="cell-13">Fever persists</path>
-<path target="cell-10">Fever resolves</path>
-</cell>
-<cell type="decision" id="cell-10">
-<label>Assess for peeling typical of KD.</label>
-<path target="cell-11">Present</path>
-<path target="cell-12">Absent</path>
+<cell type="action" id="cell-10">
+<label>Repeat the laboratory tests and echocardiogram, consult a Kawasaki disease expert, and start this algorithm again. Do not let this delay treatment beyond day 10.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Echocardiogram.</label>
+<label>Echocardiogram and cardiology review.</label>
 </cell>
 <cell type="action" id="cell-12">
-<label>No further followup needed.</label>
+<label>Kawasaki disease unlikely. No further follow-up needed unless fever or features return.</label>
 </cell>
 <cell type="action" id="cell-13">
-<label>Reassess for features of Kawasaki disease (above).</label>
+<label>IVIG resistance: repeat the echocardiogram and treat with expert advice (infliximab, corticosteroid, or a second IVIG dose). Then reduce aspirin and follow up as below.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Stop aspirin 6–8 weeks after onset if the coronary arteries are normal. If dilation persists, continue cardiology follow-up.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Continue low-dose aspirin and long-term cardiology care. The cardiologist may add clopidogrel at a Z score of 5 or more, and adds an anticoagulant for a giant aneurysm (Z score of 10 or more, or 8 mm or more).</label>
 </cell>
 <footnotes>
-<footnote>Data from American Heart Association. Diagnosis, treatment, and long-term management of Kawasaki disease: a statement for health professionals from the Committee on Rheumatic Fever, Endocarditis and Kawasaki Disease, Council on Cardiovascular Disease in the Young. 2004. [http:&#x002F;&#x002F;www.guidelines.gov&#x002F;summary&#x002F;summary.aspx?view&#x005F;id&#x003D;1&amp;doc&#x005F;id&#x003D;6180].</footnote>
+<footnote uid="fn1">*Day 1 is the first day of fever. Table 1 gives the classic definition (fever for 5 days or more plus 4 features), but the diagnosis can be made on day 4 when 4 or more features are present.</footnote>
+<footnote uid="fn2">†Positive echocardiogram: LAD or RCA Z score of 2.5 or more; a coronary aneurysm; or 3 or more of decreased left ventricular function, mitral regurgitation, pericardial effusion, or LAD or RCA Z score of 2 to 2.5.</footnote>
+<footnote uid="fn3">‡Some centers use aspirin 80–100 mg/kg/day; the best dose is uncertain. Treat after day 10 if there is ongoing inflammation (raised CRP or ESR) with persistent fever or coronary aneurysm.</footnote>
+<footnote uid="fn4">In Table 2, a platelet count of 450,000/mm³ or more counts after day 7 of fever. ESR is not reliable after IVIG.</footnote>
+<footnote uid="fn5">Defer live vaccines (measles, mumps, rubella, and varicella) for 11 months after IVIG. Avoid ibuprofen and other NSAIDs while on aspirin. Give inactivated influenza vaccine, and have families call about exposure to influenza or varicella (risk of Reye syndrome).</footnote>
+<footnote uid="fn6">Consider multisystem inflammatory syndrome in children (MIS-C) after recent COVID-19, especially with prominent gastrointestinal symptoms, low platelets or lymphocytes, or poor heart function.</footnote>
+<footnote uid="fn7">Abbreviations: CRP, C-reactive protein; ECG, electrocardiogram; ESR, erythrocyte sedimentation rate; IVIG, intravenous immune globulin; LAD, left anterior descending coronary artery; NSAIDs, nonsteroidal anti-inflammatory drugs; RCA, right coronary artery.</footnote>
+<footnote uid="fn8">Originally based on Newburger JW, et al. Pediatrics 2004;114:1708–1733 (American Heart Association). Updated December 2026 to reflect McCrindle BW, et al. Circulation 2017;135:e927–e999, and Jone PN, et al. Circulation 2024;150:e481–e500.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

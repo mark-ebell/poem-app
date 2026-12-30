@@ -4,63 +4,94 @@
 <meta>
 <id>011</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Aortic Insufficiency: Management.</title>
-<graphic href="eee0011-w0001.gif" />
 <cell type="start" id="cell-1">
-<label>AI diagnosed on physical examination and&#x002F;or transthoracic echocardiogram</label>
-<path target="cell-2"></path>
+<label>Chronic AI on transthoracic echocardiogram. Is it severe?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-6">No (mild or moderate)</path>
+<path target="cell-8">Unclear, or does not fit the clinical findings</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Severe regurgitation?</label>
+<label>Symptoms due to AI?</label>
 <path target="cell-3">Yes</path>
 <path target="cell-4">No</path>
-<path target="cell-5">Indeterminate</path>
+<path target="cell-9">Unclear</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Symptoms due to regurgitation?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-7">No</path>
-<path target="cell-8">Indeterminate</path>
-</cell>
-<cell type="decision" id="cell-6">
-<label>Aortic valve replacement</label>
-</cell>
-<cell type="action" id="cell-9">
-<label>Observation</label>
-</cell>
-<cell type="action" id="cell-10">
-<label>Vasodilators?</label>
-</cell>
-<cell type="action" id="cell-11">
-<label>CT or MRI, then reassess aortic diameter</label>
-</cell>
-<cell type="decision" id="cell-7">
-<label><strong>LV echo findings:</strong> EF 55% or less, LVESD >55 mm, LVEDD >75 mm, or LVESI >25 mm/m²?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-4">No</path>
-<path target="cell-12">Indeterminate</path>
-</cell>
-<cell type="action" id="cell-12">
-<label>Order cardiac catheterization or radionuclide angiography, then reassess LV findings</label>
-</cell>
-<cell type="action" id="cell-8">
-<label>Exercise testing, then reassess symptoms</label>
+<label>Surgery indicated: refer to a heart valve team. Is surgical risk acceptable?</label>
+<path target="cell-10">Yes</path>
+<path target="cell-11">No, risk is high or prohibitive</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>Ascending aorta diameter &gt;55–60 mm? (annuloaortic ectasia)</label>
-<path target="cell-6">Yes</path>
-<path target="cell-11">Indeterminate</path>
-<path target="cell-10">No (moderate or severe AI)</path>
-<path target="cell-9">No (mild AI)</path>
+<label>Any of these? LVEF 55% or less; LVESD over 50 mm (or over 25 mm/m²); other cardiac surgery planned.</label>
+<path target="cell-3">Yes</path>
+<path target="cell-5">No</path>
+<path target="cell-12">LV measurements unclear</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>Order transesophageal echocardiogram or aortic angiography, then reassess severity</label>
+<cell type="decision" id="cell-5">
+<label>On at least 3 serial studies, has LVEF fallen to a low-normal 56% to 60%, or has the LV enlarged progressively to LVEDD over 65 mm?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-6">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Aortic root or ascending aorta diameter?</label>
+<path target="cell-14">5.5 cm or more, or fast growth</path>
+<path target="cell-15">5.0 to 5.4 cm, no fast growth</path>
+<path target="cell-7">Under 5.0 cm, no fast growth</path>
+<path target="cell-16">Not well seen</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Observe; treat systolic BP above 140 mm Hg. Repeat echocardiogram by severity, sooner if symptoms or findings change.</label>
+<path target="cell-17">Severe</path>
+<path target="cell-18">Moderate</path>
+<path target="cell-19">Mild</path>
+</cell>
+<cell type="action" id="cell-8">
+<label>Order transesophageal echocardiogram, cardiac MRI, or catheterization, then reassess severity.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Exercise testing, then reassess symptoms.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Aortic valve surgery (usually replacement).</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Heart failure therapy, including ACE inhibitor, ARB, or sacubitril-valsartan. Ask valve team about transcatheter replacement.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Order cardiac MRI, then reassess LV findings.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Refer to valve team; consider surgery if surgical risk is low.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Refer for aortic surgery, with valve surgery at the same time if needed.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Refer to an experienced aortic center; surgery may be reasonable, depending on risk factors and surgical risk.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Order CT or MR angiography, then reassess aortic diameter.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Every 6 to 12 months; more often if the LV is enlarging.</label>
+</cell>
+<cell type="action" id="cell-18">
+<label>Every 1 to 2 years.</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Every 3 to 5 years.</label>
 </cell>
 <footnotes>
-<footnote>Data from Maurer G. Aortic regurgitation. <em>Heart</em> 2006;<strong>92</strong>:994&#x2013;1000;<xref ref="pubmed16775114" resource="acc029" /> and Bonow RO, Carabello BA, Chatterjee K, et al. ACC&#x002F;AGA 2006 guidelines for the management of patients with valvular heart disease. A report for the American College of Cardiology&#x002F;American Heart Association Task Force on Practice Guidelines. <em>Circulation</em> 2006;<strong>114</strong>:e84&#x2013;e231.<xref ref="pubmed16880336" resource="acc006" />
-</footnote>
+<footnote uid="fn1">Severe AI: vena contracta over 0.6 cm, regurgitant volume 60 mL or more, regurgitant fraction 50% or more, or effective orifice area 0.3 cm² or more. Acute severe AI (endocarditis, dissection, trauma) is an emergency: get immediate surgical consultation.</footnote>
+<footnote uid="fn2">Drugs do not replace surgery, and vasodilators are not used to slow AI when BP is normal. For hypertension, an ACE inhibitor or ARB is preferred to a beta-blocker, which can raise systolic BP by slowing the heart.</footnote>
+<footnote uid="fn3">Moderate AI: valve surgery is reasonable if the patient is having other cardiac or aortic surgery.</footnote>
+<footnote uid="fn4">Aorta: fast growth is 0.5 cm or more in 1 year, or 0.3 cm or more per year for 2 years. Thresholds are lower in Marfan, Loeys-Dietz, and other heritable disease. Replacement is reasonable at 4.5 cm if valve surgery is being done anyway. Image the aorta regularly from 4.0 cm.</footnote>
+<footnote uid="fn5">Transcatheter valves should not be used for isolated severe AI in patients who are candidates for surgery. A device for symptomatic severe AI at high surgical risk gained FDA approval in 2026, after the guideline.</footnote>
+<footnote uid="fn6">ACE = angiotensin-converting enzyme; AI = aortic insufficiency (regurgitation); ARB = angiotensin receptor blocker; BP = blood pressure; LV = left ventricle; LVEDD and LVESD = LV end-diastolic and end-systolic dimension; LVEF = LV ejection fraction.</footnote>
+<footnote uid="fn7">Originally based on Maurer G. Heart 2006;92(7):994-1000, and Bonow RO, et al. Circulation 2006;114(5):e84-e231. Updated December 2026 to reflect Otto CM, et al. Circulation 2021;143(5):e72-e227, and Isselbacher EM, et al. Circulation 2022;146(24):e334-e482.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

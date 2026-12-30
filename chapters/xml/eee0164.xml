@@ -515,147 +515,209 @@
 <meta>
 <id>118</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Mild Elevations of Serum ALT and AST: Diagnosis.</title>
-<graphic href="eee0164-w0001.gif" />
+<title>Mild Elevations of Serum ALT and AST: Diagnosis</title>
 <cell type="start" id="cell-1">
-<label>Elevated ALT and AST less than 5 times normal</label>
-<path target="cell-2"></path>
+<label>ALT or AST raised, but less than 5 times the upper limit of normal (a). History and physical examination; review drugs, supplements, and alcohol. Jaundice, ascites, confusion, bleeding, or acutely ill?</label>
+<path target="cell-7">Yes</path>
+<path target="cell-2">No</path>
 </cell>
-<cell type="action" id="cell-2">
-<label>History and physical examination. Discontinue hepatotoxic medications and alcohol.</label>
-<path target="cell-3"></path>
+<cell type="decision" id="cell-2">
+<label>Stop nonessential hepatotoxic drugs; advise no alcohol. Repeat ALT and AST to confirm; order alkaline phosphatase, bilirubin, albumin, INR, CBC with platelets; HBsAg, anti-HBc, anti-HBs; hepatitis C antibody with reflex RNA; iron, TIBC, ferritin; glucose or A1C; lipids; abdominal ultrasound</label>
+<path target="cell-8">Low albumin, raised INR, or cirrhosis or mass on ultrasound</path>
+<path target="cell-9">Specific cause found (e.g., viral hepatitis, iron overload, biliary disease)</path>
+<path target="cell-3">Neither, but fatty liver, metabolic risk factors, or heavy alcohol use</path>
+<path target="cell-5">None of these</path>
 </cell>
-<cell type="action" id="cell-3">
-<label>Consider repeat ALT&#x002F;AST or a clarifying test to confirm abnormality.</label>
-<path target="cell-4"></path>
+<cell type="decision" id="cell-3">
+<label>Probable MASLD or alcohol-related liver disease. Calculate FIB-4 (b)</label>
+<path target="cell-5">Below 1.3 (below 2.0 if age 65 or older)</path>
+<path target="cell-4">From that cutoff up to 2.67</path>
+<path target="cell-10">Above 2.67</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>Liver chemistries, PT, albumin, CBC with platelets, Hepatitis A, B, and C serologies, serum iron, total iron binding capacity, ferritin, glucose or hemoglobin A1C, and abdominal ultrasound.</label>
-<path target="cell-5">Abnormal serology</path>
-<path target="cell-6">Negative serology</path>
+<label>Liver elastography (or ELF blood test if not available)</label>
+<path target="cell-5">Below 8 kPa (ELF below 9.2)</path>
+<path target="cell-11">8 kPa or higher (ELF 9.2 or higher)</path>
 </cell>
-<cell type="action" id="cell-5">
-<label>Proceed with directed evaluation and treatment.</label>
+<cell type="decision" id="cell-5">
+<label>Weight loss if overweight, exercise, no or minimal alcohol, diabetes and lipid control. Repeat liver tests in 3 months (3 to 6 months if less than 2 times the upper limit)</label>
+<path target="cell-12">Normal</path>
+<path target="cell-6">Still raised</path>
 </cell>
 <cell type="decision" id="cell-6">
-<label>Symptomatic or evidence of hepatic decompensation?</label>
-<path target="cell-7">Yes</path>
-<path target="cell-8">No</path>
+<label>Test for less common causes: ANA, anti-smooth muscle antibody, immunoglobulin G, ceruloplasmin, alpha-1 antitrypsin phenotype. Guided by history: tissue transglutaminase IgA, TSH, creatine kinase</label>
+<path target="cell-13">Cause found</path>
+<path target="cell-14">No other cause found</path>
 </cell>
 <cell type="action" id="cell-7">
-<label>Expedited evaluation.</label>
+<label>Expedited evaluation: same-day bilirubin, INR, albumin, CBC, and ultrasound. Raised INR with confusion suggests acute liver failure: emergency hospital care.</label>
 </cell>
 <cell type="action" id="cell-8">
-<label>Lifestyle modification: Discontinue alcohol. Stop hepatotoxic medications. Weight loss. Diabetes control.</label>
-<path target="cell-9"></path>
+<label>Expedited evaluation and hepatology referral.</label>
 </cell>
-<cell type="decision" id="cell-9">
-<label>Six-month follow-up: Repeat liver chemistries.</label>
-<path target="cell-10">Normal</path>
-<path target="cell-11">Abnormal</path>
+<cell type="action" id="cell-9">
+<label>Directed evaluation and treatment.</label>
 </cell>
 <cell type="action" id="cell-10">
-<label>Observation.</label>
+<label>High risk of advanced fibrosis. Hepatology referral.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Elastography and labs: ANA, anti-smooth muscle antibody, ceruloplasmin, alpha1-antitrypsin, antigliadin, antiendomysial antibody.</label>
+<label>Possible significant fibrosis. Hepatology referral.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Observe. If MASLD, repeat FIB-4 every 1 to 2 years.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Treat or refer.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Hepatology referral if still raised after 6 months; liver biopsy may be considered. Continue care of MASLD if present.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ERCP, endoscopic retrograde cholangiopancreatography; MRCP, magnetic resonance cholangiopancreatography.</footnote>
-<footnote>Adapted from AGA Clinical Practice Committee. AGA medical position statement: evaluation of liver chemistry tests. <em>Gastroenterology</em> 2002;<strong>123</strong>:1364-1366.<xref ref="pubmed7639223" resource="acc002" />
-</footnote>
+<footnote uid="fn1">(a) ACG considers true normal ALT to be up to 33 IU/L in men and 25 IU/L in women. For elevations of 5 times the upper limit or more, evaluate at once; add hepatitis A IgM, hepatitis B core IgM, and an acetaminophen level if ingestion is possible.</footnote>
+<footnote uid="fn2">(b) FIB-4 = (age x AST) / (platelets x square root of ALT). Do not use during acute illness; less accurate under age 35.</footnote>
+<footnote uid="fn3">Abbreviations: ACG, American College of Gastroenterology; ANA, antinuclear antibody; anti-HBc, hepatitis B core antibody; anti-HBs, hepatitis B surface antibody; ELF, enhanced liver fibrosis; HBsAg, hepatitis B surface antigen; INR, international normalized ratio; kPa, kilopascals; MASLD, metabolic dysfunction-associated steatotic liver disease (formerly NAFLD); TIBC, total iron-binding capacity.</footnote>
+<footnote uid="fn4">Originally adapted from American Gastroenterological Association. Gastroenterology 2002;123(4):1364-1366. Updated December 2026 to reflect Kwo PY, et al. Am J Gastroenterol 2017;112(1):18-35; Rinella ME, et al. Hepatology 2023;77(5):1797-1835; and Kanwal F, et al. Gastroenterology 2026;171(1):164-183.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig002">
 <meta>
 <id>118</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Elevated Serum Bilirubin: Diagnosis.</title>
-<graphic href="eee0164-w0002.gif" />
-<cell type="start" id="cell-12">
-<label>Elevated serum bilirubin. Perform history and physical examination. Order liver chemistries.</label>
-<path target="cell-14"></path>
+<title>Elevated Serum Bilirubin: Diagnosis</title>
+<cell type="start" id="cell-1">
+<label>Raised total bilirubin. History and physical examination; review drugs and alcohol. Jaundice with fever, severe abdominal pain, confusion, or bleeding?</label>
+<path target="cell-7">Yes</path>
+<path target="cell-2">No</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Fractionated bilirubin, ALT, AST, alkaline phosphatase, CBC</label>
+<path target="cell-3">Mostly unconjugated (indirect), with normal ALT, AST, and alkaline phosphatase</path>
+<path target="cell-5">Conjugated (direct) raised, or any liver enzyme abnormal</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Reticulocyte count, LDH, haptoglobin, blood smear. Hemolysis?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-4">No</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Well, bilirubin below 4 mg/dL, and no drug cause?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-10">No</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Right upper quadrant ultrasound. Bile ducts dilated?</label>
+<path target="cell-11">Yes</path>
+<path target="cell-6">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>INR, albumin; hepatitis A IgM, HBsAg, hepatitis B core IgM, hepatitis C antibody with reflex RNA; AMA, ANA, anti-smooth muscle antibody. Reconsider drugs, alcohol, and sepsis</label>
+<path target="cell-12">Raised INR or confusion</path>
+<path target="cell-13">Cause found, INR normal</path>
+<path target="cell-14">No cause found, INR normal</path>
+</cell>
+<cell type="action" id="cell-7">
+<label>Same-day hospital evaluation for cholangitis, acute liver failure, or severe hemolysis.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Find and treat the cause; hematology referral.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Presumed Gilbert syndrome. Reassure; no further testing needed.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Stop a likely causative drug and repeat. Consider hyperthyroidism, recent transfusion, or large hematoma. If unexplained, UGT1A1 genotype or hepatology referral.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Biliary obstruction. Prompt referral; MRCP or contrast CT to find the cause (stone, stricture, cancer), ERCP when drainage or stone removal is needed.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Possible liver failure. Urgent hepatology or hospital evaluation.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Directed treatment.</label>
 </cell>
 <cell type="action" id="cell-14">
-<label>Unconjugated bilirubin elevated with normal alkaline phosphatase, ALT, AST.</label>
-<path target="cell-16">Yes</path>
-<path target="cell-17">No</path>
-</cell>
-<cell type="action" id="cell-16">
-<label>Hemolysis studies, review medications, consider evaluation for Gilbert's disease.</label>
-</cell>
-<cell type="decision" id="cell-17">
-<label>RUQ ultrasound to assess for ductal dilatation.</label>
-<path target="cell-18">Present</path>
-<path target="cell-19">Absent</path>
-</cell>
-<cell type="action" id="cell-18">
-<label>Refer for ERCP&#x002F;MRCP.</label>
-</cell>
-<cell type="action" id="cell-19">
-<label>Evaluation for elevated ALT&#x002F;AST. Consider AMA, ERCP&#x002F;MRCP, liver biopsy.</label>
+<label>MRCP if obstruction is still suspected; hepatology referral; liver biopsy may be considered (a).</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ERCP, endoscopic retrograde cholangiopancreatography; MRCP, magnetic resonance cholangiopancreatography.</footnote>
-<footnote>Adapted from AGA Clinical Practice Committee. AGA medical position statement: evaluation of liver chemistry tests. <em>Gastroenterology</em> 2002;<strong>123</strong>:1364-1366.<xref ref="pubmed7639223" resource="acc002" />
-</footnote>
+<footnote uid="fn1">(a) Raised conjugated bilirubin with all other liver tests normal can be Dubin-Johnson or Rotor syndrome, which are benign. In pregnancy, consider intrahepatic cholestasis of pregnancy.</footnote>
+<footnote uid="fn2">Abbreviations: AMA, antimitochondrial antibody; ANA, antinuclear antibody; ERCP, endoscopic retrograde cholangiopancreatography; HBsAg, hepatitis B surface antigen; INR, international normalized ratio; LDH, lactate dehydrogenase; MRCP, magnetic resonance cholangiopancreatography.</footnote>
+<footnote uid="fn3">Originally adapted from American Gastroenterological Association. Gastroenterology 2002;123(4):1364-1366. Updated December 2026 to reflect Kwo PY, et al. Am J Gastroenterol 2017;112(1):18-35.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig003">
 <meta>
 <id>118</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Elevated Serum Alkaline Phosphatase: Diagnosis.</title>
-<graphic href="eee0164-w0003.gif" />
-<cell type="start" id="cell-20">
-<label>Elevated serum alkaline phosphatase</label>
-<path target="cell-21"></path>
+<title>Elevated Serum Alkaline Phosphatase: Diagnosis</title>
+<cell type="start" id="cell-1">
+<label>Raised alkaline phosphatase (a). History and physical examination; review drugs. Check bilirubin, ALT, and AST</label>
+<path target="cell-2">All normal</path>
+<path target="cell-3">Any raised</path>
 </cell>
-<cell type="decision" id="cell-21">
-<label>History and physical examination. Liver chemistries</label>
-<path target="cell-22">Normal bilirubin, ALT, AST</path>
-<path target="cell-23">Abnormal liver chemistries</path>
+<cell type="decision" id="cell-2">
+<label>GGT (or alkaline phosphatase isoenzymes)</label>
+<path target="cell-7">Normal</path>
+<path target="cell-3">Raised</path>
 </cell>
-<cell type="decision" id="cell-22">
-<label>GGT or 5'-nucleotidase</label>
-<path target="cell-24">Normal</path>
-<path target="cell-25">Abnormal</path>
+<cell type="decision" id="cell-3">
+<label>Stop a likely causative drug. Right upper quadrant ultrasound (b)</label>
+<path target="cell-8">Dilated bile ducts</path>
+<path target="cell-9">Liver mass</path>
+<path target="cell-4">Neither</path>
 </cell>
-<cell type="action" id="cell-24">
-<label>Etiology is not hepatobiliary: Consider bone or placental sources</label>
+<cell type="decision" id="cell-4">
+<label>AMA, ANA, anti-smooth muscle antibody</label>
+<path target="cell-10">AMA positive</path>
+<path target="cell-11">AMA negative, with inflammatory bowel disease or past cholangitis</path>
+<path target="cell-5">None of these</path>
 </cell>
-<cell type="action" id="cell-25">
-<label>RUQ ultrasound. Review medications AMA</label>
+<cell type="decision" id="cell-5">
+<label>How high is the alkaline phosphatase?</label>
+<path target="cell-12">More than 2 times the upper limit</path>
+<path target="cell-6">Up to 2 times the upper limit</path>
 </cell>
-<cell type="decision" id="cell-23">
-<label>RUQ ultrasound to assess for ductal dilatation</label>
-<path target="cell-26">Present</path>
-<path target="cell-27">Absent</path>
+<cell type="decision" id="cell-6">
+<label>Observe and repeat over 6 months</label>
+<path target="cell-13">Normal</path>
+<path target="cell-14">Still raised</path>
 </cell>
-<cell type="action" id="cell-26">
-<label>ERCP&#x002F;MRCP</label>
+<cell type="action" id="cell-7">
+<label>Not from the liver. Consider bone causes (vitamin D deficiency, hyperparathyroidism, Paget disease, healing fracture, metastases).</label>
 </cell>
-<cell type="action" id="cell-27">
-<label>AMA</label>
-<path target="cell-28"></path>
+<cell type="action" id="cell-8">
+<label>MRCP; ERCP if drainage or stone removal is needed.</label>
 </cell>
-<cell type="action" id="cell-28">
-<label>Negative</label>
-<path target="cell-29"></path>
+<cell type="action" id="cell-9">
+<label>Contrast CT or MRI and directed evaluation.</label>
 </cell>
-<cell type="action" id="cell-29">
-<label>Evaluation for elevated ALT&#x002F;AST ERCP&#x002F;MRCP. Consider liver biopsy</label>
+<cell type="action" id="cell-10">
+<label>Evaluate for primary biliary cholangitis; refer. Ursodeoxycholic acid is first-line treatment.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>MRCP for primary sclerosing cholangitis; refer.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>MRCP and hepatology referral; consider liver biopsy.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>No further testing.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>MRCP and hepatology referral; consider liver biopsy.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ERCP, endoscopic retrograde cholangiopancreatography; MRCP, magnetic resonance cholangiopancreatography.</footnote>
-<footnote>Adapted from AGA Clinical Practice Committee. AGA medical position statement: evaluation of liver chemistry tests. <em>Gastroenterology</em> 2002;<strong>123</strong>:1364-1366.<xref ref="pubmed7639223" resource="acc002" />
-</footnote>
+<footnote uid="fn1">(a) Alkaline phosphatase is normally higher in growing children and in pregnancy.</footnote>
+<footnote uid="fn2">(b) If ALT or AST is raised, also follow the ALT and AST algorithm. If AMA is negative but primary biliary cholangitis is still suspected, PBC-specific antinuclear antibodies (sp100, gp210) can help.</footnote>
+<footnote uid="fn3">Abbreviations: AMA, antimitochondrial antibody; ANA, antinuclear antibody; ERCP, endoscopic retrograde cholangiopancreatography; GGT, gamma-glutamyl transpeptidase; MRCP, magnetic resonance cholangiopancreatography; PBC, primary biliary cholangitis.</footnote>
+<footnote uid="fn4">Originally adapted from American Gastroenterological Association. Gastroenterology 2002;123(4):1364-1366. Updated December 2026 to reflect Kwo PY, et al. Am J Gastroenterol 2017;112(1):18-35, and Levy C, et al. Gastroenterology 2026;171(5):817-839.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

@@ -4,44 +4,54 @@
 <meta>
 <id>eee0666-1</id>
 <supertype>AbCd</supertype>
-<last_update>2026-11-10</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Management of bronchiolitis in infants</title>
-<graphic href="eee0666-w0001.gif" />
 <cell type="start" id="cell-1">
-<label>History, physical, and respiratory assessment. Toxic or in severe respiratory distress?</label>
+<label>Child aged 1–23 months with bronchiolitis, diagnosed by history and examination. No routine chest X-ray, blood tests, or viral tests. Apnea, cyanosis, exhaustion, or severe respiratory distress?</label>
 <path target="cell-6">Yes</path>
 <path target="cell-2">No</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Suction, assess respiratory status, and start O2 if SaO2 is consistently 91% or less. Medication trial desired?</label>
-<path target="cell-3">Yes</path>
-<path target="cell-4">No</path>
+<label>Suction the nose. Assess breathing, hydration, and feeding. Give oxygen if SpO2 stays below 90%. Do not give albuterol, epinephrine, corticosteroids, or chest physiotherapy; no nebulized hypertonic saline in the emergency department; antibiotics only for bacterial infection. Observe.</label>
+<path target="cell-3"></path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Single-dose trial with epinephrine or albuterol. If improved, consider repeated inhalations.</label>
-<path target="cell-5"></path>
+<label>Any reason to admit? SpO2 staying below 90% on room air; persistent respiratory distress or rate of 70 or more; apnea; lethargy; not drinking enough to stay hydrated; or family unable to provide care or return.*</label>
+<path target="cell-4">Yes</path>
+<path target="cell-7">No</path>
 </cell>
 <cell type="decision" id="cell-4">
-<label>Manage without medications (nasal suctioning, oxygen, monitoring).</label>
-<path target="cell-5"></path>
+<label>Admit. Oxygen to keep SpO2 at 90% or more, nasal suction, and nasogastric or IV fluids if not drinking enough. Intermittent SpO2 checks are reasonable once stable. Nebulized 3% saline is optional; benefit is uncertain. Worsening despite standard oxygen?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-5">No</path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Period of observation. Ready for discharge (RR &lt;70, room air, oral feedings, family can provide care and monitoring, follow-up scheduled)?</label>
-<path target="cell-7">Yes</path>
-<path target="cell-8">No</path>
+<label>Ready for discharge: SpO2 90% or more on room air, breathing comfortably with rate under 70, drinking enough, and family able to provide care?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-10">No</path>
 </cell>
 <cell type="action" id="cell-6">
-<label>Treat emergently.</label>
+<label>Treat emergently: oxygen, suction, and respiratory support (high-flow nasal cannula, CPAP, or ventilation). Admit to intensive care.</label>
 </cell>
 <cell type="action" id="cell-7">
-<label>Discharge home with parent education and primary care physician follow-up.</label>
+<label>Discharge home with follow-up arranged. Teach nasal suction before feeds, hydration, fever control, no smoke exposure, and when to return.†</label>
 </cell>
 <cell type="action" id="cell-8">
-<label>Monitor until ready for discharge, or admit. If admitted, consider cardiopulmonary monitoring, frequent respiratory and SaO2 checks, and suction before feeding and as needed.</label>
+<label>High-flow nasal cannula; if still worsening, CPAP or ventilation in intensive care.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>Discharge home with follow-up arranged and the same teaching.†</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Continue supportive care and reassess often.</label>
 </cell>
 <footnotes>
-<footnote uid="fn1">Adapted from Evidence Based Clinical Practice Guideline for Infants with Bronchiolitis. 2006 Cincinnati Children's Hospital Medical Center. Page 7.</footnote>
+<footnote uid="fn1">*Have a lower threshold to admit or recheck a child with risk factors for severe disease: age under 12 weeks, prematurity, heart or lung disease, or immunodeficiency.</footnote>
+<footnote uid="fn2">†Return for fast or labored breathing, pauses in breathing, blue color, unusual sleepiness, poor feeding, or few wet diapers. Most children recover in about 2 weeks, but cough or wheeze can last a month or more.</footnote>
+<footnote uid="fn3">Infants under 1 month are outside the guideline: be more cautious, because the risk of apnea is higher, and evaluate fever separately.</footnote>
+<footnote uid="fn4">Abbreviations: CPAP, continuous positive airway pressure; IV, intravenous; SpO2, oxygen saturation by pulse oximetry.</footnote>
+<footnote uid="fn5">Originally adapted from Evidence Based Clinical Practice Guideline for Infants with Bronchiolitis. Cincinnati Children's Hospital Medical Center, 2006, page 7. Updated December 2026 to reflect Ralston SL, et al. Pediatrics 2014;134(5):e1474-e1502.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

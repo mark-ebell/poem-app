@@ -4,89 +4,111 @@
 <meta>
 <id>020.1</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Diagnostic Algorithm.</title>
-<graphic href="eee0009-w0001-y.gif" />
+<title>Diagnostic Algorithm.</title>
 <cell type="start" id="cell-1">
-<label>Patient referred for noninvasive evaluation</label>
-<path target="cell-2"></path>
+<label>Stable chest pain or equivalent symptoms that may be due to coronary disease. Is the pain new, worsening, or at rest, or could this be acute coronary syndrome?</label>
+<path target="cell-12">Yes</path>
+<path target="cell-2">No</path>
 </cell>
-<cell type="action" id="cell-2">
-<label>Obtain focused history and physical exam to assess for contraindications to stress testing.</label>
-<path target="cell-3"></path>
+<cell type="decision" id="cell-2">
+<label>History, examination, and resting ECG. Add echocardiogram if Q waves, signs of heart failure, ventricular arrhythmia, or unexplained murmur. Known coronary disease (prior MI, revascularization, or plaque on earlier angiography or CCTA)?</label>
+<path target="cell-3">Yes</path>
+<path target="cell-4">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Are there symptoms and&#x002F;or clinical findings warranting coronary angiography?</label>
-<path target="cell-4">Yes</path>
-<path target="cell-5">No</path>
+<label>Optimize preventive and antianginal drugs first. Then:</label>
+<path target="cell-13">Symptoms controlled</path>
+<path target="cell-14">Frequent angina despite treatment, or known high-risk anatomy</path>
+<path target="cell-7">Other persistent symptoms</path>
 </cell>
-<cell type="action" id="cell-4">
-<label>Refer to cardiology for angiography.</label>
+<cell type="decision" id="cell-4">
+<label>Estimate pretest probability of obstructive coronary disease (age, sex, symptoms, risk factors).</label>
+<path target="cell-15">Low (15% or less)</path>
+<path target="cell-5">Intermediate or high (more than 15%)</path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Does patient have a contraindication to stress test?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-7">No</path>
+<label>Choose the first test by patient factors, contraindications, and local expertise.</label>
+<path target="cell-6">CCTA: favored if under 65 and not on optimal preventive therapy</path>
+<path target="cell-7">Stress test: favored if 65 or older</path>
+<path target="cell-16">Neither is possible</path>
 </cell>
 <cell type="decision" id="cell-6">
-<label>Is the patient a candidate for a revascularization procedure?</label>
-<path target="cell-4">Yes</path>
-<path target="cell-8">No</path>
-</cell>
-<cell type="action" id="cell-8">
-<label>Return to referring module with positive result.</label>
+<label>CCTA. Result?</label>
+<path target="cell-17">No plaque or stenosis</path>
+<path target="cell-18">Stenosis under 50%</path>
+<path target="cell-19">Left main 50% or more, or 70% or more in all 3 vessels</path>
+<path target="cell-7">Other stenosis of 50% or more, or inconclusive</path>
 </cell>
 <cell type="decision" id="cell-7">
-<label>Is patient able to exercise adequately?</label>
-<path target="cell-9">Yes</path>
+<label>Stress test. Able to exercise adequately (at least 5 METs)?</label>
+<path target="cell-8">Yes, and resting ECG is interpretable, no known coronary disease or stenosis</path>
+<path target="cell-9">Yes, but ECG not interpretable, or known coronary disease or stenosis</path>
 <path target="cell-10">No</path>
 </cell>
-<cell type="decision" id="cell-9">
-<label>Does pretest ECG indicate impaired sensitivity and&#x002F;or specificity or patient had previous revascularization?</label>
-<path target="cell-11">Yes</path>
-<path target="cell-12">No</path>
+<cell type="decision" id="cell-8">
+<label>Exercise ECG is reasonable; exercise with imaging is more accurate.</label>
+<path target="cell-11"></path>
 </cell>
-<cell type="action" id="cell-11">
-<label>Perform exercise imaging stress test.</label>
-<path target="cell-13"></path>
+<cell type="decision" id="cell-9">
+<label>Exercise stress test with imaging.</label>
+<path target="cell-11"></path>
+</cell>
+<cell type="decision" id="cell-10">
+<label>Pharmacologic stress test with imaging.</label>
+<path target="cell-11"></path>
+</cell>
+<cell type="decision" id="cell-11">
+<label>Stress test result?</label>
+<path target="cell-20">No ischemia</path>
+<path target="cell-21">Mild ischemia</path>
+<path target="cell-22">Moderate or severe ischemia</path>
+<path target="cell-23">Inconclusive</path>
 </cell>
 <cell type="action" id="cell-12">
-<label>Perform exercise stress test.</label>
-<path target="cell-13"></path>
+<label>Send to the emergency department by ambulance. Do not delay for office troponin or stress testing.</label>
 </cell>
-<cell type="action" id="cell-10">
-<label>Perform pharmacologic stress test with imaging modality.</label>
-<path target="cell-13"></path>
+<cell type="action" id="cell-13">
+<label>Continue treatment; no routine testing.</label>
 </cell>
-<cell type="decision" id="cell-13">
-<label>Is there adequate information for diagnosis or prognosis?</label>
-<path target="cell-14">Yes</path>
-<path target="cell-15">No</path>
-</cell>
-<cell type="decision" id="cell-14">
-<label>Do test results indicate high or intermediate risk for a coronary event?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-16">No</path>
-</cell>
-<cell type="decision" id="cell-16">
-<label>Do test results indicate myocardial ischemia, but low risk?</label>
-<path target="cell-8">Yes</path>
-<path target="cell-17">No</path>
-</cell>
-<cell type="action" id="cell-17">
-<label>Return to referring module with negative result.</label>
+<cell type="action" id="cell-14">
+<label>Refer to cardiology for invasive angiography.</label>
 </cell>
 <cell type="action" id="cell-15">
-<label>Consider imaging stress test or referral to cardiology.</label>
-<path target="cell-18"></path>
+<label>No routine testing. Look for other causes. Consider coronary calcium score or exercise ECG in selected patients.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Refer to cardiology.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Coronary obstruction excluded. Look for other causes.</label>
 </cell>
 <cell type="action" id="cell-18">
-<label>Return to referring module with undetermined results.</label>
+<label>Start or intensify preventive therapy. If symptoms persist, consider stress imaging or evaluation for ischemia without obstruction (INOCA).</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Treat medically and refer to cardiology for invasive angiography.</label>
+</cell>
+<cell type="action" id="cell-20">
+<label>Preventive care; look for other causes. If suspicion stays high, consider CCTA if not done, or refer.</label>
+</cell>
+<cell type="action" id="cell-21">
+<label>Intensify preventive and antianginal therapy. If symptoms persist, consider CCTA if not done, or refer.</label>
+</cell>
+<cell type="action" id="cell-22">
+<label>Intensify medical therapy and refer to cardiology about invasive angiography.</label>
+</cell>
+<cell type="action" id="cell-23">
+<label>CCTA if not already done and feasible; otherwise refer to cardiology.</label>
 </cell>
 <footnotes>
-<footnote>From Veterans Health Administration, Department of Defense. VA&#x002F;DoD clinical practice guideline for the management of ischemic heart disease. Washington, DC: Veterans Health Administration, Department of Defense; 2003 Nov. Various p. Module F algorithm.<xref ref="guideline4813" resource="acc044" />
-</footnote>
+<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use.</footnote>
+<footnote uid="fn2">Do not stress test with active acute coronary syndrome or MI within 2 days, severe symptomatic aortic stenosis, uncontrolled heart failure or arrhythmia, acute aortic dissection or pulmonary embolism, or BP of 200/110 mm Hg or higher. CCTA may not be suitable with contrast allergy, renal impairment, or an irregular or uncontrolled heart rate.</footnote>
+<footnote uid="fn3">For a stenosis of 40% to 90% on CCTA, CT fractional flow reserve is an alternative to stress imaging; refer for angiography if 0.80 or less. In known disease, CCTA is an option for nonobstructive plaque, bypass grafts, and stents of 3 mm or more.</footnote>
+<footnote uid="fn4">Stress imaging: echocardiography, PET or SPECT perfusion, or cardiac MRI. PET is preferred over SPECT where available.</footnote>
+<footnote uid="fn5">BP = blood pressure; CCTA = coronary CT angiography; INOCA = ischemia with no obstructive coronary arteries; METs = metabolic equivalents; MI = myocardial infarction; PET = positron emission tomography; SPECT = single-photon emission CT.</footnote>
+<footnote uid="fn6">Originally adapted from Veterans Health Administration, Department of Defense. VA/DoD clinical practice guideline for the management of ischemic heart disease. Washington, DC; 2003 Nov. Module F. Updated December 2026 to reflect Gulati M, et al. Circulation 2021;144(22):e368-e454.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig002">

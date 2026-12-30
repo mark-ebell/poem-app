@@ -47,7 +47,7 @@
 <list style="bulleted">
 <listitem>Suspect TTP in patients with signs of hemolysis and thrombocytopenia, especially if neurologic disturbances, gastrointestinal symptoms, kidney findings or cardiac symptoms are present. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>To diagnose TTP, thrombocytopenia and microangiopathic hemolytic anemia must be present. <evidence rating="C" system="SORT">C</evidence></listitem>
-<listitem>Plasma exchange <evidence rating="A" system="SORT">A</evidence> and glucocorticoids <evidence rating="B" system="SORT">B</evidence> are first line therapy (<xref ref="fig001" />).</listitem>
+<listitem>Plasma exchange <evidence rating="A" system="SORT">A</evidence> and glucocorticoids <evidence rating="B" system="SORT">B</evidence> are first line therapy.</listitem>
 <listitem>Recombinant ADAMTS13 (Adzynma) was recently approved for treatment of congenital TTP and is highly effective.<xref ref="pubmed38692292" resource="acc026" /><evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </BottomLine>
@@ -238,7 +238,7 @@
 <listitem>Give methylprednisolone or high dose oral prednisolone <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed12588343" resource="acc013" /></listitem>
 <listitem>Consider rituximab as an adjunct to plasma exchange and corticosteroids. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed17233847" resource="acc018" /></listitem>
 <listitem>Recombinant ADAMTS13 (Adzynma) was recently approved for treatment of congenital TTP and is highly effective.<xref ref="pubmed38692292" resource="acc026" /><evidence rating="B" system="SORT">B</evidence></listitem>
-<listitem>See <xref ref="fig001" /> for a suggested overview of treatment. <evidence rating="C" system="SORT">C</evidence><xref ref="pubmed16672704" resource="acc004" /></listitem>
+
 </list>
 </Treatment_BL>
 <Treatment_Drug>
@@ -549,59 +549,6 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>374</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Suggested Approach to Management of an Initial Episode of Thrombotic Thrombocytopenic Purpura (TTP).</title>
-<graphic href="eee0282-w001.gif" />
-<cell type="start" id="cell-1">
-<label>The patient has thrombocytopenia and microangiopathic hemolytic anemia with no apparent cause. TTP is diagnosed.</label>
-<path target="cell-2"></path>
-</cell>
-<cell type="decision" id="cell-2">
-<label>Is the patient a young child with renal failure and a prodrome of diarrhea?</label>
-<path target="cell-4">Yes</path>
-<path target="cell-3">No</path>
-</cell>
-<cell type="decision" id="cell-3">
-<label>Begin plasma exchange. Add glucocorticoids if TTP appears to be idiopathic. Continue to search for an alternative cause, such as cancer or sepsis. Is an alternative cause discovered?</label>
-<path target="cell-6">Yes</path>
-<path target="cell-5">No</path>
-</cell>
-<cell type="decision" id="cell-5">
-<label>Continue treatment and follow the platelet count to measure response. Does the platelet count steadily increase to normal?</label>
-<path target="cell-8">Yes</path>
-<path target="cell-7">No</path>
-</cell>
-<cell type="decision" id="cell-7">
-<label>Add glucocorticoids, or if the patient is already receiving glucocorticoids, add more intensive immunosuppressive agents. Consider increasing the volume of plasma exchanged. When the platelet count exceeds 150,000&#x002F;mm<sup>3</sup> for 2 consecutive days, consider stopping plasma exchange gradually rather than abruptly. Does the platelet count remain normal?</label>
-<path target="cell-10">Yes</path>
-<path target="cell-9">No</path>
-</cell>
-<cell type="action" id="cell-9">
-<label>Resume daily plasma exchange and intensify immunosuppressive treatment.</label>
-</cell>
-<cell type="action" id="cell-10">
-<label>Maintain the central venous catheter until the risk of exacerbation decreases (1&#x2013;3 wk) to avoid the risks associated with placement of a new catheter. Remission is achieved when the platelet count remains normal for 30 days after the discontinuation of plasma exchange.</label>
-</cell>
-<cell type="decision" id="cell-8">
-<label>Stop plasma exchange when the platelet count exceeds 150,000&#x002F;mm<sup>3</sup> for 2 consecutive days, then begin to taper glucocorticoids. Does the platelet count remain normal after plasma exchange is stopped?</label>
-<path target="cell-10">Yes</path>
-<path target="cell-7">No</path>
-</cell>
-<cell type="action" id="cell-6">
-<label>Stop plasma exchange. Begin appropriate management.</label>
-</cell>
-<cell type="action" id="cell-4">
-<label>Manage with supportive care and no plasma exchange.</label>
-</cell>
-<footnotes>
-<footnote>From George JN. Thrombotic thrombocytopenic purpura. <em>N Engl J Med</em> 2006;<strong>354</strong>:1927&#x2013;1935.<xref ref="pubmed16672704" resource="acc004" />
-</footnote>
-</footnotes>
-</algorithm>
+
 </algorithm_group>
 </topic>

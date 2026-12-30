@@ -336,7 +336,7 @@
 </Prognosis_Detail>
 <Followup>
 <list style="bulleted">
-<listitem>See <xref ref="fig002" /> for algorithm for follow-up of patients with differentiated thyroid cancer.</listitem>
+<listitem>See <xref ref="fig001" /> for algorithm for management and follow-up of patients with differentiated thyroid cancer.</listitem>
 <listitem>In one case series, ultrasound findings of a hypoechoic thyroidectomy bed with internal vascularity and a size &gt;6 mm predicted recurrence.<xref ref="pubmed21178048" resource="acc022" /></listitem>
 <listitem>Patients with medullary thyroid carcinoma should have serum calcitonin and carcinoembryonic antigen (CEA) levels checked 2 to 3 months after surgery to detect the presence of residual disease.<xref ref="guideline9738" resource="acc046" /> Those with undetectable levels should be followed at yearly intervals by physical examination and serum calcitonin and CEA levels.</listitem>
 <listitem>Patients with medullary thyroid carcinoma and significantly elevated calcitonin levels should have imaging studies performed to localize local or metastatic disease.<xref ref="guideline9738" resource="acc046" /></listitem>
@@ -799,46 +799,89 @@
 <meta>
 <id>160.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title>Thyroid Cancer: Management Guideline 9738.</title>
-<graphic href="eee0520-w0001.gif" />
+<title>Differentiated Thyroid Cancer: Management.</title>
 <cell type="start" id="cell-1">
-<label>Patient with well differentiated thyroid cancer. Was diagnosis benign disease after surgery?</label>
-<path target="cell-2">No</path>
-<path target="cell-3">Yes</path>
+<label>Adult with differentiated thyroid cancer (papillary, follicular, or oncocytic). How was it found?</label>
+<path target="cell-2">Before surgery (biopsy)</path>
+<path target="cell-5">By pathology after lobectomy</path>
+<path target="cell-7">By pathology after total thyroidectomy</path>
 </cell>
-<cell type="action" id="cell-2">
-<label>Total&#x002F;near-total thyroidectomy.</label>
-<path target="cell-4"></path>
-</cell>
-<cell type="decision" id="cell-4">
-<label>Any of following: stage III or IV disease, age &gt;45 years with stage II disease, or stage I disease with multiple foci, lymph node metastases, extrathyroidal extension, vascular invasion, or aggressive histology?</label>
-<path target="cell-5">Yes</path>
-<path target="cell-6">No</path>
-</cell>
-<cell type="action" id="cell-5">
-<label>Postoperative radioiodine ablation.</label>
-<path target="cell-6"></path>
-</cell>
-<cell type="action" id="cell-6">
-<label>Levothyroxine to maintain TSH at &lt;0.1 in high-risk patients and between 0.1 and 0.5 in low-risk patients.</label>
-<path target="cell-7"></path>
-</cell>
-<cell type="action" id="cell-7">
-<label>Follow up</label>
+<cell type="decision" id="cell-2">
+<label>Ultrasound of the thyroid and neck nodes. Size and spread?</label>
+<path target="cell-3">Papillary, 1 cm or smaller, one lobe, no nodes or spread</path>
+<path target="cell-11">Any other cancer 2 cm or smaller, one lobe, no nodes or spread</path>
+<path target="cell-4">Over 2 cm up to 4 cm, one lobe, no nodes or spread</path>
+<path target="cell-6">Over 4 cm, cancer in both lobes, gross spread outside the thyroid, or involved nodes or distant metastases</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>All of the following present: size &lt;1 cm, low-risk features, single focus, intrathyroidal tumor, no metastasis, no family history, and no history of radiation to head and neck.</label>
-<path target="cell-2">No</path>
-<path target="cell-8">Yes</path>
+<label>Discuss the options with the patient.</label>
+<path target="cell-13">Active surveillance</path>
+<path target="cell-11">Surgery</path>
 </cell>
-<cell type="action" id="cell-8">
-<label>Lobectomy.</label>
+<cell type="decision" id="cell-4">
+<label>Lobectomy may be preferred. Total thyroidectomy is an alternative if radioiodine is likely to be needed, the other lobe has suspicious nodules, or the patient prefers it.</label>
+<path target="cell-11">Lobectomy</path>
+<path target="cell-6">Total thyroidectomy</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>After lobectomy: does pathology show higher-risk features (such as aggressive histology, vascular invasion, incomplete resection, or more than minimal nodal disease)?</label>
+<path target="cell-12">Yes</path>
+<path target="cell-10">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Total thyroidectomy, with removal of clinically involved nodes, by a high-volume surgeon.</label>
 <path target="cell-7"></path>
 </cell>
+<cell type="decision" id="cell-7">
+<label>After total thyroidectomy: levothyroxine. Measure thyroglobulin and thyroglobulin antibodies at 6 to 12 weeks, with neck ultrasound if raised. ATA risk of recurrence?</label>
+<path target="cell-9">Low</path>
+<path target="cell-8">Intermediate</path>
+<path target="cell-14">High, or distant metastases</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Consider radioiodine: shared decision based on pathology, nodes, age, and postoperative thyroglobulin.</label>
+<path target="cell-9"></path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Low risk: no routine radioiodine. Low or intermediate risk with no evidence of disease: keep TSH in the normal range; long-term suppression is not suggested. Thyroglobulin every 6 to 12 months at first; neck ultrasound at 6 to 12 months, then by risk and response.</label>
+<path target="cell-15">Thyroglobulin rising, or disease on imaging</path>
+<path target="cell-16">No evidence of disease</path>
+</cell>
+<cell type="action" id="cell-10">
+<label>No radioiodine. Give levothyroxine only if needed to keep TSH in the normal range. Ultrasound at 6 to 12 months, then every 1 to 3 years for 5 to 8 years. Routine thyroglobulin testing is not needed.</label>
+</cell>
+<cell type="decision" id="cell-11">
+<label>Lobectomy.</label>
+<path target="cell-5"></path>
+</cell>
+<cell type="decision" id="cell-12">
+<label>Consider completion thyroidectomy, after checking recurrent laryngeal nerve function. Shared decision.</label>
+<path target="cell-7">Done</path>
+<path target="cell-17">Not done</path>
+</cell>
+<cell type="action" id="cell-13">
+<label>Serial neck ultrasound. Operate if the cancer grows or spreads, or if the patient prefers. Percutaneous ablation is an option for selected patients.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Radioiodine. Consider keeping TSH below the normal range, weighing atrial fibrillation and osteoporosis. Specialist follow-up.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Refer for restaging and treatment (surgery, radioiodine, or other). TSH below normal may be reasonable.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Reduce monitoring over time. In low-risk patients, routine ultrasound can stop after 5 to 8 years.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Closer follow-up with neck ultrasound, by a specialist.</label>
+</cell>
 <footnotes>
-<footnote>Adapted from Cooper DS, Doherty GM, Haugen BR, et al.; for the American Thyroid Association Guidelines Taskforce. Management guidelines for patients with thyroid nodules and differentiated thyroid cancer. <em>Thyroid</em> 2006;<strong>16</strong>:109&#x2013;141. Available at <resourceLink href="http://www.rcplondon.ac.uk/pubs/contents/f33a5762-6235-469e-91a5-d47d6ce6e0f6.pdf">http:&#x002F;&#x002F;www.rcplondon.ac.uk&#x002F;pubs&#x002F;contents&#x002F;f33a5762-6235-469e-91a5-d47d6ce6e0f6.pdf</resourceLink>.<xref ref="pubmed20028902" resource="acc019" /> Management of patients with thyroid nodules and differentiated thyroid cancer. (ATA)2&#x002F;11&#x002F;2009</footnote>
+<footnote uid="fn1">ATA 2025 risk of recurrence, simplified. Low (under 10%): 4 cm or smaller, single focus, no vascular invasion, and no nodes or only 5 or fewer tiny (2 mm or smaller) node metastases. High (over 30%): gross spread outside the thyroid, over 4 cm with microscopic spread outside the thyroid, gross residual cancer, poorly differentiated or high-grade cancer, node metastasis 3 cm or larger or with extranodal extension, extensive vascular invasion (follicular or oncocytic), or distant metastases. Intermediate: all others.</footnote>
+<footnote uid="fn2">Oncocytic cancer often takes up radioiodine poorly; the benefit is uncertain. Do not give radioiodine in pregnancy or while breastfeeding.</footnote>
+<footnote uid="fn3">This algorithm does not apply to medullary or anaplastic thyroid cancer, or to low-malignant-potential tumors such as NIFTP.</footnote>
+<footnote uid="fn4">Abbreviations: ATA, American Thyroid Association; NIFTP, noninvasive follicular thyroid neoplasm with papillary-like nuclear features; TSH, thyroid-stimulating hormone.</footnote>
+<footnote uid="fn5">Originally adapted from Cooper DS, et al. Thyroid 2006;16:109-141. Updated December 2026 to reflect Ringel MD, et al. Thyroid 2025;35(8):841-985.</footnote>
 </footnotes>
 </algorithm>
 

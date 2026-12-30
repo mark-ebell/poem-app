@@ -1,0 +1,76 @@
+<algorithms>
+<!-- Drafted 2026-12-30 for Mark Ebell to review. Not used by the build. -->
+<algorithm id="fig001">
+<meta>
+<id>eee0655-1</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-30</last_update>
+</meta>
+<title>Evaluation of the child with urinary tract infection for vesicoureteral reflux</title>
+<cell type="start" id="cell-1">
+<label>Child aged 8 days to 5 years with confirmed UTI (pyuria and positive culture). Treat with antibiotics. Look for and treat constipation and BBD. Was there fever with this UTI?</label>
+<path target="cell-7">No</path>
+<path target="cell-2">Yes, first febrile UTI</path>
+<path target="cell-4">Yes, second or later febrile UTI</path>
+</cell>
+<cell type="decision" id="cell-2">
+<label>Renal and bladder ultrasound. Result?</label>
+<path target="cell-5">Abnormal in a way that suggests reflux or another structural problem</path>
+<path target="cell-3">Normal</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Normal ultrasound: routine VCUG is not recommended. Higher risk of reflux: age under 1 month, organism other than E. coli, circumcised boy, or very severe illness?</label>
+<path target="cell-8">Yes</path>
+<path target="cell-9">No</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Do an ultrasound if not already done. Which applies?</label>
+<path target="cell-5">Under 2 years, or abnormal ultrasound at any age</path>
+<path target="cell-5">2 years or older, normal ultrasound, and no other explanation for recurrence</path>
+<path target="cell-10">2 years or older, normal ultrasound, and another explanation such as BBD</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Offer VCUG once the infection is treated. Result?</label>
+<path target="cell-11">No reflux</path>
+<path target="cell-12">Lower risk: grade I–II, with no BBD, renal scarring, or repeated febrile UTI</path>
+<path target="cell-6">Higher risk: grade III–V, or any grade with BBD, renal scarring, or repeated febrile UTI</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Refer to pediatric urology or nephrology. Treat BBD. Decide with the family on antibiotic prophylaxis: fewer UTIs, but more resistant bacteria and no proven reduction in renal scarring. Febrile UTI despite this, or new renal scarring?</label>
+<path target="cell-13">Yes</path>
+<path target="cell-14">No</path>
+</cell>
+<cell type="action" id="cell-7">
+<label>No routine imaging for reflux. Test the urine promptly if fever or symptoms return.</label>
+</cell>
+<cell type="action" id="cell-8">
+<label>Discuss VCUG with the family; it is optional. If it is done, act on the result as below. Otherwise, test the urine promptly with any later fever.</label>
+</cell>
+<cell type="action" id="cell-9">
+<label>No VCUG. Test the urine promptly with any later fever; a second febrile UTI changes the plan.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Treat the BBD or other cause first. Reconsider VCUG if febrile UTIs continue.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Routine care. Continue to treat BBD, and refer if the ultrasound showed a structural problem.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Routine antibiotic prophylaxis is not recommended.* Most low-grade reflux resolves. Test the urine promptly with any later fever.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Specialist review: check adherence and BBD, change the prophylaxis, or consider endoscopic or surgical repair case by case.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Specialist follow-up with blood pressure, growth, and ultrasound. If VCUG will change management, wait at least 12 months between studies.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">*The American Urological Association (2010, confirmed 2017) differs: it recommends prophylaxis for an infant under 1 year with reflux and a past febrile UTI, at any grade. Discuss with a specialist.</footnote>
+<footnote uid="fn2">In febrile infants under 2 months, first follow the American Academy of Pediatrics guideline for well-appearing febrile infants (Pantell RH, et al. Pediatrics 2021;148(2):e2021052228).</footnote>
+<footnote uid="fn3">The guideline covers ages 8 days to 5 years and children without complex medical conditions; it does not cover children with known urinary tract abnormalities. For older children, decide on imaging individually.</footnote>
+<footnote uid="fn4">A DMSA scan to look for scarring is not routine; leave this to the specialist. Suspected obstruction (for example, a boy with hydronephrosis on both sides) needs prompt urology referral.</footnote>
+<footnote uid="fn5">Abbreviations: BBD, bladder and bowel dysfunction (including constipation); DMSA, dimercaptosuccinic acid; UTI, urinary tract infection; VCUG, voiding cystourethrogram.</footnote>
+<footnote uid="fn6">Updated December 2026 to reflect Alverson BK, et al. Pediatrics 2026;158(4):e2026078565, which replaces the 2011 American Academy of Pediatrics guideline.</footnote>
+</footnotes>
+</algorithm>
+</algorithms>

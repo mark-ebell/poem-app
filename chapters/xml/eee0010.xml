@@ -966,82 +966,158 @@
 <meta>
 <id>166.1</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Chest Pain: Diagnosis.</title>
-<graphic href="eee0010-w0001-y.gif" />
 <cell type="start" id="cell-1">
-<label>Possible ACS</label>
+<label>Possible ACS. Record and read an ECG within 10 minutes. In the office, call an ambulance; do not wait for troponin.</label>
 <path target="cell-2"></path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>ST elevation on ECG?</label>
-<path target="cell-3">Yes</path>
+<label>ECG shows ST elevation, or an equivalent such as posterior MI?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-3">No</path>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Is another dangerous cause likely (aortic dissection, pulmonary embolism, tension pneumothorax, esophageal rupture)?</label>
+<path target="cell-10">Yes</path>
 <path target="cell-4">No</path>
 </cell>
-<cell type="action" id="cell-3">
-<label>ST elevation MI. See that chapter for management.</label>
-</cell>
 <cell type="decision" id="cell-4">
-<label>Risk stratification with ACC&#x002F;AHA guidelines or TIMI Rule 153 (see <xref ref="rule153" resource="acc016" /> )</label>
-<path target="cell-8">Low risk</path>
-<path target="cell-9">Intermediate risk</path>
-<path target="cell-10">High risk</path>
+<label>Troponin now, high-sensitivity preferred. Repeat at 1 to 2 hours (high-sensitivity) or 3 to 6 hours (conventional). Repeat ECG if nondiagnostic, especially if pain persists.</label>
+<path target="cell-5"></path>
 </cell>
-<cell type="action" id="cell-8">
-<label>Consider admitting to monitored bed or ED chest pain unit.</label>
+<cell type="decision" id="cell-5">
+<label>Any high-risk finding? Unstable hemodynamics or rhythm, acute heart failure, ongoing ischemic pain, new ischemic ECG change, troponin showing acute injury, new ejection fraction under 40%, or HEART score 7 to 10.</label>
+<path target="cell-11">Yes: high risk</path>
+<path target="cell-6">No</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>HEART score and serial troponins</label>
+<path target="cell-12">Low risk: score 0 to 3 and troponins normal</path>
+<path target="cell-7">Intermediate risk: score 4 to 6, or a minor, unchanging troponin elevation</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Observation unit or monitored bed; echocardiogram. Normal CCTA in past 2 years or normal stress test in past year?</label>
+<path target="cell-13">Yes, and symptoms are similar</path>
+<path target="cell-8">No</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>CCTA (preferred if under 65 with no known coronary disease) or stress test. Result?</label>
+<path target="cell-14">Normal, or stenosis under 50%</path>
+<path target="cell-15">Stenosis 50% or more, or moderate or severe ischemia</path>
+<path target="cell-16">Mild ischemia or inconclusive</path>
 </cell>
 <cell type="action" id="cell-9">
-<label>Admit to monitored bed; treatment as in <xref ref="fig002" /></label>
+<label>ST elevation MI: immediate reperfusion. See that chapter.</label>
 </cell>
 <cell type="action" id="cell-10">
-<label>Admit to coronary care unit; treatment as in <xref ref="fig002" /></label>
+<label>Evaluate and treat that cause at once. Hold anticoagulants if dissection is possible.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Admit to monitored bed, or coronary care unit if unstable. Treat as in Figure 2.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Discharge without urgent cardiac testing. Arrange follow-up and look for other causes.</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Discharge is reasonable, with early follow-up.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Discharge with preventive care and follow-up.</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Consult cardiology about angiography. Treat as in Figure 2 if ACS is likely.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Do the other test, or consult cardiology.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ACS, acute coronary syndrome; ACC&#x002F;AHS, American College of Cardiology&#x002F;American Heart Association; MI, myocardial infarction.</footnote>
-<footnote>Adapted from Anderson JL, Adams CD, Antman EM, et al. ACC&#x002F;AHA 2007 guidelines for the management of patients with unstable angina&#x002F;non-ST-Elevation myocardial infarction: a report of the American College of Cardiology. <em>J Am Coll Cardiol</em> 2007 Aug 14;50(7):e1-e157.<xref ref="guideline11333" resource="acc012" />
-</footnote>
+<footnote uid="fn1">Add posterior leads (V7 to V9) if ST depression is confined to V1 to V3, and right-sided leads in inferior MI.</footnote>
+<footnote uid="fn2">HEART score (0 to 10): history, ECG, age, risk factors, troponin. Another validated pathway may be used.</footnote>
+<footnote uid="fn3">A single high-sensitivity troponin below the limit of detection can exclude MI only if symptoms began at least 3 hours earlier.</footnote>
+<footnote uid="fn4">Known coronary disease at intermediate risk: optimize medical therapy; stress imaging is usually the more useful test if obstructive disease is known.</footnote>
+<footnote uid="fn5">ACS = acute coronary syndrome; CCTA = coronary CT angiography; MI = myocardial infarction.</footnote>
+<footnote uid="fn6">Originally adapted from Anderson JL, et al. J Am Coll Cardiol 2007;50(7):e1-e157. Updated December 2026 to reflect Gulati M, et al. Circulation 2021;144(22):e368-e454, and Rao SV, et al. Circulation 2025;151(13):e771-e862.</footnote>
 </footnotes>
 </algorithm>
 <algorithm id="fig002">
 <meta>
 <id>166.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
 <title>Chest Pain: Treatment.</title>
-<graphic href="eee0010-w0002-y.gif" />
-<cell type="start" id="cell-11">
-<label>Chest pain, possible ACS</label>
-<path target="cell-12"></path>
+<cell type="start" id="cell-1">
+<label>Possible ACS without ST elevation. For all: aspirin 162 to 325 mg chewed and cardiac monitor. If pain, nitroglycerin 0.4 mg sublingual every 5 minutes, up to 3 doses; consider an opioid if pain resists. Oxygen only if saturation is under 90%.</label>
+<path target="cell-2"></path>
 </cell>
-<cell type="decision" id="cell-12">
-<label>For all: aspirin, oxygen, NTG, consider morphine.</label>
-<path target="cell-16">Low risk</path>
-<path target="cell-17">Intermediate risk</path>
-<path target="cell-18">High risk</path>
+<cell type="decision" id="cell-2">
+<label>Is ACS confirmed or likely (ischemic ECG change, troponin showing acute injury, or convincing ongoing ischemia)?</label>
+<path target="cell-10">No, or still uncertain</path>
+<path target="cell-3">Yes</path>
 </cell>
-<cell type="action" id="cell-16">
-<label>Monitoring only; individualized treatment unless patient develops intermediate- or high-risk criteria.</label>
+<cell type="decision" id="cell-3">
+<label>Add an anticoagulant and high-intensity statin. Oral beta-blocker within 24 hours unless contraindicated. Assess bleeding risk. No routine glycoprotein IIb/IIIa inhibitor.</label>
+<path target="cell-4"></path>
 </cell>
-<cell type="action" id="cell-17">
-<label>NTG- Beta blockers. Consider: Clopidogrel, Heparin (UFH or LMWH), Glycoprotein IIb&#x002F;IIIa inhibitor.</label>
+<cell type="decision" id="cell-4">
+<label>Timing of invasive angiography?</label>
+<path target="cell-5">Shock, acute heart failure, refractory angina, electrical or hemodynamic instability</path>
+<path target="cell-6">Not unstable, but GRACE over 140, steeply rising troponin, or ongoing dynamic ST change</path>
+<path target="cell-7">Neither, but GRACE 109 to 140, or troponin elevated and stable or falling</path>
+<path target="cell-8">GRACE under 109, normal troponin, no dynamic ST change</path>
 </cell>
-<cell type="decision" id="cell-18">
-<label>NTG- Beta blockers, Heparin (UFH or LMWH), Glycoprotein IIb&#x002F;IIIa if PCI planned or if abnormal ECG or elevated troponin Consider: Clopidogrel if no CABG; PCI if early invasive strategy.</label>
-<path target="cell-19">Early conservative strategy</path>
-<path target="cell-20">Early invasive strategy</path>
+<cell type="decision" id="cell-5">
+<label>Immediate: within 2 hours.</label>
+<path target="cell-9"></path>
 </cell>
-<cell type="action" id="cell-19">
-<label>Early conservative strategy for high risk: Use clopidogrel, Consider glycoprotein IIb&#x002F;IIIa inhibitor. Cardiac catheterization indicated if: Refractory ischemic chest pain, Recurrent&#x002F;persistent ST deviation, Ventricular tachycardia, Hemodynamic instability, Signs of pump failure.</label>
+<cell type="decision" id="cell-6">
+<label>Early: within 24 hours.</label>
+<path target="cell-9"></path>
 </cell>
-<cell type="action" id="cell-20">
-<label>Early invasive strategy for high risk: To catheterization lab to define anatomy and perform PCI if indicated, Glycoprotein IIb&#x002F;IIIa inhibitor should be used, Clopidogrel can be safely used if PCI but not CABG.</label>
+<cell type="decision" id="cell-7">
+<label>Before discharge: usually within 72 hours.</label>
+<path target="cell-9"></path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Angiography before discharge, or a selective strategy: stress test or CCTA first.</label>
+<path target="cell-9">Angiography chosen, test abnormal, or symptoms recur</path>
+<path target="cell-11">Test reassuring and no recurrence</path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Treatment after angiography?</label>
+<path target="cell-12">PCI</path>
+<path target="cell-13">CABG</path>
+<path target="cell-14">ACS confirmed, medical therapy only</path>
+<path target="cell-15">No obstructive disease</path>
+</cell>
+<cell type="action" id="cell-10">
+<label>Monitor and complete the evaluation in Figure 1. Return here if ACS becomes likely.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>Reconsider the diagnosis. If ACS is still likely: medical therapy with aspirin, statin, and ticagrelor (clopidogrel if unsuitable).</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Add prasugrel or ticagrelor to aspirin (clopidogrel if neither is suitable).</label>
+</cell>
+<cell type="action" id="cell-13">
+<label>Continue aspirin. Withhold P2Y12 inhibitor before surgery; surgical team plans when to resume.</label>
+</cell>
+<cell type="action" id="cell-14">
+<label>Add ticagrelor to aspirin (clopidogrel if unsuitable).</label>
+</cell>
+<cell type="action" id="cell-15">
+<label>Look for other causes of myocardial injury; treat the cause found.</label>
 </cell>
 <footnotes>
-<footnote>Abbreviations: ACS, acute coronary syndrome; NTG, nitroglycerine.</footnote>
-<footnote>Adapted from ACC&#x002F;AHA 2007 Guidelines for the Management of Patients With Unstable Angina&#x002F;Non&#x2013;ST-Elevation Myocardial Infarction: Executive Summary.<xref ref="guideline11333" resource="acc012" />
-</footnote>
+<footnote uid="fn1">After ACS: aspirin 75 to 100 mg daily plus the P2Y12 inhibitor for at least 12 months if bleeding risk is not high; high-intensity statin; cardiac rehabilitation.</footnote>
+<footnote uid="fn2">Nitroglycerin: avoid if systolic BP is under 90 or more than 30 mm Hg below baseline, in right ventricular infarction, or after a PDE-5 inhibitor (12 hours for avanafil, 24 for sildenafil or vardenafil, 48 for tadalafil).</footnote>
+<footnote uid="fn3">Beta-blocker: avoid in acute heart failure, low output or shock risk, PR over 0.24 seconds, second- or third-degree block without a pacemaker, severe bradycardia, or active bronchospasm.</footnote>
+<footnote uid="fn4">Anticoagulant: unfractionated heparin 60 IU/kg bolus (maximum 4000), then 12 IU/kg/hour (maximum 1000), adjusted to laboratory target. If early angiography is not planned: enoxaparin 1 mg/kg subcutaneously every 12 hours (once daily if creatinine clearance is under 30 mL/min) or fondaparinux 2.5 mg daily. Fondaparinux alone must not be used to support PCI.</footnote>
+<footnote uid="fn5">P2Y12 inhibitors: ticagrelor 180 mg, then 90 mg twice daily; prasugrel 60 mg at PCI, then 10 mg daily (5 mg if under 60 kg or 75 or older), never after stroke or TIA; clopidogrel 300 to 600 mg, then 75 mg daily. If angiography is more than 24 hours away, ticagrelor or clopidogrel may be considered beforehand.</footnote>
+<footnote uid="fn6">ACS = acute coronary syndrome; BP = blood pressure; CABG = coronary artery bypass graft surgery; CCTA = coronary CT angiography; GRACE = Global Registry of Acute Coronary Events score; PCI = percutaneous coronary intervention; PDE-5 = phosphodiesterase type 5; TIA = transient ischemic attack.</footnote>
+<footnote uid="fn7">Originally adapted from Anderson JL, et al. J Am Coll Cardiol 2007;50(7):e1-e157. Updated December 2026 to reflect Rao SV, et al. Circulation 2025;151(13):e771-e862.</footnote>
 </footnotes>
 </algorithm>
 </algorithm_group>

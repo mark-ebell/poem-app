@@ -203,7 +203,7 @@
 <listitem>A normal C4 level may help rule out angioedema during a suspected attack.<xref ref="pubmed23176876" resource="acc020" /></listitem>
 <listitem>Select diagnostic tests based on clues from the history rather than extensive testing for all patients.<xref ref="poem968" resource="acc005" /></listitem>
 <listitem>The literature regarding accuracy of specific diagnostic tests is limited, and recommended diagnostic tests are generally on the basis of expert consensus.<xref ref="pubmed34773650" resource="acc030" /></listitem>
-<listitem>See <xref ref="fig001" /> and <xref ref="fig002" /> for implementation of diagnostic strategies and <xref ref="table001" /> for the rationale behind different diagnostic tests.<xref ref="pubmed25711134" resource="acc029" /></listitem>
+<listitem>See <xref ref="fig002" /> for implementation of diagnostic strategies and <xref ref="table001" /> for the rationale behind different diagnostic tests.<xref ref="pubmed25711134" resource="acc029" /></listitem>
 </list>
 </Diagnostic_testing>
 <Decision_rules />
@@ -212,7 +212,7 @@
 <listitem>Detailed history is essential. Extensive laboratory testing does not add to the diagnostic yield, so diagnostic studies should be guided by history and examination.<xref ref="pubmed34773650" resource="acc030" /></listitem>
 <listitem>Further work-up may be indicated, such as skin prick testing, CBC, urinalysis, ESR, cryoglobulins, thryroid studies&#x002F;antibodies, challenge testing for physical urticarias, skin biopsy, autologous serum skin testing, or complement studies.<xref ref="pubmed25711134" resource="acc029" /></listitem>
 <listitem>The 2021 British Association of Dermatologists (BAD) guidelines for the management of chronic urticaria, based on low-quality evidence, recommend considering ordering total IgE levels for patients with inadequate response to H1-antihistamines and montelukast who are being considered for second-line therapies like omalizumab or cyclosporine. Retrospective studies suggest that patients with high total IgE levels may respond earlier and more robustly to omalizumab, whereas patients with normal total IgE levels may respond better to cyclosporine.<xref ref="pubmed34773650" resource="acc030" /></listitem>
-<listitem>See diagnostic algorithms in <xref ref="fig001" /> (angioedema) and <xref ref="fig002" /> (urticaria).</listitem>
+<listitem>See diagnostic algorithm in <xref ref="fig002" /> (chronic urticaria).</listitem>
 </list>
 </Diagnostic_strategy>
 <Other_Test_Data />
@@ -704,81 +704,7 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>220.2</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Angioedema: Diagnosis.</title>
-<graphic href="eee0005-w0001-y.gif" />
-<cell type="start" id="cell-1">
-<label>Angioedema</label>
-<path target="cell-2"></path>
-</cell>
-<cell type="decision" id="cell-2">
-<label>On ACEI?</label>
-<path target="cell-3">Yes</path>
-<path target="cell-4">No</path>
-</cell>
-<cell type="decision" id="cell-4">
-<label>On other medication known to cause angioedema?</label>
-<path target="cell-5">Yes</path>
-<path target="cell-6">No</path>
-</cell>
-<cell type="decision" id="cell-6">
-<label>Isolated recurrent angioedema or family history of angioedema?</label>
-<path target="cell-7">Yes</path>
-<path target="cell-8">No</path>
-</cell>
-<cell type="action" id="cell-8">
-<label>Exclusion of precipitating factors; idiopathic angioedema.</label>
-</cell>
-<cell type="decision" id="cell-7">
-<label>Check serum C4, C1-INH antigenic level, C1-INH functional level, C1q</label>
-<path target="cell-12">Low C4 with paraprotein</path>
-<path target="cell-11">HAE-1</path>
-<path target="cell-20">HAE-2</path>
-<path target="cell-21">HAE with normal C1-INH</path>
-<path target="cell-22">Acquired angioedema</path>
-<path target="cell-23">No identified cause</path>
-</cell>
-<cell type="action" id="cell-11">
-<label>Hereditary angioedema type 1: low C4, low C1-INH antigenic level, low C1-INH functional level, and normal C1q</label>
-</cell>
-<cell type="action" id="cell-12">
-<label>Acquired C1 esterase inhibitor deficiency.</label>
-</cell>
-<cell type="decision" id="cell-5">
-<label>Trial off offending medication. Resolution of symptoms?</label>
-<path target="cell-13">Yes</path>
-<path target="cell-6">No</path>
-</cell>
-<cell type="decision" id="cell-3">
-<label>Stop ACEI. Resolution of symptoms?</label>
-<path target="cell-13">Yes</path>
-<path target="cell-4">No</path>
-</cell>
-<cell type="action" id="cell-13">
-<label>Probable drug-induced angioedema</label>
-</cell>
-<cell type="action" id="cell-20">
-<label>Hereditary angioedema type 2: low C4, normal or elevated C1-INH antigenic level, low C1-INH functional level, and normal C1q</label>
-</cell>
-<cell type="action" id="cell-21">
-<label>Normal C4, normal C1-INH antigenic level, normal C1-INH functional level, normal C1q; F12 mutation may be present</label>
-</cell>
-<cell type="action" id="cell-22">
-<label>Low C4, low C1-INH antigenic level, low C1-INH functional level, low C1q; autoantibodies to C1-INH may be present</label>
-</cell>
-<cell type="action" id="cell-23">
-<label>Normal C4, normal C1-INH antigenic level, normal C1-INH functional level, normal C1q</label>
-</cell>
-<footnotes>
-<footnote>Adapted from Powell et al.<xref ref="pubmed25711134" resource="acc029" />
-</footnote>
-</footnotes>
-</algorithm>
+
 <algorithm id="fig002">
 <meta>
 <id>220.3</id>
@@ -786,7 +712,6 @@
 <last_update>2007-09-13</last_update>
 </meta>
 <title>Chronic Urticaria: Diagnosis.</title>
-<graphic href="eee0005-w0002-y.gif" />
 <cell type="start" id="cell-14">
 <label>Urticaria &#x00B1; angioedema. Systemic symptoms, lesions &gt;24 h?</label>
 <path target="cell-15">Yes</path>
