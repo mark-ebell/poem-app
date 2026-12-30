@@ -14,7 +14,7 @@ module.exports = {
   subtitle: 'Hour-specific bilirubin thresholds for newborns 35 weeks or more',
   question: 'For a newborn of 35 weeks or more, how does the total serum bilirubin compare with the 2022 AAP phototherapy and exchange-transfusion thresholds?',
   inputs: [
-    { id: 'hours', type: 'number', label: 'Age', unit: 'hours after birth', min: 1, max: 359, step: 1 },
+    { id: 'hours', type: 'number', label: 'Age', unit: 'hours after birth', min: 1, max: 359, step: 1, note: 'Part hours are rounded down to completed hours.' },
     { id: 'week', type: 'choice', label: 'Gestational age (completed weeks)', options: WEEKS.map(label => ({ label })), default: 5 },
     { id: 'units', type: 'choice', label: 'Bilirubin units', options: [{ label: 'mg/dL' }, { label: 'µmol/L' }] },
     { id: 'tsbMg', type: 'number', label: 'Total serum bilirubin', unit: 'mg/dL', min: 0.1, max: 50, step: 0.1, when: a => a.units === 0, note: 'Use the total bilirubin; do not subtract the direct or conjugated fraction.' },
@@ -25,7 +25,7 @@ module.exports = {
   ],
   footnote: 'Thresholds are from the 2022 AAP guideline (Supplemental Tables 1 to 4) and are based on expert opinion. The escalation-of-care threshold is 2 mg/dL below the exchange-transfusion threshold. Gestational age under 38 weeks is itself a neurotoxicity risk factor and is already built into the thresholds for each week.',
   compute(a) {
-    const week = 35 + a.week, h = a.hours - 1;
+    const week = 35 + a.week, hours = Math.floor(a.hours), h = hours - 1; // completed hours
     const photo = pick(a.risk ? T.phototherapyRisk : T.phototherapy, week)[h];
     const exch = pick(a.risk ? T.exchangeRisk : T.exchange, week)[h];
     const escalate = exch - 2;
@@ -33,7 +33,7 @@ module.exports = {
     const diff = tsb - photo;
     const [level, headline] = tsb >= exch ? [4, 'At or above the exchange-transfusion threshold'] : tsb >= escalate ? [4, 'At or above the escalation-of-care threshold'] : tsb >= photo ? [3, 'At or above the phototherapy threshold']
       : diff >= -2 ? [2, `Below the phototherapy threshold by ${f1(-diff)} mg/dL`] : [1, `Below the phototherapy threshold by ${f1(-diff)} mg/dL`];
-    return { level, headline, table: { head: ['Threshold at ' + a.hours + ' hours', 'mg/dL', 'µmol/L'],
+    return { level, headline, table: { head: ['Threshold at ' + hours + ' hours', 'mg/dL', 'µmol/L'],
       rows: [['Phototherapy', f1(photo), String(Math.round(photo * 17.1))], ['Escalation of care', f1(escalate), String(Math.round(escalate * 17.1))], ['Exchange transfusion', f1(exch), String(Math.round(exch * 17.1))], ['This infant\'s bilirubin', f1(tsb), String(Math.round(tsb * 17.1))]] } };
   },
   evidence: {

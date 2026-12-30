@@ -159,6 +159,8 @@ app.get('/diafever', (req, res) => res.sendFile(path.join(__dirname, 'public', '
 
 app.use(express.static(path.join(__dirname, 'public')));
 
+try { require('./remove-duplicate-poems').removeDuplicatePoems(); } catch (err) { console.error('Removing duplicate POEMs failed', err); }
+
 app.listen(PORT, () => {
   console.log(`InfoRetriever running at http://localhost:${PORT}`);
   // AI help with searching: collect enrichment batches (and send new items daily, once a first

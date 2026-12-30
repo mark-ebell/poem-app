@@ -1158,5 +1158,27 @@
         "as determined by a formal clinical risk assessment tool (2025).<xref ref=\"poem362234\" resource=\"acc136\" />"
       ]
     ]
+  },
+  {
+    "chapter": "eee0021",
+    "note": "2005 AHA pulseless arrest algorithm removed as outdated (Mark Ebell, 2026-12-30); the text no longer refers to it",
+    "replace": [
+      [
+        "<figure_group>\n<figure id=\"fig001\">\n<caption>Pulseless Cardiac Arrest: Management.</caption>\n<graphic href=\"eee0021-w0001-y.gif\" />\n<caption_detail />\n</figure>\n</figure_group>\n",
+        ""
+      ],
+      [
+        "guidelines published elsewhere; the ACC&#x002F;AHA algorithm is shown in <xref ref=\"fig001\" />.<xref",
+        "guidelines published elsewhere.<xref"
+      ],
+      [
+        "as indicated in the Advanced Cardiac Life Support algorithm in <xref ref=\"fig001\" />.<xref",
+        "as indicated in the Advanced Cardiac Life Support algorithm.<xref"
+      ],
+      [
+        "please see the algorithm in <xref ref=\"fig001\" />.",
+        "please see the current American Heart Association Advanced Cardiac Life Support (ACLS) guidelines."
+      ]
+    ]
   }
 ]

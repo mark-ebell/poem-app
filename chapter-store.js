@@ -14,6 +14,7 @@ const path = require('path');
 const crypto = require('crypto');
 const db = require('./db');
 const { convertChapter, loadCalculatorLabels } = require('./chapter-convert');
+const { withoutRetiredLinks } = require('./retired-links');
 
 const DIR = path.join(__dirname, 'chapters');
 const XML_DIR = path.join(DIR, 'xml');
@@ -105,12 +106,13 @@ function latestVersion(id) {
   return db.prepare('SELECT * FROM chapter_versions WHERE chapter_id = ? ORDER BY id DESC LIMIT 1').get(id) || null;
 }
 
-// The live XML: the newest saved version, else the file. { xml, source: 'version'|'file', version }
+// The live XML: the newest saved version, else the file, without links to retired decision
+// tools. { xml, raw (as stored), source: 'version'|'file', version }
 function liveXml(id) {
   const v = latestVersion(id);
-  if (v) return { xml: v.xml, source: 'version', version: v };
-  const xml = fileXml(id);
-  return xml ? { xml, source: 'file', version: null } : null;
+  const raw = v ? v.xml : fileXml(id);
+  if (!raw) return null;
+  return { xml: withoutRetiredLinks(raw), raw, source: v ? 'version' : 'file', version: v };
 }
 
 // Converted chapters, newest use last (a small cache: chapters are about 100 KB each).
@@ -186,7 +188,7 @@ function editStatus() {
 function liveBase(id) {
   const live = liveXml(id);
   if (!live) return null;
-  return live.source === 'version' ? `version:${live.version.id}` : `file:${sha(live.xml)}`;
+  return live.source === 'version' ? `version:${live.version.id}` : `file:${sha(live.raw)}`;
 }
 
 function getDraft(id) {
