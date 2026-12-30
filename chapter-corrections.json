@@ -1936,5 +1936,57 @@
         "<pages>120.e1&#x2013;120.e18.</pages>\n</reference>\n<reference id=\"pubmed41252836\">\n<accessionId id=\"acc050\" href=\"info:pmid/41252836\" />\n<authors>Latimer K, Baci G, Layne M.</authors>\n<title>Iron deficiency anemia: Evaluation and management.</title>\n<source>Am Fam Physician</source>\n<pubdate>2025</pubdate>\n<volume>112</volume>\n<pages>538&#x2013;545.</pages>\n</reference>\n</References>"
       ]
     ]
+  },
+  {
+    "chapter": "eee0125",
+    "note": "Mark Ebell, 2026-12-30: insulin, potassium and dextrose steps updated to the 2024 consensus report (no bolus; 0.05 units/kg/h; hold insulin below potassium 3.5; dextrose at 250)",
+    "replace": [
+      [
+        "<listitem>After fluids have begun, add initial insulin bolus followed by continuous IV insulin drip. <evidence rating=\"B\" system=\"SORT\">B</evidence></listitem>",
+        "<listitem>After fluids have begun, and once potassium is above 3.5 mEq&#x002F;L, start a continuous IV insulin infusion without a bolus. <evidence rating=\"B\" system=\"SORT\">B</evidence></listitem>"
+      ],
+      [
+        "<listitem>After fluids have begun, add initial insulin bolus followed by continuous IV insulin drip. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed14693938\" resource=\"acc001\" />",
+        "<listitem>After fluids have begun, and once potassium is above 3.5 mEq&#x002F;L, start a continuous IV insulin infusion without a bolus. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ],
+      [
+        "If serum potassium is &lt;3.3 mEq&#x002F;L and renal function is established, hold insulin and give 20-40 mEq&#x002F;L potassium, given 2&#x002F;3 as KCl and 1&#x002F;3 KPO<sub>4</sub> until potassium &#x2265;3.3 mEq&#x002F;L. If serum potassium is &gt;5.0 mEq&#x002F;L, do not add potassium but check serum potassium every 2 hours. Once renal function is assured, and the potassium is &lt;5 and &#x2265;3.3, the infusion should contain 20-40 mEq&#x002F;L potassium, given 2&#x002F;3 as KCl and 1&#x002F;3 KPO<sub>4</sub>. Maintain serum potassium between 4 and 5 mEq&#x002F;L.",
+        "If serum potassium is &lt;3.5 mEq&#x002F;L and renal function is established, hold insulin and give potassium at 10 mEq&#x002F;h until potassium is &gt;3.5 mEq&#x002F;L. If serum potassium is &gt;5.0 mEq&#x002F;L, do not add potassium but check serum potassium every 2 hours. Once renal function is assured, and the potassium is 3.5 to 5.0 mEq&#x002F;L, add potassium to each liter of IV fluid (usually 20 mEq, range 10 to 30 mEq). Maintain serum potassium between 4 and 5 mEq&#x002F;L. Phosphate is not given routinely.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ],
+      [
+        "Once the serum glucose reaches 300 mg&#x002F;dL, change the fluid to D5 in 0.45&#x0025; NS to maintain glucose between 250 and 300 mg&#x002F;dL, until the serum osmolality is &lt;315 mOsm&#x002F;kg and the patient is alert.<xref ref=\"pubmed14693938\" resource=\"acc001\" />",
+        "Once the serum glucose is less than 250 mg&#x002F;dL, add 5&#x0025; or 10&#x0025; dextrose to the IV fluid to maintain glucose between 200 and 250 mg&#x002F;dL, until the serum osmolality is &lt;300 mOsm&#x002F;kg and mental status has improved.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ],
+      [
+        "Insulin should be withheld until the potassium is greater than 3.3 mEq&#x002F;L. An initial bolus of insulin of 0.15 units&#x002F;kg body wt followed by a continuous infusion of regular insulin at 0.1 unit&#x002F;kg&#x002F;h.",
+        "Insulin should be withheld until the potassium is greater than 3.5 mEq&#x002F;L. Give regular insulin as a continuous IV infusion at 0.05 units&#x002F;kg&#x002F;h, without a bolus. For mixed diabetic ketoacidosis and HHS (beta-hydroxybutyrate 3.0 mmol&#x002F;L or higher, pH less than 7.3, or bicarbonate less than 18 mEq&#x002F;L), use 0.1 units&#x002F;kg&#x002F;h.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ],
+      [
+        "If an inadequate response (less than 50-75 mg&#x002F;h) is not achieved, the continuous dose of IV insulin may be doubled.",
+        "If glucose is not falling, check the fluid balance and the infusion, then consider increasing the insulin dose. Glucose should not fall faster than 90 to 120 mg&#x002F;dL per hour, to reduce the risk of cerebral edema.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ],
+      [
+        "Once the blood glucose level is less than 300 mg&#x002F;dL, the fluids may be changed to D5 half normal saline (as above) and the continuous dose of insulin may be decreased to 0.05 units&#x002F;kg&#x002F;h until mental changes have cleared and hyperosmolarity has resolved. Institution of sliding scale insulin and conversion to home regimens may then occur.",
+        "Once the blood glucose level is less than 250 mg&#x002F;dL and dextrose has been added (as above), continue insulin at 0.05 units&#x002F;kg&#x002F;h and adjust it to keep glucose between 200 and 250 mg&#x002F;dL until mental changes have cleared and hyperosmolarity has resolved. Then start subcutaneous insulin, and continue the IV infusion for another 1 to 2 hours.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0258",
+    "note": "Mark Ebell, 2026-12-30: the AGA reference was a letter about the guideline (PMID 33387524); replaced by the guideline itself",
+    "replace": [
+      [
+        "<xref ref=\"pubmed33387524\" resource=\"acc031\" />",
+        "<xref ref=\"pubmed32810434\" resource=\"acc031\" />"
+      ],
+      [
+        "<reference id=\"pubmed33387524\">\n<accessionId id=\"acc031\" href=\"info:pmid/33387524\" />\n<authors>Hew S, Goss K.</authors>",
+        "<reference id=\"pubmed32810434\">\n<accessionId id=\"acc031\" href=\"info:pmid/32810434\" />\n<authors>Ko CW, Siddique SM, Patel A, Harris A, Sultan S, Altayar O, Falck-Ytter Y.</authors>"
+      ],
+      [
+        "<pubdate>2021</pubdate>\n<volume>160</volume>\n<pages>2616.</pages>",
+        "<pubdate>2020</pubdate>\n<volume>159</volume>\n<pages>1085&#x2013;1094.</pages>"
+      ]
+    ]
   }
 ]
