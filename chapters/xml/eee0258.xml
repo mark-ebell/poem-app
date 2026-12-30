@@ -80,7 +80,7 @@
 <listitem>High-risk infants in the age groups 6 to 12 months should receive iron supplementation, but the efficacy of screening all infants in this age group is uncertain.<evidence rating="B" system="SORT">B</evidence><xref ref="pubmed26347426" resource="acc018" /></listitem>
 <listitem>Ferritin is the best test to diagnose iron deficiency anemia.<evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>Patients older than 65 years with iron deficiency anemia should be screened for gastrointestinal malignancy.<evidence rating="C" system="SORT">C</evidence></listitem>
-<listitem>Treatment is with 60 to 65 mg of elemental iron taken orally in a fasting state as ferrous sulfate or ferrous gluconate.<evidence rating="B" system="SORT">B</evidence><xref ref="pubmed34497146" resource="acc033" /></listitem>
+<listitem>Treatment is with 60 to 65 mg of elemental iron taken orally in a fasting state as ferrous sulfate or ferrous gluconate, once a day or every other day.<evidence rating="B" system="SORT">B</evidence><xref ref="pubmed34497146" resource="acc033" /><xref ref="pubmed41252836" resource="acc050" /></listitem>
 </list>
 </BottomLine>
 <definition>Iron deficiency anemia (IDA) is characterized by diminished red blood cell production resulting from low levels of iron stored in the body.</definition>
@@ -204,8 +204,8 @@
 <Diagnostic_testing>
 <list style="bulleted">
 <listitem>Laboratory patterns for different types of anemia are listed in <xref ref="table001" />.</listitem>
-<listitem>Ferritin is the most accurate diagnostic test for IDA in the elderly and in <resourceLink href="info:wiley/eep-dx/161">patients with cirrhosis.</resourceLink> A ferritin less than 15 to 19 ng&#x002F;dL is diagnostic for IDA in the elderly; a higher cutoff is recommended in patients with <resourceLink href="info:wiley/eep-dx/161">cirrhosis</resourceLink>. Iron deficiency is very unlikely when ferritin is &gt;100 ng&#x002F;dL. There are different cut off levels of ferritin in the literature. A higher cut-point of ferritin is recommended in diseases of inflammation such as heart failure or chronic kidney disease.</listitem>
-<listitem>At a threshold of 30 micrograms&#x002F;L, ferritin is reasonably sensitive with high specificity for iron deficient anemia in people presenting for medical care. <xref ref="pubmed34028001" resource="acc036" />The cut off point for ferritin differs with age and individuals with infection or inflammatory disease.</listitem>
+<listitem>Ferritin is the most accurate diagnostic test for IDA in the elderly and in <resourceLink href="info:wiley/eep-dx/161">patients with cirrhosis.</resourceLink> In adults with anemia and no inflammation, a ferritin less than 45 ng&#x002F;mL is diagnostic of iron deficiency, as is a ferritin of 45 to 99 ng&#x002F;mL with a transferrin saturation less than 20&#x0025;.<xref ref="pubmed41252836" resource="acc050" /> A higher cutoff is recommended in patients with <resourceLink href="info:wiley/eep-dx/161">cirrhosis</resourceLink>. Without inflammation, iron deficiency is very unlikely when ferritin is &gt;100 ng&#x002F;mL. In patients with inflammation, such as those with heart failure or chronic kidney disease, a ferritin less than 100 ng&#x002F;mL is diagnostic.<xref ref="pubmed41252836" resource="acc050" /></listitem>
+<listitem>Other sources use lower cutoffs. At a threshold of 30 ng&#x002F;mL, ferritin is reasonably sensitive with high specificity for iron deficient anemia in people presenting for medical care. <xref ref="pubmed34028001" resource="acc036" />The cut off point for ferritin differs with age and individuals with infection or inflammatory disease.</listitem>
 <listitem>Transferrin saturation may be helpful if a false negative serum ferritin is suspected.<xref ref="pubmed34497146" resource="acc033" /></listitem>
 <listitem>British Society of Gastroenterology guidelines (2021) recommend screening for celiac disease, and upper and lower GI tract endoscopy for persons with confirmed IDA. <xref ref="pubmed34497146" resource="acc033" />Fecal immunochemical testing may have a role in risk stratification. Patients with negative upper and lower endoscopy should have capsule endoscopy to evaluate the small bowel as a source of bleeding.<xref ref="pubmed34497146" resource="acc033" /></listitem>
 <listitem>Hemoglobin &lt;11 g&#x002F;dL is specific but not sensitive for <resourceLink href="info:wiley/eep-dx/372">IDA in infants</resourceLink>.<xref ref="guideline9274" resource="acc004" /><xref ref="pubmed30487142" resource="acc021" /></listitem>
@@ -239,7 +239,7 @@
 </Treatment_BL>
 <Treatment_Drug>
 <list style="bulleted">
-<listitem>Recommended treatment for most patients with IDA is oral iron therapy with the equivalent of 65 mg elemental iron daily using any version of iron supplement (<xref ref="table002" />). Higher doses are not necessary and increase side effects.<xref ref="pubmed34497146" resource="acc033" /><xref ref="pubmed9563847" resource="acc002" /></listitem>
+<listitem>Recommended treatment for most patients with IDA is oral iron therapy with the equivalent of 65 mg elemental iron, once a day or every other day, using any version of iron supplement (<xref ref="table002" />). Every-other-day dosing improves absorption.<xref ref="pubmed41252836" resource="acc050" /> Higher doses are not necessary and increase side effects.<xref ref="pubmed34497146" resource="acc033" /><xref ref="pubmed9563847" resource="acc002" /></listitem>
 <listitem>The usual duration of oral iron is 4 months.<xref ref="pubmed9563847" resource="acc002" /> Response to therapy should be assessed after 2 to 4 weeks.<xref ref="pubmed34497146" resource="acc033" /></listitem>
 <listitem>A Cochrane review has shown that intermittent iron supplementation may be as effective as daily supplementation in preventing or controlling anemia in adolescents and menstruating adult women.<xref ref="pubmed30699468" resource="acc022" /></listitem>
 <listitem>Oral iron therapy should be taken in a fasting state with no food intake for at least one hour afterward. Taking vitamin C with oral iron is not beneficial.<xref ref="pubmed34497146" resource="acc033" /> However, dietary increaes in vitamin C to improve absorption of dietary iron sources was found to be beneficial. <xref ref="pubmed35893877" resource="acc043" /></listitem>
@@ -813,6 +813,15 @@
 <pubdate>2025</pubdate>
 <volume>233</volume>
 <pages>120.e1&#x2013;120.e18.</pages>
+</reference>
+<reference id="pubmed41252836">
+<accessionId id="acc050" href="info:pmid/41252836" />
+<authors>Latimer K, Baci G, Layne M.</authors>
+<title>Iron deficiency anemia: Evaluation and management.</title>
+<source>Am Fam Physician</source>
+<pubdate>2025</pubdate>
+<volume>112</volume>
+<pages>538&#x2013;545.</pages>
 </reference>
 </References>
 <Web_Sites />

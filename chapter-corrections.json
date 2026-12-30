@@ -1882,5 +1882,59 @@
         "e212&#x2013;e316.</pages>\n</reference>\n<reference id=\"pubmed36521481\">\n<accessionId id=\"acc110\" href=\"info:pmid/36521481\" />\n<authors>Coles S, Fisher L, Lin KW, Lyon C, Vosooney AA, Bird MD.</authors>\n<title>Blood pressure targets in adults with hypertension: A clinical practice guideline from the AAFP.</title>\n<source>Am Fam Physician</source>\n<pubdate>2022</pubdate>\n<volume>106</volume>\n<pages>722A&#x2013;722K.</pages>\n</reference>\n</References>"
       ]
     ]
+  },
+  {
+    "chapter": "eee0266",
+    "note": "Mark Ebell, 2026-12-30: anti-D dose is micrograms, not mg; therapy not required ABOVE 30,000 platelets",
+    "replace": [
+      [
+        "Therapy is not required for platelet counts of less than 30,000.",
+        "Therapy is not required for platelet counts of more than 30,000&#x002F;mm<sup>3</sup>."
+      ],
+      [
+        "The usual dose is 50 mg&#x002F;kg and increases",
+        "The usual dose is 50 micrograms&#x002F;kg and increases"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0125",
+    "note": "Mark Ebell, 2026-12-30: insulin rate is per kg",
+    "replace": [
+      [
+        "decreased to 0.05 units&#x002F;h until",
+        "decreased to 0.05 units&#x002F;kg&#x002F;h until"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0258",
+    "note": "Mark Ebell, 2026-12-30: ferritin cutoffs and units updated; every-other-day oral iron added (Am Fam Physician 2025)",
+    "replace": [
+      [
+        "as ferrous sulfate or ferrous gluconate.<evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed34497146\" resource=\"acc033\" />",
+        "as ferrous sulfate or ferrous gluconate, once a day or every other day.<evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed34497146\" resource=\"acc033\" /><xref ref=\"pubmed41252836\" resource=\"acc050\" />"
+      ],
+      [
+        "A ferritin less than 15 to 19 ng&#x002F;dL is diagnostic for IDA in the elderly; a higher cutoff is recommended in patients with",
+        "In adults with anemia and no inflammation, a ferritin less than 45 ng&#x002F;mL is diagnostic of iron deficiency, as is a ferritin of 45 to 99 ng&#x002F;mL with a transferrin saturation less than 20&#x0025;.<xref ref=\"pubmed41252836\" resource=\"acc050\" /> A higher cutoff is recommended in patients with"
+      ],
+      [
+        "Iron deficiency is very unlikely when ferritin is &gt;100 ng&#x002F;dL. There are different cut off levels of ferritin in the literature. A higher cut-point of ferritin is recommended in diseases of inflammation such as heart failure or chronic kidney disease.",
+        "Without inflammation, iron deficiency is very unlikely when ferritin is &gt;100 ng&#x002F;mL. In patients with inflammation, such as those with heart failure or chronic kidney disease, a ferritin less than 100 ng&#x002F;mL is diagnostic.<xref ref=\"pubmed41252836\" resource=\"acc050\" />"
+      ],
+      [
+        "At a threshold of 30 micrograms&#x002F;L, ferritin",
+        "Other sources use lower cutoffs. At a threshold of 30 ng&#x002F;mL, ferritin"
+      ],
+      [
+        "equivalent of 65 mg elemental iron daily using any version of iron supplement (<xref ref=\"table002\" />).",
+        "equivalent of 65 mg elemental iron, once a day or every other day, using any version of iron supplement (<xref ref=\"table002\" />). Every-other-day dosing improves absorption.<xref ref=\"pubmed41252836\" resource=\"acc050\" />"
+      ],
+      [
+        "<pages>120.e1&#x2013;120.e18.</pages>\n</reference>\n</References>",
+        "<pages>120.e1&#x2013;120.e18.</pages>\n</reference>\n<reference id=\"pubmed41252836\">\n<accessionId id=\"acc050\" href=\"info:pmid/41252836\" />\n<authors>Latimer K, Baci G, Layne M.</authors>\n<title>Iron deficiency anemia: Evaluation and management.</title>\n<source>Am Fam Physician</source>\n<pubdate>2025</pubdate>\n<volume>112</volume>\n<pages>538&#x2013;545.</pages>\n</reference>\n</References>"
+      ]
+    ]
   }
 ]
