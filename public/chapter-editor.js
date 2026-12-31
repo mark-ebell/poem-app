@@ -59,6 +59,24 @@ async function loadList() {
   libraryData(chapters); // reloads the study library, and the open chapter's PDFs with it
 }
 
+// The list again when the editor comes back to this tab or window, so reviews that others
+// started, or that were loaded on the server, show without reloading the page. Only the
+// list: the open chapter, the schedule and the study library stay as they are.
+let refreshedAt = 0;
+async function refreshList() {
+  if (!api || document.hidden || !$('ceList').offsetParent || Date.now() - refreshedAt < 1000) return;
+  refreshedAt = Date.now();
+  let data;
+  try { data = await api('/chapter-edit'); } catch { return; } // keep the list that is there
+  // Redrawn only when something changed, so a click on the list is not lost.
+  if (JSON.stringify([data.chapters, data.monthly]) === JSON.stringify([chapters, monthly])) return;
+  ({ chapters, editors, me: myUsername, monthly } = data);
+  renderMonthly();
+  const at = $('ceList').scrollTop;
+  renderList();
+  $('ceList').scrollTop = at;
+}
+
 // The monthly updates: this month's chapters, recent runs, and running this month's now.
 function renderMonthly() {
   const box = $('ceMonthly');
@@ -1036,6 +1054,9 @@ export function loadChapterEditor(apiFn, user) {
   loadList();
 }
 
+$('tabBtnChapterEdit').addEventListener('click', () => setTimeout(refreshList)); // once the tab is showing
+document.addEventListener('visibilitychange', refreshList);
+window.addEventListener('focus', refreshList);
 $('ceFilter').addEventListener('input', renderList);
 $('ceShow').addEventListener('change', renderList);
 $('cePlanSave').addEventListener('click', savePlan);
