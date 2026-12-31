@@ -377,7 +377,9 @@ function insertTracked(text, range) {
   if (inDel) range.setStartAfter(inDel), range.collapse(true);
   const inIns = markOf(range.startContainer, 'ins');
   if (inIns && mine(inIns)) {
-    range.insertNode(document.createTextNode(text));
+    const t = document.createTextNode(text);
+    range.insertNode(t);
+    placeCaret(t, 'end');
   } else {
     // Continue a tracked insertion of mine right before the cursor, or start a new one.
     const prev = range.startContainer.nodeType === 3 && range.startOffset === 0 ? range.startContainer.previousSibling
@@ -394,10 +396,7 @@ function insertTracked(text, range) {
     ins.textContent = text;
     range.insertNode(ins);
     placeCaret(ins, 'end');
-    return;
   }
-  const sel = window.getSelection();
-  sel.collapseToEnd();
 }
 
 function placeCaret(node, where) {
@@ -409,8 +408,9 @@ function placeCaret(node, where) {
 }
 
 // Marks a range as deleted: text the editor inserted is simply removed; anything else is
-// wrapped in a tracked deletion. Returns the node the cursor should sit beside.
-function deleteTracked(range) {
+// wrapped in a tracked deletion. Returns where the cursor goes, as a collapsed range: before
+// what was deleted, or after it (after = true); null if nothing was.
+function deleteTracked(range, after) {
   const part = partOf(range.commonAncestorContainer);
   if (!part) return null;
   // Text pieces and single units (citations, SORT ratings) inside the range.
@@ -435,16 +435,28 @@ function deleteTracked(range) {
     pieces.push(node);
   }
   let anchor = null;
+  const anchors = [], spots = [];
+  const removed = node => { // takes it out, leaving an empty text node to mark the place
+    const spot = document.createTextNode('');
+    spots.push(spot);
+    node.replaceWith(spot);
+    return spot;
+  };
   for (const p of pieces) {
+    if (anchor) anchors.push(anchor);
+    if (!p.isConnected) continue; // its deletion was joined with the one beside it
     if (markOf(p, 'del')) { anchor = p; continue; } // already deleted
     const st = structural(p);
     if (st && !isIns(st)) { anchor = p; continue; } // in a deleted row, column or table
-    if (st && mine(st) && !markOf(p, 'ins')) { anchor = p.previousSibling || p.parentNode; p.remove(); continue; } // in a row I added
+    if (st && mine(st) && !markOf(p, 'ins')) { anchor = removed(p); continue; } // in a row I added
     const ins = markOf(p, 'ins');
     if (ins && mine(ins)) { // my own insertion: just remove it
-      anchor = ins;
-      p.remove();
-      if (!ins.textContent.replace(new RegExp(ZWSP, 'g'), '') && !ins.querySelector('a,button')) { anchor = ins.nextSibling || ins.parentNode; ins.remove(); }
+      anchor = removed(p);
+      if (!ins.textContent.replace(new RegExp(ZWSP, 'g'), '') && !ins.querySelector('a,button')) {
+        const li = ins.closest('li');
+        if (li && blank(li)) ins.replaceChildren(ZWSP, anchor); // keeps a place to type in the bullet
+        else anchor = removed(ins);
+      }
       continue;
     }
     const prev = p.previousSibling, next = p.nextSibling;
@@ -455,7 +467,18 @@ function deleteTracked(range) {
     del.appendChild(p);
     anchor = mergeDeletions(del);
   }
-  return anchor;
+  if (anchor) anchors.push(anchor);
+  const live = anchors.filter(n => n.isConnected);
+  if (!live.length) return null;
+  const at = after ? live[live.length - 1] : live[0];
+  const caret = document.createRange();
+  const before = spots.includes(at) && at.previousSibling;
+  if (before && before.nodeType === 3) caret.setStart(before, before.length); // in the text, where the letters were
+  else if (after) caret.setStartAfter(at);
+  else caret.setStartBefore(at);
+  caret.collapse(true);
+  spots.forEach(s => s.remove());
+  return caret;
 }
 
 // Neighbouring deletions by the same editor become one change (as a run of Backspaces does in Word).
@@ -496,8 +519,8 @@ function onBeforeInput(e) {
     text = text.replace(/\s*\n\s*/g, ' ');
     const r = target();
     if (!r.collapsed) {
-      const anchor = deleteTracked(r);
-      if (anchor) { const c = document.createRange(); c.setStartAfter(anchor); c.collapse(true); insertTracked(text, c); }
+      const caret = deleteTracked(r, true);
+      if (caret) insertTracked(text, caret);
     } else {
       insertTracked(text, r);
     }
@@ -505,25 +528,23 @@ function onBeforeInput(e) {
     return;
   }
   if (t.startsWith('delete')) {
+    if (sel.isCollapsed && removeBlankBullet(part, bulletAt(sel.anchorNode))) { changed(); return; }
     let r = target();
     if (r.collapsed) { // e.g. a deletion the browser gave no range for: one character
       sel.modify && sel.modify('extend', t.endsWith('Forward') ? 'forward' : 'backward', t.includes('Word') ? 'word' : 'character');
       r = sel.getRangeAt(0).cloneRange();
     }
-    const anchor = deleteTracked(r);
-    if (anchor && anchor.isConnected) {
-      const c = document.createRange();
-      if (t.endsWith('Forward')) c.setStartAfter(anchor); else c.setStartBefore(anchor);
-      c.collapse(true);
+    const caret = deleteTracked(r, t.endsWith('Forward'));
+    if (caret) {
       sel.removeAllRanges();
-      sel.addRange(c);
+      sel.addRange(caret);
     }
     changed();
     return;
   }
   if (t === 'insertParagraph' || t === 'insertLineBreak') {
     // Enter in a bullet starts a new (inserted) bullet after it.
-    const li = (() => { for (let n = sel.anchorNode; n && n !== part; n = n.parentNode) if (n.nodeName === 'LI') return n; return null; })();
+    const li = bulletAt(sel.anchorNode);
     if (!li) return;
     const newLi = document.createElement('li');
     const ins = makeMark('ins');
@@ -535,6 +556,110 @@ function onBeforeInput(e) {
   }
 }
 
+// ---------- Bullets ----------
+const isList = n => !!n && (n.nodeName === 'UL' || n.nodeName === 'OL');
+const bulletAt = node => { // the bullet the node is in, or null
+  for (let n = node; n && !(n.classList && n.classList.contains('ce-content')); n = n.parentNode) if (n.nodeName === 'LI') return n;
+  return null;
+};
+const hasWords = n => !!n.textContent.replace(new RegExp(`[\\s${ZWSP}]`, 'g'), '') || !!(n.nodeType === 1 && (n.matches('a,button') || n.querySelector('a,button')));
+const blank = li => !hasWords(li);
+
+// Backspace or Delete in an empty bullet removes the bullet.
+function removeBlankBullet(part, li) {
+  if (!li || !blank(li)) return false;
+  const all = Array.from(part.querySelectorAll('li'));
+  if (all.length < 2) return false;
+  const i = all.indexOf(li), near = all[i - 1] || all[i + 1];
+  const list = li.parentNode;
+  li.remove();
+  if (isList(list) && !list.querySelector('li')) list.remove();
+  const own = Array.from(near.childNodes).filter(n => !isList(n) && hasWords(n));
+  const at = own[own.length - 1];
+  if (at) { const r = document.createRange(); r.setStartAfter(at); r.collapse(true); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } else placeCaret(near, 'end');
+  return true;
+}
+
+// The bullets at the cursor or in the selection, without those inside another of them
+// (sub-bullets move with their bullet).
+function selectedBullets() {
+  const sel = window.getSelection();
+  const r = sel.rangeCount && partOf(sel.anchorNode) ? sel.getRangeAt(0) : savedRange;
+  if (!r || !r.startContainer.isConnected) return [];
+  const part = partOf(r.commonAncestorContainer);
+  if (!part || !part.isContentEditable) return [];
+  const found = new Set();
+  if (!r.collapsed) {
+    const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!r.intersectsNode(n) || !n.nodeValue.trim()) continue;
+      const from = n === r.startContainer ? r.startOffset : 0, to = n === r.endContainer ? r.endOffset : n.length;
+      const li = to > from && bulletAt(n);
+      if (li) found.add(li);
+    }
+  }
+  if (!found.size && bulletAt(r.startContainer)) found.add(bulletAt(r.startContainer));
+  return [...found].filter(li => { for (let p = bulletAt(li.parentNode); p; p = bulletAt(p.parentNode)) if (found.has(p)) return false; return true; });
+}
+
+const bulletBefore = li => { let p = li.previousElementSibling; while (p && p.nodeName !== 'LI') p = p.previousElementSibling; return p; };
+const canIndent = li => isList(li.parentNode) && !!bulletBefore(li);
+const canOutdent = li => isList(li.parentNode) && !!bulletAt(li.parentNode);
+
+// The list at the very end of a bullet, made if there is none.
+function subList(li, like) {
+  let last = li.lastChild;
+  while (last && !isList(last) && !hasWords(last)) last = last.previousSibling;
+  return isList(last) ? last : li.appendChild(document.createElement(like.nodeName));
+}
+
+// One level in: the bullet becomes the last sub-bullet of the bullet above it.
+function indent(li) {
+  subList(bulletBefore(li), li.parentNode).append(li);
+}
+
+// One level out: it follows the bullet it was under. What came after it there stays where it
+// is on the page, as its own sub-bullets.
+function outdent(li) {
+  const list = li.parentNode, parent = bulletAt(list);
+  const later = [];
+  for (let n = li.nextSibling; n; n = n.nextSibling) if (n.nodeName === 'LI') later.push(n);
+  if (later.length) subList(li, list).append(...later);
+  let top = list;
+  while (top.parentNode !== parent) top = top.parentNode;
+  const rest = [];
+  for (let n = top.nextSibling; n; n = n.nextSibling) rest.push(n);
+  li.append(...rest);
+  parent.after(li);
+  if (!list.querySelector('li')) list.remove();
+}
+
+// Indents (or outdents) the selected bullets. Like bold, this is made at once and is not a
+// tracked change; Undo takes it back.
+function shiftBullets(inward) {
+  const bullets = selectedBullets();
+  const stuck = new Set();
+  const move = bullets.filter(li => {
+    const ok = inward ? canIndent(li) && !stuck.has(bulletBefore(li)) : canOutdent(li);
+    if (!ok) stuck.add(li);
+    return ok;
+  });
+  if (!move.length) return;
+  snapshot(partOf(move[0]));
+  const sel = window.getSelection();
+  const at = sel.rangeCount ? [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset] : null;
+  move.forEach(inward ? indent : outdent);
+  if (at && at[0].isConnected && at[2].isConnected) sel.setBaseAndExtent(...at); // moving a bullet drops the cursor
+  changed();
+  updateIndentButtons();
+}
+
+function updateIndentButtons() {
+  const bullets = $('ceEditor').classList.contains('hidden') ? [] : selectedBullets();
+  $('ceIndent').disabled = !bullets.some(canIndent);
+  $('ceOutdent').disabled = !bullets.some(canOutdent);
+}
+
 function onKeyDown(e) {
   const key = e.key.toLowerCase();
   if ((e.metaKey || e.ctrlKey) && ((key === 'z' && e.shiftKey) || key === 'y')) { e.preventDefault(); redo(); return; }
@@ -543,7 +668,10 @@ function onKeyDown(e) {
     const sel = window.getSelection();
     const n = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentNode);
     const cell = n && n.closest('td, th');
-    if (!cell || !e.currentTarget.contains(cell)) return;
+    if (!cell || !e.currentTarget.contains(cell)) { // in a bullet: one level in, or out with Shift
+      if (bulletAt(sel.anchorNode)) { e.preventDefault(); shiftBullets(!e.shiftKey); }
+      return;
+    }
     e.preventDefault();
     const cells = Array.from(cell.closest('table').querySelectorAll('td, th')).filter(c => !c.closest('.tc-del'));
     const i = cells.indexOf(cell) + (e.shiftKey ? -1 : 1);
@@ -641,7 +769,12 @@ function resolveOne(node, accept) {
   }
   const li = node.closest('li');
   if (keep) node.replaceWith(...Array.from(node.childNodes)); else node.remove();
-  if (li && !li.textContent.replace(new RegExp(`[\\s${ZWSP}]`, 'g'), '') && !li.querySelector('a,button')) li.remove();
+  if (!li) return;
+  if (blank(li)) { li.remove(); return; }
+  // Its own text is gone but it has sub-bullets: they take its place.
+  if (isList(li.parentNode) && !Array.from(li.childNodes).some(n => !isList(n) && hasWords(n))) {
+    li.replaceWith(...Array.from(li.children).filter(isList).flatMap(l => Array.from(l.children)));
+  }
 }
 
 function resolveCurrent(accept) {
@@ -791,7 +924,7 @@ function updateButtons() {
 // ---------- Insert reference ----------
 function rememberCursor() {
   const sel = window.getSelection();
-  if (sel.rangeCount && partOf(sel.anchorNode) && partOf(sel.anchorNode).isContentEditable) savedRange = sel.getRangeAt(0).cloneRange();
+  if (sel.rangeCount && partOf(sel.anchorNode) && partOf(sel.anchorNode).isContentEditable) { savedRange = sel.getRangeAt(0).cloneRange(); updateIndentButtons(); }
 }
 
 function openRefDialog() {
@@ -1079,6 +1212,10 @@ $('ceInsertRef').addEventListener('click', openRefDialog);
 [['ceTable', insertTable], ['ceRowAdd', addRow], ['ceColAdd', addColumn], ['ceRowDel', deleteRow], ['ceColDel', deleteColumn], ['ceTableDel', deleteTable]].forEach(([id, fn]) => {
   $(id).addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
   $(id).addEventListener('click', fn);
+});
+[['ceIndent', true], ['ceOutdent', false]].forEach(([id, inward]) => {
+  $(id).addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
+  $(id).addEventListener('click', () => shiftBullets(inward));
 });
 [['ceBold', 'bold'], ['ceItalic', 'italic'], ['ceSup', 'superscript'], ['ceSub', 'subscript']].forEach(([id, cmd]) => {
   $(id).addEventListener('mousedown', e => e.preventDefault());
