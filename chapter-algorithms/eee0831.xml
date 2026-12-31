@@ -42,7 +42,7 @@
 <cell type="decision" id="cell-7">
 <label>Is the GBS isolate susceptible to clindamycin?</label>
 <path target="cell-13">Yes, confirmed</path>
-<path target="cell-14">Resistant or not known</path>
+<path target="cell-14">Not susceptible, or not known</path>
 </cell>
 <cell type="action" id="cell-8">
 <label>No GBS prophylaxis, even if the culture was positive. Give the usual preoperative antibiotic dose.</label>
@@ -54,7 +54,7 @@
 <label>No prophylaxis for now. Start it if a risk factor develops, even if an intrapartum nucleic acid test was negative.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Penicillin G 5 million units IV, then 3 million units IV every 4 hours until delivery, OR ampicillin 2 g IV, then 1 g IV every 4 hours until delivery.</label>
+<label>Penicillin G 5 million units IV, then 2.5 to 3 million units IV every 4 hours until delivery, OR ampicillin 2 g IV, then 1 g IV every 4 hours until delivery.</label>
 </cell>
 <cell type="action" id="cell-12">
 <label>Cefazolin 2 g IV, then 1 g IV every 8 hours until delivery.</label>

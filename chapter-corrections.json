@@ -1998,5 +1998,123 @@
         "A rise in measured sodium as glucose falls is expected and is not by itself a reason to give hypotonic fluid. In adults without heart or kidney disease, give 0.9&#x0025; saline or a balanced crystalloid at 500 to 1,000 mL&#x002F;h for the first 2 to 4 hours; for severe hypovolemia or shock, give 1 L&#x002F;h until perfusion improves. In frail older adults and those with heart or kidney failure, use small boluses (such as 250 mL) and reassess after each. Then continue isotonic fluid, guided by hemodynamic state, fluid balance, and sodium. Aim to replace half the deficit in 8 to 12 hours and the rest within 24 to 48 hours, more slowly in those at risk of fluid overload. Use 0.45&#x0025; saline only if osmolality is not falling despite enough fluid and insulin. Serum sodium should not fall by more than 10 mEq&#x002F;L in 24 hours.<xref ref=\"pubmed39052901\" resource=\"acc009\" />"
       ]
     ]
+  },
+  {
+    "chapter": "eee0477",
+    "note": "Mark Ebell, 2026-12-30: oral terbutaline and sublingual nifedipine doses removed",
+    "replace": [
+      [
+        "<strong>Beta-mimetics</strong> (e.g., terbutaline 2.5-5.0 mg every 4 hours) decrease",
+        "<strong>Beta-mimetics</strong> decrease"
+      ],
+      [
+        "<strong>CCBs</strong> (e.g., nifedipine loading dose 10-20 mg sublingual every 20 minutes x3 followed by 10-20 mg every 6 hours) were",
+        "<strong>CCBs</strong> (e.g., oral nifedipine) were"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0017",
+    "note": "Mark Ebell, 2026-12-30: adenosine doses follow Figure 2 and the 2025 AHA guideline, which is added to the references",
+    "replace": [
+      [
+        "given by a rapid peripheral intravenous push of 6 mg to 12 mg followed by a 10 to 30 mL saline flush. Increasing doses of 12 to 18 mg may be repeated twice. Administration",
+        "given by a rapid peripheral intravenous push of 6 mg followed by a 10 to 30 mL saline flush. If the tachycardia does not end, give 12 mg.<xref ref=\"pubmed41122884\" resource=\"acc043\" /> Administration"
+      ],
+      [
+        "<reference id=\"pubmed37149956\">\n<accessionId id=\"acc042\" href=\"info:pmid/37149956\" />\n<authors>Chen JL, Hsiao CH, Yen CC.</authors>\n<title>Prognostic value of cardiac troponin in elderly patients with paroxysmal supraventricular tachycardia: A multicenter study.</title>\n<source>Am J Emerg Med</source>\n<pubdate>2023</pubdate>\n<volume>69</volume>\n<pages>167&#x2013;172</pages>\n</reference>\n</References>",
+        "<reference id=\"pubmed37149956\">\n<accessionId id=\"acc042\" href=\"info:pmid/37149956\" />\n<authors>Chen JL, Hsiao CH, Yen CC.</authors>\n<title>Prognostic value of cardiac troponin in elderly patients with paroxysmal supraventricular tachycardia: A multicenter study.</title>\n<source>Am J Emerg Med</source>\n<pubdate>2023</pubdate>\n<volume>69</volume>\n<pages>167&#x2013;172</pages>\n</reference>\n<reference id=\"pubmed41122884\">\n<accessionId id=\"acc043\" href=\"info:pmid/41122884\" />\n<authors>Wigginton JG, Agarwal S, Bartos JA, Coute RA, Drennan IR, Haamid A, Kudenchuk PJ, Link MS, Panchal AR, Pelter MM, Del Rios M, Rodriguez AJ, Perman SM, Sanko S, Kotini-Shah P, Kurz MC.</authors>\n<title>Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care.</title>\n<source>Circulation</source>\n<pubdate>2025</pubdate>\n<volume>152</volume>\n<pages>S538&#x2013;S577.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0723",
+    "note": "Mark Ebell, 2026-12-30: white cell count threshold corrected",
+    "replace": [
+      [
+        "WBC &lt;400 or",
+        "WBC &lt;4,000 or"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0034",
+    "note": "Mark Ebell, 2026-12-30: spironolactone, not aldosterone, for resistant hypertension",
+    "replace": [
+      [
+        "Aldosterone or amiloride are good options",
+        "Spironolactone or amiloride are good options"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0865",
+    "note": "Mark Ebell, 2026-12-30: Figures 1 and 2 removed",
+    "replace": [
+      [
+        "<xref ref=\"fig001\" />, <xref ref=\"fig002\" />, and <xref ref=\"fig003\" /> show perioperative management strategies for patients according to their heart disease and surgical risks.",
+        "<xref ref=\"fig003\" /> shows perioperative management for patients on antiplatelet therapy who are at high cardiovascular risk, and <xref ref=\"fig006\" /> shows management of patients taking aspirin, a P2Y12 inhibitor, or both."
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0831",
+    "note": "Mark Ebell, 2026-12-30: GBS prophylaxis doses added; clindamycin susceptibility decides the drug; ACOG Committee Opinion 797 added to the references",
+    "replace": [
+      [
+        "<listitem>The antibiotic of choice is penicillin or ampicillin. If a severe penicillin allergy is present, sensitivities for clindamycin and erythromycin should be conducted, otherwise cefazolin should be used. If GBS is resistant to clindamycin, then treatment with vancomycin is indicated.<xref ref=\"pubmed21088663\" resource=\"acc102\" /></listitem>",
+        "<listitem>Give penicillin G, 5 million units IV, then 2.5 to 3 million units IV every 4 hours until delivery, or ampicillin, 2 g IV, then 1 g IV every 4 hours until delivery.<xref ref=\"pubmed31977795\" resource=\"acc150\" /></listitem>\n<listitem>For patients allergic to penicillin:<list style=\"bulleted\">\n<listitem>Low risk of a severe reaction: cefazolin, 2 g IV, then 1 g IV every 8 hours until delivery.<xref ref=\"pubmed31977795\" resource=\"acc150\" /></listitem>\n<listitem>High risk of a severe reaction, and the isolate is susceptible to clindamycin: clindamycin, 900 mg IV every 8 hours until delivery.<xref ref=\"pubmed31977795\" resource=\"acc150\" /></listitem>\n<listitem>High risk of a severe reaction, and the isolate is not susceptible to clindamycin: vancomycin, 20 mg&#x002F;kg IV (maximum 2,000 mg) over at least 1 hour, every 8 hours until delivery.<xref ref=\"pubmed31977795\" resource=\"acc150\" /></listitem>\n</list>\n</listitem>"
+      ],
+      [
+        "<reference id=\"pubmed40925657\">\n<accessionId id=\"acc149\" href=\"info:pmid/40925657\" />\n<authors>Sujan MJ, Skarstad HM, Rosvold G, Fougner SL, Follestad T, Salvesen K&#x00C5;, Moholdt T.</authors>\n<title>Time restricted eating and exercise training before and during pregnancy for people with increased risk of gestational diabetes: single centre randomised controlled trial (BEFORE THE BEGINNING).</title>\n<source>BMJ</source>\n<pubdate>2025</pubdate>\n<volume>390</volume>\n<pages>e083398.</pages>\n</reference>\n</References>",
+        "<reference id=\"pubmed40925657\">\n<accessionId id=\"acc149\" href=\"info:pmid/40925657\" />\n<authors>Sujan MJ, Skarstad HM, Rosvold G, Fougner SL, Follestad T, Salvesen K&#x00C5;, Moholdt T.</authors>\n<title>Time restricted eating and exercise training before and during pregnancy for people with increased risk of gestational diabetes: single centre randomised controlled trial (BEFORE THE BEGINNING).</title>\n<source>BMJ</source>\n<pubdate>2025</pubdate>\n<volume>390</volume>\n<pages>e083398.</pages>\n</reference>\n<reference id=\"pubmed31977795\">\n<accessionId id=\"acc150\" href=\"info:pmid/31977795\" />\n<authors>American College of Obstetricians and Gynecologists.</authors>\n<title>Prevention of Group B Streptococcal Early-Onset Disease in Newborns: ACOG Committee Opinion, Number 797.</title>\n<source>Obstet Gynecol</source>\n<pubdate>2020</pubdate>\n<volume>135</volume>\n<pages>e51&#x2013;e72.</pages>\n</reference>\n</References>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0594",
+    "note": "Mark Ebell, 2026-12-30: consider chelation and hospitalization at 45 mcg/dL or more",
+    "replace": [
+      [
+        "Chelation therapy is indicated in children with a BLL greater than 45 mcg&#x002F;dL and in symptomatic adults.",
+        "Consider chelation therapy and hospitalization for children with a BLL of 45 mcg&#x002F;dL or higher. Consider chelation therapy for symptomatic adults."
+      ],
+      [
+        "<listitem>BLL &#x003D;45 to 69 mcg&#x002F;dL: chelation therapy in children;<xref ref=\"poem60955\" resource=\"acc014\" /> consider chelation in adults, if symptomatic.</listitem>\n<listitem>BLL &gt;70 mcg&#x002F;dL: hospitalization, chelation therapy, and expert consultation.</listitem>",
+        "<listitem>BLL of 45 mcg&#x002F;dL or higher: consider chelation therapy and hospitalization for children, with expert consultation;<xref ref=\"poem60955\" resource=\"acc014\" /> consider chelation in adults, if symptomatic.</listitem>"
+      ],
+      [
+        "Consider hospitalization for children with a BLL of greater than 70 mcg&#x002F;dL, or if the child is unstable.",
+        "Consider hospitalization for children with a BLL of 45 mcg&#x002F;dL or higher, or if the child is unstable."
+      ],
+      [
+        "Perform chelation therapy (managed with the assistance of an experienced provider).Hospitalize patients in whom lead-safe housing cannot be assured and all patients with BLL &gt;69 mcg&#x002F;dL",
+        " Consider chelation therapy (managed with the assistance of an experienced provider) and hospitalization. Hospitalize patients in whom lead-safe housing cannot be assured."
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0849",
+    "note": "Mark Ebell, 2026-12-30: IVIG infusion time added",
+    "replace": [
+      [
+        "Initial treatment consists of IVIG at a single dose of 2 g&#x002F;kg given with ASA",
+        "Initial treatment consists of IVIG at a single dose of 2 g&#x002F;kg infused over 8 to 12 hours, given with ASA"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0321",
+    "note": "Mark Ebell, 2026-12-30: 2023 case map from CDC added as Figure 2",
+    "replace": [
+      [
+        "geographically limited foci (<xref ref=\"fig001\" />)",
+        "geographically limited foci (<xref ref=\"fig001\" /> and <xref ref=\"fig002\" />)"
+      ],
+      [
+        "<url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n</figure_group>",
+        "<url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n<figure id=\"fig002\">\n<caption>Reported Cases of Lyme Disease, United States, 2023. Each dot is one case, placed at random in the patient&#x0027;s county of residence, which may not be where the infection was acquired.</caption>\n<graphic href=\"eee0321-lyme-cases-2023.jpg\" />\n<caption_detail>Source: Centers for Disease Control and Prevention (public domain). <url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n</figure_group>"
+      ]
+    ]
   }
 ]

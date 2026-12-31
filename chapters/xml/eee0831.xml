@@ -384,7 +384,13 @@
 <listitem>In the US, the CDC reports that the rate of early-onset group B strep infection has decreased from 1.7 cases per 1,000 live births in 1993 to 0.22 cases per 1,000 live births in 2016 with prevention efforts.</listitem>
 <listitem>The CDC along with ACOG, the American Academy of Pediatrics and the American Academy of Family Physicians recommend screening all pregnant patients at 35 to 37 weeks gestation using a vaginal-rectal culture to identify women colonized with GBS. <xref ref="pubmed21088663" resource="acc102" /></listitem>
 <listitem><xref ref="table002" /> summarizes the indications for intrapartum antibiotic prophylaxis for GBS.</listitem>
-<listitem>The antibiotic of choice is penicillin or ampicillin. If a severe penicillin allergy is present, sensitivities for clindamycin and erythromycin should be conducted, otherwise cefazolin should be used. If GBS is resistant to clindamycin, then treatment with vancomycin is indicated.<xref ref="pubmed21088663" resource="acc102" /></listitem>
+<listitem>Give penicillin G, 5 million units IV, then 2.5 to 3 million units IV every 4 hours until delivery, or ampicillin, 2 g IV, then 1 g IV every 4 hours until delivery.<xref ref="pubmed31977795" resource="acc150" /></listitem>
+<listitem>For patients allergic to penicillin:<list style="bulleted">
+<listitem>Low risk of a severe reaction: cefazolin, 2 g IV, then 1 g IV every 8 hours until delivery.<xref ref="pubmed31977795" resource="acc150" /></listitem>
+<listitem>High risk of a severe reaction, and the isolate is susceptible to clindamycin: clindamycin, 900 mg IV every 8 hours until delivery.<xref ref="pubmed31977795" resource="acc150" /></listitem>
+<listitem>High risk of a severe reaction, and the isolate is not susceptible to clindamycin: vancomycin, 20 mg&#x002F;kg IV (maximum 2,000 mg) over at least 1 hour, every 8 hours until delivery.<xref ref="pubmed31977795" resource="acc150" /></listitem>
+</list>
+</listitem>
 <listitem>Multiple reviews have been done to study the effect of intrapartum antibiotic prophylaxis (IAP) on early-onset GBS disease (EOGBS) and found that increased rates of IAP coverage is linearly associated with reduced risk of EOGBS.<xref ref="pubmed29117325" resource="acc100" /><xref ref="pubmed30817304" resource="acc101" /></listitem>
 </list>
 </section>
@@ -1862,6 +1868,15 @@
 <volume>390</volume>
 <pages>e083398.</pages>
 </reference>
+<reference id="pubmed31977795">
+<accessionId id="acc150" href="info:pmid/31977795" />
+<authors>American College of Obstetricians and Gynecologists.</authors>
+<title>Prevention of Group B Streptococcal Early-Onset Disease in Newborns: ACOG Committee Opinion, Number 797.</title>
+<source>Obstet Gynecol</source>
+<pubdate>2020</pubdate>
+<volume>135</volume>
+<pages>e51&#x2013;e72.</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines />
@@ -1910,7 +1925,7 @@
 <cell type="decision" id="cell-7">
 <label>Is the GBS isolate susceptible to clindamycin?</label>
 <path target="cell-13">Yes, confirmed</path>
-<path target="cell-14">Resistant or not known</path>
+<path target="cell-14">Not susceptible, or not known</path>
 </cell>
 <cell type="action" id="cell-8">
 <label>No GBS prophylaxis, even if the culture was positive. Give the usual preoperative antibiotic dose.</label>
@@ -1922,7 +1937,7 @@
 <label>No prophylaxis for now. Start it if a risk factor develops, even if an intrapartum nucleic acid test was negative.</label>
 </cell>
 <cell type="action" id="cell-11">
-<label>Penicillin G 5 million units IV, then 3 million units IV every 4 hours until delivery, OR ampicillin 2 g IV, then 1 g IV every 4 hours until delivery.</label>
+<label>Penicillin G 5 million units IV, then 2.5 to 3 million units IV every 4 hours until delivery, OR ampicillin 2 g IV, then 1 g IV every 4 hours until delivery.</label>
 </cell>
 <cell type="action" id="cell-12">
 <label>Cefazolin 2 g IV, then 1 g IV every 8 hours until delivery.</label>

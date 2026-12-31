@@ -98,7 +98,7 @@
 <section type="Risk Stratification">
 <heading>Risk Stratification</heading>
 <list style="bulleted">
-<listitem>Ideally, patients should be stratified according to their risk categories and medications. To allow for optimal risk stratification, <xref ref="fig001" />, <xref ref="fig002" />, and <xref ref="fig003" /> show perioperative management strategies for patients according to their heart disease and surgical risks. The perioperative period is generally considered from 1 week before until 4 weeks after a surgery or procedure.<xref ref="pubmed31436045" resource="acc057" /></listitem>
+<listitem>Ideally, patients should be stratified according to their risk categories and medications. To allow for optimal risk stratification, <xref ref="fig003" /> shows perioperative management for patients on antiplatelet therapy who are at high cardiovascular risk, and <xref ref="fig006" /> shows management of patients taking aspirin, a P2Y12 inhibitor, or both. The perioperative period is generally considered from 1 week before until 4 weeks after a surgery or procedure.<xref ref="pubmed31436045" resource="acc057" /></listitem>
 <listitem><strong>Patients can be risk stratified empirically into high-risk and low-risk groups based on their indication for antithrombotic therapy</strong>, specifically their indication for VKA therapy. ACCP 2022 guidelines include tables that provide additional guidance for patient-specific periprocedural risk of thromboembolism and for risk-stratification of procedural&#x002F;surgical bleeding.<xref ref="pubmed35964704" resource="acc056" /></listitem>
 <listitem><strong><em>Risk groups for thrombosis:</em></strong> There are no risk classification schemes that encompass the spectrum of benefit from antiplatelet agents. However, patients at high risk for cardiovascular events include those who have had a recent (within 3-6 months) placement of a coronary stent or who have suffered an MI or cerebrovascular accident within the past 3 months.<xref ref="pubmed15870416" resource="acc007" /> Interruption of antiplatelet drugs in patients with coronary stents significantly increases the risk for intracoronary stent thrombosis and MI.<xref ref="pubmed16706262" resource="acc005" /><xref ref="pubmed15383485" resource="acc006" /><xref ref="pubmed15870416" resource="acc007" /></listitem>
 <listitem>Other patients at high thromboembolic risk include those with atrial fibrillation, a CHA2DS2-VASc Score &gt;6 or or CHADS<sub>2 </sub> score of 5 or 6, recent (within 3 month) history of DVT, mechanical mitral valve prosthesis, mechanical aortic valve prosthesis with an additional risk factor (reduced ejection fraction, atrial fibrillation, prior thromboembolic event), or caged ball or tilting-disc cardiac valves.<xref ref="pubmed28509773" resource="acc037" /><xref ref="pubmed35964704" resource="acc056" /></listitem>
@@ -941,84 +941,8 @@
 </Misc>
 </topic_text>
 <algorithm_group>
-<algorithm id="fig001">
-<meta>
-<id>865</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Management of Patients with Low Cardiovascular&#x002F;Congestive Heart Disease (CV&#x002F;CHD) Risk.</title>
-<cell type="start" id="cell-1">
-<label>Patients with low CV&#x002F;CHD risk (6 months after MI, PCI, BMS, CABG, stroke; 12 months if associated with complications) on antiplatelet therapy who require surgery.</label>
-<path target="cell-2">Low surgical hemorrhagic risk</path>
-<path target="cell-3">Intermediate surgical hemorrhagic risk</path>
-<path target="cell-4">High surgical hemorrhagic risk</path>
-</cell>
-<cell type="action" id="cell-2">
-<label>Low Surgical Hemorrhagic Risk &#x2022; Peripheral&#x002F;plastic&#x002F;general surgery, biopsies; minor orthopedic, ENT, endoscopy; eye anterior chamber; dental (any type) &#x2022; Transfusion seldom required.</label>
-<path target="cell-5"></path>
-</cell>
-<cell type="action" id="cell-5">
-<label>Proceed with elective surgery; maintain aspirin. <evidence rating="C" system="SORT">C</evidence>
-</label>
-</cell>
-<cell type="action" id="cell-3">
-<label>Intermediate Surgical Hemorrhagic Risk &#x2022; Visceral; CV; Major orthopedic, ENT, reconstructive; endoscopic urologic &#x2022; Transfusion often required.</label>
-<path target="cell-5"></path>
-</cell>
-<cell type="action" id="cell-4">
-<label>High Surgical Hemorrhagic Risk &#x2022; Possible bleeding in closed space; intracranial neurosurgery; spinal canal surgery; eye posterior chamber surgery.</label>
-<path target="cell-6"></path>
-</cell>
-<cell type="action" id="cell-6">
-<label>Proceed with elective surgery; maintain statin; withdraw aspirin (a minimum of 7 and a maximum of 12 days prior to surgery) and resume 24 hours after surgery. <evidence rating="C" system="SORT">C</evidence>
-</label>
-</cell>
-<footnotes>
-<footnote>Adapted from Di Minno MN, Prisco D, Ruocco AL, et al. Perioperative handling of patients on antiplatelet therapy with need for surgery. <em>Intern Emerg Med</em> 2009;<strong>4</strong>:279&#x2013;288; updated 2022</footnote>
-</footnotes>
-</algorithm>
-<algorithm id="fig002">
-<meta>
-<id>865</id>
-<supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
-</meta>
-<title>Management of Patients with Intermediate Cardiovascular&#x002F;Congestive Heart Disease (CV&#x002F;CHD) Risk.</title>
-<cell type="start" id="cell-7">
-<label>Patients with intermediate CV&#x002F;CHD risk (12 months after drug-eluting stent; low ejection fraction, diabetes, high-risk stents (long, proximal, multiple, overlapping, small vessels, bifurcation) who require surgery.</label>
-<path target="cell-8">Low surgical hemorrhagic risk</path>
-<path target="cell-9">Intermediate surgical hemorrhagic risk</path>
-<path target="cell-10">High surgical hemorrhagic risk</path>
-</cell>
-<cell type="action" id="cell-8">
-<label>Low Surgical Hemorrhagic Risk &#x2022; Peripheral, plastic, general, biopsies; minor orthopedic, ENT, endoscopy; eye anterior chamber; dental (any type)&#x002F;facial &#x2022; Transfusion seldom required.</label>
-<path target="cell-11"></path>
-</cell>
-<cell type="action" id="cell-11">
-<label>Proceed with elective surgery; maintain aspirin, stop P2Y<sub>12 </sub> agent: clopidogrel (5 days prior), ticagrelor (3-5 d), prasugrel (7 d); continue or stop DOAC (1d) <evidence rating="C" system="SORT">C</evidence>
-</label>
-</cell>
-<cell type="action" id="cell-9">
-<label>Intermediate Surgical Hemorrhagic Risk &#x2022; Visceral; CV; Major orthopedic, ENT, reconstructive; endoscopic urology &#x2022; Transfusions often required.</label>
-<path target="cell-12"></path>
-</cell>
-<cell type="action" id="cell-12">
-<label>Postpone elective surgery; proceed with necessary surgery; maintain aspirin, stop P2Y<sub>12 </sub> agent; stop DOAC (2 d). <evidence rating="C" system="SORT">C</evidence>
-</label>
-</cell>
-<cell type="action" id="cell-10">
-<label>High Surgical Hemorrhagic Risk &#x2022; Possible bleeding in a closed space; intracranial neurosurgery; spinal canal surgery; eye posterior chamber surgery.</label>
-<path target="cell-13"></path>
-</cell>
-<cell type="action" id="cell-13">
-<label>Postpone elective surgery; proceed with necessary surgery; consider discontinuing aspirin; stop P2Y<sub>12 </sub> agent and DOAC. <evidence rating="C" system="SORT">C</evidence>
-</label>
-</cell>
-<footnotes>
-<footnote>Adapted from Di Minno MN, Prisco D, Ruocco AL, et al. Perioperative handling of patients on antiplatelet therapy with need for surgery. <em>Intern Emerg Med</em> 2009;<strong>4</strong>:279&#x2013;288, updated 2022</footnote>
-</footnotes>
-</algorithm>
+
+
 <algorithm id="fig003">
 <meta>
 <id>865</id>
@@ -1088,12 +1012,12 @@
 <path target="cell-2">Low to moderate, or high</path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>Stop warfarin at least 5 days before surgery. Is the patient at high risk of thromboembolism (criteria in Figure 5)?</label>
+<label>Stop warfarin at least 5 days before surgery. Is the patient at high risk of thromboembolism (criteria in Figure 3)?</label>
 <path target="cell-3">Yes</path>
 <path target="cell-4">No</path>
 </cell>
 <cell type="decision" id="cell-3">
-<label>Consider heparin bridging. See Figure 5 for doses and timing.</label>
+<label>Consider heparin bridging. See Figure 3 for doses and timing.</label>
 <path target="cell-5"></path>
 </cell>
 <cell type="decision" id="cell-4">
@@ -1110,7 +1034,7 @@
 <path target="cell-7"></path>
 </cell>
 <cell type="action" id="cell-7">
-<label>Resume warfarin at the usual dose within 24 hours after surgery, once hemostasis is adequate. If the patient was bridged, restart heparin as in Figure 5 and continue until the INR is in range.</label>
+<label>Resume warfarin at the usual dose within 24 hours after surgery, once hemostasis is adequate. If the patient was bridged, restart heparin as in Figure 3 and continue until the INR is in range.</label>
 </cell>
 <cell type="action" id="cell-8">
 <label>Continue the VKA; no bridging. Check the INR beforehand (below 3.0 for pacemaker or ICD implantation). Consider a local prohemostatic agent for dental procedures.</label>
@@ -1156,7 +1080,7 @@
 <path target="cell-6">No bridging</path>
 </cell>
 <cell type="action" id="cell-6">
-<label>No therapeutic-dose bridging. After surgery, give the usual low-dose VTE prophylaxis if indicated, and resume the VKA as in Figure 4.</label>
+<label>No therapeutic-dose bridging. After surgery, give the usual low-dose VTE prophylaxis if indicated, and resume the VKA as in Figure 2.</label>
 </cell>
 <cell type="decision" id="cell-7">
 <label>Before surgery: start therapeutic-dose SC LMWH about 3 days before (such as enoxaparin 1 mg/kg twice daily with normal kidney function). Give the last dose 24 hours before surgery, at half the total daily dose. If IV UFH is used instead, stop it at least 4 hours before.</label>

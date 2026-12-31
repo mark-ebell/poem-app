@@ -31,7 +31,7 @@
 <path target="cell-12">No</path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Urgent. Do all the steps for 20–44 mcg/dL, with a neurologic examination and abdominal X-ray, and call a toxicologist, PEHSU, or poison control now. Repeat the venous level as soon as possible. Any symptoms, level of 70 mcg/dL or more, or no lead-safe home?</label>
+<label>Urgent. Do all the steps for 20–44 mcg/dL, with a neurologic examination and abdominal X-ray, and call a toxicologist, PEHSU, or poison control now. Repeat the venous level as soon as possible. Any symptoms, or no lead-safe home?</label>
 <path target="cell-13">Yes</path>
 <path target="cell-14">No</path>
 </cell>
@@ -66,7 +66,7 @@
 <label>Admit now for chelation with expert guidance. With encephalopathy, give dimercaprol before edetate calcium disodium (never edetate disodium).</label>
 </cell>
 <cell type="action" id="cell-14">
-<label>Chelation (usually oral succimer) with expert guidance, in a lead-safe home only.</label>
+<label>Consider admission and chelation (usually oral succimer), with expert guidance. Treat as an outpatient only in a lead-safe home.</label>
 </cell>
 <cell type="action" id="cell-15">
 <label>No action needed. Monitor if exposure continues.</label>

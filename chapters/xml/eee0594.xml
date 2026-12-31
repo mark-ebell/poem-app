@@ -85,7 +85,7 @@
 <listitem>Venous blood lead level (BLL) is the best test for diagnosis and is a marker of recent lead exposure. It is useful to assess for continued exposure. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>The CDC has revised the cutoff for elevated blood lead level requiring further action&#x002F;follow-up to greater than 3.5 ug&#x002F;dL in children age 1 to 5 years. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>Decreasing exposure to lead is the cornerstone of treatment. <evidence rating="B" system="SORT">B</evidence></listitem>
-<listitem>Chelation therapy is indicated in children with a BLL greater than 45 mcg&#x002F;dL and in symptomatic adults. Expert consultation is advised before starting treatment. <evidence rating="C" system="SORT">C</evidence></listitem>
+<listitem>Consider chelation therapy and hospitalization for children with a BLL of 45 mcg&#x002F;dL or higher. Consider chelation therapy for symptomatic adults. Expert consultation is advised before starting treatment. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>Do not induce vomiting or use activated charcoal in patients with acute ingestion. <evidence rating="C" system="SORT">C</evidence></listitem>
 </list>
 </BottomLine>
@@ -228,8 +228,7 @@
 <list style="bulleted">
 <listitem>Stop exposure to lead in all persons with an elevated BLL.<xref ref="pubmed13378923" resource="acc020" /></listitem>
 <listitem>BLL &lt;45 mcg&#x002F;dL: remove environmental and occupational exposures.<xref ref="poem60955" resource="acc014" /></listitem>
-<listitem>BLL &#x003D;45 to 69 mcg&#x002F;dL: chelation therapy in children;<xref ref="poem60955" resource="acc014" /> consider chelation in adults, if symptomatic.</listitem>
-<listitem>BLL &gt;70 mcg&#x002F;dL: hospitalization, chelation therapy, and expert consultation.</listitem>
+<listitem>BLL of 45 mcg&#x002F;dL or higher: consider chelation therapy and hospitalization for children, with expert consultation;<xref ref="poem60955" resource="acc014" /> consider chelation in adults, if symptomatic.</listitem>
 </list>
 </Treatment_BL>
 <Treatment_Drug>
@@ -256,7 +255,7 @@
 <Treatment_Duration />
 <Treatment_Referral>
 <list style="bulleted">
-<listitem>Consider hospitalization for children with a BLL of greater than 70 mcg&#x002F;dL, or if the child is unstable. Also consider hospitalization for adults with encephalopathy or renal failure.</listitem>
+<listitem>Consider hospitalization for children with a BLL of 45 mcg&#x002F;dL or higher, or if the child is unstable. Also consider hospitalization for adults with encephalopathy or renal failure.</listitem>
 <listitem>Consult a physician experienced in lead toxicity for a hospitalized patient.</listitem>
 </list>
 </Treatment_Referral>
@@ -728,7 +727,7 @@
 <path target="cell-12">No</path>
 </cell>
 <cell type="decision" id="cell-5">
-<label>Urgent. Do all the steps for 20–44 mcg/dL, with a neurologic examination and abdominal X-ray, and call a toxicologist, PEHSU, or poison control now. Repeat the venous level as soon as possible. Any symptoms, level of 70 mcg/dL or more, or no lead-safe home?</label>
+<label>Urgent. Do all the steps for 20–44 mcg/dL, with a neurologic examination and abdominal X-ray, and call a toxicologist, PEHSU, or poison control now. Repeat the venous level as soon as possible. Any symptoms, or no lead-safe home?</label>
 <path target="cell-13">Yes</path>
 <path target="cell-14">No</path>
 </cell>
@@ -763,7 +762,7 @@
 <label>Admit now for chelation with expert guidance. With encephalopathy, give dimercaprol before edetate calcium disodium (never edetate disodium).</label>
 </cell>
 <cell type="action" id="cell-14">
-<label>Chelation (usually oral succimer) with expert guidance, in a lead-safe home only.</label>
+<label>Consider admission and chelation (usually oral succimer), with expert guidance. Treat as an outpatient only in a lead-safe home.</label>
 </cell>
 <cell type="action" id="cell-15">
 <label>No action needed. Monitor if exposure continues.</label>
@@ -816,7 +815,7 @@
 </tr>
 <tr>
 <td align="left" colspan="1">&gt;44 mcg&#x002F;dL</td>
-<td align="left" colspan="1">Follow guidance for BLL 15 to 44 mcg&#x002F;dL (0.72 to 2.13 micromol&#x002F;L) as listed above. Confirm the BLL with repeat venous lead level.Perform chelation therapy (managed with the assistance of an experienced provider).Hospitalize patients in whom lead-safe housing cannot be assured and all patients with BLL &gt;69 mcg&#x002F;dL</td>
+<td align="left" colspan="1">Follow guidance for BLL 15 to 44 mcg&#x002F;dL (0.72 to 2.13 micromol&#x002F;L) as listed above. Confirm the BLL with repeat venous lead level. Consider chelation therapy (managed with the assistance of an experienced provider) and hospitalization. Hospitalize patients in whom lead-safe housing cannot be assured.</td>
 </tr>
 </table>
 </feature_body>
