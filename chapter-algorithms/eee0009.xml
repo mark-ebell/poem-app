@@ -103,7 +103,7 @@
 <label>CCTA if not already done and feasible; otherwise refer to cardiology.</label>
 </cell>
 <footnotes>
-<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use.</footnote>
+<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use. With left bundle branch block or a paced rhythm, stress imaging can use either exercise or a drug.</footnote>
 <footnote uid="fn2">Do not stress test with active acute coronary syndrome or MI within 2 days, severe symptomatic aortic stenosis, uncontrolled heart failure or arrhythmia, acute aortic dissection or pulmonary embolism, or BP of 200/110 mm Hg or higher. CCTA may not be suitable with contrast allergy, renal impairment, or an irregular or uncontrolled heart rate.</footnote>
 <footnote uid="fn3">For a stenosis of 40% to 90% on CCTA, CT fractional flow reserve is an alternative to stress imaging; refer for angiography if 0.80 or less. In known disease, CCTA is an option for nonobstructive plaque, bypass grafts, and stents of 3 mm or more.</footnote>
 <footnote uid="fn4">Stress imaging: echocardiography, PET or SPECT perfusion, or cardiac MRI. PET is preferred over SPECT where available.</footnote>
@@ -115,7 +115,7 @@
 <meta>
 <id>020.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-31</last_update>
 </meta>
 <title> Treatment Algorithm.</title>
 <graphic href="eee0009-w0002-y.gif" />
@@ -187,12 +187,12 @@
 <path target="cell-35"></path>
 </cell>
 <cell type="decision" id="cell-35">
-<label>Does patient have LDL-C &#x003E;100 mg&#x002F;dL, HDL &lt;40 mg&#x002F;dL or elevated TG?</label>
+<label>On current treatment, is LDL-C 70 mg&#x002F;dL or higher (55 mg&#x002F;dL or higher if at very high risk), or are triglycerides elevated?</label>
 <path target="cell-36">Yes</path>
 <path target="cell-37">No</path>
 </cell>
 <cell type="action" id="cell-36">
-<label>Initiate therapy to address lipid abnormalities.</label>
+<label>Use the maximum tolerated statin dose. If LDL-C is still above goal, add a nonstatin drug (eg, ezetimibe, bempedoic acid, or a PCSK9 inhibitor). Address elevated triglycerides.</label>
 <path target="cell-37"></path>
 </cell>
 <cell type="decision" id="cell-37">
@@ -241,5 +241,8 @@
 <cell type="action" id="cell-47">
 <label>Schedule regular follow-up.</label>
 </cell>
+<footnotes>
+<footnote uid="fn1">LDL-C goals: Blumenthal RS, et al. 2026 ACC&#x002F;AHA guideline on the management of dyslipidemia. Circulation 2026 (PMID 41824552).</footnote>
+</footnotes>
 </algorithm>
 </algorithms>

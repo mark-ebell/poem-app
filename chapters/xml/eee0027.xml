@@ -223,7 +223,7 @@
 <Diagnostic_strategy>
 <list style="bulleted">
 <listitem>Instruct patients with symptoms representing a high likelihood of unstable angina and patients with known CAD experiencing worsening chest pain to call 911.</listitem>
-<listitem>See <xref ref="fig001" /> and <xref ref="fig002" /> summarize an approach to the initial management of patients with chest pain and possible coronary artery disease recommended by the European Society of Cardiology.<xref ref="pubmed23996286" resource="acc052" /></listitem>
+<listitem><xref ref="fig001" /> and <xref ref="fig002" /> summarize an approach to the initial evaluation of patients with chest pain and possible coronary artery disease, based on the 2021 AHA&#x002F;ACC guideline.<xref ref="pubmed34709879" resource="acc057" /></listitem>
 <listitem>In the ED, rapidly assess patients presenting with acute chest discomfort for the risk of ACS (MI or unstable angina) based on history, physical examination, 12-lead ECG, and cardiac biomarkers. Provide O<sub>2</sub> per nasal cannula, aspirin, and IV access. If the initial ECG is nondiagnostic and the patient remains symptomatic, order serial ECG recordings at 15- to 30-minute intervals to evaluate for development of ischemic changes. Remeasure biomarkers between 8 and 12 hours after symptom onset in patients with negative cardiac biomarkers within 6 hours of the onset of symptoms consistent with ACS. Also consider important noncardiac causes (eg, PE, aneurysm, pneumothorax) in patients with chest pain.<xref ref="guideline11333" resource="acc009" /> See <xref ref="table001" /> for a guide to admission decisions based on the validated <xref ref="rule219" resource="acc012">Goldman algorithm</xref>.</listitem>
 <listitem>In the primary care setting, refer patients at risk for a cardiac cause to the appropriate setting where it can be appropriately evaluated. The pretest probability in patients with stable chest pain symptoms is shown in <xref ref="table003" />. European Society of Cardiology guidelines recommend the following based on the pretest probability of obstructive coronary disease in Table 3: &lt; 15&#x0025;: no further testing; 15 to 65&#x0025;: exercise or non-invasive imaging test to evaluate for coronary artery disease; 66&#x0025; to 85&#x0025;: non-invasive imaging functional test; 85&#x0025; or more: assume coronary artery disease is present.<xref ref="pubmed23996286" resource="acc052" /> The likelihood of a cardiac cause in primary care patients presenting with chest pain can also be evaluated using the <xref ref="poem121002" resource="acc025">Marburg Heart Score</xref>.<xref ref="poem121002" resource="acc025" /></listitem>
 <listitem>ACC&#x002F;AHA guidelines for evaluation of chest pain (2021) emphasize that pain in extremeties or jaw and shortness of breath should be considered chest pain equivalents. Hith sensitivity troponins are preferred over other ests. Patients who are low risk with acute or stable chest pain do not necessarily need urgent diagnostic testing; shared decision making is encouraged. The use of "atypical chest pain" is discouraged; if heart disease is not suspected, it should e called "noncardiac". Use of chest pain pathways is mandatory. After exam and ECG, patients should be classified as STEMI, pericarditis, NSTEMI, new arrthymia, or nondiagnostic&#x002F;normal. The latter require further evaluation and monitoring.<xref ref="pubmed34709879" resource="acc057" /></listitem>
@@ -831,6 +831,146 @@
 <Guidelines />
 </Misc>
 </topic_text>
+<algorithm_group>
+<algorithm id="fig001">
+<meta>
+<id>0027.1</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-31</last_update>
+</meta>
+<title>Initial Evaluation of Chest Pain in the Office.</title>
+<cell type="start" id="cell-1">
+<label>Adult with chest pain or an equivalent symptom (pressure or tightness; discomfort in the shoulder, arm, neck, jaw, back, or upper abdomen; dyspnea; or fatigue). Unstable, or could this be an emergency: acute coronary syndrome, aortic dissection, pulmonary embolism, tension pneumothorax, or esophageal rupture?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-3">No</path>
+</cell>
+<cell type="action" id="cell-2">
+<label>Send to the emergency department by ambulance. Do not delay for office troponin or other tests.</label>
+</cell>
+<cell type="decision" id="cell-3">
+<label>Focused history, examination, and resting ECG. Signs of acute ischemia or another emergency?</label>
+<path target="cell-2">Yes</path>
+<path target="cell-4">No</path>
+</cell>
+<cell type="decision" id="cell-4">
+<label>Do the findings point to a noncardiac cause (eg, chest wall pain, reflux, panic disorder, pneumonia, zoster)?</label>
+<path target="cell-5">Yes</path>
+<path target="cell-6">No or uncertain</path>
+</cell>
+<cell type="action" id="cell-5">
+<label>Treat the cause. Reassess if symptoms persist or change.</label>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Possible stable coronary disease. Already known to have coronary disease?</label>
+<path target="cell-7">Yes</path>
+<path target="cell-8">No</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Optimize preventive and antianginal drugs. Symptoms controlled?</label>
+<path target="cell-9">Yes</path>
+<path target="cell-10">No</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Estimate the pretest probability of obstructive coronary disease from age, sex, symptoms, and risk factors.</label>
+<path target="cell-11">Low (15&#x0025; or less)</path>
+<path target="cell-12">Intermediate or high (more than 15&#x0025;)</path>
+</cell>
+<cell type="action" id="cell-9">
+<label>Continue treatment; no routine testing.</label>
+</cell>
+<cell type="action" id="cell-10">
+<label>Stress imaging (see Figure 2), or refer to cardiology if angina is frequent or high-risk anatomy is known.</label>
+</cell>
+<cell type="action" id="cell-11">
+<label>No routine testing. Look for other causes. Consider a coronary calcium score or exercise ECG in selected patients.</label>
+</cell>
+<cell type="action" id="cell-12">
+<label>Test for coronary disease: see Figure 2.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">The Marburg Heart Score can also help estimate the likelihood of coronary disease in primary care.</footnote>
+<footnote uid="fn2">Based on Gulati M, et al. (AHA&#x002F;ACC) Circulation 2021;144(22):e368-e454.</footnote>
+</footnotes>
+</algorithm>
+<algorithm id="fig002">
+<meta>
+<id>0027.2</id>
+<supertype>AbCd</supertype>
+<last_update>2026-12-31</last_update>
+</meta>
+<title>Choosing and Interpreting Tests for Coronary Disease in Stable Chest Pain.</title>
+<cell type="start" id="cell-5">
+<label>Patient with stable chest pain and an intermediate or high pretest probability of coronary disease (more than 15&#x0025;). Choose the first test by patient factors, contraindications, and local expertise.</label>
+<path target="cell-6">CCTA: favored if under 65 and not on optimal preventive therapy</path>
+<path target="cell-7">Stress test: favored if 65 or older</path>
+<path target="cell-16">Neither is possible</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>CCTA. Result?</label>
+<path target="cell-17">No plaque or stenosis</path>
+<path target="cell-18">Stenosis under 50%</path>
+<path target="cell-19">Left main 50% or more, or 70% or more in all 3 vessels</path>
+<path target="cell-7">Other stenosis of 50% or more, or inconclusive</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Stress test. Able to exercise adequately (at least 5 METs)?</label>
+<path target="cell-8">Yes, and resting ECG is interpretable, no known coronary disease or stenosis</path>
+<path target="cell-9">Yes, but ECG not interpretable, or known coronary disease or stenosis</path>
+<path target="cell-10">No</path>
+</cell>
+<cell type="decision" id="cell-8">
+<label>Exercise ECG is reasonable; exercise with imaging is more accurate.</label>
+<path target="cell-11"></path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Exercise stress test with imaging.</label>
+<path target="cell-11"></path>
+</cell>
+<cell type="decision" id="cell-10">
+<label>Pharmacologic stress test with imaging.</label>
+<path target="cell-11"></path>
+</cell>
+<cell type="decision" id="cell-11">
+<label>Stress test result?</label>
+<path target="cell-20">No ischemia</path>
+<path target="cell-21">Mild ischemia</path>
+<path target="cell-22">Moderate or severe ischemia</path>
+<path target="cell-23">Inconclusive</path>
+</cell>
+<cell type="action" id="cell-16">
+<label>Refer to cardiology.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>Coronary obstruction excluded. Look for other causes.</label>
+</cell>
+<cell type="action" id="cell-18">
+<label>Start or intensify preventive therapy. If symptoms persist, consider stress imaging or evaluation for ischemia without obstruction (INOCA).</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Treat medically and refer to cardiology for invasive angiography.</label>
+</cell>
+<cell type="action" id="cell-20">
+<label>Preventive care; look for other causes. If suspicion stays high, consider CCTA if not done, or refer.</label>
+</cell>
+<cell type="action" id="cell-21">
+<label>Intensify preventive and antianginal therapy. If symptoms persist, consider CCTA if not done, or refer.</label>
+</cell>
+<cell type="action" id="cell-22">
+<label>Intensify medical therapy and refer to cardiology about invasive angiography.</label>
+</cell>
+<cell type="action" id="cell-23">
+<label>CCTA if not already done and feasible; otherwise refer to cardiology.</label>
+</cell>
+<footnotes>
+<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use. With left bundle branch block or a paced rhythm, stress imaging can use either exercise or a drug.</footnote>
+<footnote uid="fn2">Do not stress test with active acute coronary syndrome or MI within 2 days, severe symptomatic aortic stenosis, uncontrolled heart failure or arrhythmia, acute aortic dissection or pulmonary embolism, or BP of 200/110 mm Hg or higher. CCTA may not be suitable with contrast allergy, renal impairment, or an irregular or uncontrolled heart rate.</footnote>
+<footnote uid="fn3">For a stenosis of 40% to 90% on CCTA, CT fractional flow reserve is an alternative to stress imaging; refer for angiography if 0.80 or less. In known disease, CCTA is an option for nonobstructive plaque, bypass grafts, and stents of 3 mm or more.</footnote>
+<footnote uid="fn4">Stress imaging: echocardiography, PET or SPECT perfusion, or cardiac MRI. PET is preferred over SPECT where available.</footnote>
+<footnote uid="fn5">BP = blood pressure; CCTA = coronary CT angiography; INOCA = ischemia with no obstructive coronary arteries; METs = metabolic equivalents; MI = myocardial infarction; PET = positron emission tomography; SPECT = single-photon emission CT.</footnote>
+<footnote uid="fn6">Based on Gulati M, et al. Circulation 2021;144(22):e368-e454.</footnote>
+</footnotes>
+</algorithm>
+</algorithm_group>
 <feature_group>
 <feature id="table001">
 <caption><strong>Recommended Strategies for Determining Where to Admit Patients With Acute Chest Pain for Treatment of Ongoing Life-Threatening Conditions.</strong></caption>
@@ -1008,14 +1148,5 @@
 </feature_body>
 </feature>
 </feature_group>
-<figure_group>
-<figure id="fig001">
-<caption>Initial diagnostic management of patients with suspected SCAD. CAD &#x00BC; coronary artery disease; CTA &#x00BC; computed tomography angiography; CXR &#x003D; chest X-ray; ECG &#x003D; electrocardiogram; ICA &#x003D; invasive coronary angiography; LVEF &#x003D; left ventricular ejection fraction; PTP &#x003D; pre-test probability; SCAD &#x003D; stable coronary artery disease. <sup>a</sup>May be omitted in very young and healthy patients with a high suspicion of an extracardiac cause of chest pain and in multimorbid patients in whom the echo result has no consequence for further patient management. <sup>b</sup>If diagnosis of SCAD is doubtful, establishing a diagnosis using pharmacologic stress imaging prior to treatment may be reasonable.</caption>
-<graphic href="eee0027-w0001.gif" />
-</figure>
-<figure id="fig002">
-<caption>Non-invasive testing in patients with suspected SCAD and an intermediate pre-test probability. CAD &#x003D; coronary artery disease; CTA &#x003D; computed tomography angiography; CMR &#x003D; cardiac magnetic resonance; ECG &#x003D; electrocardiogram; ICA &#x003D; invasive coronary angiography; LVEF &#x003D; left ventricular ejection fraction; PET &#x003D; positron emission tomography; PTP &#x003D; pre-test probability; SCAD &#x003D; stable coronary artery disease; SPECT &#x003D; single photon emission computed tomography. <sup>a</sup>Consider age of patient versus radiation exposure. <sup>b</sup>In patients unable to exercise, use echo or SPECT&#x002F;PET with pharmacologic stress instead. <sup>c</sup>CMR is only performed using pharmacologic stress. <sup>d</sup>Patient characteristics should make a fully diagnostic coronary CTA scan highly probable. Consider result to be unclear in patients with severe diffuse or focal calcification. <sup>e</sup>Proceed as in lower left coronary CTA box. <sup>f</sup>Proceed as in stress testing for ischaemia box.</caption>
-<graphic href="eee0027-w0002.gif" />
-</figure>
-</figure_group>
+
 </topic>

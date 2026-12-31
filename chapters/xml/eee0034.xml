@@ -296,7 +296,7 @@
 <list style="bulleted">
 <listitem>Lifestyle modification (eg, smoking cessation, sodium restriction, exercise, weight control) lowers BP and should be encouraged in all patients with all stages of hypertension. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed12709466" resource="acc008" /><xref ref="cochrane4937" resource="acc018" /></listitem>
 <listitem>The American Academy of Family Physicians (2022) recommends a standard target of less than 140&#x002F;90 for adults with hypertension, since lower targets did not further reduce mortality. <evidence rating="A" system="SORT">A</evidence> Consider a target of less than 135&#x002F;85, based on patient preference, for a small additional reduction in myocardial infarction (NNT &#x003D; 137 over 3.7 years) at the cost of more hypotension and syncope (NNH &#x003D; 33). <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed36521481" resource="acc110" /></listitem>
-<listitem>ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most hypertensive adults including those with diabetes, CKD, or &gt;10&#x0025; 10 year CV risk.<xref ref="pubmed40811516" resource="acc109" /><evidence rating="A" system="SORT">A</evidence></listitem>
+<listitem>ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most hypertensive adults including those with diabetes, CKD, or &gt;10&#x0025; 10 year CV risk.<xref ref="pubmed40811516" resource="acc109" /><evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>Initial therapy options include a low dose of a thiazide diuretic or calcium channel blocker (CCB), paired with an angiotensin converting enzyme (ACE) inhibitor or angiotensin receptor blocker in a single pill.<xref ref="pubmed40811516" resource="acc109" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Patients with chronic kidney disease should receive an ACE or ARB, while those with heart failure should receive a thiazide and ACE inhibitor preferentially over a CCB.<xref ref="poem160223" resource="acc055" /><evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Reducing the number of daily doses increases adherence to BP lowering medication. <evidence rating="A" system="SORT">A</evidence><xref ref="cochrane4804" resource="acc021" /></listitem>
@@ -411,7 +411,7 @@
 <list style="bulleted">
 <listitem>In patients older than 50 years, SBP greater than 140 mm Hg is a much more important risk factor for cardiovascular disease than DBP. <evidence rating="A" system="SORT">A</evidence><xref ref="poem50457" resource="acc031" /></listitem>
 <listitem>BP should be treated to a target BP less than 140&#x002F;90 to decrease cardiovascular complications. Patients with hypertension and coexisting diabetes or kidney disease should have their BP lowered to less than 130&#x002F;80. <evidence rating="A" system="SORT">A</evidence></listitem>
-<listitem>In patients with stage 1 hypertension and additional cardiac risk factors, achieving a sustained reduction of 12 mm Hg in SBP over 10 years will prevent 1 death for every 11 patients treated. In patients with preexisting cardiovascular disease or target organ damage treating nine patients for 10 years will prevent 1 death. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed12493255" resource="acc028" /></listitem>
+<listitem>In patients with stage 1 hypertension and additional cardiac risk factors, achieving a sustained reduction of 12 mm Hg in SBP over 10 years will prevent 1 death for every 16 patients treated.<xref ref="pubmed10679494" resource="acc111" /> In patients with preexisting cardiovascular disease or target organ damage, treating 12 patients for 10 years will prevent 1 death.<xref ref="pubmed10679494" resource="acc111" /> <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed12493255" resource="acc028" /></listitem>
 </list>
 </Prognosis_BL>
 <Natural_history>
@@ -427,7 +427,7 @@
 <list style="bulleted">
 <listitem>BP should be treated to a target BP less than 140&#x002F;90 to decrease cardiovascular complications.</listitem>
 <listitem>Ambulatory 24 hours BP monitoring is a better predictor of mortality than clinic readings.<xref ref="poem368888" resource="acc096" /></listitem>
-<listitem>In patients with stage 1 hypertension and additional cardiac risk factors, achieving a sustained reduction of 12 mm Hg in SBP over 10 years will prevent 1 death for every 11 patients treated. In patients with preexisting cardiovascular disease or target organ damage treating nine patients for 10 years will prevent 1 death.<xref ref="pubmed12493255" resource="acc028" /></listitem>
+<listitem>In patients with stage 1 hypertension and additional cardiac risk factors, achieving a sustained reduction of 12 mm Hg in SBP over 10 years will prevent 1 death for every 16 patients treated.<xref ref="pubmed10679494" resource="acc111" /> In patients with preexisting cardiovascular disease or target organ damage, treating 12 patients for 10 years will prevent 1 death.<xref ref="pubmed10679494" resource="acc111" /><xref ref="pubmed12493255" resource="acc028" /></listitem>
 <listitem>Consistent lowering of BP below 70 mm Hg diastolic in patients with coronary artery disease is associated with more bad outcomes (death, myocardial infarction, stroke).<xref ref="poem80854" resource="acc026" /></listitem>
 <listitem>Among patients with established hypertension, a single elevated BP reading can predict adverse events over the next 5 years.<xref ref="poem60942" resource="acc027" /></listitem>
 <listitem>Patients presenting in ambulatory clinics with blood pressure readings in the "hypertensive urgency" range, the majority have poorly controlled blood pressure at one month; adverse cardiovascular events at that same time, however, are low.<xref ref="poem180931" resource="acc068" /></listitem>
@@ -1593,6 +1593,15 @@
 <pubdate>2022</pubdate>
 <volume>106</volume>
 <pages>722A&#x2013;722K.</pages>
+</reference>
+<reference id="pubmed10679494">
+<accessionId id="acc111" href="info:pmid/10679494" />
+<authors>Ogden LG, He J, Lydick E, Whelton PK.</authors>
+<title>Long-term absolute benefit of lowering blood pressure in hypertensive patients according to the JNC VI risk stratification.</title>
+<source>Hypertension</source>
+<pubdate>2000</pubdate>
+<volume>35</volume>
+<pages>539&#x2013;543.</pages>
 </reference>
 </References>
 <Web_Sites />

@@ -65,10 +65,9 @@
       "part": "Treatment > Drug therapy",
       "bullet": "Isoproterenol and dopamine are not recommended",
       "evidence": [
-        "pubmed30412710",
         "E1"
       ],
-      "note": "Replaced by the bullets that follow. The caution about ischemia is kept, because the 2018 guideline shares it, but is no longer absolute."
+      "note": "Replaced by the bullet that follows: the editor in chief chose the 2025 AHA guideline, which makes no exception for ischemia."
     },
     {
       "action": "insert_item",
@@ -80,17 +79,6 @@
         "E1"
       ],
       "note": "2025 AHA advanced life support guideline, the source of this step in Figure 1. It makes no exception for ischemia."
-    },
-    {
-      "action": "insert_item",
-      "part": "Treatment > Drug therapy",
-      "bullet": "Isoproterenol and dopamine are not recommended",
-      "text": "American College of Cardiology/American Heart Association/Heart Rhythm Society (ACC/AHA/HRS) guidelines (2018) state that isoproterenol, dopamine, dobutamine, or epinephrine may be considered for symptomatic second- or third-degree AV block when coronary ischemia is unlikely.{pubmed30412710} These drugs can cause arrhythmias.{pubmed15358045}",
-      "sort": "none",
-      "evidence": [
-        "pubmed30412710"
-      ],
-      "note": "The 2018 guideline limits these drugs to patients with a low likelihood of coronary ischemia. The arrhythmia warning and its reference are from the deleted bullet."
     },
     {
       "action": "delete_item",

@@ -2392,5 +2392,359 @@
         "The American Heart Association and American College of Cardiology perioperative guideline (2024) advises delaying elective noncardiac surgery for at least 30 days after a bare metal stent and 6 months after a drug-eluting stent (12 months if placed for an acute coronary syndrome or a complex PCI).<xref ref=\"pubmed39316661\" resource=\"acc070\" /><xref ref=\"pubmed40169218\" resource=\"acc071\" />"
       ]
     ]
+  },
+  {
+    "chapter": "eee0009",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed35471505\">\n<accessionId id=\"acc092\" href=\"info:pmid/35471505\" />\n<authors>US Preventive Services Task Force; Davidson KW, Barry MJ, et al.</authors>\n<title>Aspirin Use to Prevent Cardiovascular Disease: US Preventive Services Task Force Recommendation Statement.</title>\n<source>JAMA</source>\n<pubdate>2022</pubdate>\n<volume>327</volume>\n<pages>1577&#x2013;1584.</pages>\n</reference>\n</References>"
+      ],
+      [
+        "Paced rhythms or left bundle branch block on ECG is an indication for vasodilator myocardial perfusion imaging.",
+        "Paced rhythms or left bundle branch block on ECG is an indication for stress imaging, with either exercise or a drug; the 2021 AHA&#x002F;ACC guideline states no preference.<xref ref=\"pubmed34709879\" resource=\"acc091\" />"
+      ],
+      [
+        "Consider using them in patients with an intermediate probability of CAD and an electronically paced rhythm or left bundle-branch block, or those unable to exercise.",
+        "Consider using them in patients with an intermediate or high probability of CAD who are unable to exercise. For patients with an electronically paced rhythm or left bundle-branch block, stress imaging with either exercise or a drug is appropriate.<xref ref=\"pubmed34709879\" resource=\"acc091\" />"
+      ],
+      [
+        "<feature id=\"table004\">\n<caption>Noninvasive Testing.<xref ref=\"pubmed34709879\" resource=\"acc091\" /></caption>\n<feature_body>\n<table>\n<tr>\n<th align=\"left\" colspan=\"1\">Patient History </th>\n<th align=\"left\" colspan=\"1\">Rest EKG </th>\n<th align=\"left\" colspan=\"1\">Recommended Test </th>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">\n<strong>Intermediate or high pretest probability of CAD</strong>\n</td>\n<td align=\"left\" colspan=\"1\">Normal </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Changes not listed below </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Complete RBBB </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">0.5 mm or less of ST depression </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Preexcitation syndrome&#x002F; Wolff-Parkinson-White </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">More than 0.5 mm of ST depression, left ventricular hypertrophy, or taking digoxin </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Left bundle branch block </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Electronic ventricular pacing </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">\n<strong>Prior revascularization (PCI or CABG)</strong>\n</td>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n</table>\n</feature_body>\n</feature>",
+        "<feature id=\"table004\">\n<caption>Noninvasive Testing.<xref ref=\"pubmed34709879\" resource=\"acc091\" /></caption>\n<feature_body>\n<table>\n<tr>\n<th align=\"left\" colspan=\"1\">Patient History </th>\n<th align=\"left\" colspan=\"1\">Rest EKG </th>\n<th align=\"left\" colspan=\"1\">Recommended Test </th>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">\n<strong>Intermediate or high pretest probability of CAD</strong>\n</td>\n<td align=\"left\" colspan=\"1\">Normal </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Changes not listed below </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Complete RBBB </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">0.5 mm or less of ST depression </td>\n<td align=\"left\" colspan=\"1\">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Preexcitation syndrome&#x002F; Wolff-Parkinson-White </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">More than 0.5 mm of ST depression, left ventricular hypertrophy, or taking digoxin </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Left bundle branch block </td>\n<td align=\"left\" colspan=\"1\">Stress imaging, with either exercise or a drug </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Electronic ventricular pacing </td>\n<td align=\"left\" colspan=\"1\">Stress imaging, with either exercise or a drug </td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">\n<strong>Prior revascularization (PCI or CABG)</strong>\n</td>\n<td align=\"left\" colspan=\"1\">&#x00A0; </td>\n<td align=\"left\" colspan=\"1\">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>\n</tr>\n</table>\n</feature_body>\n</feature>"
+      ],
+      [
+        "Discuss the benefits and risks of aspirin use in patients at increased risk for CAD. <evidence rating=\"A\" system=\"SORT\"> A </evidence>\n<xref ref=\"web001\" />",
+        "Aspirin is no longer recommended for primary prevention unless the patient is at very high risk; use shared decision-making. <evidence rating=\"A\" system=\"SORT\"> A </evidence>\n<xref ref=\"pubmed35471505\" resource=\"acc092\" />"
+      ],
+      [
+        "Aspirin is no longer routinely recommended for primary prevention of ASCVD.<xref ref=\"pubmed30879355\" resource=\"acc070\" />The draft recommendation USPSTF statement (2021) concludes with moderate certainty that aspirin use for the primary prevention of CVD events in adults ages 40 to 59 years who have a 10&#x0025; or greater 10-year CVD risk has a small net benefit. The USPSTF concludes with moderate certainty that initiating aspirin use for the primary prevention of CVD events in adults age 60 years or older has no net benefit.",
+        "Aspirin is no longer recommended for primary prevention of ASCVD unless the patient is at very high risk and chooses it after shared decision-making.<xref ref=\"pubmed30879355\" resource=\"acc070\" /> The USPSTF (2022) concludes that starting aspirin has a small net benefit for adults 40 to 59 years with a 10&#x0025; or greater 10-year CVD risk, for whom the decision should be individual, and no net benefit for adults 60 years or older.<xref ref=\"pubmed35471505\" resource=\"acc092\" />"
+      ],
+      [
+        "Use aspirin for primary <evidence rating=\"C\" system=\"SORT\"> C </evidence> and secondary <evidence rating=\"A\" system=\"SORT\"> A </evidence> preventive treatment.",
+        "Use aspirin for secondary prevention. <evidence rating=\"A\" system=\"SORT\"> A </evidence> It is no longer recommended for primary prevention unless the patient is at very high risk (shared decision-making).<xref ref=\"pubmed35471505\" resource=\"acc092\" />"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0421",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "CBT appears to improve physical functioning (NNT &#x003D; 2)",
+        "CBT appears to reduce fatigue (NNT &#x003D; 7)"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0723",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "10-20 mg&#x002F;kg&#x002F;day in 3-4 doses",
+        "10 mg&#x002F;kg&#x002F;dose 3 times a day"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0034",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "</References>",
+        "<reference id=\"pubmed10679494\">\n<accessionId id=\"acc111\" href=\"info:pmid/10679494\" />\n<authors>Ogden LG, He J, Lydick E, Whelton PK.</authors>\n<title>Long-term absolute benefit of lowering blood pressure in hypertensive patients according to the JNC VI risk stratification.</title>\n<source>Hypertension</source>\n<pubdate>2000</pubdate>\n<volume>35</volume>\n<pages>539&#x2013;543.</pages>\n</reference>\n</References>"
+      ],
+      [
+        "1 death for every 11 patients treated.",
+        "1 death for every 16 patients treated.<xref ref=\"pubmed10679494\" resource=\"acc111\" />"
+      ],
+      [
+        "target organ damage treating nine patients for 10 years will prevent 1 death.",
+        "target organ damage, treating 12 patients for 10 years will prevent 1 death.<xref ref=\"pubmed10679494\" resource=\"acc111\" />"
+      ],
+      [
+        "ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most hypertensive adults including those with diabetes, CKD, or &gt;10&#x0025; 10 year CV risk.<xref ref=\"pubmed40811516\" resource=\"acc109\" /><evidence rating=\"A\" system=\"SORT\">A</evidence>",
+        "ACC&#x002F;AHA guidelines advocate a target of 130&#x002F;80 for most hypertensive adults including those with diabetes, CKD, or &gt;10&#x0025; 10 year CV risk.<xref ref=\"pubmed40811516\" resource=\"acc109\" /><evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0127",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "liraglutide, lorcaserin, naltrexone",
+        "liraglutide, naltrexone"
+      ],
+      [
+        " Insulin icodec is a once weekly basal insulin, not yet FDA approved. In an RCT it provided similar reduction in hemoglobin A1C to once daily insulin glargine in patients with poorly controlled T2DM. There was no difference in hypoglycemic events. The effect on cardiovascular and renal outomces is not known.<xref ref=\"pubmed32960514\" resource=\"acc228\" />",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0477",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "<evidence rating=\"BA\" system=\"SORT\">BA</evidence>",
+        "<evidence rating=\"A\" system=\"SORT\">A</evidence>"
+      ],
+      [
+        "<strong>CCBs</strong> (e.g., oral nifedipine) were",
+        "<strong>CCBs</strong> were"
+      ],
+      [
+        "they offer no recommendation for a \"first-line\" tocolytic drug to manage PTL. Clinical circumstances and physician preferences should dictate treatment. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" />",
+        "they offer no recommendation for a \"first-line\" tocolytic drug to manage PTL. Clinical circumstances and physician preferences should dictate treatment. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" />"
+      ],
+      [
+        "<listitem>Prophylactic vaginal progesterone therapy should be considered for women at high-risk of preterm birth who have a short cervix (&lt;15 mm at 22-26 weeks' gestation). <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"guideline13374\" resource=\"acc180\" /><xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"pubmed18198071\" resource=\"acc034\" />",
+        "<listitem>Prophylactic vaginal progesterone therapy should be considered for women at high-risk of preterm birth who have a short cervix (&lt;15 mm at 22-26 weeks' gestation). <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"guideline13374\" resource=\"acc180\" /><xref ref=\"pubmed18198071\" resource=\"acc034\" />"
+      ],
+      [
+        "<listitem>The American College of Obstetrics and Gynecology (ACOG) recommends beta-adrenergic agonist therapy, calcium channel blockers (CCBs), or non-steroidal anti-inflammatory drugs to manage PTL. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /> Cochrane authors and another meta-analysis found CCBs to be more effective than beta-mimetics with fewer adverse effects. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"cochrane2255\" resource=\"acc015\" /><xref ref=\"poem130481\" resource=\"acc032\" />",
+        "<listitem>The American College of Obstetrics and Gynecology (ACOG) recommends beta-adrenergic agonist therapy, calcium channel blockers (CCBs), or non-steroidal anti-inflammatory drugs to manage PTL. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /> Cochrane authors and another meta-analysis found CCBs to be more effective than beta-mimetics with fewer adverse effects. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"cochrane2255\" resource=\"acc015\" /><xref ref=\"poem130481\" resource=\"acc032\" />"
+      ],
+      [
+        "<listitem>Prophylactic therapy including tocolytic drugs, bed rest, hydration, and sedation, in asymptomatic women at increased risk for preterm delivery is not effective. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"pubmed12834934\" resource=\"acc002\" /> Progesterone could be considered in women with prior preterm birth. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"cochrane4947\" resource=\"acc029\" />",
+        "<listitem>Prophylactic therapy including tocolytic drugs, bed rest, hydration, and sedation, in asymptomatic women at increased risk for preterm delivery is not effective. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed12834934\" resource=\"acc002\" /> Progesterone could be considered in women with prior preterm birth. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"cochrane4947\" resource=\"acc029\" />"
+      ],
+      [
+        "<listitem>A sterile speculum examination is recommended to assess rupture of membranes (pooled fluid) if the patient has not had intercourse or vaginal bleeding in the last 24 hours, pH, ferning (prepare slide), infection (cultures for gonorrhea, chlamydia, and Group B streptococcus), and to obtain a swab for fetal fibronectin.<xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"web001\" />",
+        "<listitem>A sterile speculum examination is recommended to assess rupture of membranes (pooled fluid) if the patient has not had intercourse or vaginal bleeding in the last 24 hours, pH, ferning (prepare slide), infection (cultures for gonorrhea, chlamydia, and Group B streptococcus), and to obtain a swab for fetal fibronectin.<xref ref=\"web001\" />"
+      ],
+      [
+        "<listitem>Authors of systematic reviews claim that the cervicovaginal <resourceLink href=\"info:wiley/eep-dx/225\">fetal fibronectin (FFN)</resourceLink> is accurate in predicting spontaneous preterm birth within 7 to 10 days of testing among women with symptoms of PTL before cervical dilation. However, the negative likelihood ratio and hence negative predictive value for prediction of preterm birth &lt;34 weeks or &lt;37 weeks (0.25-0.78) is only modest. Authors of a meta-analysis of 6 trials including 546 women with singleton gestations and symptoms of PTL found no association between fFN testing and prevention of preterm birth or improvement in perinatal outcome; testing was associated with higher costs.<xref ref=\"pubmed27133012\" resource=\"acc097\" /> This test is recommended by ACOG and ICSI.<xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"web001\" />",
+        "<listitem>Authors of systematic reviews claim that the cervicovaginal <resourceLink href=\"info:wiley/eep-dx/225\">fetal fibronectin (FFN)</resourceLink> is accurate in predicting spontaneous preterm birth within 7 to 10 days of testing among women with symptoms of PTL before cervical dilation. However, the negative likelihood ratio and hence negative predictive value for prediction of preterm birth &lt;34 weeks or &lt;37 weeks (0.25-0.78) is only modest. Authors of a meta-analysis of 6 trials including 546 women with singleton gestations and symptoms of PTL found no association between fFN testing and prevention of preterm birth or improvement in perinatal outcome; testing was associated with higher costs.<xref ref=\"pubmed27133012\" resource=\"acc097\" /> This test is recommended by ACOG and ICSI.<xref ref=\"web001\" />"
+      ],
+      [
+        "<listitem>Cervical ultrasonography is recommended by ACOG, ICSI, and ACR in women with suspected PTL.<xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"web001\" /><xref ref=\"guideline25667\" resource=\"acc178\" /><xref ref=\"guideline8304\" resource=\"acc176\" /> Its clinical usefulness is in its negative predictive value given the lack of proven treatment options to prevent preterm birth.",
+        "<listitem>Cervical ultrasonography is recommended by ACOG, ICSI, and ACR in women with suspected PTL.<xref ref=\"web001\" /><xref ref=\"guideline25667\" resource=\"acc178\" /><xref ref=\"guideline8304\" resource=\"acc176\" /> Its clinical usefulness is in its negative predictive value given the lack of proven treatment options to prevent preterm birth."
+      ],
+      [
+        "<listitem>Tocolytic drugs should be considered for women in PTL as their use may prolong pregnancy for 2 to 7 days, which can allow for administration of steroids to improve fetal lung maturity and the consideration of maternal transport to a tertiary care facility. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"guideline25674\" resource=\"acc177\" /><xref ref=\"guideline25667\" resource=\"acc178\" />",
+        "<listitem>Tocolytic drugs should be considered for women in PTL as their use may prolong pregnancy for 2 to 7 days, which can allow for administration of steroids to improve fetal lung maturity and the consideration of maternal transport to a tertiary care facility. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"guideline25674\" resource=\"acc177\" /><xref ref=\"guideline25667\" resource=\"acc178\" />"
+      ],
+      [
+        "<listitem>Antibiotics do not appear to prolong gestation and should be reserved for GBS prophylaxis in patients for whom delivery is imminent. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" /><xref ref=\"pubmed11293641\" resource=\"acc018\" />",
+        "<listitem>Antibiotics do not appear to prolong gestation and should be reserved for GBS prophylaxis in patients for whom delivery is imminent. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed11293641\" resource=\"acc018\" />"
+      ],
+      [
+        "<listitem>Neither maintenance treatment with tocolytic drugs nor repeated acute tocolysis improve perinatal outcome; neither should be undertaken as a general practice. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" />",
+        "<listitem>Neither maintenance treatment with tocolytic drugs nor repeated acute tocolysis improve perinatal outcome; neither should be undertaken as a general practice. <evidence rating=\"A\" system=\"SORT\">A</evidence>"
+      ],
+      [
+        "<listitem>Bed rest, hydration and pelvic rest do not appear to reduce the rate of preterm birth and should not be routinely recommended. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed21639972\" resource=\"acc033\" />",
+        "<listitem>Bed rest, hydration and pelvic rest do not appear to reduce the rate of preterm birth and should not be routinely recommended. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>A single large RCT did not find <strong>antibiotics</strong> useful for women in PTL with intact membranes and no clinical signs of infection.<xref ref=\"pubmed11293641\" resource=\"acc018\" />ACOG suggests reserving antibiotics for women needing group B streptococcal (GBS) prophylaxis when delivery is imminent.<xref ref=\"pubmed21639972\" resource=\"acc033\" />",
+        "<listitem>A single large RCT did not find <strong>antibiotics</strong> useful for women in PTL with intact membranes and no clinical signs of infection.<xref ref=\"pubmed11293641\" resource=\"acc018\" />ACOG suggests reserving antibiotics for women needing group B streptococcal (GBS) prophylaxis when delivery is imminent."
+      ],
+      [
+        "<listitem>Bed rest, hydration and pelvic rest do not appear to reduce the rate of preterm birth and should not be routinely recommended.<xref ref=\"pubmed21639972\" resource=\"acc033\" />",
+        "<listitem>Bed rest, hydration and pelvic rest do not appear to reduce the rate of preterm birth and should not be routinely recommended."
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0520",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and the most accurate test for predicting the presence of malignant cells in thyroid lesions. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and the most accurate test for predicting the presence of malignant cells in thyroid lesions. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and most accurate test for predicting the presence of malignant cells in thyroid lesions.<xref ref=\"pubmed20028902\" resource=\"acc019\" /> Although no single feature is diagnostic, ultrasound features associated with malignancy include microcalcifications, hypoechogenicity, irregular margins, and intranodular vascularity.",
+        "<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and most accurate test for predicting the presence of malignant cells in thyroid lesions. Although no single feature is diagnostic, ultrasound features associated with malignancy include microcalcifications, hypoechogenicity, irregular margins, and intranodular vascularity."
+      ],
+      [
+        "<listitem>For patients with thyroid cancer, preoperative ultrasound to look for contralateral lobe involvement and cervical lymph nodes is recommended; the routine use of CT, MRI, PET, or serum thyroglobulin is not recommended.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For patients with thyroid cancer, preoperative ultrasound to look for contralateral lobe involvement and cervical lymph nodes is recommended; the routine use of CT, MRI, PET, or serum thyroglobulin is not recommended."
+      ],
+      [
+        "<listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating=\"A\" system=\"SORT\">A</evidence>"
+      ],
+      [
+        "<listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high-risk patients. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high-risk patients. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>Initial TSH suppression to below 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Initial TSH suppression to below 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>Local and distant metastatic disease recurrences should be managed by judicious use of radioiodine, surgery, or external beam radiation. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Local and distant metastatic disease recurrences should be managed by judicious use of radioiodine, surgery, or external beam radiation. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU&#x002F;L, which should be maintained indefinitely in patients with persistent disease.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU&#x002F;L, which should be maintained indefinitely in patients with persistent disease."
+      ],
+      [
+        "<listitem>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU&#x002F;L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU&#x002F;L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU&#x002F;L).<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU&#x002F;L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU&#x002F;L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU&#x002F;L)."
+      ],
+      [
+        "<listitem>Near-total or total thyroidectomy with central compartment lymph node dissection is recommended for most patients with well-differentiated thyroid cancer (see <xref ref=\"fig001\" />). Radioactive iodine ablation of the remaining lobe in lieu of completion thyroidectomy is not recommended. Therapeutic central-compartment neck dissection should be performed in patients with clinically involved central or lateral neck lymph nodes and lateral compartment lymph node dissection should be performed in patients with biopsy proven metastatic lateral cervical lymphadenopathy.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Near-total or total thyroidectomy with central compartment lymph node dissection is recommended for most patients with well-differentiated thyroid cancer (see <xref ref=\"fig001\" />). Radioactive iodine ablation of the remaining lobe in lieu of completion thyroidectomy is not recommended. Therapeutic central-compartment neck dissection should be performed in patients with clinically involved central or lateral neck lymph nodes and lateral compartment lymph node dissection should be performed in patients with biopsy proven metastatic lateral cervical lymphadenopathy."
+      ],
+      [
+        "<listitem>Lobectomy is an option for patients with an indeterminate solitary nodule and for patients with a small (&lt;1 cm), low-risk, isolated, intrathyroidal papillary carcinoma and no cervical nodal metastases.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Lobectomy is an option for patients with an indeterminate solitary nodule and for patients with a small (&lt;1 cm), low-risk, isolated, intrathyroidal papillary carcinoma and no cervical nodal metastases."
+      ],
+      [
+        "<listitem>Patients undergoing radioiodine ablation therapy can be prepared by levothyroxine withdrawal for at least 2 to 3 weeks with measurement of serum TSH to determine timing of testing or therapy (TSH &gt;30 mU&#x002F;L). Thyroxine therapy may be resumed on the second or third day after RAI administration.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Patients undergoing radioiodine ablation therapy can be prepared by levothyroxine withdrawal for at least 2 to 3 weeks with measurement of serum TSH to determine timing of testing or therapy (TSH &gt;30 mU&#x002F;L). Thyroxine therapy may be resumed on the second or third day after RAI administration."
+      ],
+      [
+        "<listitem>Surgery is the management of choice for patients with recurrent metastatic disease confined to the neck, although radioiodine and external beam radiation can be considered if disease is nonresectable.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Surgery is the management of choice for patients with recurrent metastatic disease confined to the neck, although radioiodine and external beam radiation can be considered if disease is nonresectable."
+      ],
+      [
+        "<listitem>For pulmonary metastases, radioiodine therapy is recommended; this can be repeated every 6 to 12 months as long as the disease remains radioiodine avid. For radioiodine resistant pulmonary metastases, consider referral for clinical trials.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For pulmonary metastases, radioiodine therapy is recommended; this can be repeated every 6 to 12 months as long as the disease remains radioiodine avid. For radioiodine resistant pulmonary metastases, consider referral for clinical trials."
+      ],
+      [
+        "<listitem>For cerebral metastases and isolated bone metastases, consider complete surgical resection first. For nonresectable metastases at these sites, radioiodine therapy and external beam radiation can be used when appropriate.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For cerebral metastases and isolated bone metastases, consider complete surgical resection first. For nonresectable metastases at these sites, radioiodine therapy and external beam radiation can be used when appropriate."
+      ],
+      [
+        "<listitem>For patients undergoing radioiodine treatment, a low-iodine diet is recommended for the preceding 1 to 2 weeks.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>For patients undergoing radioiodine treatment, a low-iodine diet is recommended for the preceding 1 to 2 weeks."
+      ],
+      [
+        "<listitem>Using the TNM classification system, the 10-year survival rates for stages I, II, III, and IV medullary thyroid cancer are 100&#x0025;, 93&#x0025;, 71&#x0025;, and 21&#x0025;, respectively.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Using the TNM classification system, the 10-year survival rates for stages I, II, III, and IV medullary thyroid cancer are 100&#x0025;, 93&#x0025;, 71&#x0025;, and 21&#x0025;, respectively."
+      ],
+      [
+        "<listitem>Serum thyroglobulin should be measured every 6 months to 12 months during follow-up of patients with differentiated thyroid cancer after initial surgery. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Serum thyroglobulin should be measured every 6 months to 12 months during follow-up of patients with differentiated thyroid cancer after initial surgery. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>Neck ultrasound should be performed annually during follow-up to detect local disease recurrences. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Neck ultrasound should be performed annually during follow-up to detect local disease recurrences. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>If it remains stable by mid-gestation or is diagnosed during the second half of pregnancy, surgery may be performed after delivery.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>If it remains stable by mid-gestation or is diagnosed during the second half of pregnancy, surgery may be performed after delivery."
+      ],
+      [
+        "<listitem>Suppressive levothyroxine therapy should continue during pregnancy with monitoring of TSH and free T4 during each trimester to ensure adequate TSH suppression.<xref ref=\"pubmed20028902\" resource=\"acc019\" />",
+        "<listitem>Suppressive levothyroxine therapy should continue during pregnancy with monitoring of TSH and free T4 during each trimester to ensure adequate TSH suppression."
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0504",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "<listitem>Reduced dose melphalan (100-140 mg&#x002F;m<sup>2</sup>) should be used for patients 65 years or older and those with renal impairment.<xref ref=\"pubmed15194540\" resource=\"acc002\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>High-dose chemotherapy (HDC) and single autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed15194540\" resource=\"acc002\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>High-dose chemotherapy (HDC) and single autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed15194540\" resource=\"acc002\" />"
+      ],
+      [
+        "<listitem>Median age at presentation is 70 years among northern Europeans.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Median age at presentation is 70 years among northern Europeans."
+      ],
+      [
+        "<listitem>Less than 2&#x0025; of patients with MM are less than 40 years, 15&#x0025; of patients are less than 60 years of age at diagnosis, and 15&#x0025; are between the ages of 60 years and 65 years.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Less than 2&#x0025; of patients with MM are less than 40 years, 15&#x0025; of patients are less than 60 years of age at diagnosis, and 15&#x0025; are between the ages of 60 years and 65 years."
+      ],
+      [
+        "<listitem>Risk of progression from MGUS to MM is about 1&#x0025; per year. The level of M protein in MGUS correlates with risk of progression.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Risk of progression from MGUS to MM is about 1&#x0025; per year. The level of M protein in MGUS correlates with risk of progression."
+      ],
+      [
+        "<listitem>Prophylactic antibiotics are generally recommended for ASCT recipients and can be considered in patients on other treatment regimens, especially those on new proteasome inhibitor based therapies.<xref ref=\"pubmed15194540\" resource=\"acc002\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" /> Intravenous immunoglobin can be considered in patients with recurrent infections. <evidence rating=\"B\" system=\"SORT\">B</evidence><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Prophylactic antibiotics are generally recommended for ASCT recipients and can be considered in patients on other treatment regimens, especially those on new proteasome inhibitor based therapies.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Intravenous immunoglobin can be considered in patients with recurrent infections. <evidence rating=\"B\" system=\"SORT\">B</evidence>"
+      ],
+      [
+        "<listitem>MM is sometimes diagnosed in the process of evaluating congestive heart failure, nephrotic syndrome, amyloidosis, or an elevated ESR.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>MM is sometimes diagnosed in the process of evaluating congestive heart failure, nephrotic syndrome, amyloidosis, or an elevated ESR."
+      ],
+      [
+        "<listitem>High dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed15194540\" resource=\"acc002\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" /> and in patients 65 and older if free of comorbidities. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>High dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed15194540\" resource=\"acc002\" /> and in patients 65 and older if free of comorbidities. <evidence rating=\"C\" system=\"SORT\">C</evidence>"
+      ],
+      [
+        "<listitem>Therapy should be initiated immediately in patients with evidence of end-organ damage.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> The most appropriate therapy for patients with relapsed MM must be made on an individual basis.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Therapy should be initiated immediately in patients with evidence of end-organ damage.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> The most appropriate therapy for patients with relapsed MM must be made on an individual basis."
+      ],
+      [
+        "<listitem>High-dose melphalan (200 mg&#x002F;m<sup>2</sup>) has long been the standard medical therapy for patients younger than 65 years and normal renal function.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Currently, high dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years.<xref ref=\"pubmed15194540\" resource=\"acc002\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" /> Multiple induction regimens have been used. Regimens used include those containing melphalan, prednisone, cytoxan, alkylating agents, vincasar, adriamycin, dexamethasone (VAD) regimens, and thalidomide. More recently bortezomib&#x002F;dexamethasone regimens, supplemented by a third agent (doxorubicin, cyclophosphamide, or thalidomide) have been recommended (see list below).<xref ref=\"pubmed28453614\" resource=\"acc028\" /> Peripheral blood is the preferred source of stem cells.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> There is evidence that maintenance therapy with lenalidomide following transplant may increase progression free survival.<xref ref=\"pubmed25184862\" resource=\"acc020\" /> Recommended induction regimens from ESMO guidelines are shown below:<xref ref=\"pubmed28453614\" resource=\"acc028\" />\n<list style=\"bulleted\">\n",
+        "<listitem>High-dose melphalan (200 mg&#x002F;m<sup>2</sup>) has long been the standard medical therapy for patients younger than 65 years and normal renal function.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Currently, high dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Multiple induction regimens have been used. Regimens used include those containing melphalan, prednisone, cytoxan, alkylating agents, vincasar, adriamycin, dexamethasone (VAD) regimens, and thalidomide. More recently bortezomib&#x002F;dexamethasone regimens, supplemented by a third agent (doxorubicin, cyclophosphamide, or thalidomide) have been recommended (see list below).<xref ref=\"pubmed28453614\" resource=\"acc028\" /> Peripheral blood is the preferred source of stem cells.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> There is evidence that maintenance therapy with lenalidomide following transplant may increase progression free survival.<xref ref=\"pubmed25184862\" resource=\"acc020\" /> Recommended induction regimens from ESMO guidelines are shown below:<xref ref=\"pubmed28453614\" resource=\"acc028\" />\n<list style=\"bulleted\">\n"
+      ],
+      [
+        "<listitem>Bortezomib is an IV proteasome inhibitor that has shown some promise in MM. Neuropathy is less common with bortezomib than with thalidomide.<xref ref=\"pubmed21412895\" resource=\"acc014\" /> In a study of 682 patients ineligible for HDC, bortezomib plus melphalan and prednisone was associated with better outcomes than patients on melphalan and prednisone alone (median progression free survival 24 months vs 18 months, p &lt;0.05).<xref ref=\"pubmed18753647\" resource=\"acc005\" /> The combination of bortezomib, melphalan and prednisone was recommended as an option for first-line treatment by NICE guidance.",
+        "<listitem>Bortezomib is an IV proteasome inhibitor that has shown some promise in MM. Neuropathy is less common with bortezomib than with thalidomide. In a study of 682 patients ineligible for HDC, bortezomib plus melphalan and prednisone was associated with better outcomes than patients on melphalan and prednisone alone (median progression free survival 24 months vs 18 months, p &lt;0.05).<xref ref=\"pubmed18753647\" resource=\"acc005\" /> The combination of bortezomib, melphalan and prednisone was recommended as an option for first-line treatment by NICE guidance."
+      ],
+      [
+        "<listitem>A meta-analysis of 24 studies looking at interferon in MM showed both improved disease-free survival and improved overall survival of about 4 months.<xref ref=\"pubmed11442498\" resource=\"acc007\" /> However, IFN-alpha has not definitively been shown to be of overall benefit to patients with MM and is expensive.<xref ref=\"pubmed15194540\" resource=\"acc002\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>A meta-analysis of 24 studies looking at interferon in MM showed both improved disease-free survival and improved overall survival of about 4 months.<xref ref=\"pubmed11442498\" resource=\"acc007\" /> However, IFN-alpha has not definitively been shown to be of overall benefit to patients with MM and is expensive.<xref ref=\"pubmed15194540\" resource=\"acc002\" />"
+      ],
+      [
+        "<listitem>Hypercalcemia, spinal cord compression, or renal failure should prompt immediate hospitalization.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Hypercalcemia, spinal cord compression, or renal failure should prompt immediate hospitalization."
+      ],
+      [
+        "<listitem>Anemia is present in two-third of MM patients at the time of diagnosis.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> EPO can be considered in patients with symptomatic anemia. If there is no effect in 6 to 8 weeks, then the EPO should be discontinued.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Anemia is present in two-third of MM patients at the time of diagnosis.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> EPO can be considered in patients with symptomatic anemia. If there is no effect in 6 to 8 weeks, then the EPO should be discontinued."
+      ],
+      [
+        "<listitem>Hypercalcemia occurs in up to 30&#x0025; of patients.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Hypercalcemia occurs in up to 30&#x0025; of patients."
+      ],
+      [
+        "<listitem>MRI is the diagnostic imaging modality of choice for suspected spinal cord compression. Patients with spinal cord compression should be immediately started on high-dose dexamethasone.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Local radiotherapy is the treatment of choice in spinal cord compression.<xref ref=\"pubmed21412895\" resource=\"acc014\" /> Spinal cord compression can also be treated with surgery or radiotherapy.<xref ref=\"pubmed15194540\" resource=\"acc002\" />",
+        "<listitem>MRI is the diagnostic imaging modality of choice for suspected spinal cord compression. Patients with spinal cord compression should be immediately started on high-dose dexamethasone.<xref ref=\"pubmed15194540\" resource=\"acc002\" /> Local radiotherapy is the treatment of choice in spinal cord compression. Spinal cord compression can also be treated with surgery or radiotherapy.<xref ref=\"pubmed15194540\" resource=\"acc002\" />"
+      ],
+      [
+        "<listitem>Bone marrow aspirate, quantification of serum and urine monoclonal protein, serum calcium, serum albumin, and serum B2-microglobulin measurements help estimate tumor burden and prognosis. <evidence rating=\"C\" system=\"SORT\">C</evidence><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Bone marrow aspirate, quantification of serum and urine monoclonal protein, serum calcium, serum albumin, and serum B2-microglobulin measurements help estimate tumor burden and prognosis. <evidence rating=\"C\" system=\"SORT\">C</evidence>"
+      ],
+      [
+        "<listitem>Risk of progression from MGUS to MM is about 1&#x0025; per year. The level of M protein in MGUS correlates with the risk of progression.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Risk of progression from MGUS to MM is about 1&#x0025; per year. The level of M protein in MGUS correlates with the risk of progression."
+      ],
+      [
+        "<listitem>Cytogenetics appear to have prognostic significance and should be performed on patients with MM.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Cytogenetics appear to have prognostic significance and should be performed on patients with MM."
+      ],
+      [
+        "<listitem>Patients 65 years and older can undergo HDC and ASCT if they are free of comorbid conditions.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<listitem>Patients 65 years and older can undergo HDC and ASCT if they are free of comorbid conditions."
+      ],
+      [
+        "<xref ref=\"pubmed21412895\" resource=\"acc014\" /><xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<xref ref=\"pubmed21412895\" resource=\"acc014\" />"
+      ],
+      [
+        "<title>Multiple Myeloma: Management.<xref ref=\"pubmed21412895\" resource=\"acc014\" />",
+        "<title>Multiple Myeloma: Management."
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0027",
+    "note": "Mark Ebell, 2026-12-31: answers in Chapter tables and questions.xlsx (Questions)",
+    "replace": [
+      [
+        "See <xref ref=\"fig001\" /> and <xref ref=\"fig002\" /> summarize an approach to the initial management of patients with chest pain and possible coronary artery disease recommended by the European Society of Cardiology.<xref ref=\"pubmed23996286\" resource=\"acc052\" />",
+        "<xref ref=\"fig001\" /> and <xref ref=\"fig002\" /> summarize an approach to the initial evaluation of patients with chest pain and possible coronary artery disease, based on the 2021 AHA&#x002F;ACC guideline.<xref ref=\"pubmed34709879\" resource=\"acc057\" />"
+      ],
+      [
+        "<figure_group>\n<figure id=\"fig001\">\n<caption>Initial diagnostic management of patients with suspected SCAD. CAD &#x00BC; coronary artery disease; CTA &#x00BC; computed tomography angiography; CXR &#x003D; chest X-ray; ECG &#x003D; electrocardiogram; ICA &#x003D; invasive coronary angiography; LVEF &#x003D; left ventricular ejection fraction; PTP &#x003D; pre-test probability; SCAD &#x003D; stable coronary artery disease. <sup>a</sup>May be omitted in very young and healthy patients with a high suspicion of an extracardiac cause of chest pain and in multimorbid patients in whom the echo result has no consequence for further patient management. <sup>b</sup>If diagnosis of SCAD is doubtful, establishing a diagnosis using pharmacologic stress imaging prior to treatment may be reasonable.</caption>\n<graphic href=\"eee0027-w0001.gif\" />\n</figure>\n<figure id=\"fig002\">\n<caption>Non-invasive testing in patients with suspected SCAD and an intermediate pre-test probability. CAD &#x003D; coronary artery disease; CTA &#x003D; computed tomography angiography; CMR &#x003D; cardiac magnetic resonance; ECG &#x003D; electrocardiogram; ICA &#x003D; invasive coronary angiography; LVEF &#x003D; left ventricular ejection fraction; PET &#x003D; positron emission tomography; PTP &#x003D; pre-test probability; SCAD &#x003D; stable coronary artery disease; SPECT &#x003D; single photon emission computed tomography. <sup>a</sup>Consider age of patient versus radiation exposure. <sup>b</sup>In patients unable to exercise, use echo or SPECT&#x002F;PET with pharmacologic stress instead. <sup>c</sup>CMR is only performed using pharmacologic stress. <sup>d</sup>Patient characteristics should make a fully diagnostic coronary CTA scan highly probable. Consider result to be unclear in patients with severe diffuse or focal calcification. <sup>e</sup>Proceed as in lower left coronary CTA box. <sup>f</sup>Proceed as in stress testing for ischaemia box.</caption>\n<graphic href=\"eee0027-w0002.gif\" />\n</figure>\n</figure_group>",
+        ""
+      ]
+    ]
   }
 ]

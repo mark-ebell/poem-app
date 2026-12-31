@@ -163,8 +163,9 @@ try { require('./remove-duplicate-poems').removeDuplicatePoems(); } catch (err) 
 
 // Chapter reviews in progress follow chapter files whose read-only parts changed in this deploy.
 try {
-  const moved = require('./chapter-draft-moves').moveDrafts();
-  if (moved.length) console.log(`Chapter reviews moved to the new files: ${moved.join(', ')}`);
+  const { moveDrafts, fixSuggestions } = require('./chapter-draft-moves');
+  const moved = [...new Set([...moveDrafts(), ...fixSuggestions()])];
+  if (moved.length) console.log(`Chapter reviews brought up to date with the new files: ${moved.join(', ')}`);
 } catch (err) { console.warn(`Chapter reviews could not be moved to the new files: ${err.message}`); }
 
 app.listen(PORT, () => {

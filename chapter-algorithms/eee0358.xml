@@ -1,59 +1,98 @@
 <algorithms>
-<!-- Arrows added from the original figure, 2026-11. -->
+<!-- Redrawn 2026-12-30; approved by Mark Ebell 2026-12-31. -->
 <algorithm id="fig001">
 <meta>
 <id>083</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-30</last_update>
 </meta>
-<title> Benign Prostatic Hyperplasia (BPH&#x002F;LUTS): Management. (http:&#x002F;&#x002F;www.auanet.org&#x002F;common&#x002F;pdf&#x002F;education&#x002F;clinical-guidance&#x002F;Benign-Prostatic-Hyperplasia.pdf)</title>
-<graphic href="eee0358-w0001-y.gif" />
+<title>Benign Prostatic Hyperplasia (BPH/LUTS): Management.</title>
 <cell type="start" id="cell-1">
-<label>Initial Evaluation: History, DRE &amp; Focused PE, urinalysis, and PSA in select patients</label>
-<path target="cell-3"></path>
+<label>Man with LUTS suggesting BPH. History (including medicines), examination with DRE, AUA symptom score (IPSS) with degree of bother, and urinalysis. PSA only after shared decision making. PVR or uroflow if retention or another disorder is suspected.</label>
+<path target="cell-2"></path>
 </cell>
 <cell type="decision" id="cell-2">
-<label>AUA&#x002F;IPSS Symptom Index and assessment of global bother score</label>
-<path target="cell-6">Mild symptoms (AUA score &lt;8), or moderate to severe symptoms that are not bothersome</path>
-<path target="cell-7">Moderate to severe symptoms (AUA score 8 or more) and bothersome</path>
+<label>Any of these?</label>
+<path target="cell-3">Acute urinary retention</path>
+<path target="cell-10">Due to BPH: renal insufficiency, recurrent UTI, recurrent bladder stones, or recurrent gross hematuria</path>
+<path target="cell-11">Suspected prostate or bladder cancer, or neurologic disease</path>
+<path target="cell-4">None</path>
 </cell>
-<cell type="action" id="cell-6">
-<label>Watchful waiting</label>
+<cell type="decision" id="cell-3">
+<label>Catheter; start a uroselective alpha blocker and correct contributing factors (constipation, medicines, infection). Voiding trial after at least 3 days of the alpha blocker.</label>
+<path target="cell-6">Voids: keep the alpha blocker, as retention may recur</path>
+<path target="cell-10">Fails</path>
 </cell>
-<cell type="action" id="cell-7">
-<label>Optional diagnostic tests: uroflow, PVR, voiding diary</label>
-<path target="cell-8"></path>
+<cell type="decision" id="cell-4">
+<label>How bothersome are the symptoms?</label>
+<path target="cell-12">Little or no bother (score usually 0 to 7)</path>
+<path target="cell-5">Bothersome (score usually 8 or higher)</path>
+</cell>
+<cell type="decision" id="cell-5">
+<label>Offer lifestyle measures to all: evening fluid limits, less caffeine and alcohol, bladder training, treating constipation, medication review. Discuss the options.</label>
+<path target="cell-13">Lifestyle measures alone</path>
+<path target="cell-6">Medicine</path>
+<path target="cell-10">Procedure preferred, or medicine unsuitable</path>
+</cell>
+<cell type="decision" id="cell-6">
+<label>Prostate volume over 30 mL (imaging or clearly enlarged on DRE), or PSA above 1.5 ng/mL?</label>
+<path target="cell-7">No, or not known</path>
+<path target="cell-8">Yes</path>
+</cell>
+<cell type="decision" id="cell-7">
+<label>Alpha blocker (alfuzosin, silodosin, or tamsulosin) or tadalafil 5 mg daily. Tadalafil also treats erectile dysfunction.</label>
+<path target="cell-9"></path>
 </cell>
 <cell type="decision" id="cell-8">
-<label>Discussion of treatment options</label>
-<path target="cell-6">Watchful waiting chosen</path>
-<path target="cell-11">Medical therapy chosen</path>
-<path target="cell-12">Minimally invasive therapy or surgery chosen</path>
+<label>Alpha blocker plus a 5-ARI (finasteride or dutasteride), or a 5-ARI alone if an alpha blocker is unsuitable. The 5-ARI lowers the risk of retention and surgery, but takes 6 to 12 months to work fully.</label>
+<path target="cell-9"></path>
+</cell>
+<cell type="decision" id="cell-9">
+<label>Review symptom score and adverse effects within 6 months of starting (alpha blockers and tadalafil can be judged within weeks).</label>
+<path target="cell-14">Improved</path>
+<path target="cell-15">Mainly urgency, frequency, or nocturia remain</path>
+<path target="cell-10">Not improved, or worse</path>
+</cell>
+<cell type="decision" id="cell-10">
+<label>Refer to urology. Reconsider the diagnosis. Before a procedure: PVR and imaging of prostate size and shape; cystoscopy or pressure-flow studies in selected patients. Prostate volume, if a procedure is chosen?</label>
+<path target="cell-16">No procedure</path>
+<path target="cell-17">Under 30 mL</path>
+<path target="cell-18">30 to 80 mL</path>
+<path target="cell-19">Over 80 mL</path>
 </cell>
 <cell type="action" id="cell-11">
-<label>Medical therapy</label>
+<label>Refer to urology before treating as BPH.</label>
 </cell>
-<cell type="decision" id="cell-12">
-<label>Optional diagnostic tests: pressure flow, urethrocystoscopy, prostate ultrasound</label>
-<path target="cell-13"></path>
+<cell type="action" id="cell-12">
+<label>Watchful waiting: reassurance, lifestyle measures, and periodic review.</label>
 </cell>
 <cell type="action" id="cell-13">
-<label>Minimally invasive therapies or surgery</label>
+<label>Review symptoms; offer medicine or a procedure if bother continues.</label>
 </cell>
-<cell type="action" id="cell-3">
-<label>Presence of refractory retention or any of the following clearly related to BPH: persistent gross hematuria, bladder stones, recurrent UTIs, renal insufficiency</label>
-<path target="cell-15">Yes</path>
-<path target="cell-2">No</path>
+<cell type="action" id="cell-14">
+<label>Continue; review at least yearly.</label>
 </cell>
 <cell type="action" id="cell-15">
-<label>Surgery</label>
+<label>Check PVR. If low, consider adding a beta-3 agonist or an anticholinergic (risk of retention and confusion) and bladder training.</label>
+</cell>
+<cell type="action" id="cell-16">
+<label>Continue the best tolerated medicine or watchful waiting; for persistent retention, intermittent or indwelling catheter.</label>
+</cell>
+<cell type="action" id="cell-17">
+<label>TURP or transurethral incision.</label>
+</cell>
+<cell type="action" id="cell-18">
+<label>TURP, laser enucleation (HoLEP or ThuLEP), or laser vaporization. Less invasive options: water vapor therapy, prostatic urethral lift, or robotic waterjet.</label>
+</cell>
+<cell type="action" id="cell-19">
+<label>Laser enucleation or simple prostatectomy.</label>
 </cell>
 <footnotes>
-<footnote>*In patients with clinically significant prostatic bleeding, a course of a 5 alpha-reductase inhibitor may be used. If bleeding persists, tissue ablative surgery is indicated.</footnote>
-<footnote>&#x2020;Patients with at least a 10-year life expectancy for whom knowledge of the presence of prostate cancer would change management or patients for whom the PSA measurement may change the management of voiding symptoms.</footnote>
-<footnote>&#x2021; After exhausting other therapeutic options as discussed in detail in the text.</footnote>
-<footnote>&#x00A7; Some diagnostic texts are used in predicting response to therapy. Pressure-flow studies are most useful in men prior to surgery.</footnote>
-<footnote>AUA, American Urological Association; DRE, digital rectal examination; IPSS, International Prostate Symptom Score; PE, physical examination; PSA, prostate-specific antigen; PVR, postvoid residual urine; UTI, urinary tract infection.</footnote>
+<footnote uid="fn1">Do not give tadalafil with nitrates. Tadalafil plus a uroselective alpha blocker may be offered, but adds little and can lower blood pressure.</footnote>
+<footnote uid="fn2">Before cataract surgery, tell the ophthalmologist about alpha blocker use (floppy iris syndrome); delay starting one until after surgery.</footnote>
+<footnote uid="fn3">A 5-ARI lowers PSA by about half; double the value after 6 to 12 months of treatment. A 5-ARI may also be used for persistent bleeding from the prostate once cancer has been excluded.</footnote>
+<footnote uid="fn4">Abbreviations: 5-ARI, 5-alpha reductase inhibitor; AUA, American Urological Association; DRE, digital rectal examination; HoLEP, holmium laser enucleation; IPSS, International Prostate Symptom Score; LUTS, lower urinary tract symptoms; PSA, prostate-specific antigen; PVR, postvoid residual urine; ThuLEP, thulium laser enucleation; TURP, transurethral resection of the prostate; UTI, urinary tract infection.</footnote>
+<footnote uid="fn5">Updated December 2026 to reflect the 2026 AUA guideline: Goueli R, et al. J Urol 2026;216(2):143-151, 152-160, and 161-170.</footnote>
 </footnotes>
 </algorithm>
 </algorithms>

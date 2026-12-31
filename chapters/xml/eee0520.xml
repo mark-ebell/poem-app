@@ -162,7 +162,7 @@
 <list style="bulleted">
 <listitem>The diagnosis of thyroid cancer is based on cytologic or histologic confirmation of malignancy. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>A history and physical examination to identify any potential risk for malignancy should be performed in all patients with thyroid nodules. <evidence rating="C" system="SORT">C</evidence><xref ref="pubmed16596732" resource="acc015" /></listitem>
-<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and the most accurate test for predicting the presence of malignant cells in thyroid lesions. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and the most accurate test for predicting the presence of malignant cells in thyroid lesions. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>Both initial size of a thyroid nodule and increase in size over time are not useful for differentiating benign from malignant nodules, so the use of annual ultrasound to follow-up nodules is unhelpful.<xref ref="pubmed25667137" resource="acc027" /></listitem>
 <listitem>Fine needle aspiration of thyroid nodules to rule out malignancy should be based on ultrasonography features. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed16596732" resource="acc015" /></listitem>
 </list>
@@ -200,14 +200,14 @@
 <Diagnostic_testing>
 <list style="bulleted">
 <listitem>The chapter on <resourceLink href="info:wiley/eep-eee/160">thyroid nodule</resourceLink> provides an overview of diagnostic testing to diagnose thyroid malignancy in patients with thyroid nodules.</listitem>
-<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and most accurate test for predicting the presence of malignant cells in thyroid lesions.<xref ref="pubmed20028902" resource="acc019" /> Although no single feature is diagnostic, ultrasound features associated with malignancy include microcalcifications, hypoechogenicity, irregular margins, and intranodular vascularity.</listitem>
+<listitem>High-resolution ultrasound is the most sensitive test available to detect thyroid nodules and most accurate test for predicting the presence of malignant cells in thyroid lesions. Although no single feature is diagnostic, ultrasound features associated with malignancy include microcalcifications, hypoechogenicity, irregular margins, and intranodular vascularity.</listitem>
 <listitem><xref ref="pubmed7007286" resource="acc002">Fine needle aspiration</xref> (fine needle aspiration) is recommended to diagnose thyroid malignancy; the decision to biopsy is often based on size and&#x002F;or ultrasonography features suggestive of malignancy. Repeatedly nondiagnostic aspirates require surgical excision or, at a minimum, close observation. If there are multiple nodules, those with the most suspicious appearance on ultrasound should be preferentially biopsied.<xref ref="pubmed20028902" resource="acc019" /></listitem>
 <listitem>There are three sets of guidelines for thyroid nodule ultrasound findings that should lead to fine needle aspiration&#x2014;Kim criteria (either marked hypoechogenicity, irregular or microlobulated margins, microcalcifications, or length greater than width), American Association of Clinical Endocrinologists (AACE) criteria (hypoechoic nodule with at least one additional feature) and the Society of Radiologists in Ultrasound (criteria based on size, calcifications, other components, and growth). One study found higher diagnostic accuracy with the Kim and AACE criteria (AROC 0.87 and 0.85, respectively vs. 0.55 for Society of Radiologists). The highest sensitivity was found with the Kim criteria and highest specificity with the AACE criteria.<xref ref="pubmed20028902" resource="acc019" /></listitem>
 <listitem>The American College of Radiologists has a Thyroid Imaging Reporting and Data Systems (TIRADS) to predict thyroid nodule risk of malignancy and there is a separate AI model and also British Thyroid Cancer Guidelines. A comparison of these 3 systems showed similar diagnostic performance with high sensitivity but lower specificity.<xref ref="pubmed33989038" resource="acc036" /></listitem>
 <listitem>Thyroid nodule cytopathology should be reported using diagnostic groups described by the Bethesda System.<xref ref="pubmed26462967" resource="acc041" /></listitem>
 <listitem>Although a low <xref ref="pubmed10024927" resource="acc001">thyroid-stimulating hormone</xref> level somewhat reduces the likelihood of malignancy (LR &#x003D; 0.23 if TSH &lt;0.1 mU&#x002F;L), it does not rule it out.</listitem>
 <listitem>In patients with a thyroid nodule and elevated calcitonin, a peak pentagastrin-stimulated calcitonin &gt;275 ng&#x002F;L was useful in distinguishing medullary thyroid carcinoma from C-cell hyperplasia.<xref ref="pubmed20039894" resource="acc020" /></listitem>
-<listitem>For patients with thyroid cancer, preoperative ultrasound to look for contralateral lobe involvement and cervical lymph nodes is recommended; the routine use of CT, MRI, PET, or serum thyroglobulin is not recommended.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>For patients with thyroid cancer, preoperative ultrasound to look for contralateral lobe involvement and cervical lymph nodes is recommended; the routine use of CT, MRI, PET, or serum thyroglobulin is not recommended.</listitem>
 </list>
 </Diagnostic_testing>
 <Decision_rules />
@@ -227,19 +227,19 @@
 <Treatment>
 <Treatment_BL>
 <list style="bulleted">
-<listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high-risk patients. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating="A" system="SORT">A</evidence></listitem>
+<listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>For patients with a differentiated low-risk thyroid cancer (papillary, follicular, or oncocytic&#x002F;Hu&#x0308;rthle-cell cancer), post-operative radioiodine offers no additional benefit. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed35263518" resource="acc042" /></listitem>
-<listitem>Initial TSH suppression to below 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>Local and distant metastatic disease recurrences should be managed by judicious use of radioiodine, surgery, or external beam radiation. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Initial TSH suppression to below 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
+<listitem>Local and distant metastatic disease recurrences should be managed by judicious use of radioiodine, surgery, or external beam radiation. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </Treatment_BL>
 <Treatment_Drug>
 <list style="bulleted">
 <listitem>Patients with well-differentiated thyroid cancer can be classified as high-risk, intermediate risk, and low-risk categories according to the tumor staging and other prognostic factors (older than 40 years, male, poorly differentiated, tumor size greater than 1.5 cm, extrathyroidal invasion, and metastatic spread).</listitem>
 <listitem>Post-operative serum thyroglobulin may contribute to risk stratification in adjuvant therapy decision making. In addition, there is emerging evidence for BRAF mutational status correlating with prognosis.<xref ref="pubmed26462967" resource="acc041" /></listitem>
-<listitem>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU&#x002F;L, which should be maintained indefinitely in patients with persistent disease.<xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU&#x002F;L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU&#x002F;L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU&#x002F;L).<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU&#x002F;L, which should be maintained indefinitely in patients with persistent disease.</listitem>
+<listitem>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU&#x002F;L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU&#x002F;L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU&#x002F;L).</listitem>
 <listitem>The suppression of TSH to below normal limits is not recommended for patients with medullary thyroid carcinoma or anaplastic thyroid cancer; these patients should be placed on levothyroxine therapy postsurgically to maintain euthyroidism.</listitem>
 <listitem>In patients with progressive thyroid cancer resistant to radioiodine, there are recent placebo-controlled RCTs showing some benefit from the use of kinase inhibitors in treating advanced&#x002F;metastatic disease.These include vandetanib, sorafenib and lenvatinib.<xref ref="pubmed25671254" resource="acc026" /></listitem>
 <listitem>Analysis of 21,870 patients in a national cancer database with intermediate risk papillary thyroid cancer showed significant benefit in overall survival from radioiodine treatment following resection.<xref ref="pubmed25642591" resource="acc028" /></listitem>
@@ -250,14 +250,14 @@
 </Treatment_Drug>
 <Treatment_Surgery>
 <list style="bulleted">
-<listitem>Near-total or total thyroidectomy with central compartment lymph node dissection is recommended for most patients with well-differentiated thyroid cancer (see <xref ref="fig001" />). Radioactive iodine ablation of the remaining lobe in lieu of completion thyroidectomy is not recommended. Therapeutic central-compartment neck dissection should be performed in patients with clinically involved central or lateral neck lymph nodes and lateral compartment lymph node dissection should be performed in patients with biopsy proven metastatic lateral cervical lymphadenopathy.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Near-total or total thyroidectomy with central compartment lymph node dissection is recommended for most patients with well-differentiated thyroid cancer (see <xref ref="fig001" />). Radioactive iodine ablation of the remaining lobe in lieu of completion thyroidectomy is not recommended. Therapeutic central-compartment neck dissection should be performed in patients with clinically involved central or lateral neck lymph nodes and lateral compartment lymph node dissection should be performed in patients with biopsy proven metastatic lateral cervical lymphadenopathy.</listitem>
 <listitem>For patients with a differentiated low-risk thyroid cancer (papillary, follicular, or oncocytic&#x002F;Hu&#x0308;rthle-cell cancer), post-operative radioiodine offers no additional benefit. A trial randomized 730 patients to radioiodine post-operatively or no radioiodine; at 3 years, with no difference in adverse functional, structural, or biologic events (95.9&#x0025; vs 95.6&#x0025; event-free).<xref ref="pubmed35263518" resource="acc042" /></listitem>
 <listitem>Intraoperative nerve monitoring appears to be safe, although clinical trials have not shown a clear benefit in terms of long-term outcomes (NICE guidance).</listitem>
 <listitem><strong>Papillary or follicular thyroid cancer</strong></listitem>
 <listitem>Near-total or total thyroidectomy without prophylactic central neck dissection may be appropriate for small (T1 or T2), noninvasive, clinically node-negative papillary thyroid cancer and most follicular cancer.<xref ref="guideline9738" resource="acc046" /></listitem>
 <listitem>There is no benefit to prophylactic central neck dissection in patients with node negative papillary thyroid cancer.<xref ref="pubmed33759836" resource="acc038" /></listitem>
 <listitem>Prophylactic central-compartment neck dissection may be considered in patients with advanced primary papillary thyroid carcinoma with clinically uninvolved central neck lymph nodes.<xref ref="guideline9738" resource="acc046" /></listitem>
-<listitem>Lobectomy is an option for patients with an indeterminate solitary nodule and for patients with a small (&lt;1 cm), low-risk, isolated, intrathyroidal papillary carcinoma and no cervical nodal metastases.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Lobectomy is an option for patients with an indeterminate solitary nodule and for patients with a small (&lt;1 cm), low-risk, isolated, intrathyroidal papillary carcinoma and no cervical nodal metastases.</listitem>
 <listitem>For the low risk papillary thyroid microcarcinoma, emerging evidence suggests a role for active surveillance rather than immediate surgery<xref ref="pubmed38749064" resource="acc044" />.<xref ref="pubmed36912439" resource="acc043" /></listitem>
 <listitem><strong>Medullary thyroid cancer</strong></listitem>
 <listitem>For medullary thyroid carcinoma, total thyroidectomy with routine central compartment lymph node dissection is the initial treatment of choice.<xref ref="pubmed25810047" resource="acc039" /><xref ref="pubmed10561095" resource="acc007" /></listitem>
@@ -273,17 +273,17 @@
 <list style="bulleted">
 <listitem>Postoperative staging is recommended for all patients with differentiated thyroid cancer to improve prognostication and treatment planning and for entry into a cancer registry.</listitem>
 <listitem>Postoperative radioiodine ablation is recommended for all patients with known distant metastases, gross extrathyroidal extension of the tumor regardless of tumor size, 1 to 4 cm tumors with lymph node metastases or other high risk features (when intermediate to high risk of recurrence or death is predicted), or for primary tumor size &gt;4 cm even in the absence of other higher risk features.</listitem>
-<listitem>Patients undergoing radioiodine ablation therapy can be prepared by levothyroxine withdrawal for at least 2 to 3 weeks with measurement of serum TSH to determine timing of testing or therapy (TSH &gt;30 mU&#x002F;L). Thyroxine therapy may be resumed on the second or third day after RAI administration.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Patients undergoing radioiodine ablation therapy can be prepared by levothyroxine withdrawal for at least 2 to 3 weeks with measurement of serum TSH to determine timing of testing or therapy (TSH &gt;30 mU&#x002F;L). Thyroxine therapy may be resumed on the second or third day after RAI administration.</listitem>
 <listitem>External beam radiation is recommended for patients older than 45 years with grossly visible extrathyroidal disease that can not be completely removed with surgery and for patients with gross residual tumor in whom further surgery or RAI would likely be ineffective.<xref ref="guideline9738" resource="acc046" /></listitem>
 <listitem><strong>Medullary thyroid cancer</strong></listitem>
 <listitem>For patients with medullary thyroid cancer, postoperative radiotherapy to neck and mediastinum is indicated in those with extrathyroidal disease who can not undergo complete curative resection.<xref ref="pubmed8875751" resource="acc005" /> The American Thyroid Association recommends external beam radiation therapy for patients with medullary thyroid cancer who have microscopic positive margin following surgery for moderate to high volume disease, in those with extra-nodal soft tissue extension of tumor when the post-operative serum calcitonin remains detectable in the absence of distant metastases, or for incompletely resected bone metastases.<xref ref="pubmed25810047" resource="acc039" /></listitem>
 <listitem><strong>Anaplastic thyroid cancer</strong></listitem>
 <listitem>For locally advanced anaplastic thyroid cancer, radiation and chemotherapy can be used for local control of disease, though long-term survival remains unaffected.<xref ref="pubmed1582515" resource="acc004" /> Patients with Stage IVc anaplastic thyroid cancer have a very poor prognosis, and referral for palliative care should be considered, or possibly enrollment in a clinical trial.<xref ref="pubmed23130564" resource="acc025" /></listitem>
 <listitem><strong>Management of metastatic disease</strong></listitem>
-<listitem>Surgery is the management of choice for patients with recurrent metastatic disease confined to the neck, although radioiodine and external beam radiation can be considered if disease is nonresectable.<xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>For pulmonary metastases, radioiodine therapy is recommended; this can be repeated every 6 to 12 months as long as the disease remains radioiodine avid. For radioiodine resistant pulmonary metastases, consider referral for clinical trials.<xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>For cerebral metastases and isolated bone metastases, consider complete surgical resection first. For nonresectable metastases at these sites, radioiodine therapy and external beam radiation can be used when appropriate.<xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>For patients undergoing radioiodine treatment, a low-iodine diet is recommended for the preceding 1 to 2 weeks.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Surgery is the management of choice for patients with recurrent metastatic disease confined to the neck, although radioiodine and external beam radiation can be considered if disease is nonresectable.</listitem>
+<listitem>For pulmonary metastases, radioiodine therapy is recommended; this can be repeated every 6 to 12 months as long as the disease remains radioiodine avid. For radioiodine resistant pulmonary metastases, consider referral for clinical trials.</listitem>
+<listitem>For cerebral metastases and isolated bone metastases, consider complete surgical resection first. For nonresectable metastases at these sites, radioiodine therapy and external beam radiation can be used when appropriate.</listitem>
+<listitem>For patients undergoing radioiodine treatment, a low-iodine diet is recommended for the preceding 1 to 2 weeks.</listitem>
 <listitem>The use of standard chemotherapeutic agents are not considered first line for patients with medullary thyroid cancer with progressive metastatic disease unresponsive to surgery and radiotherapy; rather, treatment with radiolabeled-molecules or enrollment in well-designed clinical trials should be considered.<xref ref="guideline9738" resource="acc046" /></listitem>
 </list>
 </Treatment_Other>
@@ -316,10 +316,10 @@
 <Prognosis_BL>
 <list style="bulleted">
 <listitem>The overall 10-year survival rate for middle-aged adults with differentiated thyroid cancer is 80&#x0025; to 90&#x0025;; 5&#x0025; to 20&#x0025; of patients develop local recurrences and 10&#x0025; to 5&#x0025; have distant metastases. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed10365671" resource="acc003" /></listitem>
-<listitem>Using the TNM classification system, the 10-year survival rates for stages I, II, III, and IV medullary thyroid cancer are 100&#x0025;, 93&#x0025;, 71&#x0025;, and 21&#x0025;, respectively.<xref ref="pubmed20028902" resource="acc019" /></listitem>
-<listitem>Serum thyroglobulin should be measured every 6 months to 12 months during follow-up of patients with differentiated thyroid cancer after initial surgery. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Using the TNM classification system, the 10-year survival rates for stages I, II, III, and IV medullary thyroid cancer are 100&#x0025;, 93&#x0025;, 71&#x0025;, and 21&#x0025;, respectively.</listitem>
+<listitem>Serum thyroglobulin should be measured every 6 months to 12 months during follow-up of patients with differentiated thyroid cancer after initial surgery. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>A meta-analysis of 46 studies with over 2000 thyroid cancer patients demonstrated that E-cadherin expression correlates with stage and risk of lymph node metastases, and is a potential predictive factor for outcome.<xref ref="pubmed31348230" resource="acc032" /></listitem>
-<listitem>Neck ultrasound should be performed annually during follow-up to detect local disease recurrences. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Neck ultrasound should be performed annually during follow-up to detect local disease recurrences. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </Prognosis_BL>
 <Natural_history />
@@ -354,9 +354,9 @@
 <Pregnancy>
 <list style="bulleted">
 <listitem>A nodule with malignant cytology should be monitored by ultrasound in pregnant women. If it grows significantly by 24 weeks of gestation, surgery can be performed at that point.</listitem>
-<listitem>If it remains stable by mid-gestation or is diagnosed during the second half of pregnancy, surgery may be performed after delivery.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>If it remains stable by mid-gestation or is diagnosed during the second half of pregnancy, surgery may be performed after delivery.</listitem>
 <listitem>Radioiodine ablation or therapy must be avoided during pregnancy.</listitem>
-<listitem>Suppressive levothyroxine therapy should continue during pregnancy with monitoring of TSH and free T4 during each trimester to ensure adequate TSH suppression.<xref ref="pubmed20028902" resource="acc019" /></listitem>
+<listitem>Suppressive levothyroxine therapy should continue during pregnancy with monitoring of TSH and free T4 during each trimester to ensure adequate TSH suppression.</listitem>
 </list>
 </Pregnancy>
 <Children>

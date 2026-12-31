@@ -233,8 +233,8 @@
 <list style="bulleted">
 <listitem>Screen for and manage modifiable CAD risk factors: blood pressure <evidence rating="A" system="SORT"> A </evidence>; blood sugar <evidence rating="C" system="SORT"> C </evidence>; lipids <evidence rating="B" system="SORT"> B </evidence>; tobacco use <evidence rating="A" system="SORT"> A </evidence>; and weight in patients with hypertension, hyperlipidemia, or diabetes. <evidence rating="C" system="SORT"> C </evidence>
 <xref ref="web001" />&#x00A0;</listitem>
-<listitem>Discuss the benefits and risks of aspirin use in patients at increased risk for CAD. <evidence rating="A" system="SORT"> A </evidence>
-<xref ref="web001" /></listitem>
+<listitem>Aspirin is no longer recommended for primary prevention unless the patient is at very high risk; use shared decision-making. <evidence rating="A" system="SORT"> A </evidence>
+<xref ref="pubmed35471505" resource="acc092" /></listitem>
 <listitem>Multiple risk calculators are available online (in websites such as the American College of Cardiology), to estimate the 10-year risk of Atherosclerotic Cardiovascular Disease (ASCVD). These are based on the ACC&#x002F;AHA guidelines on primary prevention of cardiovascular disease<xref ref="pubmed30879355" resource="acc070" /></listitem>
 </list>
 </Screening_BL>
@@ -253,7 +253,7 @@
 <Primary_Prevention>
 <list style="bulleted">
 <listitem>Primary prevention includes control of blood pressure in all age groups (systolic blood pressure lower than 130 recommended based on the SPRINT study<xref ref="pubmed26551272" resource="acc073" />and the STEP study<xref ref="pubmed34491661" resource="acc074" />), blood sugar, and lipids (see NCEP III); weight management; and smoking cessation.</listitem>
-<listitem>Aspirin is no longer routinely recommended for primary prevention of ASCVD.<xref ref="pubmed30879355" resource="acc070" />The draft recommendation USPSTF statement (2021) concludes with moderate certainty that aspirin use for the primary prevention of CVD events in adults ages 40 to 59 years who have a 10&#x0025; or greater 10-year CVD risk has a small net benefit. The USPSTF concludes with moderate certainty that initiating aspirin use for the primary prevention of CVD events in adults age 60 years or older has no net benefit.</listitem>
+<listitem>Aspirin is no longer recommended for primary prevention of ASCVD unless the patient is at very high risk and chooses it after shared decision-making.<xref ref="pubmed30879355" resource="acc070" /> The USPSTF (2022) concludes that starting aspirin has a small net benefit for adults 40 to 59 years with a 10&#x0025; or greater 10-year CVD risk, for whom the decision should be individual, and no net benefit for adults 60 years or older.<xref ref="pubmed35471505" resource="acc092" /></listitem>
 <listitem>Vitamin E not recommended for primary prevention of CHD; it may have adverse CVD effects.<xref ref="poem70254" resource="acc039" /></listitem>
 </list>
 </Primary_Prevention>
@@ -283,7 +283,7 @@
 <listitem>Among patients with stable coronary artery disease and moderate or severe ischemia, there is no evidence that an initial invasive strategy as compared to with an initial conservative strategy, reduced the risk of ischemic cardiovascular events or death. It may be therefore reasonable to treat patients with stable coronary artery disease with optimal medical therapy first prior to considering invasive testing.<xref ref="poem220729" resource="acc067" /></listitem>
 <listitem>Exercise ECG treadmill test is the initial test of choice for risk stratification in patients with an intermediate pretest probability who are able to exercise and have a normal resting electrocardiogram. <evidence rating="B" system="SORT"> B </evidence>
 <xref ref="guideline3588" resource="acc043" /></listitem>
-<listitem>Use enhanced exercise treadmill test (with echocardiography or myocardial perfusion imaging) for patients with intermediate probability of CAD and any of following: (1) Wolff-Parkinson-White, (2) &#x003E;1 mm ST depression at rest, (3) prior revascularization (percutaneous coronary intervention [PCI] or CABG), (4) digoxin use, (5) inability to exercise. Paced rhythms or left bundle branch block on ECG is an indication for vasodilator myocardial perfusion imaging. <evidence rating="B" system="SORT"> B </evidence>
+<listitem>Use enhanced exercise treadmill test (with echocardiography or myocardial perfusion imaging) for patients with intermediate probability of CAD and any of following: (1) Wolff-Parkinson-White, (2) &#x003E;1 mm ST depression at rest, (3) prior revascularization (percutaneous coronary intervention [PCI] or CABG), (4) digoxin use, (5) inability to exercise. Paced rhythms or left bundle branch block on ECG is an indication for stress imaging, with either exercise or a drug; the 2021 AHA&#x002F;ACC guideline states no preference.<xref ref="pubmed34709879" resource="acc091" /> <evidence rating="B" system="SORT"> B </evidence>
 <xref ref="pubmed12515758" resource="acc017" /></listitem>
 <listitem>Coronary angiography recommended as initial test for patients with known or possible angina who have survived sudden cardiac death with a reasonable expectation for recovery. <evidence rating="B" system="SORT"> B </evidence>
 <xref ref="guideline3588" resource="acc043" /></listitem>
@@ -380,7 +380,7 @@
 <listitem>Routine EKG or stress EKG testing is not recommended in asymptomatic low-risk patients (who are not employed in high-risk professions, i.e., airline pilots).<xref ref="poem200809" resource="acc064" /></listitem>
 <listitem>Exercise treadmill testing is the initial test for risk stratification for intermediate risk patients who are able to exercise, not taking digoxin,<xref ref="poem70253" resource="acc038" /> have a resting EKG that is normal or have less than 1 mm of ST depression at rest (<xref ref="table004" />).<xref ref="PubMed23165664" resource="acc047" /></listitem>
 <listitem>Stress testing with nuclear or echocardiographic imaging studies is reserved for patients w&#x002F;baseline ECG abnormalities (&#x003E;1 mm ST depression at rest) or prior revascularization and is also considered an option for women (given their decreased sensitivity to the nonenhanced exercise treadmill test (see <xref ref="table004" />).</listitem>
-<listitem>Pharmacologic agents used in enhanced stress testing include adenosine, dipyridamole, and regadenason (vasodilators usually used with myocardial perfusion scintigraphy). Consider using them in patients with an intermediate probability of CAD and an electronically paced rhythm or left bundle-branch block, or those unable to exercise. Dobutamine infusion with echocardiographic imaging is another option for patients unable to exercise.<xref ref="guideline3588" resource="acc043" />
+<listitem>Pharmacologic agents used in enhanced stress testing include adenosine, dipyridamole, and regadenason (vasodilators usually used with myocardial perfusion scintigraphy). Consider using them in patients with an intermediate or high probability of CAD who are unable to exercise. For patients with an electronically paced rhythm or left bundle-branch block, stress imaging with either exercise or a drug is appropriate.<xref ref="pubmed34709879" resource="acc091" /> Dobutamine infusion with echocardiographic imaging is another option for patients unable to exercise.<xref ref="guideline3588" resource="acc043" />
 <xref ref="pubmed12515758" resource="acc017" /></listitem>
 <listitem>Echocardiography should be considered in patients with patients with known or suspected CAD and prior myocardial infarction, heart failure, complex ventricular arrhythmias, or an undiagnosed heart murmur.<xref ref="PubMed23165664" resource="acc047" /></listitem>
 <listitem>CT coronary angiography can identify the presence and severity of obstructive CAD (stenosis of 50&#x0025; or more; sensitivity of 85&#x0025;, specificity of 90&#x0025;) and subsequent revascularization (in symptomatic patients). The sensitivity of CT appears to be lower for women.<xref ref="pubmed19038879" resource="acc004" />
@@ -423,7 +423,7 @@
 <Treatment>
 <Treatment_BL>
 <list style="bulleted">
-<listitem>Use aspirin for primary <evidence rating="C" system="SORT"> C </evidence> and secondary <evidence rating="A" system="SORT"> A </evidence> preventive treatment.<xref ref="guideline3588" resource="acc043" /></listitem>
+<listitem>Use aspirin for secondary prevention. <evidence rating="A" system="SORT"> A </evidence> It is no longer recommended for primary prevention unless the patient is at very high risk (shared decision-making).<xref ref="pubmed35471505" resource="acc092" /><xref ref="guideline3588" resource="acc043" /></listitem>
 <listitem>Use ACE inhibitors for all patients with diabetes <evidence rating="B" system="SORT"> B </evidence>, especially those with CAD <evidence rating="A" system="SORT"> A </evidence>; also patients with CAD and systolic dysfunction. <evidence rating="A" system="SORT"> A </evidence>
 <xref ref="guideline3588" resource="acc043" /></listitem>
 <listitem>Use beta-blockers for all patients with prior MI <evidence rating="A" system="SORT"> A </evidence>; may also be beneficial for those without prior MI. <evidence rating="B" system="SORT"> B </evidence></listitem>
@@ -1382,6 +1382,15 @@
 <volume>144</volume>
 <pages>e368-e454</pages>
 </reference>
+<reference id="pubmed35471505">
+<accessionId id="acc092" href="info:pmid/35471505" />
+<authors>US Preventive Services Task Force; Davidson KW, Barry MJ, et al.</authors>
+<title>Aspirin Use to Prevent Cardiovascular Disease: US Preventive Services Task Force Recommendation Statement.</title>
+<source>JAMA</source>
+<pubdate>2022</pubdate>
+<volume>327</volume>
+<pages>1577&#x2013;1584.</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines>
@@ -1573,7 +1582,7 @@
 <label>CCTA if not already done and feasible; otherwise refer to cardiology.</label>
 </cell>
 <footnotes>
-<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use.</footnote>
+<footnote uid="fn1">ECG not interpretable: resting ST depression over 0.5 mm, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use. With left bundle branch block or a paced rhythm, stress imaging can use either exercise or a drug.</footnote>
 <footnote uid="fn2">Do not stress test with active acute coronary syndrome or MI within 2 days, severe symptomatic aortic stenosis, uncontrolled heart failure or arrhythmia, acute aortic dissection or pulmonary embolism, or BP of 200/110 mm Hg or higher. CCTA may not be suitable with contrast allergy, renal impairment, or an irregular or uncontrolled heart rate.</footnote>
 <footnote uid="fn3">For a stenosis of 40% to 90% on CCTA, CT fractional flow reserve is an alternative to stress imaging; refer for angiography if 0.80 or less. In known disease, CCTA is an option for nonobstructive plaque, bypass grafts, and stents of 3 mm or more.</footnote>
 <footnote uid="fn4">Stress imaging: echocardiography, PET or SPECT perfusion, or cardiac MRI. PET is preferred over SPECT where available.</footnote>
@@ -1585,7 +1594,7 @@
 <meta>
 <id>020.2</id>
 <supertype>AbCd</supertype>
-<last_update>2007-09-13</last_update>
+<last_update>2026-12-31</last_update>
 </meta>
 <title> Treatment Algorithm.</title>
 <cell type="start" id="cell-19">
@@ -1656,12 +1665,12 @@
 <path target="cell-35"></path>
 </cell>
 <cell type="decision" id="cell-35">
-<label>Does patient have LDL-C &#x003E;100 mg&#x002F;dL, HDL &lt;40 mg&#x002F;dL or elevated TG?</label>
+<label>On current treatment, is LDL-C 70 mg&#x002F;dL or higher (55 mg&#x002F;dL or higher if at very high risk), or are triglycerides elevated?</label>
 <path target="cell-36">Yes</path>
 <path target="cell-37">No</path>
 </cell>
 <cell type="action" id="cell-36">
-<label>Initiate therapy to address lipid abnormalities.</label>
+<label>Use the maximum tolerated statin dose. If LDL-C is still above goal, add a nonstatin drug (eg, ezetimibe, bempedoic acid, or a PCSK9 inhibitor). Address elevated triglycerides.</label>
 <path target="cell-37"></path>
 </cell>
 <cell type="decision" id="cell-37">
@@ -1710,6 +1719,9 @@
 <cell type="action" id="cell-47">
 <label>Schedule regular follow-up.</label>
 </cell>
+<footnotes>
+<footnote uid="fn1">LDL-C goals: Blumenthal RS, et al. 2026 ACC&#x002F;AHA guideline on the management of dyslipidemia. Circulation 2026 (PMID 41824552).</footnote>
+</footnotes>
 </algorithm>
 </algorithm_group>
 <feature_group>
@@ -1838,12 +1850,12 @@
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
 <td align="left" colspan="1">Left bundle branch block </td>
-<td align="left" colspan="1">Exercise myocardial perfusion imaging </td>
+<td align="left" colspan="1">Stress imaging, with either exercise or a drug </td>
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
 <td align="left" colspan="1">Electronic ventricular pacing </td>
-<td align="left" colspan="1">Exercise myocardial perfusion imaging </td>
+<td align="left" colspan="1">Stress imaging, with either exercise or a drug </td>
 </tr>
 <tr>
 <td align="left" colspan="1">
