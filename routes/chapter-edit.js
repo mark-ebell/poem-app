@@ -125,8 +125,8 @@ router.get('/refs/poems', (req, res) => {
 });
 
 // Risk scores and calculators to link to, by words in the name (a calculator also by its tests
-// or findings), or a risk score by its ID (shown under About this score): up to 40, that ID
-// first, then those whose own name matches. No words: the first 40.
+// or findings), or either by its ID (shown under About this score, or Study details & source):
+// up to 40, that ID first, then those whose own name matches. No words: the first 40.
 router.get('/refs/links', (req, res) => {
   const words = String(req.query.q || '').toLowerCase().split(/\s+/).filter(Boolean);
   const kind = String(req.query.kind || 'all');
@@ -147,9 +147,9 @@ router.get('/refs/links', (req, res) => {
     for (const t of panel ? panel.tests : []) (items.get(t.sxdxNum) || items.set(t.sxdxNum, new Set()).get(t.sxdxNum)).add(t.name);
     for (const [num, title] of loadCalculatorLabels()[which]) {
       const names = [...(items.get(num) || [])];
-      const name = has(title);
-      const matching = name ? names : names.filter(n => has(`${title} ${n}`));
-      if (matching.length) found.push({ kind: which, num: String(num), title, note: matching.slice(0, 4).join('; ') + (matching.length > 4 ? '; …' : ''), name });
+      const name = has(title), byId = !!wanted && String(num) === wanted;
+      const matching = name || byId ? names : names.filter(n => has(`${title} ${n}`));
+      if (matching.length) found.push({ kind: which, num: String(num), title, note: matching.slice(0, 4).join('; ') + (matching.length > 4 ? '; …' : ''), name, byId });
     }
   }
   found.sort((a, b) => !!b.byId - !!a.byId || b.name - a.name || a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));

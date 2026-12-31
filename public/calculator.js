@@ -430,6 +430,9 @@ function showCalculator(t) {
   addLine(tr('Comment'), t.comment);
   addLine(tr('Level of evidence'), t.loe);
   if (!source.childNodes.length) source.textContent = tr('No additional source details available.');
+  // The symptom / disease pair's number, by which Insert link in Edit Chapters finds it. The two
+  // data sets are numbered separately, so it says which one this is.
+  if (t.sxdxNum !== null && t.sxdxNum !== undefined) addLine(tr('Calculator ID'), `${t.sxdxNum} (${tr(activePanel.label)})`);
 
   const pre = defaultPretest(t);
   $('pretestSlider').value = pre;

@@ -1174,7 +1174,7 @@ function insertSort(rating) {
 }
 
 // ---------- Insert link (risk scores and calculators) ----------
-const LINK_KINDS = { tests: 'Diagnostic tests', signs: 'Signs and symptoms' };
+const LINK_KINDS = { score: 'Risk score', tests: 'Diagnostic tests', signs: 'Signs and symptoms' };
 let linkSeq = 0, linkTimer = null;
 
 function openLinkDialog() {
@@ -1215,7 +1215,7 @@ async function searchLinks() {
     const li = el('li');
     const b = el('button', 'ref-result', x.title);
     b.type = 'button';
-    b.appendChild(el('span', 'ref-result-note', [x.kind === 'score' ? `Risk score ${x.rule}` : LINK_KINDS[x.kind], x.note].filter(Boolean).join(': ')));
+    b.appendChild(el('span', 'ref-result-note', [`${LINK_KINDS[x.kind]} ${x.rule || x.num}`, x.note].filter(Boolean).join(': ')));
     b.addEventListener('click', () => insertLink(x));
     li.appendChild(b);
     $('linkResults').appendChild(li);
