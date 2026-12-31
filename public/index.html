@@ -603,6 +603,16 @@
             <button type="button" id="ceSub" title="Subscript">x<sub>2</sub></button>
             <button type="button" id="ceOutdent" title="Move the bullet out one level (Shift+Tab)" disabled>⇤ Outdent</button>
             <button type="button" id="ceIndent" title="Move the bullet in one level (Tab)" disabled>⇥ Indent</button>
+            <span class="ce-menu">
+              <button type="button" id="ceDelete" aria-haspopup="true" aria-expanded="false" title="Delete the bullet, paragraph, subsection or section the cursor is in">Delete ▾</button>
+              <span id="ceDeleteMenu" class="ce-menu-list hidden">
+                <button type="button" data-what="bullet"></button>
+                <button type="button" data-what="paragraph"></button>
+                <button type="button" data-what="subsection"></button>
+                <button type="button" data-what="section"></button>
+                <span id="ceDeleteHint" class="hint">First click in the chapter.</span>
+              </span>
+            </span>
             <button type="button" id="ceInsertRef">Insert reference</button>
             <span class="ce-tool-group" role="group" aria-label="Table">
               <button type="button" id="ceTable" title="Insert a table after the paragraph or list the cursor is in">Insert table</button>

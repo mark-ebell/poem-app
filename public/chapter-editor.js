@@ -253,6 +253,11 @@ function render() {
 function prepareAtoms(root) {
   root.querySelectorAll('a.cite, button.sort-tag, a.fig-link, a.table-link, a.tool-link').forEach(a => { a.contentEditable = 'false'; });
   root.querySelectorAll('.tc-del:not(del)').forEach(e => { e.contentEditable = 'false'; });
+  // Inserted text shows every space and line break (styles.css), so it may hold no stray line breaks.
+  root.querySelectorAll('ins').forEach(ins => {
+    const walker = document.createTreeWalker(ins, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.includes('\n')) n.nodeValue = n.nodeValue.replace(/\s*\n\s*/g, ' ');
+  });
   renumber();
 }
 
@@ -426,6 +431,7 @@ function deleteTracked(range, after) {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (n.nodeType === 1) { pieces.push(n); continue; }
     if (n.parentNode && n.parentNode.contentEditable === 'false') continue;
+    if (!n.nodeValue.trim() && n.parentNode.matches('ul, ol, table, thead, tbody, tr, .chapter-table-wrap, .ce-content')) continue; // space between blocks
     let start = n === range.startContainer ? range.startOffset : 0;
     let end = n === range.endContainer ? range.endOffset : n.length;
     if (end <= start) continue;
@@ -580,14 +586,21 @@ function removeBlankBullet(part, li) {
   return true;
 }
 
-// The bullets at the cursor or in the selection, without those inside another of them
-// (sub-bullets move with their bullet).
-function selectedBullets() {
+// Where the cursor is, or last was: { range, part }, or null.
+function cursorPlace() {
   const sel = window.getSelection();
-  const r = sel.rangeCount && partOf(sel.anchorNode) ? sel.getRangeAt(0) : savedRange;
-  if (!r || !r.startContainer.isConnected) return [];
-  const part = partOf(r.commonAncestorContainer);
-  if (!part || !part.isContentEditable) return [];
+  const range = sel.rangeCount && partOf(sel.anchorNode) ? sel.getRangeAt(0) : savedRange;
+  if (!range || !range.startContainer.isConnected) return null;
+  const part = partOf(range.commonAncestorContainer);
+  return part && part.isContentEditable ? { range, part } : null;
+}
+
+// The bullets at the cursor or in the selection. Without all: not those inside another of
+// them (sub-bullets move with their bullet).
+function selectedBullets(all) {
+  const place = cursorPlace();
+  if (!place) return [];
+  const { range: r, part } = place;
   const found = new Set();
   if (!r.collapsed) {
     const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
@@ -599,6 +612,7 @@ function selectedBullets() {
     }
   }
   if (!found.size && bulletAt(r.startContainer)) found.add(bulletAt(r.startContainer));
+  if (all) return [...found];
   return [...found].filter(li => { for (let p = bulletAt(li.parentNode); p; p = bulletAt(p.parentNode)) if (found.has(p)) return false; return true; });
 }
 
@@ -658,6 +672,102 @@ function updateIndentButtons() {
   const bullets = $('ceEditor').classList.contains('hidden') ? [] : selectedBullets();
   $('ceIndent').disabled = !bullets.some(canIndent);
   $('ceOutdent').disabled = !bullets.some(canOutdent);
+}
+
+// ---------- Deleting a bullet, paragraph, subsection or section ----------
+// What each entry of the Delete menu would delete at the cursor: { bullet: [li…],
+// paragraph: [p…], subsection: [part], section: [part…] }, empty where there is none.
+function deleteTargets() {
+  const place = cursorPlace();
+  if (!place) return { bullet: [], paragraph: [], subsection: [], section: [] };
+  const { range, part } = place;
+  const bullet = selectedBullets(true);
+  const paragraph = bullet.length ? [] : Array.from(part.querySelectorAll('p')).filter(p => (range.collapsed ? p.contains(range.startContainer) : range.intersectsNode(p)));
+  const section = Array.from(part.closest('.ce-section').querySelectorAll('.ce-content[contenteditable="true"]'));
+  return { bullet, paragraph, subsection: [part], section };
+}
+
+// Marks the whole of a bullet (its sub-bullets stay), a paragraph or a subsection as deleted,
+// as one change to accept or reject. What this editor had added is simply removed.
+function deleteWhole(node) {
+  const part = partOf(node), change = newChangeId(), whole = node === part;
+  if (whole) {
+    for (const table of node.querySelectorAll('table')) {
+      if (fixedTable(part)) removeOrMark(rowsOf(table).filter(tr => tr.querySelector('td')), change); // its headings stay
+      else removeOrMark([table.closest('.chapter-table-wrap') || table], change);
+    }
+  }
+  // The stretches of its content between sub-lists.
+  const runs = [[]];
+  for (const n of node.childNodes) if (!whole && isList(n)) runs.push([]); else runs[runs.length - 1].push(n);
+  for (const run of runs.filter(x => x.length)) {
+    const r = document.createRange();
+    r.setStartBefore(run[0]);
+    r.setEndAfter(run[run.length - 1]);
+    deleteTracked(r);
+  }
+  const own = n => whole || n.closest('li, p, .ce-content') === node;
+  const marks = Array.from(node.querySelectorAll('del')).filter(d => mine(d) && !structural(d) && own(d));
+  marks.forEach(d => { d.dataset.change = change; });
+  if (marks.length) { const r = document.createRange(); r.setStartAfter(marks[marks.length - 1]); r.collapse(true); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  // Bullets and paragraphs that were all this editor's own are now empty.
+  for (const b of [...node.querySelectorAll('li, p'), node]) if (b !== part && b.isConnected) removeIfEmpty(b);
+  keepPlaceToType(part);
+}
+
+// An empty bullet or paragraph goes; sub-bullets of an empty bullet take its place.
+function removeIfEmpty(b) {
+  const list = b.parentNode;
+  if (!hasWords(b)) b.remove();
+  else if (b.nodeName === 'LI' && isList(list) && !Array.from(b.childNodes).some(n => !isList(n) && hasWords(n))) {
+    b.replaceWith(...Array.from(b.children).filter(isList).flatMap(l => Array.from(l.children)));
+  }
+  if (isList(list) && !list.querySelector('li')) list.remove();
+}
+
+// A subsection with nothing left gets an empty bullet, as one not yet in the chapter has.
+function keepPlaceToType(part) {
+  if (part && part.isContentEditable && !hasWords(part) && !part.querySelector('li, table')) part.innerHTML = `<ul><li>${ZWSP}</li></ul>`;
+}
+
+function deleteChosen(what) {
+  const nodes = deleteTargets()[what];
+  if (!nodes || !nodes.length) return;
+  const parts = [...new Set(nodes.map(partOf))];
+  snapshot(...parts);
+  nodes.forEach(n => { if (n.isConnected) deleteWhole(n); });
+  parts[0].focus({ preventScroll: true });
+  changed();
+  updateIndentButtons();
+}
+
+function closeDeleteMenu() {
+  $('ceDeleteMenu').classList.add('hidden');
+  $('ceDelete').setAttribute('aria-expanded', 'false');
+}
+
+function toggleDeleteMenu() {
+  if (!$('ceDeleteMenu').classList.contains('hidden')) { closeDeleteMenu(); return; }
+  const t = deleteTargets(), part = t.subsection[0];
+  const sectionName = part ? part.closest('.ce-section').querySelector('.ce-section-title').textContent : '';
+  const heading = part && part.parentNode.querySelector('h4');
+  const count = (n, word) => (n > 1 ? `These ${n} ${word}s` : `This ${word}`);
+  const label = {
+    bullet: count(t.bullet.length, 'bullet'),
+    paragraph: count(t.paragraph.length, 'paragraph'),
+    subsection: `This subsection${part ? `: ${heading ? heading.textContent : sectionName}` : ''}`,
+    section: `This whole section${part ? `: ${sectionName}` : ''}`
+  };
+  $('ceDeleteMenu').querySelectorAll('button').forEach(b => {
+    b.textContent = label[b.dataset.what];
+    b.disabled = !t[b.dataset.what].length;
+  });
+  $('ceDeleteHint').classList.toggle('hidden', !!part);
+  const menu = $('ceDeleteMenu');
+  menu.classList.remove('hidden');
+  menu.style.left = '0'; // moved left if it would run off the window
+  menu.style.left = `${Math.min(0, document.documentElement.clientWidth - 8 - menu.getBoundingClientRect().right)}px`;
+  $('ceDelete').setAttribute('aria-expanded', 'true');
 }
 
 function onKeyDown(e) {
@@ -747,7 +857,9 @@ function sameChange(node) {
   return id ? Array.from(part.querySelectorAll(`.tc[data-change="${CSS.escape(id)}"]`)) : [node];
 }
 function resolve(node, accept) {
+  const part = partOf(node);
   for (const n of sameChange(node)) resolveOne(n, accept);
+  keepPlaceToType(part);
 }
 function resolveOne(node, accept) {
   if (!node.isConnected) return;
@@ -767,14 +879,9 @@ function resolveOne(node, accept) {
     }
     return;
   }
-  const li = node.closest('li');
+  const block = node.closest('li, p');
   if (keep) node.replaceWith(...Array.from(node.childNodes)); else node.remove();
-  if (!li) return;
-  if (blank(li)) { li.remove(); return; }
-  // Its own text is gone but it has sub-bullets: they take its place.
-  if (isList(li.parentNode) && !Array.from(li.childNodes).some(n => !isList(n) && hasWords(n))) {
-    li.replaceWith(...Array.from(li.children).filter(isList).flatMap(l => Array.from(l.children)));
-  }
+  if (block) removeIfEmpty(block);
 }
 
 function resolveCurrent(accept) {
@@ -1091,7 +1198,7 @@ function addColumn() {
 function removeOrMark(nodes, change = newChangeId()) {
   for (const n of nodes) {
     const st = structural(n);
-    if (st && isIns(st) && mine(st)) n.remove(); // added by this editor (or inside what they added)
+    if (st && isIns(st)) n.remove(); // a suggestion not yet accepted (or inside one)
     else if (!(st && !isIns(st))) track(n, 'del', change); // unless already deleted
   }
 }
@@ -1217,6 +1324,17 @@ $('ceInsertRef').addEventListener('click', openRefDialog);
   $(id).addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
   $(id).addEventListener('click', () => shiftBullets(inward));
 });
+$('ceDelete').addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
+$('ceDelete').addEventListener('click', toggleDeleteMenu);
+$('ceDeleteMenu').addEventListener('mousedown', e => e.preventDefault());
+$('ceDeleteMenu').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  closeDeleteMenu();
+  deleteChosen(b.dataset.what);
+});
+document.addEventListener('mousedown', e => { if (!e.target.closest('.ce-menu')) closeDeleteMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDeleteMenu(); });
 [['ceBold', 'bold'], ['ceItalic', 'italic'], ['ceSup', 'superscript'], ['ceSub', 'subscript']].forEach(([id, cmd]) => {
   $(id).addEventListener('mousedown', e => e.preventDefault());
   $(id).addEventListener('click', () => {

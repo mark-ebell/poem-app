@@ -774,6 +774,14 @@ tr.tc-ins > td, tr.tc-ins > th, td.tc-ins, th.tc-ins, .chapter-table-wrap.tc-ins
 .chapter-table-wrap.tc-ins table { outline: 2px solid #8fd1ad; }
 tr.tc-del > td, tr.tc-del > th, td.tc-del, th.tc-del, .chapter-table-wrap.tc-del td, .chapter-table-wrap.tc-del th { background: #fdf1ef; color: #b3392f; text-decoration: line-through; }
 .ce-tool-group { display: inline-flex; flex-wrap: wrap; gap: 4px; padding-left: 6px; border-left: 1px solid var(--border, #d5dbe1); }
+/* Every typed space shows: a hidden one at the end would put the cursor (and the next letter) before it. */
+.ce-content ins.tc, .ce-content tr.tc-ins > *, .ce-content td.tc-ins, .ce-content th.tc-ins, .ce-content .chapter-table-wrap.tc-ins td, .ce-content .chapter-table-wrap.tc-ins th { white-space: pre-wrap; }
+.ce-menu { position: relative; display: inline-block; }
+.ce-menu-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; display: flex; flex-direction: column; min-width: 240px; padding: 4px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.ce-menu-list.hidden { display: none; }
+.ce-tools .ce-menu-list button { background: none; text-align: left; font-weight: normal; padding: 8px 10px; }
+.ce-tools .ce-menu-list button:disabled { opacity: 0.45; }
+.ce-menu-list .hint { padding: 4px 10px; }
 ins.tc .cite, del.tc .cite { color: inherit; }
 .tc-current { outline: 2px solid #f59e0b; outline-offset: 1px; border-radius: 2px; }
 .ce-refs-title { margin: 24px 0 6px; font-size: 1rem; }
