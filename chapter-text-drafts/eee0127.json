@@ -1,0 +1,458 @@
+{
+  "chapter": "eee0127",
+  "title": "Diabetes mellitus (type 2)",
+  "summary": "The text now gives the standard A1c goal as 7%, with 7% to 8% an option for older adults and those with complex health or frailty, and keeps the ACP and ADA goals as what each organization says. Following the ADA Standards of Care 2026 and Figure 1, drugs for heart failure, chronic kidney disease, and ASCVD are chosen whatever the A1c and with or without metformin, and a GLP-1 receptor agonist or tirzepatide comes before insulin. The statement that GLP-1 receptor agonists do not slow kidney disease is replaced with the FLOW trial and a 2025 meta-analysis.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "41358894",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Supplement_1):S132-S149. doi:10.2337/dc26-S006",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S132-S149"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "41358888",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 13. Older Adults: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Suppl 1):S277-S296. doi:10.2337/dc26-S013",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "13. Older Adults: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S277-S296"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "41358900",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Suppl 1):S183-S215. doi:10.2337/dc26-S009",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S183-S215"
+      }
+    },
+    {
+      "id": "E4",
+      "pmid": "41358881",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Suppl 1):S246-S260. doi:10.2337/dc26-S011",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S246-S260"
+      }
+    },
+    {
+      "id": "E5",
+      "pmid": "38785209",
+      "kind": "Randomized trial",
+      "citation": "Perkovic V, Tuttle KR, Rossing P, et al. Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes. N Engl J Med. 2024;391(2):109-121. doi:10.1056/NEJMoa2403347",
+      "meta": {
+        "authors": "Perkovic V, Tuttle KR, Rossing P, et al.",
+        "title": "Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes.",
+        "source": "N Engl J Med",
+        "pubdate": "2024",
+        "volume": "391",
+        "pages": "109-121"
+      }
+    },
+    {
+      "id": "E6",
+      "pmid": "41358899",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 10. Cardiovascular Disease and Risk Management: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Suppl 1):S216-S245. doi:10.2337/dc26-S010",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "10. Cardiovascular Disease and Risk Management: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S216-S245"
+      }
+    },
+    {
+      "id": "E7",
+      "pmid": "39608381",
+      "kind": "Meta-analysis",
+      "citation": "Badve SV, Bilal A, Lee MMY, et al. Effects of GLP-1 receptor agonists on kidney and cardiovascular disease outcomes: a meta-analysis of randomised controlled trials. Lancet Diabetes Endocrinol. 2025;13(1):15-28. doi:10.1016/S2213-8587(24)00271-7",
+      "meta": {
+        "authors": "Badve SV, Bilal A, Lee MMY, et al.",
+        "title": "Effects of GLP-1 receptor agonists on kidney and cardiovascular disease outcomes: a meta-analysis of randomised controlled trials.",
+        "source": "Lancet Diabetes Endocrinol",
+        "pubdate": "2025",
+        "volume": "13",
+        "pages": "15-28"
+      }
+    },
+    {
+      "id": "E8",
+      "pmid": "41358893",
+      "kind": "Practice guideline",
+      "citation": "American Diabetes Association Professional Practice Committee for Diabetes*. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2026. Diabetes Care. 2026;49(Supplement_1):S27-S49. doi:10.2337/dc26-S002",
+      "meta": {
+        "authors": "American Diabetes Association Professional Practice Committee for Diabetes*.",
+        "title": "2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2026.",
+        "source": "Diabetes Care",
+        "pubdate": "2026",
+        "volume": "49",
+        "pages": "S27-S49"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "More intensive glycemic targets may reduce",
+      "find": "A hemoglobin A1c target between 7% and 8% appears reasonable for most patients with T2DM, but glycemic targets need",
+      "replace": "The standard hemoglobin A1c goal is 7%, with 7% to 8% an option for older adults and those with complex health or frailty.{E1}{E2} Glycemic targets need",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Editor in chief's wording for the A1c goal, matching Figure 1. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Metformin is the preferred agent",
+      "find": "Metformin is the preferred agent for initial monotherapy for most patients, based on mortality benefit, side effect profile, and cost.",
+      "replace": "For most patients without heart failure, chronic kidney disease (CKD), or atherosclerotic cardiovascular disease (ASCVD), metformin is the preferred initial drug, based on mortality benefit, side effect profile, and cost.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The text put metformin first whatever the comorbidity. ADA 2026 recommends it when no other factor guides the choice."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "reduce major cardiovascular events",
+      "find": "in diabetic patients with established cardiovascular disease, independent of glucose control.",
+      "replace": "in patients with T2DM and established cardiovascular disease, independent of glucose control. Choose them for these patients whatever the A1c, with or without metformin.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026 recommendation 9.7 (grade A); matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "SGLT-2 inhibitors improve renal outcomes",
+      "find": "in patents with heart failure with reduced ejection fraction (HFrEF).",
+      "replace": "in patients with heart failure with reduced or preserved ejection fraction.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026 recommendation 9.8 covers both."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "SGLT-2 inhibitors improve renal outcomes",
+      "text": "For patients with T2DM and CKD, use an SGLT-2 inhibitor (if eGFR is 20 mL/min/1.73 m² or higher), a GLP-1 receptor agonist with proven benefit, or both, whatever the A1c.{E3}{E4}",
+      "sort": "A",
+      "evidence": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "note": "New first-line role of GLP-1 receptor agonists in CKD. SORT A: ADA grade A, supported by the FLOW trial and a meta-analysis with kidney failure as an outcome."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "less than 130/80",
+      "find": "A systolic blood pressure target of 120 mm Hg produces no additional cardiovascular benefits versus 140 mm Hg and increases harms.",
+      "replace": "Trials of a systolic blood pressure target below 120 mm Hg have had mixed results, and this target causes more adverse effects.{E6}",
+      "sort": "none",
+      "evidence": [
+        "E6"
+      ],
+      "note": "The ADA 2026 standards cite newer trials (BPROAD, ESPRIT) in which intensive treatment lowered cardiovascular events, so \"no additional benefit\" is no longer correct; the figure notes say results are mixed. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "More intensive glycemic targets may reduce",
+      "find": "A hemoglobin A1c target between 7% and 8% appears reasonable for most patients with T2DM, but glycemic targets need",
+      "replace": "The standard hemoglobin A1c goal is 7%, with 7% to 8% an option for older adults and those with complex health or frailty.{E1}{E2} Glycemic targets need",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Editor in chief's wording for the A1c goal, matching Figure 1. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Metformin is generally considered",
+      "find": "Metformin is generally considered the first-line agent for glycemic control in T2DM.",
+      "replace": "For most patients without heart failure, chronic kidney disease (CKD), or atherosclerotic cardiovascular disease (ASCVD), metformin is the first-line agent for glycemic control.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "As in the Overall Bottom Line."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "should be strongly considered in T2DM",
+      "find": "or at high risk of CVD.",
+      "replace": "or at high risk of CVD, whatever the A1c and with or without metformin. Choose an SGLT-2 inhibitor for heart failure, and either or both for CKD or ASCVD.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026 recommendations 9.7, 9.8, and 9.10; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "If dual therapy with metformin",
+      "find": "If dual therapy with metformin plus another agent does not achieve glycemic goals, insulin may be considered.",
+      "replace": "If more glucose lowering is needed, use a GLP-1 receptor agonist or tirzepatide before insulin, and add basal insulin if that is not enough or not suitable. Consider insulin at once if there are symptoms of hyperglycemia, an A1c above 10%, or a glucose of 300 mg/dL or higher.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026 recommendations 9.20 to 9.22; matches Figure 1. The rating at the end of the bullet (B, on the choice of insulin) is unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "less than 140/90,",
+      "find": "A systolic blood pressure target of 120 mm Hg produces no additional cardiovascular benefits versus 140 mm Hg and increases harms.",
+      "replace": "Trials of a systolic blood pressure target below 120 mm Hg have had mixed results, and this target causes more adverse effects.{E6}",
+      "sort": "none",
+      "evidence": [
+        "E6"
+      ],
+      "note": "The ADA 2026 standards cite newer trials (BPROAD, ESPRIT) in which intensive treatment lowered cardiovascular events, so \"no additional benefit\" is no longer correct; the figure notes say results are mixed. Rating unchanged."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Glycemic goals",
+      "text": "The standard A1c goal is 7%, with 7% to 8% an option for older adults and those with complex health or frailty.{E1}{E2}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Editor in chief's wording, placed before what each organization recommends."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "For younger and healthier patients, tighter control",
+      "find": "This differs from ADA guidance of a glycemic goal of <7% for most adults without significant hypoglycemic risk.",
+      "replace": "The American Diabetes Association (ADA, 2026) recommends an A1c below 7% for many nonpregnant adults without severe or frequent hypoglycemia, below 7.0% to 7.5% for healthy older adults, and below 8% for older adults with complex health.{E1}{E2}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Updates the ADA goal from the 2021 standards, attributed to the ADA. The 2021 citation that follows can be removed."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "including the 2023 ADA guidelines",
+      "find": "Metformin is considered the first-line oral hypoglycemic agent for most adults with type 2 diabetes mellitus, including the 2023 ADA guidelines.",
+      "replace": "Metformin is the first-line oral hypoglycemic agent for most adults with type 2 diabetes mellitus who do not have heart failure, CKD, or ASCVD. The ADA (2026) recommends it when no other factor guides the choice.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Replaces the 2023 ADA guideline with the 2026 one."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "including the 2023 ADA guidelines",
+      "text": "Metformin and kidney function: The ADA (2026) advises not starting metformin if the eGFR is below 45 mL/min/1.73 m², reducing the dose if it falls below 45, and stopping it if it falls below 30.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The text gave no eGFR limits; Figure 1 does."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "First line therapy with ASCVD",
+      "find": "CKD (CrCl 30-60 ml/min)",
+      "replace": "CKD",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The CrCl range contradicts the current limit (start if eGFR is 20 or higher), given in the next bullet."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "First line therapy with ASCVD",
+      "find": "and are generally preferred.",
+      "replace": "and are preferred in heart failure.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "In CKD, the ADA now recommends either class."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "First line therapy with ASCVD",
+      "text": "For CKD, the ADA (2026) recommends an SGLT-2 inhibitor (start if eGFR is 20 mL/min/1.73 m² or higher) or a GLP-1 receptor agonist with proven benefit. If the eGFR is below 30, a GLP-1 receptor agonist is preferred for lowering glucose.{E3}{E4}",
+      "sort": "none",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "note": "ADA 2026 recommendations 9.10, 9.11, and 11.7; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Second line therapy",
+      "find": "ADA guidelines recommend an approach driven by co-morbidities and individual patient characteristics with most patients starting with metformin.",
+      "replace": "The ADA (2026) recommends an approach driven by comorbidities and individual patient characteristics.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Metformin first is covered above, with its exceptions."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Second line therapy",
+      "find": "Insulin should be initiated in patients not reaching their treatment goals.",
+      "replace": "If more glucose lowering is needed, the ADA (2026) prefers a GLP-1 receptor agonist or tirzepatide to insulin. Consider insulin at once, whatever other drugs are used, for symptoms of hyperglycemia, an A1c above 10%, or a glucose of 300 mg/dL or higher. If insulin is used, combine it with a GLP-1 receptor agonist or tirzepatide.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026 recommendations 9.20 to 9.22. The 2017 ADA synopsis cited after this can be removed."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Use of an SGLT-2 reduces all-cause mortality",
+      "find": "SGLT-2 benefits differ from GLP-1 benefits in that they offer renal protection and decreased risk of heart failure hospitalization.",
+      "replace": "SGLT-2 inhibitors are preferred to GLP-1 agonists for heart failure; both classes protect the kidneys.{E3}{E7}",
+      "sort": "none",
+      "evidence": [
+        "E3",
+        "E7"
+      ],
+      "note": "The text said that only SGLT-2 inhibitors protect the kidneys."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Renal outcomes: GLP-1 agonists have been shown",
+      "evidence": [
+        "E5",
+        "E7"
+      ],
+      "note": "Wrong since the FLOW trial (2024); replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Renal outcomes: GLP-1 agonists have been shown",
+      "text": "Renal outcomes: In the FLOW trial (3533 patients with T2DM and CKD), semaglutide 1 mg weekly reduced major kidney events (kidney failure, a fall in eGFR of 50% or more, or death from kidney or cardiovascular causes) from 23% to 19% over a median of 3.4 years (HR 0.8, 95% CI 0.7 to 0.9; NNT = 23).{E5} In a meta-analysis of randomized trials (67,769 participants with T2DM), GLP-1 receptor agonists reduced a composite kidney outcome by 18% and kidney failure by 16%.{E7}",
+      "sort": "none",
+      "evidence": [
+        "E5",
+        "E7"
+      ],
+      "note": "Percentages and NNT calculated from the events in the abstract (331 of 1767 vs 410 of 1766)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Second-Line hypoglycemic agents",
+      "find": "ADA/ EASD guidelines for Second-Line hypoglycemic agents (2019/2021)",
+      "replace": "ADA guidance on choosing hypoglycemic agents (2026)",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Heading for the updated bullet that follows."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Primary problem is risk of or established cardiovascular disease",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Based on ADA guidance of 2019 to 2022; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Primary problem is risk of or established cardiovascular disease",
+      "text": "ASCVD or high cardiovascular risk: a GLP-1 receptor agonist, an SGLT-2 inhibitor, or both. Heart failure: an SGLT-2 inhibitor. CKD: an SGLT-2 inhibitor or a GLP-1 receptor agonist. Choose these whatever the A1c, with or without metformin. Main need is weight loss: a GLP-1 receptor agonist or tirzepatide. Main need is low cost: a sulfonylurea (hypoglycemia, weight gain) or pioglitazone (not in heart failure). Do not combine a DPP-4 inhibitor with a GLP-1 receptor agonist or tirzepatide.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "ADA 2026; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Secondary prevention",
+      "bullet": "ASCEND trial showed no difference",
+      "find": "The ADA recommends low-dose aspirin in patients with T2DM plus increased cardiovascular risk but without a diagnosis of ASCVD, assuming a shared-decision making conversation has taken place regarding risk versus benefit (A recommendation).",
+      "replace": "The ADA (2026) states that low-dose aspirin (75 to 162 mg daily) may be considered in patients with T2DM and increased cardiovascular risk but without ASCVD, after a discussion of benefit and bleeding risk (A recommendation); it should not be used routinely.{E6}",
+      "sort": "none",
+      "evidence": [
+        "E6"
+      ],
+      "note": "The ADA says \"may be considered\", not recommended; Figure 1 advises against routine use."
+    },
+    {
+      "action": "replace_text",
+      "part": "Special populations > Infants and children",
+      "bullet": "The ADA recommends testing overweight children",
+      "find": "The ADA recommends testing overweight children for diabetes every 2 years starting at age 10 if they have 2 of the following risk factors: family history of diabetes, non-white race, signs of insulin resistance, or maternal history of gestational diabetes.",
+      "replace": "The ADA (2026) recommends testing overweight children for diabetes at least every 3 years, starting at age 10 or at puberty if earlier, if they have 1 or more of these risk factors: family history of type 2 diabetes, high-risk race or ethnicity, signs of insulin resistance, or maternal diabetes or gestational diabetes.{E8}",
+      "sort": "none",
+      "evidence": [
+        "E8"
+      ],
+      "note": "Old criteria (2 risk factors, every 2 years); they also contradicted the Screening section, which says 1 or more."
+    }
+  ],
+  "tables": [
+    "Table 5, GLP-1 column, row \"CHF Events\". Old: \"No benefit\". New: \"Benefit\". Row \"MI\". Old: \"No benefit\". New: \"Benefit\". Source: meta-analysis of 10 placebo-controlled trials of long-acting GLP-1 receptor agonists (71,351 participants with T2DM), abstract, Diabetes Care 2025;48:846-859, PMID 40156846: hospitalization for heart failure HR 0.9 (95% CI 0.8 to 0.9), and a consistent 14% reduction in each component of major cardiovascular events."
+  ]
+}

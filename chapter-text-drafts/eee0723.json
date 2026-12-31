@@ -1,0 +1,91 @@
+{
+  "chapter": "eee0723",
+  "title": "Purulent skin and soft tissue infections (furuncle, carbuncle, abscess)",
+  "summary": "Antibiotics active against MRSA after drainage of an uncomplicated abscess were advised only where MRSA prevalence is above 45%, which was the setting of the trials, not a guideline threshold. The text now follows the 2018 BMJ Rapid Recommendation: discuss antibiotics with the patient; the evidence applies where MRSA prevalence is above 10%. The usual duration is corrected to 5 to 10 days.",
+  "sources": [],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "NNT 7 to 14",
+      "find": "In communities with high prevalence (>45%) of community-acquired methicillin-resistant",
+      "replace": "For uncomplicated abscesses, discuss with the patient adding coverage for methicillin-resistant",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "Bullet limited antibiotics to communities with over 45% MRSA. The BMJ Rapid Recommendation (2018) has no such limit: it suggests antibiotics with shared decision making for uncomplicated abscesses and says that the evidence applies to almost all settings where MRSA prevalence is above 10%, and to smaller and larger abscesses."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "NNT 7 to 14",
+      "find": "(CA-MRSA) among abscess isolates, consider adding MRSA coverage",
+      "replace": "(MRSA)",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "Same change, second half of the phrase."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "NNT 7 to 14",
+      "find": "for abscesses 2 to 5 cm in adults and children (NNT 7 to 14), but monitor",
+      "replace": "in adults and children (NNT 7 to 14). The evidence applies to settings where more than 10% of isolates are MRSA {pubmed29437651}. Monitor",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "Same source."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "NNT 7 to 14",
+      "find": "In communities with a high prevalence (>45%) of CA-MRSA among abscess isolates, consider adding MRSA coverage",
+      "replace": "For uncomplicated abscesses, discuss with the patient adding MRSA coverage",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "Bullet limited antibiotics to communities with over 45% MRSA. The BMJ Rapid Recommendation (2018) has no such limit: it suggests antibiotics with shared decision making for uncomplicated abscesses and says that the evidence applies to almost all settings where MRSA prevalence is above 10%, and to smaller and larger abscesses."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "NNT 7 to 14",
+      "find": "for abscesses 2 to 5 cm in adults and children (NNT 7 to 14)",
+      "replace": "in adults and children (NNT 7 to 14). The evidence applies to settings where more than 10% of isolates are MRSA {pubmed29437651}",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "Same source."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "The BMJ Rapid Recommendation (2018) suggests TMP/SMX or clindamycin in addition to I&D for uncomplicated skin abscesses, with shared decision making because benefits and harms are closely balanced: about 5% fewer treatment failures at 1 month and 8% fewer recurrences at 3 months, but more gastrointestinal adverse effects (about 10% more with clindamycin and 2% more with TMP/SMX). TMP/SMX is preferred to clindamycin, and cephalosporins are not recommended. The evidence applies to small and large abscesses and to almost all settings where MRSA prevalence is above 10%; the effect where MRSA is rarer is unknown. {pubmed29437651}",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "States what the guideline recommends; until now the chapter cited it only for its systematic review.",
+      "bullet": "Subsequently, a systematic review and meta-analysis of 4 studies"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Rifampin may be combined",
+      "find": "Duration of treatment is typically 10 days",
+      "replace": "Duration of treatment is typically 5 to 10 days {pubmed29437651}",
+      "sort": "none",
+      "evidence": [
+        "pubmed29437651"
+      ],
+      "note": "5 to 10 days was typical in the trials reviewed for the BMJ guideline and matches the figure."
+    }
+  ]
+}

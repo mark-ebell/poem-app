@@ -1,0 +1,248 @@
+{
+  "chapter": "eee0010",
+  "title": "Angina (unstable)",
+  "summary": "Oxygen is now advised only if saturation is below 90%, unfractionated heparin replaces low-molecular-weight heparin as the usual anticoagulant, and stress testing is no longer advised for everyone after 12 to 24 hours. Aspirin dose, timing of angiography, and statin advice are aligned with the 2025 ACC/AHA guideline and the updated figures. A misreported meta-analysis result is corrected.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "34709879",
+      "kind": "Practice guideline",
+      "citation": "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021;144(22):e368-e454. doi:10.1161/CIR.0000000000001029",
+      "meta": {
+        "authors": "Gulati M, Levy PD, Mukherjee D, et al.",
+        "title": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+        "source": "Circulation",
+        "pubdate": "2021",
+        "volume": "144",
+        "pages": "e368-e454"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "non-enteric-coated aspirin",
+      "find": "165 to 325 mg of non-enteric-coated aspirin to all patients with possible unstable angina.",
+      "replace": "162 to 325 mg of non-enteric-coated aspirin, chewed, to all patients with possible unstable angina.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Loading dose in the 2025 guideline and Figure 2."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "oxygen and sublingual nitroglycerin",
+      "find": "Give oxygen and sublingual nitroglycerin for early treatment of suspected unstable angina; morphine may be a useful adjunct.",
+      "replace": "Give sublingual nitroglycerin for early treatment of suspected unstable angina; morphine may be a useful adjunct. Give oxygen only if oxygen saturation is below 90%.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Routine oxygen does not improve outcomes when saturation is 90% or higher and is not recommended (2025 guideline). Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "An early invasive strategy",
+      "find": "An early invasive strategy is indicated in",
+      "replace": "An immediate invasive strategy (within 2 hours){pubmed40014670} is indicated in",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "The 2025 guideline and Figure 2 call for immediate angiography, within 2 hours, in unstable patients; \"early\" now means within 24 hours. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Troponin I is the preferred cardiac enzyme",
+      "find": "Troponin I is the preferred cardiac enzyme and should be used if available.",
+      "replace": "High-sensitivity troponin is preferred to conventional troponin tests.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2021 and 2025 guidelines prefer high-sensitivity assays (troponin I or T) to conventional ones."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "noninvasive stress testing should be performed once the patient is stable",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2007 advice to stress test everyone after 12 to 24 hours is obsolete. The description of the types of stress test is kept in the second bullet that follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "noninvasive stress testing should be performed once the patient is stable",
+      "text": "The choice of stress test depends on local availability and patient characteristics. Exercise ECG is appropriate for patients who are able to exercise and have no baseline ECG abnormalities that prevent its interpretation.{E1} Pharmacologic stress testing (eg, adenosine, dobutamine) is appropriate for patients with physical limitations. Stress echocardiography is appropriate for patients in whom there is a suspicion of structural heart disease or ventricular dysfunction.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Kept from the deleted bullet with almost no change."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "noninvasive stress testing should be performed once the patient is stable",
+      "text": "If unstable angina is still considered likely but troponins are normal and the risk of ischemic events is low, a stress test or CCTA should be done before discharge unless the patient is going directly to angiography.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "2025 ACS guideline (selective invasive approach); matches Figure 2."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "noninvasive stress testing should be performed once the patient is stable",
+      "text": "Not every patient with possible ACS needs a stress test. Patients at low risk (for example, a HEART score of 0 to 3 with normal serial troponins) can be discharged without admission or urgent cardiac testing. For patients at intermediate risk whose evaluation for ACS is negative or inconclusive, coronary CT angiography (CCTA) or a stress test is useful, unless a CCTA in the past 2 years or an adequate stress test in the past year was normal.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2021 chest pain guideline; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "stabilize the patient",
+      "find": "establish IV access, give oxygen and aspirin,",
+      "replace": "establish IV access, give aspirin (and oxygen only if saturation is below 90%),{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Routine oxygen does not improve outcomes when saturation is 90% or higher and is not recommended (2025 guideline). Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "Urgently obtain an ECG",
+      "find": "an ECG and troponin I,",
+      "replace": "an ECG and troponin (high-sensitivity preferred),{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Same change as in Selecting diagnostic tests."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "non-enteric-coated aspirin",
+      "find": "Give 325 mg of non-enteric-coated aspirin to all patients with possible unstable angina.",
+      "replace": "Give 162 to 325 mg of non-enteric-coated aspirin, chewed, to all patients with possible unstable angina.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Loading dose in the 2025 guideline; also agrees with the Overall Bottom Line."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "oxygen and sublingual nitroglycerin",
+      "find": "Give oxygen and sublingual nitroglycerin for early treatment of suspected unstable angina; morphine may be a useful adjunct.",
+      "replace": "Give sublingual nitroglycerin for early treatment of suspected unstable angina; morphine may be a useful adjunct. Give oxygen only if oxygen saturation is below 90%.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Routine oxygen does not improve outcomes when saturation is 90% or higher and is not recommended (2025 guideline). Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "For high-risk patients and selected intermediate-risk patients",
+      "find": "For high-risk patients and selected intermediate-risk patients, give heparin (low-molecular-weight heparin [LMWH] preferred); give glycoprotein IIb/IIIa inhibitor only if percutaneous coronary intervention [PCI] is planned.",
+      "replace": "If ACS is confirmed or likely, give a parenteral anticoagulant: unfractionated heparin for most patients, with enoxaparin or fondaparinux as alternatives if early angiography is not planned. Do not give glycoprotein IIb/IIIa inhibitors routinely; they are for selected patients during percutaneous coronary intervention (PCI).{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "The 2025 guideline does not prefer low-molecular-weight heparin; this now agrees with the Drug therapy section and Figure 2."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "An early invasive strategy is indicated",
+      "find": "An early invasive strategy is indicated in",
+      "replace": "An immediate invasive strategy (within 2 hours){pubmed40014670} is indicated in",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "The 2025 guideline and Figure 2 call for immediate angiography, within 2 hours, in unstable patients; \"early\" now means within 24 hours. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "conservative or early invasive strategy",
+      "find": "The AHA/ACC guidelines recommend either a conservative or early invasive strategy for those at high risk for ACS.",
+      "replace": "For patients with non-ST-elevation ACS at intermediate or high risk of ischemic events, the American College of Cardiology/American Heart Association (ACC/AHA) guidelines (2025) recommend an invasive strategy during the hospital stay: within 2 hours if unstable and within 24 hours if at high risk. For those at low risk, either a routine or a selective invasive strategy is recommended.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "A conservative strategy is no longer an equal option at high risk; matches Figure 2."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Aspirin 165 mg to 325 mg",
+      "find": "Aspirin 165 mg to 325 mg (non-enteric-coated)",
+      "replace": "Aspirin 162 mg to 325 mg (non-enteric-coated){pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Loading dose in the 2025 guideline and Figure 2."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "statins be prescribed for patients before hospital discharge",
+      "find": "This recommendation is still the subject of debate.",
+      "replace": "ACC/AHA guidelines (2025) recommend high-intensity statin therapy for all patients with ACS.{pubmed40014670}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "No longer debated in the guideline (class 1); Figure 2 calls for a high-intensity statin."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "continuous ECG monitoring",
+      "find": "oxygen, IV access,",
+      "replace": "oxygen only if saturation is below 90%,{pubmed40014670} IV access,",
+      "sort": "none",
+      "evidence": [
+        "pubmed40014670"
+      ],
+      "note": "Routine oxygen does not improve outcomes when saturation is 90% or higher and is not recommended (2025 guideline). Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Prognosis",
+      "bullet": "systemic anticoagulation therapy",
+      "find": "showed the risk for mortality was decreased with LMWH compared with UFH (ARR 1.5%).",
+      "replace": "found a 20% relative reduction in a composite of death and serious cardiac ischemic events with enoxaparin compared with unfractionated heparin.",
+      "sort": "none",
+      "evidence": [
+        "pubmed10517730"
+      ],
+      "note": "Error in the text: the abstract of the cited meta-analysis reports a reduction in a composite outcome, not in mortality."
+    }
+  ],
+  "tables": [
+    "Table 1, High Risk, ECG: old \"New ST deviation (<0.5 mm) or T-wave inversion (<2 mm) with symptoms\". The \"<\" signs look like an error for \"0.5 mm or more\" and \"2 mm or more\"; Table 2 counts ST deviation of 0.5 mm or more as a risk marker. The 2025 ACC/AHA guideline (PMID 40014670) defines ischemic change as ST depression of 0.5 mm or more, or T-wave inversion of more than 1 mm, in 2 or more contiguous leads."
+  ]
+}

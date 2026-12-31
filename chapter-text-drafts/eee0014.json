@@ -1,0 +1,120 @@
+{
+  "chapter": "eee0014",
+  "title": "Arrhythmia (atrioventricular block)",
+  "summary": "Permanent pacing is now recommended for Mobitz II, high-grade, and third-degree block even without symptoms, and the old criteria of a 3-second pause or slow escape rate are removed. The absolute advice against dopamine and isoproterenol in ischemia is replaced by what the 2018 ACC/AHA/HRS and 2025 AHA guidelines say. Table 2 also needs changing.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "41122884",
+      "kind": "Practice guideline",
+      "citation": "Wigginton JG, Agarwal S, Bartos JA, et al. Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care. Circulation. 2025;152(16_suppl_2):S538-S577. doi:10.1161/CIR.0000000000001376",
+      "meta": {
+        "authors": "Wigginton JG, Agarwal S, Bartos JA, et al.",
+        "title": "Part 9: Adult Advanced Life Support: 2025 American Heart Association Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care.",
+        "source": "Circulation",
+        "pubdate": "2025",
+        "volume": "152",
+        "pages": "S538-S577"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Permanent pacing is recommended",
+      "find": "symptomatic patients with Mobitz II second- or third-degree AV block.",
+      "replace": "patients with Mobitz II, high-grade, or third-degree AV block that has no reversible cause, even if they have no symptoms.{pubmed30412710}",
+      "sort": "none",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "The 2018 ACC/AHA/HRS guideline recommends pacing regardless of symptoms. Rating unchanged."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "symptomatic patients with Mobitz II",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "From the 2008 guideline; pacing no longer depends on symptoms. Replaced by the bullet that follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "symptomatic patients with Mobitz II",
+      "text": "Permanent pacing is recommended for patients with Mobitz II, high-grade, or third-degree AV block that is not due to a reversible or physiologic cause, regardless of symptoms.{pubmed30412710}",
+      "sort": "B",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "2018 ACC/AHA/HRS guideline, class 1; matches Figure 1. SORT B kept: observational studies."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "documented asystole of 3 seconds or greater",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "Obsolete: high-grade and third-degree block now warrant pacing whatever the pause or escape rate."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Isoproterenol and dopamine are not recommended",
+      "evidence": [
+        "pubmed30412710",
+        "E1"
+      ],
+      "note": "Replaced by the bullets that follow. The caution about ischemia is kept, because the 2018 guideline shares it, but is no longer absolute."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Isoproterenol and dopamine are not recommended",
+      "text": "In unstable patients who do not respond to atropine, American Heart Association (AHA) guidelines (2025) state that epinephrine, dopamine, or transcutaneous pacing may be effective while transvenous pacing is prepared.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2025 AHA advanced life support guideline, the source of this step in Figure 1. It makes no exception for ischemia."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Isoproterenol and dopamine are not recommended",
+      "text": "American College of Cardiology/American Heart Association/Heart Rhythm Society (ACC/AHA/HRS) guidelines (2018) state that isoproterenol, dopamine, dobutamine, or epinephrine may be considered for symptomatic second- or third-degree AV block when coronary ischemia is unlikely.{pubmed30412710} These drugs can cause arrhythmias.{pubmed15358045}",
+      "sort": "none",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "The 2018 guideline limits these drugs to patients with a low likelihood of coronary ischemia. The arrhythmia warning and its reference are from the deleted bullet."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "resulting from acute myocardial ischemia",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "From the 2004 guideline, which required symptoms. Replaced by the bullet that follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "resulting from acute myocardial ischemia",
+      "text": "After acute myocardial infarction, observe for a waiting period before deciding on permanent pacing. It is then indicated for Mobitz II, high-grade, or third-degree AV block that is persistent or infranodal, but not for block that resolves.{pubmed30412710}",
+      "sort": "none",
+      "evidence": [
+        "pubmed30412710"
+      ],
+      "note": "2018 ACC/AHA/HRS guideline; matches Figure 1."
+    }
+  ],
+  "tables": [
+    "Table 2, first two rows (\"Symptomatic bradycardia in third-degree and advanced second-degree patients\" and \"...documented asystole of 3 seconds or greater or any escape rate less than 40 beats/min even if they are asymptomatic\"): replace with \"Acquired Mobitz II, high-grade, or third-degree AV block not due to a reversible or physiologic cause, regardless of symptoms\". The table cites the 2018 guideline but these are older criteria. Source: PMID 30412710.",
+    "Table 2, row \"Second-degree AV block regardless of type or site of block, with symptomatic bradycardia\": for Mobitz I (and marked first-degree) block with symptoms clearly due to the block, pacing is \"reasonable\" (class 2a), not class 1. Source: PMID 30412710."
+  ]
+}

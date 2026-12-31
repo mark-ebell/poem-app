@@ -1,0 +1,237 @@
+{
+  "chapter": "eee0489",
+  "title": "Hepatocellular cancer",
+  "summary": "Replaces the 2005 diagnostic rules (two imaging methods, or one plus AFP above 200) with the current one: typical features on a single multiphase CT or MRI in a patient with cirrhosis or chronic hepatitis B, with no role for AFP in diagnosis. The cost statement cited an article on child sexual abuse; its figure could not be verified and is replaced with a published US estimate. Four other errors found on the way are corrected.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "37199193",
+      "kind": "Practice guideline",
+      "citation": "Singal AG, Llovet JM, Yarchoan M, et al. AASLD Practice Guidance on prevention, diagnosis, and treatment of hepatocellular carcinoma. Hepatology. 2023;78(6):1922-1965. doi:10.1097/HEP.0000000000000466",
+      "meta": {
+        "authors": "Singal AG, Llovet JM, Yarchoan M, et al.",
+        "title": "AASLD Practice Guidance on prevention, diagnosis, and treatment of hepatocellular carcinoma.",
+        "source": "Hepatology",
+        "pubdate": "2023",
+        "volume": "78",
+        "pages": "1922-1965"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "18977551",
+      "kind": "Cost of illness study",
+      "citation": "Lang K, Danchenko N, Gondek K, Shah S, Thompson D. The burden of illness associated with hepatocellular carcinoma in the United States. J Hepatol. 2009;50(1):89-99. doi:10.1016/j.jhep.2008.07.029",
+      "meta": {
+        "authors": "Lang K, Danchenko N, Gondek K, Shah S, Thompson D.",
+        "title": "The burden of illness associated with hepatocellular carcinoma in the United States.",
+        "source": "J Hepatol",
+        "pubdate": "2009",
+        "volume": "50",
+        "pages": "89-99"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "delete_item",
+      "part": "Background > Economic impact",
+      "bullet": "$988 million",
+      "evidence": [
+        "E2"
+      ],
+      "note": "The reference (Alaggia 2001) is about maternal response to child sexual abuse. No source for the $988 million figure was found."
+    },
+    {
+      "action": "insert_item",
+      "part": "Background > Economic impact",
+      "text": "A US study based on SEER and Medicare data estimated the annual cost of HCC at $455 million, or about $33,000 per patient; health care accounted for 89% of the cost and lost productivity for 11%. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Replaces the unsupported figure with one from a study of HCC (Lang 2009).",
+      "bullet": "$988 million"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Characteristic vascular pattern of a liver nodule on 2 differing",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2005 rule. One multiphase CT or MRI with typical features is now enough."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Alternatively, characteristic vascular pattern on 1 imaging modality",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AFP is no longer a diagnostic criterion."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "text": "In a patient with cirrhosis or chronic hepatitis B, a lesion of 1 cm or larger with typical features on a single multiphase contrast CT or MRI (arterial phase hyperenhancement and later washout; LI-RADS LR-5) establishes the diagnosis of HCC without biopsy. {pubmed38627031}{E1}",
+      "sort": "B",
+      "evidence": [
+        "pubmed38627031",
+        "E1"
+      ],
+      "note": "Current rule in both guidelines and Figure 1. SORT B kept from the bullet it replaces. The British guideline limits imaging diagnosis to cirrhosis; the American Association for the Study of Liver Diseases (AASLD) also applies it to chronic hepatitis B.",
+      "bullet": "Characteristic vascular pattern of a liver nodule on 2 differing"
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "text": "Do not use AFP to make the diagnosis of HCC; if imaging is not typical, consider biopsy whatever the AFP level. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AASLD advises against AFP for diagnosis because it is not accurate enough. SORT C: a weak recommendation based largely on accuracy data.",
+      "bullet": "Alternatively, characteristic vascular pattern on 1 imaging modality"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "More than 1 cm nodule on ultrasound with typical",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2005 rule."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "More than 2 cm nodule on ultrasound with serum AFP",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2005 rule."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "Biopsy-proven HCC in nodules not meeting above criteria",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaced by the bullet on biopsy below."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "text": "Imaging diagnosis: the American Association for the Study of Liver Diseases (AASLD) guidance (2023) accepts a diagnosis of HCC without biopsy in patients with cirrhosis or chronic hepatitis B who have a lesion of 1 cm or larger with arterial phase hyperenhancement and washout on multiphase contrast CT or MRI. It supports the Liver Imaging Reporting and Data System (LI-RADS), in which category LR-5 is definite HCC. {E1} British Society of Gastroenterology (BSG) guidelines (2024) use similar criteria but only in patients with cirrhosis. {pubmed38627031}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "pubmed38627031"
+      ],
+      "note": "Current criteria; one imaging study is enough.",
+      "bullet": "More than 1 cm nodule on ultrasound with typical"
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "text": "Biopsy is needed to diagnose HCC in patients without cirrhosis or chronic hepatitis B, and should be considered in other patients when imaging features are not typical. AFP is not a diagnostic criterion: more than 40% of patients with HCC have a normal level, and other cancers can raise it. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaces the AFP criterion and the old biopsy bullet.",
+      "bullet": "Biopsy-proven HCC in nodules not meeting above criteria"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "should be evaluated by a second contrast-enhanced imaging technique",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Part of the 2005 two-method rule."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "text": "After CT or MRI, the next step depends on the LI-RADS category: LR-5, treat as HCC without biopsy; LR-4, multidisciplinary review, then biopsy or repeat imaging within 3 months; LR-3, repeat CT or MRI in 3 to 6 months; LR-M (probably malignant but not specific for HCC), biopsy. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaces the second imaging method; matches Figure 1.",
+      "bullet": "should be evaluated by a second contrast-enhanced imaging technique"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Given the accuracy of the noninvasive criteria",
+      "find": "biopsy for histologic confirmation is not mandatory.",
+      "replace": "biopsy for histologic confirmation is not mandatory for lesions with typical features in patients with cirrhosis or chronic hepatitis B. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The imaging criteria apply only to these patients."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Oral kinase inhibitors (cabozantinib",
+      "find": "PD-1 (atezolizumab)",
+      "replace": "PD-L1 (atezolizumab)",
+      "sort": "none",
+      "evidence": [
+        "pubmed38627031",
+        "E1"
+      ],
+      "note": "Wrong target: atezolizumab is a PD-L1 inhibitor, as the British (2024) and AASLD (2023) guidelines state."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "suggest that adjuvant therapy with bevacizumab",
+      "find": "suggest that adjuvant therapy with bevacizumab plus atezolizumab",
+      "replace": "suggest that bevacizumab plus atezolizumab",
+      "sort": "none",
+      "evidence": [
+        "pubmed38627031"
+      ],
+      "note": "This is first-line systemic treatment of advanced disease. As adjuvant therapy the same guideline says it cannot yet be recommended."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "The likelihood of adverse outcomes",
+      "find": "The likelihood of adverse outcomes following surgery is higher in patients with a Barthel Index >= 85 points (72% vs 29%, p < 0.001).",
+      "replace": "In patients 70 years and older, an ideal surgical outcome is less likely if the Barthel Index is below 85 points (29% vs 72%, p < 0.001).",
+      "sort": "none",
+      "evidence": [
+        "pubmed38777717"
+      ],
+      "note": "The result was reversed: 72% was the rate of good (\"textbook\") outcomes in patients with a score of 85 or higher."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "Obtain annual AFP, helical CT, or MRI",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Annual follow-up (from a 2001 case series) is too infrequent."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "text": "After surgical resection, obtain cross-sectional imaging of the abdomen and chest plus AFP every 3 to 6 months. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AASLD guidance (2023): recurrence approaches 50% to 70% at 5 years and is most likely in the first year.",
+      "bullet": "Obtain annual AFP, helical CT, or MRI"
+    }
+  ]
+}

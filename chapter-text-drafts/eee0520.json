@@ -1,0 +1,340 @@
+{
+  "chapter": "eee0520",
+  "title": "Thyroid cancer",
+  "summary": "Updated to the 2025 American Thyroid Association (ATA) guideline: lobectomy for most small cancers instead of total thyroidectomy for most patients, no routine TSH suppression in low- and intermediate-risk patients, and radioiodine and follow-up by risk. Staging uses the age cutoff of 55 years (AJCC 8th edition), not 45. The sex ratio was reversed and is corrected.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "40844370",
+      "kind": "Practice guideline",
+      "citation": "Ringel MD, Sosa JA, Baloch Z, et al. 2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer. Thyroid. 2025;35(8):841-985. doi:10.1177/10507256251363120",
+      "meta": {
+        "authors": "Ringel MD, Sosa JA, Baloch Z, et al.",
+        "title": "2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer.",
+        "source": "Thyroid",
+        "pubdate": "2025",
+        "volume": "35",
+        "pages": "841-985"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "29092098",
+      "kind": "Staging system",
+      "citation": "Perrier ND, Brierley JD, Tuttle RM. Differentiated and anaplastic thyroid carcinoma: Major changes in the American Joint Committee on Cancer eighth edition cancer staging manual. CA Cancer J Clin. 2018;68(1):55-63. doi:10.3322/caac.21439",
+      "meta": {
+        "authors": "Perrier ND, Brierley JD, Tuttle RM.",
+        "title": "Differentiated and anaplastic thyroid carcinoma: Major changes in the American Joint Committee on Cancer eighth edition cancer staging manual.",
+        "source": "CA Cancer J Clin",
+        "pubdate": "2018",
+        "volume": "68",
+        "pages": "55-63"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "34459841",
+      "kind": "Cohort study and meta-analysis",
+      "citation": "LeClair K, Bell KJL, Furuya-Kanamori L, Doi SA, Francis DO, Davies L. Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy. JAMA Intern Med. 2021;181(10):1351-1358. doi:10.1001/jamainternmed.2021.4804",
+      "meta": {
+        "authors": "LeClair K, Bell KJL, Furuya-Kanamori L, Doi SA, Francis DO, Davies L.",
+        "title": "Evaluation of Gender Inequity in Thyroid Cancer Diagnosis: Differences by Sex in US Thyroid Cancer Incidence Compared With a Meta-analysis of Subclinical Thyroid Cancer Rates at Autopsy.",
+        "source": "JAMA Intern Med",
+        "pubdate": "2021",
+        "volume": "181",
+        "pages": "1351-1358"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "the initial surgical procedure of choice is near-total or total thyroidectomy",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Extent of surgery for differentiated thyroid cancer depends on size and spread: lobectomy for cancers 2 cm or smaller in one lobe, lobectomy (which may be preferred) or total thyroidectomy for those over 2 cm up to 4 cm, and total thyroidectomy for those over 4 cm, in both lobes, or with gross extrathyroidal extension or metastases. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Thyroid Association (ATA) 2025, recommendation 15. SORT B, not A: the ATA rates the evidence as low to moderate certainty.",
+      "bullet": "the initial surgical procedure of choice is near-total or total thyroidectomy"
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Postoperative radioiodine ablation",
+      "find": "in high- and intermediate-risk patients",
+      "replace": "in high-risk patients; it may be considered in intermediate-risk patients {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 32: routine in high-risk patients, may be considered in intermediate-risk patients."
+    },
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Initial thyroid-stimulating hormone (TSH) suppression",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "After treatment of differentiated thyroid cancer, keep thyroid-stimulating hormone (TSH) in the normal range in low- and intermediate-risk patients with no evidence of disease. Consider a TSH below normal in high-risk patients or those with persistent or recurrent disease, weighing the risks of atrial fibrillation and osteoporosis. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendations 45 and 46 and Table 9. SORT C, not B: conditional recommendations on low-certainty, conflicting evidence.",
+      "bullet": "Initial thyroid-stimulating hormone (TSH) suppression"
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "text": "The current American Joint Committee on Cancer (AJCC) staging system (8th edition) for differentiated thyroid cancer uses an age cutoff of 55 years, not 45. Under 55 years, all patients are stage I, or stage II if there are distant metastases. At 55 years or older: stage I, 4 cm or smaller and confined to the thyroid with no involved nodes; stage II, involved nodes, larger than 4 cm, or gross extension into strap muscles only; stage III, gross extension into subcutaneous tissue, larynx, trachea, esophagus, or recurrent laryngeal nerve; stage IVA, invasion of the prevertebral fascia or encasement of the carotid artery or mediastinal vessels; stage IVB, distant metastases. {E2}{E1}",
+      "sort": "none",
+      "evidence": [
+        "E2",
+        "E1"
+      ],
+      "note": "Table 1 still shows the earlier edition with a cutoff of 45 years.",
+      "bullet": "See Table 1 for classification"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Using the history and physical",
+      "bullet": "The male to female ratio is 3 to 1",
+      "find": "The male to female ratio is 3 to 1.",
+      "replace": "Thyroid cancer is diagnosed more often in women than in men, mostly because more small papillary cancers are detected in women (4.4 to 1 for those 2 cm or smaller). {E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The ratio was reversed."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "the initial surgical procedure of choice is near-total or total thyroidectomy",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Extent of surgery for differentiated thyroid cancer depends on size and spread: lobectomy for cancers 2 cm or smaller in one lobe, lobectomy (which may be preferred) or total thyroidectomy for those over 2 cm up to 4 cm, and total thyroidectomy for those over 4 cm, in both lobes, or with gross extrathyroidal extension or metastases. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Thyroid Association (ATA) 2025, recommendation 15. SORT B, not A: the ATA rates the evidence as low to moderate certainty.",
+      "bullet": "the initial surgical procedure of choice is near-total or total thyroidectomy"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Initial TSH suppression to below 0.1",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "After treatment of differentiated thyroid cancer, keep TSH in the normal range in low- and intermediate-risk patients with no evidence of disease. Consider a TSH below normal in high-risk patients or those with persistent or recurrent disease, weighing the risks of atrial fibrillation and osteoporosis. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendations 45 and 46 and Table 9. SORT C, not B: conditional recommendations on low-certainty, conflicting evidence.",
+      "bullet": "Initial TSH suppression to below 0.1"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "can be classified as high-risk",
+      "find": "the tumor staging and other prognostic factors (older than 40 years, male, poorly differentiated, tumor size greater than 1.5 cm, extrathyroidal invasion, and metastatic spread)",
+      "replace": "tumor size, number of foci, histologic type, vascular invasion, extrathyroidal extension, completeness of resection, and nodal or distant metastases {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025 risk of recurrence; age over 40, male sex, and size over 1.5 cm are not among its criteria."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "treatment with supraphysiologic doses of levothyroxine",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "who are clinically and biochemically free of disease",
+      "evidence": [],
+      "note": "Superseded by the 2025 ATA guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "The American Thyroid Association (ATA) guidelines (2025) recommend individualizing TSH goals. Long-term suppression is not suggested for low- or intermediate-risk patients with no biochemical or structural evidence of recurrence; their goal is a TSH in the normal range, after either lobectomy or total thyroidectomy. A TSH below normal may be reasonable for high-risk patients and for those with an incomplete response or progressive disease, but the best target is uncertain. Reassess benefits and risks (atrial fibrillation, osteoporosis) over time. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendations 45 and 46 and Table 9. Replaces the 2 bullets with fixed TSH targets.",
+      "bullet": "who are clinically and biochemically free of disease"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Radioactive iodine ablation of the remaining lobe",
+      "find": "Near-total or total thyroidectomy with central compartment lymph node dissection is recommended for most patients with well-differentiated thyroid cancer",
+      "replace": "For differentiated thyroid cancer, the American Thyroid Association (ATA) guidelines (2025) recommend lobectomy for cancers 2 cm or smaller in one lobe, either lobectomy (which may be preferred) or total thyroidectomy for those over 2 cm up to 4 cm, and total thyroidectomy for those over 4 cm, in both lobes, or with gross extrathyroidal extension or nodal or distant metastases {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Thyroid Association (ATA) 2025, recommendation 15. SORT B, not A: the ATA rates the evidence as low to moderate certainty."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "without prophylactic central neck dissection may be appropriate",
+      "find": "Near-total or total thyroidectomy without prophylactic central neck dissection may be appropriate for small (T1 or T2), noninvasive, clinically node-negative papillary thyroid cancer and most follicular cancer",
+      "replace": "Prophylactic central neck dissection should not be performed for most small (T1 or T2), noninvasive, clinically node-negative papillary thyroid cancers or for most follicular cancers {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 19; the old wording assumed total thyroidectomy."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Lobectomy is an option for patients with an indeterminate",
+      "find": "for patients with a small (<1 cm), low-risk, isolated, intrathyroidal papillary carcinoma and no cervical nodal metastases",
+      "replace": "is the initial procedure of choice for cancers 2 cm or smaller in one lobe without gross extrathyroidal extension or metastases {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 15: the limit is 2 cm, not 1 cm, and it covers all differentiated cancers."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Other treatment",
+      "bullet": "Postoperative radioiodine ablation is recommended for all patients",
+      "find": "Postoperative radioiodine ablation is recommended for all patients with known distant metastases, gross extrathyroidal extension of the tumor regardless of tumor size, 1 to 4 cm tumors with lymph node metastases or other high risk features (when intermediate to high risk of recurrence or death is predicted), or for primary tumor size >4 cm even in the absence of other higher risk features.",
+      "replace": "After total thyroidectomy, radioiodine is recommended routinely for patients with distant metastases or a high risk of recurrence (eg, gross extrathyroidal extension), may be considered for those at intermediate risk, and is not recommended routinely for those at low risk. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 32. Size over 4 cm alone no longer makes radioiodine routine."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Other treatment",
+      "bullet": "External beam radiation is recommended for patients older than 45",
+      "find": "External beam radiation is recommended for patients older than 45 years with grossly visible extrathyroidal disease that can not be completely removed with surgery and for patients with gross residual tumor in whom further surgery or RAI would likely be ineffective.",
+      "replace": "External beam radiation may be considered in selected patients with gross residual or unresectable disease, or with high-risk features when a recurrence could not be removed surgically. It may improve local control but has not been shown to improve overall survival, and it has significant toxicity. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 44; there is no age criterion."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "The overall 10-year survival rate",
+      "find": "10% to 5%",
+      "replace": "10% to 15%",
+      "sort": "none",
+      "evidence": [
+        "pubmed10365671"
+      ],
+      "note": "Typing error; the Prognosis section gives 10% to 15% from the same reference."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "Serum thyroglobulin should be measured",
+      "find": "after initial surgery",
+      "replace": "after total thyroidectomy; routine measurement is not needed after lobectomy {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 47."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "Neck ultrasound should be performed annually",
+      "find": "should be performed annually during follow-up to detect local disease recurrences",
+      "replace": "should be performed 6 to 12 months after initial treatment to detect local recurrence, then at intervals based on risk and response {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 31."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Prognosis",
+      "bullet": "Factors contributing to high risk",
+      "find": "older age (older than 40 years), male gender, poorly differentiated histologic features, large tumor size (>1.5 cm)",
+      "replace": "older age (the AJCC staging cutoff is 55 years), male gender, poorly differentiated histologic features, large tumor size (>4 cm)",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "AJCC 8th edition: age 55 years; tumors over 4 cm are T3."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Prognosis",
+      "bullet": "Factors contributing to high risk",
+      "find": "Prognosis is also influenced by treatment.",
+      "replace": "Prognosis is also influenced by treatment. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Adds the source for the changed cutoffs."
+    },
+    {
+      "action": "delete_item",
+      "part": "Special populations > Pregnancy",
+      "bullet": "Suppressive levothyroxine therapy should continue",
+      "evidence": [],
+      "note": "Assumes that TSH suppression is routine; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Special populations > Pregnancy",
+      "text": "The TSH goal in pregnancy is generally the same as before conception. Monitor TSH about every 4 weeks until 16 to 20 weeks of gestation and at least once between 26 and 32 weeks. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ATA 2025, recommendation 81.",
+      "bullet": "Suppressive levothyroxine therapy should continue"
+    }
+  ],
+  "tables": [
+    "Table 1 (staging of differentiated thyroid cancer): headings \"Patient younger than 45 years\" and \"Patient 45 years or older\" become \"younger than 55 years\" and \"55 years or older\". Source for all Table 1 changes: AJCC 8th edition (PMID 29092098; also Table 6 of the ATA 2025 guideline, PMID 40844370).",
+    "Table 1, T3: replace \"Tumor size >4 cm, limited to thyroid or with minimal extrathyroidal extension\" with \"T3a: tumor size >4 cm, limited to thyroid\" and \"T3b: any size, with gross extrathyroidal extension into strap muscles only\". Microscopic extension no longer counts.",
+    "Table 1, N1a: \"Metastases to pretracheal, paratracheal, prelaryngeal, or upper mediastinal lymph nodes (levels VI and VII)\". N1b: \"Metastases to unilateral, bilateral, or contralateral lateral neck nodes (levels I to V) or retropharyngeal nodes\" (remove \"superior mediastinal\").",
+    "Table 1, stages at 55 years or older: Stage I, T1 or T2, N0 or NX, M0. Stage II, T1 or T2 with N1, M0, or T3a or T3b with any N, M0. Stage III, T4a, any N, M0. Stage IVA, T4b, any N, M0. Stage IVB, any T, any N, M1. Delete stage IVC. Stages under 55 years: no change."
+  ]
+}

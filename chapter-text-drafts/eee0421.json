@@ -1,0 +1,123 @@
+{
+  "chapter": "eee0421",
+  "title": "Myalgic encephalitis/Chronic fatigue syndrome",
+  "summary": "The diagnostic criteria now include unrefreshing sleep, which the Institute of Medicine (National Academies) criteria require and Table 1 omits. Graded exercise is no longer presented as helpful: the 2021 NICE guideline advises against programs with fixed increases in activity. The text says briefly that the trial evidence is disputed.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "36553962",
+      "kind": "Summary of the NICE guideline (NG206)",
+      "citation": "Kingdon C, Lowe A, Shepherd C, Nacul L. What Primary Care Practitioners Need to Know about the New NICE Guideline for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in Adults. Healthcare (Basel). 2022;10(12). doi:10.3390/healthcare10122438",
+      "meta": {
+        "authors": "Kingdon C, Lowe A, Shepherd C, Nacul L.",
+        "title": "What Primary Care Practitioners Need to Know about the New NICE Guideline for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome in Adults.",
+        "source": "Healthcare (Basel)",
+        "pubdate": "2022",
+        "volume": "10",
+        "pages": ""
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "25695122",
+      "kind": "Consensus report",
+      "citation": "Committee on the Diagnostic Criteria for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome, Board on the Health of Select Populations, Institute of Medicine. Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness. National Academies Press; 2015. doi:10.17226/19012",
+      "meta": {
+        "authors": "Committee on the Diagnostic Criteria for Myalgic Encephalomyelitis/Chronic Fatigue Syndrome, Board on the Health of Select Populations, Institute of Medicine.",
+        "title": "Beyond Myalgic Encephalomyelitis/Chronic Fatigue Syndrome: Redefining an Illness",
+        "source": "National Academies Press",
+        "pubdate": "2015",
+        "volume": "",
+        "pages": ""
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "37434321",
+      "kind": "Critique of the NICE guideline",
+      "citation": "White P, Abbey S, Angus B, et al. Anomalies in the review process and interpretation of the evidence in the NICE guideline for chronic fatigue syndrome and myalgic encephalomyelitis. J Neurol Neurosurg Psychiatry. 2023;94(12):1056-1063. doi:10.1136/jnnp-2022-330463",
+      "meta": {
+        "authors": "White P, Abbey S, Angus B, et al.",
+        "title": "Anomalies in the review process and interpretation of the evidence in the NICE guideline for chronic fatigue syndrome and myalgic encephalomyelitis.",
+        "source": "J Neurol Neurosurg Psychiatry",
+        "pubdate": "2023",
+        "volume": "94",
+        "pages": "1056-1063"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "may be helpful in the short-term in treating chronic fatigue",
+      "evidence": [],
+      "note": "Presents graded exercise as helpful, which NICE (2021) advises against, and says CBT treats fatigue, which the Treatment bottom line contradicts. Replaced by the next bullet; the SORT A and B ratings go with it because the new advice rests on a guideline and disputed trials (SORT C)."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Do not offer graded exercise therapy with fixed increases in activity (the trial evidence is disputed); cognitive behavioral therapy (CBT) may be offered as support but is not a cure. {E1}{E3}",
+      "sort": "C",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "National Institute for Health and Care Excellence (NICE) guideline NG206 (2021). SORT C: guideline consensus on evidence of low certainty.",
+      "bullet": "may be helpful in the short-term in treating chronic fatigue"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "National Academy of Medicine diagnostic criteria",
+      "find": "National Academy of Medicine diagnostic criteria are summarized in",
+      "replace": "National Academy of Medicine diagnostic criteria require a substantial drop in usual activities with profound new fatigue, postexertional malaise, and unrefreshing sleep, plus cognitive impairment or orthostatic intolerance or both. {E2} They are summarized in",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Unrefreshing sleep is a required criterion; it is missing from Table 1."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "text": "The criteria require all 3 of the following: (1) a substantial reduction, for more than 6 months, in the ability to engage in usual activities, with profound fatigue that is new, not due to ongoing exertion, and not much relieved by rest; (2) postexertional malaise; and (3) unrefreshing sleep. At least 1 of cognitive impairment or orthostatic intolerance is also required. Postexertional malaise, unrefreshing sleep, and cognitive impairment should be present at least half the time and be at least moderate in severity. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "States the full criteria, including unrefreshing sleep. Checked against the CDC page that reproduces the 2015 criteria.",
+      "bullet": "The National Academy of Medicine criteria for ME/CFS"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Do not offer exercise programs with fixed increases in activity, including graded exercise therapy. (The trial evidence is disputed.) {E1}{E3}",
+      "sort": "C",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "NICE guideline NG206 (2021).",
+      "bullet": "Cognitive behavioral therapy (CBT) is not harmful"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Rehabilitation and exercise",
+      "text": "The National Institute for Health and Care Excellence (NICE) guideline (2021) advises against any program that uses fixed increases in physical activity or exercise, including graded exercise therapy. Physical activity programs are only for selected patients, should stay within the patient's energy limits, and should be delivered by a physical therapist on an ME/CFS specialist team. {E1} This advice is disputed: a Cochrane review found that exercise therapy probably reduces fatigue at the end of treatment, with uncertain long-term benefits and harms, {cochrane3200} and some trial authors argue that NICE discounted trial evidence. {E3}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E3",
+        "cochrane3200"
+      ],
+      "note": "Adds the current guideline recommendation and notes the dispute.",
+      "bullet": "Exercise therapy has been thought to improve"
+    }
+  ],
+  "tables": [
+    "Table 1 (National Academy of Medicine criteria), core symptoms: add a row \"Unrefreshing sleep\" after \"Post-exertional malaise\". All 3 core symptoms are required. Source: Institute of Medicine 2015 (PMID 25695122), as reproduced by CDC (https://www.cdc.gov/me-cfs/hcp/diagnosis/iom-2015-diagnostic-criteria-1.html).",
+    "Table 1, row \"Profound fatigue with substantially decrease in ability to engage in usual activity or function\": change to \"Substantial decrease in ability to engage in usual activity or function, with profound fatigue that is new, not due to ongoing exertion, and not much relieved by rest\". Same source.",
+    "Table 1, row \"Plus at least one of the following\": no change; cognitive impairment and orthostatic intolerance are correct."
+  ]
+}

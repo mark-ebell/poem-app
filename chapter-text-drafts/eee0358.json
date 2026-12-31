@@ -1,0 +1,156 @@
+{
+  "chapter": "eee0358",
+  "title": "Benign prostatic hyperplasia",
+  "hold": "Wiley has a newer version of this chapter; load after the final export arrives",
+  "summary": "Microwave therapy (TUMT) is no longer given as a current example of minimally invasive treatment; the 2012 Cochrane review is replaced by the 2021 update. Mirabegron and vibegron are beta-3 agonists, not antimuscarinics. Two smaller errors are corrected: HoLEP needs spinal or general anesthesia, and tadalafil is not an alpha blocker.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "35475299",
+      "kind": "Review",
+      "citation": "Malde S, Lam W, Adwin Z, Hashim H. Pharmacological and interventional treatment of benign prostatic obstruction: An evidence-based comparative review. BJUI Compass. 2021;2(4):238-259. doi:10.1002/bco2.74",
+      "meta": {
+        "authors": "Malde S, Lam W, Adwin Z, Hashim H.",
+        "title": "Pharmacological and interventional treatment of benign prostatic obstruction: An evidence-based comparative review.",
+        "source": "BJUI Compass",
+        "pubdate": "2021",
+        "volume": "2",
+        "pages": "238-259"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "34404060",
+      "kind": "Cohort study",
+      "citation": "Yu H, Gild P, Pompe RS, et al. Anesthetic Technique (Spinal vs. General Anesthesia) in Holmium Laser Enucleation of the Prostate: Retrospective Analysis of Procedural and Functional Outcomes among 1,159 Patients. Urol Int. 2023;107(4):336-343. doi:10.1159/000517542",
+      "meta": {
+        "authors": "Yu H, Gild P, Pompe RS, et al.",
+        "title": "Anesthetic Technique (Spinal vs. General Anesthesia) in Holmium Laser Enucleation of the Prostate: Retrospective Analysis of Procedural and Functional Outcomes among 1,159 Patients.",
+        "source": "Urol Int",
+        "pubdate": "2023",
+        "volume": "107",
+        "pages": "336-343"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "34180047",
+      "kind": "Cochrane review",
+      "citation": "Franco JV, Garegnani L, Escobar Liquitay CM, Borofsky M, Dahm P. Transurethral microwave thermotherapy for the treatment of lower urinary tract symptoms in men with benign prostatic hyperplasia. Cochrane Database Syst Rev. 2021;6(6):CD004135. doi:10.1002/14651858.CD004135.pub4",
+      "meta": {
+        "authors": "Franco JV, Garegnani L, Escobar Liquitay CM, Borofsky M, Dahm P.",
+        "title": "Transurethral microwave thermotherapy for the treatment of lower urinary tract symptoms in men with benign prostatic hyperplasia.",
+        "source": "Cochrane Database Syst Rev",
+        "pubdate": "2021",
+        "volume": "6",
+        "pages": "CD004135"
+      }
+    },
+    {
+      "id": "E4",
+      "pmid": "38708869",
+      "kind": "Randomized trial",
+      "citation": "Staskin D, Owens-Grillo J, Thomas E, Rovner E, Cline K, Mujais S. Efficacy and Safety of Vibegron for Persistent Symptoms of Overactive Bladder in Men Being Pharmacologically Treated for Benign Prostatic Hyperplasia: Results From the Phase 3 Randomized Controlled COURAGE Trial. J Urol. 2024;212(2):256-266. doi:10.1097/JU.0000000000003999",
+      "meta": {
+        "authors": "Staskin D, Owens-Grillo J, Thomas E, Rovner E, Cline K, Mujais S.",
+        "title": "Efficacy and Safety of Vibegron for Persistent Symptoms of Overactive Bladder in Men Being Pharmacologically Treated for Benign Prostatic Hyperplasia: Results From the Phase 3 Randomized Controlled COURAGE Trial.",
+        "source": "J Urol",
+        "pubdate": "2024",
+        "volume": "212",
+        "pages": "256-266"
+      }
+    },
+    {
+      "id": "E5",
+      "pmid": "31895002",
+      "kind": "Randomized trial",
+      "citation": "Kaplan SA, Herschorn S, McVary KT, et al. Efficacy and Safety of Mirabegron versus Placebo Add-On Therapy in Men with Overactive Bladder Symptoms Receiving Tamsulosin for Underlying Benign Prostatic Hyperplasia: A Randomized, Phase 4 Study (PLUS). J Urol. 2020;203(6):1163-1171. doi:10.1097/JU.0000000000000738",
+      "meta": {
+        "authors": "Kaplan SA, Herschorn S, McVary KT, et al.",
+        "title": "Efficacy and Safety of Mirabegron versus Placebo Add-On Therapy in Men with Overactive Bladder Symptoms Receiving Tamsulosin for Underlying Benign Prostatic Hyperplasia: A Randomized, Phase 4 Study (PLUS).",
+        "source": "J Urol",
+        "pubdate": "2020",
+        "volume": "203",
+        "pages": "1163-1171"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Tadalafil has a modest effect",
+      "find": "similar to other alpha blockers",
+      "replace": "similar to that of alpha blockers",
+      "sort": "none",
+      "evidence": [],
+      "note": "Tadalafil is a PDE-5 inhibitor, not an alpha blocker."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "The antimuscarinics studied included",
+      "find": "solifenacin, mirabegron, tolterodine, trospium, and vibegron, among others",
+      "replace": "solifenacin, tolterodine, and trospium, among others",
+      "sort": "none",
+      "evidence": [
+        "E4"
+      ],
+      "note": "Mirabegron and vibegron are beta-3 agonists. The abstract of the review names only antimuscarinics."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "Beta-3 agonists (mirabegron and vibegron) are a different drug class from antimuscarinics. In men with overactive bladder symptoms despite treatment for BPH, adding one modestly reduced daily urinations compared with placebo (by 0.4 with mirabegron and 0.7 with vibegron). {E5}{E4} Urinary retention was more common with mirabegron plus tamsulosin than with tamsulosin alone. {E5}",
+      "sort": "none",
+      "evidence": [
+        "E4",
+        "E5"
+      ],
+      "note": "Gives the drugs removed from the antimuscarinic list their correct class (PLUS and COURAGE trials).",
+      "bullet": "The antimuscarinics studied included"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Minimally invasive therapies, including",
+      "find": "including transurethral microtherapy (TUMT) and holmium laser enucleation (HoLEP), can be performed on an outpatient basis with local anesthesia",
+      "replace": "including prostatic urethral lift and water vapor therapy, can be performed on an outpatient basis with local anesthesia {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Microwave therapy is no longer a leading option; HoLEP is not done under local anesthesia."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Minimally invasive therapies, including",
+      "find": "Photoselective vaporization is a moderately invasive therapy requiring anesthesia.",
+      "replace": "Photoselective vaporization and holmium laser enucleation (HoLEP) are moderately invasive; HoLEP is performed under spinal or general anesthesia. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Moves HoLEP to the procedures that need more than local anesthesia."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "A Cochrane review identified 15 studies with 1585 patients",
+      "evidence": [],
+      "note": "2012 version of the microwave review, which did not name the treatment; replaced by the 2021 update."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "text": "Transurethral microwave thermotherapy (TUMT) is an older procedure. A Cochrane review (2021; 16 trials, 1919 men) found that short-term symptom relief is probably similar to that with TURP, with fewer major adverse events but many more retreatments (about 90 more per 1000 men). Most of the trials were done over 20 years ago, and none compared TUMT with prostatic urethral lift or water vapor therapy. {E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Updated Cochrane review; puts microwave therapy in context rather than as a current option.",
+      "bullet": "A Cochrane review identified 15 studies with 1585 patients"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "chapter": "eee0041",
+  "title": "Mitral stenosis",
+  "summary": "Severe mitral stenosis is now defined as a valve area of 1.5 cm2 or less, not under 1.0 cm2, so the advice on balloon valvotomy, surgery, and referral is reworded to match. Follow-up no longer includes a yearly chest x-ray and ECG, and echocardiogram intervals depend on valve area. Advice on anticoagulation for a large left atrium and lifelong rheumatic fever prophylaxis is also corrected.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "33332150",
+      "kind": "Practice guideline",
+      "citation": "Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021;143(5):e72-e227. doi:10.1161/CIR.0000000000000923",
+      "meta": {
+        "authors": "Otto CM, Nishimura RA, Bonow RO, et al.",
+        "title": "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+        "source": "Circulation",
+        "pubdate": "2021",
+        "volume": "143",
+        "pages": "e72-e227"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "PMBV is the procedure of choice",
+      "find": "moderate-to-severe MS and favorable valve morphology.",
+      "replace": "severe MS (valve area 1.5 cm2 or less) and favorable valve morphology.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Valve area of 1.5 cm2 or less, once called moderate, is now classed as severe. Rating unchanged."
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Antibiotic prophylaxis is required for lifetime",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Lifelong prophylaxis is not required for everyone. Replaced by the bullet that follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Antibiotic prophylaxis is required for lifetime",
+      "text": "Patients with rheumatic MS need antibiotic prophylaxis against recurrent rheumatic fever for at least 10 years or until age 40 years, whichever is longer. Lifelong prophylaxis may be recommended if the risk of group A streptococcus exposure is high.{E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline, Table 6. SORT C (was B): the guideline grades this as expert opinion."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Endocarditis prophylaxis is no longer required",
+      "find": "is no longer required for MS without a history of rheumatic fever.",
+      "replace": "is not needed for MS alone, even with a history of rheumatic fever; it is for patients at highest risk, such as those with a prosthetic valve or previous endocarditis.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The old wording implied that a history of rheumatic fever calls for endocarditis prophylaxis; that history is not among the indications in the 2020 guideline. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "classify the severity of MS",
+      "find": "Echocardiography is used to classify the severity of MS by measuring mean gradient (severe >10 mm Hg), pulmonary artery systolic pressure (severe >50 mm Hg), and valve area (severe <1.0 cm",
+      "replace": "Echocardiography is used to classify the severity of MS. Severe MS usually has a mean gradient of 5 to 10 mm Hg or more, but the gradient varies with heart rate and flow and is not a criterion for severity. Pulmonary artery systolic pressure is often above 50 mm Hg.{E1} Severity is defined mainly by valve area (severe: no more than 1.5 cm",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline, Table 16; matches Figures 1 to 3."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "left atrial dimension of 55 mm",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Not supported by the 2020 guideline, which calls anticoagulation for left atrial enlargement alone controversial, with no direct data. See the matching change in Drug therapy."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "PMBV is the procedure of choice",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaced by the bullet that follows, to use the current definition of severe MS and cite the guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "PMBV is the procedure of choice",
+      "text": "PMBV is the procedure of choice for symptomatic patients with severe MS (valve area 1.5 cm2 or less), favorable valve morphology, less than moderate mitral regurgitation, and no left atrial thrombus.{E1}",
+      "sort": "A",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline, class 1, level A. SORT A kept: randomized trials."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "valve not amenable to PMBV or commissurotomy",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaced by the bullet that follows: surgery is for severe symptoms and is not limited to replacement."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "valve not amenable to PMBV or commissurotomy",
+      "text": "Patients with severe MS and severe symptoms (New York Heart Association [NYHA] class III or IV) who are not candidates for PMBV should have mitral valve surgery (repair, commissurotomy, or replacement).{E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline, class 1; matches Figures 2 and 3. SORT B kept."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Anticoagulation with warfarin",
+      "find": "It may be considered for patients with severe MS who are asymptomatic but have a left atrial diameter of 55 mm or greater.",
+      "replace": "Whether to anticoagulate patients in sinus rhythm because of left atrial enlargement alone is controversial.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2020 guideline makes no recommendation for it and notes there are no direct data."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "PMBV can be performed with high success",
+      "find": "It is recommended for symptomatic patients with moderate-to-severe MS, asymptomatic patients with moderate to severe MS and pulmonary artery systolic pressure greater than 50 mm Hg at rest or greater than 60 mm Hg with exercise, asymptomatic moderate-to-severe MS, and new-onset atrial fibrillation.",
+      "replace": "The American College of Cardiology/American Heart Association (ACC/AHA) guidelines (2021) recommend it for symptomatic patients (NYHA class II to IV) with severe MS (valve area 1.5 cm2 or less). In asymptomatic severe MS, it is reasonable if pulmonary artery systolic pressure is greater than 50 mm Hg and may be considered for new-onset atrial fibrillation. It may also be considered for symptomatic patients with a valve area above 1.5 cm2 if, during exercise, the mean gradient exceeds 15 mm Hg or the pulmonary artery wedge pressure exceeds 25 mm Hg.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline (published 2021); matches Figures 1 to 3. The exercise limit of 60 mm Hg is no longer used."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Referral and consultation",
+      "bullet": "Consult cardiologist",
+      "find": "patients have moderate MS or worsening of symptoms.",
+      "replace": "patients have severe MS (valve area 1.5 cm2 or less) or worsening of symptoms.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Valve areas of 1.0 to 1.5 cm2, once called moderate, are now severe."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "yearly follow-up with history",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaced by the bullet that follows; routine yearly chest x-ray and ECG are not in the 2020 guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "yearly follow-up with history",
+      "text": "The American College of Cardiology/American Heart Association (ACC/AHA) guidelines (2021) call for a history and physical examination at least yearly in asymptomatic patients. Chest x-ray and ECG may help in the initial assessment but are not listed for routine follow-up.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline (published 2021), routine follow-up; matches Figure 1."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "recommended yearly if the patient has severe MS",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaced by the bullet that follows: the interval now depends on valve area."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "recommended yearly if the patient has severe MS",
+      "text": "Repeat the echocardiogram every 3 to 5 years if valve area is above 1.5 cm2, every 1 to 2 years if it is 1.0 to 1.5 cm2, and every year if it is below 1.0 cm2; repeat it sooner if symptoms or signs change.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline, Table 5; matches Figure 1."
+    }
+  ],
+  "tables": [
+    "Table 1, Transesophageal echocardiography: old \"When TTE results are unsatisfactory\"; new \"When TTE results are unsatisfactory, and before balloon valvotomy to exclude left atrial thrombus and assess mitral regurgitation\". Source: PMID 33332150."
+  ]
+}

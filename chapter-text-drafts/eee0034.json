@@ -1,0 +1,202 @@
+{
+  "chapter": "eee0034",
+  "title": "Hypertension (essential)",
+  "summary": "The chapter mixed the old stages (140 to 159, over 160) with the 2025 AHA/ACC stages; the definitions now give the AAFP threshold (140/90) first and the AHA/ACC stages second. The AAFP goal (below 140/90) leads, and lower goals are for shared decision-making. Drug choice no longer depends on race, in line with the 2025 AHA/ACC guideline; the 2014 JNC 8 advice is kept as what that panel said.",
+  "sources": [],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Initial therapy options include",
+      "find": " for non-black patients, and a thiazide or CCB for black patients according to ACC guidelines.",
+      "replace": ". The AHA/ACC guideline (2025) does not vary these first-line choices by race.{pubmed40811516}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "The 2025 guideline recommends the same four classes for all adults (class 1, level A). Rating unchanged."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Lifestyle modification (smoking cessation",
+      "text": "Use shared decision-making to discuss a lower goal, below 135/85 (AAFP) or below 130/80 (AHA/ACC): fewer myocardial infarctions, but more hypotension and syncope.{pubmed36521481}{pubmed40811516}",
+      "sort": "B",
+      "evidence": [
+        "pubmed36521481",
+        "pubmed40811516"
+      ],
+      "note": "Editor in chief's decision: AAFP is the primary recommendation and AHA/ACC is for shared decision-making. SORT B as for the lower AAFP goal in the Treatment bottom line."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Lifestyle modification (smoking cessation",
+      "text": "Treat most adults with hypertension to a BP below 140/90, the standard goal of the American Academy of Family Physicians (AAFP); lower goals did not further reduce mortality.{pubmed36521481}",
+      "sort": "A",
+      "evidence": [
+        "pubmed36521481"
+      ],
+      "note": "The Overall Bottom Line gave no treatment goal. Same rating as in the Treatment bottom line (AAFP strong recommendation, high-quality evidence)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Encourage patients with prehypertension",
+      "find": "with prehypertension to reduce stop smoking",
+      "replace": "with a BP of 120 to 139/80 to 89 to stop smoking",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "\"Prehypertension\" is no longer used; the range matches Figure 1. Also corrects a stray word."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Hypertension is defined as",
+      "find": "over 140/90 or over 130-135/80 in patients with heart disease or diabetes.",
+      "replace": "of 140/90 or higher (AAFP).{pubmed36521481} The AHA/ACC guideline (2025) uses 130/80 or higher and calls 130 to 139/80 to 89 stage 1 hypertension.{pubmed40811516}",
+      "sort": "none",
+      "evidence": [
+        "pubmed36521481",
+        "pubmed40811516"
+      ],
+      "note": "Separate thresholds for heart disease or diabetes are in neither guideline. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "Hypertension is defined when",
+      "find": "greater than 140 mm Hg systolic or 90 mm Hg diastolic.",
+      "replace": "140 mm Hg or higher systolic or 90 mm Hg or higher diastolic (AAFP).{pubmed36521481}",
+      "sort": "none",
+      "evidence": [
+        "pubmed36521481"
+      ],
+      "note": "The threshold includes 140 and 90."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "Isolated systolic hypertension is defined",
+      "find": "above 160 mm Hg",
+      "replace": "140 mm Hg or higher",
+      "sort": "none",
+      "evidence": [
+        "pubmed36521481"
+      ],
+      "note": "160 contradicts the Background section (above 140) and the current threshold for systolic hypertension."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "BP is further classified",
+      "find": "BP is further classified for adults based on the highest reading of the following: normal is less than 120/80; prehypertension is 120-129/80-89; Stage 1 hypertension is 140-159/90-99; and Stage 2 hypertension is greater than 160/100.",
+      "replace": "The AHA/ACC guideline (2025) classifies BP by whichever reading falls in the higher category: normal is less than 120/80; elevated is 120 to 129 with a diastolic pressure below 80; stage 1 hypertension is 130 to 139 or 80 to 89; and stage 2 hypertension is 140 or higher or 90 or higher.{pubmed40811516} AHA/ACC stage 1 is below the AAFP threshold for hypertension.{pubmed36521481}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516",
+        "pubmed36521481"
+      ],
+      "note": "Old stages replaced with those of the 2025 guideline (Table 4)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "ACC/AHA guidelines advocate",
+      "find": "ACC/AHA guidelines advocate a target of 130/80 for most hypertensive adults including those with diabetes, CKD, or >10% 10 year CV risk.",
+      "replace": "The AHA/ACC guideline (2025) recommends a lower target, below 130/80, for most adults; offer it through shared decision-making, weighing fewer cardiovascular events against more hypotension and syncope.",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "Editor in chief's decision: AHA/ACC is for shared decision-making. The 10% risk threshold came from the 2017 guideline."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Guideline Recommendations",
+      "text": "The AAFP guideline (2022) strongly recommends a standard goal below 140/90 for adults with hypertension, because lower goals did not further reduce mortality. It makes a weak recommendation to consider a goal below 135/85 to reduce the risk of myocardial infarction, depending on patient preference. It does not cover the choice of drug.{pubmed36521481}",
+      "sort": "none",
+      "evidence": [
+        "pubmed36521481"
+      ],
+      "note": "The list of guidelines did not include the one that the chapter follows."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "as part of the evaluation. For stage 1 hypertension",
+      "find": "Initiate therapy with a low dose combination of an ACE or ARB combined with HCTZ or a CCB.",
+      "replace": "For a BP of 140/90 or higher (stage 2), start two first-line drugs of different classes at low dose, ideally in one pill, such as an ACE inhibitor or ARB with a thiazide-type diuretic or CCB. For stage 1, starting with a single drug is reasonable.",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "The text applied two-drug therapy to stage 1; the guideline and Figure 1 start most of these patients on one drug."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "A report comparing European",
+      "find": "130-130/80-89",
+      "replace": "130-139/80-89",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "Typing error in the range for stage 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Thiazide diuretics should be used as initial therapy",
+      "find": "Thiazide diuretics should be used as initial therapy for non-black hypertensive patients, including those with diabetes. Calcium channel blockers, angiotensin-converting enzyme inhibitors or angiotensin receptor blockers are also reasonable alternative in these patients. In black patients, thiazide-type diuretics or calcium channel blockers are reasonable first choices.",
+      "replace": "The AHA/ACC guideline (2025) recommends thiazide-type diuretics, long-acting dihydropyridine CCBs, ACE inhibitors, and ARBs as first-line drugs for all adults, and does not vary them by race. It lists non-Hispanic Black adults among the higher-risk patients with stage 1 hypertension for whom it recommends starting with two drugs.{pubmed40811516} The AAFP guideline (2022) does not cover drug choice, but advises against using race as a proxy for biology or genetics in clinical decisions.{pubmed36521481} In contrast, the 2014 JNC 8 panel recommended a thiazide-type diuretic or CCB as initial therapy for Black patients.",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516",
+        "pubmed36521481",
+        "poem160223"
+      ],
+      "note": "States what each guideline says about race; the JNC 8 advice is kept and attributed. No trial results are changed."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "BP should be treated to a target",
+      "find": "Patients with hypertension and coexisting diabetes or kidney disease should have their BP lowered to less than 130/80.",
+      "replace": "The AHA/ACC guideline (2025) recommends less than 130/80 for most adults, including those with diabetes or kidney disease; decide on this lower goal with the patient.{pubmed40811516}",
+      "sort": "none",
+      "evidence": [
+        "pubmed40811516"
+      ],
+      "note": "The lower goal is attributed to AHA/ACC and left to shared decision-making. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "stage 1 hypertension",
+      "find": "In patients with stage 1 hypertension and additional cardiac risk factors",
+      "replace": "In patients with a BP of 140 to 159/90 to 99 (stage 1 in older classifications) and additional cardiac risk factors",
+      "sort": "none",
+      "evidence": [
+        "pubmed12493255"
+      ],
+      "note": "The estimate used the older definition of stage 1; under the 2025 AHA/ACC definition (130 to 139/80 to 89) it would be misread."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Prognosis",
+      "bullet": "stage 1 hypertension",
+      "find": "In patients with stage 1 hypertension and additional cardiac risk factors",
+      "replace": "In patients with a BP of 140 to 159/90 to 99 (stage 1 in older classifications) and additional cardiac risk factors",
+      "sort": "none",
+      "evidence": [
+        "pubmed12493255"
+      ],
+      "note": "The estimate used the older definition of stage 1; under the 2025 AHA/ACC definition (130 to 139/80 to 89) it would be misread."
+    }
+  ]
+}

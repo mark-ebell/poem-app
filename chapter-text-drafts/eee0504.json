@@ -1,0 +1,370 @@
+{
+  "chapter": "eee0504",
+  "title": "Multiple myeloma",
+  "summary": "Replaces the age limit of 65 for transplant and the melphalan- and thalidomide-based first-line regimens with the 2026 American Society of Clinical Oncology and Ontario Health recommendations (four drugs including daratumumab or isatuximab). Adds the 2014 diagnostic criteria, under which one myeloma-defining event is enough; Table 1 still has the old criteria and must be corrected separately.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "41494138",
+      "kind": "Practice guideline",
+      "citation": "Hicks LK, Messersmith HJ, Al Hadidi S, et al. Treatment of Multiple Myeloma: ASCO-Ontario Health (Cancer Care Ontario) Living Guideline. J Clin Oncol. 2026;44(10):914-941. doi:10.1200/JCO-25-02587",
+      "meta": {
+        "authors": "Hicks LK, Messersmith HJ, Al Hadidi S, et al.",
+        "title": "Treatment of Multiple Myeloma: ASCO-Ontario Health (Cancer Care Ontario) Living Guideline.",
+        "source": "J Clin Oncol",
+        "pubdate": "2026",
+        "volume": "44",
+        "pages": "914-941"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "25439696",
+      "kind": "Diagnostic criteria",
+      "citation": "Rajkumar SV, Dimopoulos MA, Palumbo A, et al. International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma. Lancet Oncol. 2014;15(12):e538-48. doi:10.1016/S1470-2045(14)70442-5",
+      "meta": {
+        "authors": "Rajkumar SV, Dimopoulos MA, Palumbo A, et al.",
+        "title": "International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma.",
+        "source": "Lancet Oncol",
+        "pubdate": "2014",
+        "volume": "15",
+        "pages": "e538-48"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "15809451",
+      "kind": "Prognostic study",
+      "citation": "Greipp PR, San Miguel J, Durie BG, et al. International staging system for multiple myeloma. J Clin Oncol. 2005;23(15):3412-3420. doi:10.1200/JCO.2005.04.242",
+      "meta": {
+        "authors": "Greipp PR, San Miguel J, Durie BG, et al.",
+        "title": "International staging system for multiple myeloma.",
+        "source": "J Clin Oncol",
+        "pubdate": "2005",
+        "volume": "23",
+        "pages": "3412-20"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Therapy should be initiated immediately",
+      "find": "with evidence of end-organ damage.",
+      "replace": "with evidence of end-organ damage or another myeloma-defining event. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Since 2014, treatment also starts for the biomarker criteria (see Diagnostic criteria), not only organ damage."
+    },
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "High-dose chemotherapy (HDC) and single autologous",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The age limit of 65 is no longer used and four-drug induction is now standard. The bullet also cites a Cochrane review of vaccines that does not support it."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "For patients fit enough for transplant, the preferred treatment is four-drug induction (daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone), high-dose chemotherapy (HDC) with autologous stem cell transplant (ASCT), and lenalidomide maintenance. Judge fitness by overall health, frailty, and comorbidity, not by age alone. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Society of Clinical Oncology and Ontario Health guideline (2026). SORT B rather than the former A: the trials cited in this chapter show longer progression-free survival, and the one comparing transplant with no transplant found no gain in overall survival.",
+      "bullet": "High-dose chemotherapy (HDC) and single autologous"
+    },
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Refer to European Society for Medical Oncology",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2017 European regimens (VMP, Rd, MPT) are no longer preferred first-line treatment."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "For patients who are not candidates for ASCT, offer daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone (VRd) if suitable. If the patient is frail or unlikely to tolerate four drugs, use daratumumab, lenalidomide, and dexamethasone, or VRd, with adjusted doses. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Society of Clinical Oncology and Ontario Health guideline (2026). SORT B rather than the former A, because the evidence for four drugs is mainly progression-free survival.",
+      "bullet": "Refer to European Society for Medical Oncology"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "When clinically suspected, order a CBC",
+      "find": "Consider a bone marrow examination in any patient in whom the clinical picture is not clear.",
+      "replace": "A bone marrow biopsy is needed to confirm MM unless a plasmacytoma has been proven by biopsy. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "The diagnosis requires 10% or more clonal plasma cells in the marrow or a biopsy-proven plasmacytoma."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Differential diagnosis",
+      "bullet": "Smoldering MM",
+      "find": "Is the same as stage 1A MM",
+      "replace": "Serum M protein 3 g/dL or higher, urine M protein 500 mg/24 h or higher, or plasma cells 10% to 59% in the marrow, with no myeloma-defining event {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Smoldering myeloma is defined by the 2014 criteria, not by the Durie-Salmon stage."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Diagnostic criteria",
+      "text": "The International Myeloma Working Group criteria (2014) require 10% or more clonal plasma cells in the bone marrow, or a biopsy-proven plasmacytoma, plus at least one myeloma-defining event: serum calcium above 11 mg/dL (or more than 1 mg/dL above normal); creatinine above 2 mg/dL or creatinine clearance below 40 mL/min; hemoglobin below 10 g/dL (or more than 2 g/dL below normal); one or more lytic bone lesions; 60% or more plasma cells in the marrow; an involved-to-uninvolved serum free light chain ratio of 100 or higher (involved chain at least 100 mg/L); or more than one focal lesion of 5 mm or larger on MRI. A monoclonal protein is not required, because about 3% of patients have nonsecretory myeloma. {E2}{pubmed12528874}",
+      "sort": "none",
+      "evidence": [
+        "E2",
+        "pubmed12528874"
+      ],
+      "note": "Table 1 says that all 3 criteria, including a monoclonal protein, are required and gives calcium in mg/L. The table cannot be edited here; delete the reference to it if it is not corrected.",
+      "bullet": "See diagnostic criteria in Table 1"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "In patients suspected of having MM, first establish",
+      "find": "and/or bone marrow aspirate.",
+      "replace": "and bone marrow biopsy. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Laboratory tests alone do not establish the diagnosis."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "Patients should begin therapy as soon as",
+      "find": "develop evidence of end-organ damage.",
+      "replace": "develop evidence of end-organ damage or another myeloma-defining event. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Since 2014, treatment also starts for the biomarker criteria (see Diagnostic criteria), not only organ damage."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Therapy should be initiated immediately",
+      "find": "with evidence of end-organ damage.",
+      "replace": "with evidence of end-organ damage or another myeloma-defining event. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Since 2014, treatment also starts for the biomarker criteria (see Diagnostic criteria), not only organ damage."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "High dose chemotherapy (HDC) plus autologous",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The age limit of 65 is no longer used and four-drug induction is now standard. The bullet also cites a Cochrane review of vaccines that does not support it."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "For patients fit enough for transplant, the preferred treatment is four-drug induction (daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone), high-dose chemotherapy (HDC) with autologous stem cell transplant (ASCT), and lenalidomide maintenance. Judge fitness by overall health, frailty, and comorbidity, not by age alone. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Society of Clinical Oncology and Ontario Health guideline (2026). SORT B rather than the former A: the trials cited in this chapter show longer progression-free survival, and the one comparing transplant with no transplant found no gain in overall survival.",
+      "bullet": "High dose chemotherapy (HDC) plus autologous"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Refer to European Society for Medical Oncology",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2017 European regimens (VMP, Rd, MPT) are no longer preferred first-line treatment."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "For patients who are not candidates for ASCT, offer daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone (VRd) if suitable. If the patient is frail or unlikely to tolerate four drugs, use daratumumab, lenalidomide, and dexamethasone, or VRd, with adjusted doses. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "American Society of Clinical Oncology and Ontario Health guideline (2026). SORT B rather than the former A, because the evidence for four drugs is mainly progression-free survival.",
+      "bullet": "Refer to European Society for Medical Oncology"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Therapy should be initiated immediately",
+      "find": "with evidence of end-organ damage.",
+      "replace": "with evidence of end-organ damage or another myeloma-defining event. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Since 2014, treatment also starts for the biomarker criteria (see Diagnostic criteria), not only organ damage."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "High-dose melphalan (200 mg/m2) has long been",
+      "find": "for patients younger than 65 years and normal renal function.",
+      "replace": "for fit patients with normal renal function.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Removes the age limit."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "High-dose melphalan (200 mg/m2) has long been",
+      "find": "is the preferred therapy in patients younger than 65 years.",
+      "replace": "is preferred for patients who are fit enough, as judged by overall health, frailty, and comorbidity rather than age alone. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Removes the age limit."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "High-dose melphalan (200 mg/m2) has long been",
+      "find": "Recommended induction regimens from ESMO guidelines are shown below:",
+      "replace": "The American Society of Clinical Oncology (ASCO) and Ontario Health guideline (2026) recommends four-drug induction with daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone. {E1} Older three-drug induction regimens from the European Society for Medical Oncology (ESMO) guidelines (2017) are shown below:",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The listed three-drug regimens are no longer the standard induction."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "The ASCO and Ontario Health guideline (2026) recommends daratumumab or isatuximab plus bortezomib, lenalidomide, and dexamethasone (VRd) for suitable patients who are not eligible for ASCT. Options for frail patients are daratumumab, lenalidomide, and dexamethasone, or VRd, with doses adjusted to tolerance. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Current first-line treatment.",
+      "bullet": "Chemotherapy for Patients Not Eligible for ASCT"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "VMP: bortezomib/melphalan/prednisone",
+      "find": "European Society for Medical Oncology (ESMO) guidelines recommend one of the following regimens as the preferred therapy for patients who are not candidates for ASCT:",
+      "replace": "Older regimens for patients who are not candidates for ASCT, from the ESMO guidelines (2017), are:",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "No longer the preferred regimens."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Melphalan plus prednisone with thalidomide is the treatment of choice",
+      "find": "Melphalan plus prednisone with thalidomide is the treatment of choice in those patients not eligible for ASCT. The most commonly used regimen is repeated every 28 days until a plateau is reached.",
+      "replace": "Melphalan plus prednisone with thalidomide was once the treatment of choice for patients not eligible for ASCT, but regimens based on daratumumab or isatuximab are now recommended. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Obsolete recommendation."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Bortezomib is an IV proteasome inhibitor",
+      "find": "was recommended as an option for first-line treatment by NICE guidance.",
+      "replace": "was formerly recommended for first-line treatment, but adding daratumumab or isatuximab to bortezomib, lenalidomide, and dexamethasone is now recommended for suitable patients. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Melphalan-based first-line treatment is obsolete."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "NCCN guidelines list the following as first-line options",
+      "evidence": [
+        "E1"
+      ],
+      "note": "An uncited, undated list of older two- and three-drug regimens that contradicts current guidelines."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Prognosis",
+      "bullet": "Risk factors for poor outcome include",
+      "find": "and elevated hemoglobin, serum calcium creatinine, or albumin.",
+      "replace": "elevated serum calcium or creatinine, and low serum albumin. {E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "High hemoglobin and high albumin are not adverse factors; low albumin is (International Staging System). Hemoglobin was removed because the abstracts read do not state its direction."
+    },
+    {
+      "action": "delete_item",
+      "part": "Special populations > The elderly",
+      "bullet": "Patients 65 years and older can undergo HDC",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Age is no longer the criterion, and the reference is a Cochrane review of vaccines."
+    },
+    {
+      "action": "insert_item",
+      "part": "Special populations > The elderly",
+      "text": "Age alone should not exclude a patient from HDC and ASCT; base the decision on overall health, frailty, and comorbidity. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Matches the bottom lines.",
+      "bullet": "Patients 65 years and older can undergo HDC"
+    },
+    {
+      "action": "replace_text",
+      "part": "Special populations > The elderly",
+      "bullet": "For patients between the ages 65 years and 75 years",
+      "find": "For patients between the ages 65 years and 75 years, the combination of melphalan, prednisone, and thalidomide has improved overall survival",
+      "replace": "In an older trial (2007) in patients 65 to 75 years, the combination of melphalan, prednisone, and thalidomide improved overall survival",
+      "sort": "none",
+      "evidence": [
+        "pubmed17920916"
+      ],
+      "note": "Presents this as an older trial result, not current advice."
+    }
+  ],
+  "tables": [
+    "Table 1 (Diagnostic Criteria for MM), heading: \"All 3 criteria are required for a diagnosis\" should be \"Both are required: clonal plasma cells 10% or higher in the bone marrow or a biopsy-proven plasmacytoma, and one or more myeloma-defining events\". Source: Rajkumar SV, et al. Lancet Oncol 2014;15:e538-e548 (PMID 25439696).",
+    "Table 1: delete \"Monoclonal protein present in the serum and/or urine\" as a required criterion. Same source.",
+    "Table 1, organ dysfunction: \"serum calcium >10.5 mg/L or upper limit of normal\" should be \"serum calcium >11 mg/dL or more than 1 mg/dL above the upper limit of normal\"; \"serum creatinine greater than 2 mg/dL\" add \"or creatinine clearance below 40 mL/min\"; \"hemoglobin <10 g/dL or 2 g less than normal\" should be \"<10 g/dL or more than 2 g/dL below normal\"; \"lytic bone lesions, or osteoporosis\" should be \"one or more lytic bone lesions\" (delete osteoporosis). Same source.",
+    "Table 1: add the biomarker events: clonal marrow plasma cells 60% or higher; involved-to-uninvolved serum free light chain ratio of 100 or higher (involved chain at least 100 mg/L); more than one focal lesion of 5 mm or larger on MRI. Same source. Replace the footnote reference (Durie 2003) with it."
+  ],
+  "hold": "Wait until the redrawn treatment algorithm for this chapter is approved: the text follows it, and the present Figure 1 still shows an age limit of 65."
+}

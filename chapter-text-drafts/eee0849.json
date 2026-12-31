@@ -1,0 +1,300 @@
+{
+  "chapter": "eee0849",
+  "title": "Kawasaki disease",
+  "summary": "The text now agrees with the American Heart Association (AHA) statements of 2017 and 2024 and the figure: IVIG 2 g/kg over 8 to 12 hours, aspirin 30 to 50 mg/kg/day, anticoagulation only for large or giant aneurysms, and infliximab or a corticosteroid as alternatives to a second IVIG dose. The Salmonella paper cited for regression of aneurysms is replaced by two follow-up studies of Kawasaki disease. Table 3 needs to be replaced.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "39534969",
+      "kind": "Practice guideline",
+      "citation": "Jone PN, Tremoulet A, Choueiter N, et al. Update on Diagnosis and Management of Kawasaki Disease: A Scientific Statement From the American Heart Association. Circulation. 2024;150(23):e481-e500. doi:10.1161/CIR.0000000000001295",
+      "meta": {
+        "authors": "Jone PN, Tremoulet A, Choueiter N, et al.",
+        "title": "Update on Diagnosis and Management of Kawasaki Disease: A Scientific Statement From the American Heart Association.",
+        "source": "Circulation",
+        "pubdate": "2024",
+        "volume": "150",
+        "pages": "e481-e500"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "8822996",
+      "kind": "Cohort study",
+      "citation": "Kato H, Sugimura T, Akagi T, et al. Long-term consequences of Kawasaki disease. A 10- to 21-year follow-up study of 594 patients. Circulation. 1996;94(6):1379-1385. doi:10.1161/01.cir.94.6.1379",
+      "meta": {
+        "authors": "Kato H, Sugimura T, Akagi T, et al.",
+        "title": "Long-term consequences of Kawasaki disease. A 10- to 21-year follow-up study of 594 patients.",
+        "source": "Circulation",
+        "pubdate": "1996",
+        "volume": "94",
+        "pages": "1379-85"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "3802442",
+      "kind": "Cohort study",
+      "citation": "Takahashi M, Mason W, Lewis AB. Regression of coronary aneurysms in patients with Kawasaki syndrome. Circulation. 1987;75(2):387-394. doi:10.1161/01.cir.75.2.387",
+      "meta": {
+        "authors": "Takahashi M, Mason W, Lewis AB.",
+        "title": "Regression of coronary aneurysms in patients with Kawasaki syndrome.",
+        "source": "Circulation",
+        "pubdate": "1987",
+        "volume": "75",
+        "pages": "387-94"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "fever for 7 days or longer without any other source",
+      "find": "an echocardiogram should be performed to evaluate for KD.",
+      "replace": "check CRP and ESR to evaluate for KD, and perform an echocardiogram if CRP is 3 mg/dL or higher or ESR is 40 mm/h or higher.{pubmed28356445}",
+      "sort": "none",
+      "evidence": [
+        "pubmed28356445"
+      ],
+      "note": "The figure and the AHA algorithm check inflammatory markers before the echocardiogram."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "A positive echocardiogram is indicated by",
+      "find": "(2) coronary arteries that meet the Japanese Ministry of Health criteria for aneurysms, or (3) 3 or more other suggestive features, such as perivascular brightness, lack of tapering, decreased left ventricular function, mitral regurgitation, or z score in LAD or RCA of 2 to 2.5.",
+      "replace": "(2) a coronary artery aneurysm, or (3) 3 or more other suggestive features: decreased left ventricular function, mitral regurgitation, pericardial effusion, or a Z score in the LAD or RCA of 2 to 2.5.{pubmed28356445}",
+      "sort": "none",
+      "evidence": [
+        "pubmed28356445"
+      ],
+      "note": "The 2017 AHA statement dropped perivascular brightness and lack of tapering, and added pericardial effusion."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Initial treatment is a single dose",
+      "find": "Initial treatment is a single dose of intravenous gammaglobulin (IVIG) at a dose of 2 g/kg and high-dose aspirin in the acute phase of the illness.",
+      "replace": "The standard of care is a single dose of intravenous immune globulin (IVIG), 2 g/kg infused over 8 to 12 hours, as soon as possible and within 10 days of fever onset.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Adds the infusion time (editor in chief; AHA 2024). Aspirin moves to its own bullet, because the evidence for it is weaker. SORT A stays with IVIG."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Initial treatment is a single dose",
+      "text": "With IVIG, give aspirin 30 to 50 mg/kg/day divided every 6 hours until the child has been afebrile for 48 to 72 hours. Some centers use 80 to 100 mg/kg/day, but the higher dose has not been shown to improve coronary outcomes.{E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "High-dose aspirin is no longer an equal option: the AHA (2024) dosing table lists 30 to 50 mg/kg/day. SORT C, not A: the statement says the best dose is not established."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Give low-dose aspirin for at least",
+      "find": "Give low-dose aspirin for at least 6-8 weeks after discontinuation of high-dose aspirin.",
+      "replace": "Then give low-dose aspirin (3 to 5 mg/kg once a day) until 6 to 8 weeks after the onset of illness, and longer if there is a coronary artery aneurysm.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 6 to 8 weeks run from the onset of illness, not from the end of the higher dose; this also contradicted the Drug therapy section."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Anticoagulant therapy with warfarin",
+      "find": "Anticoagulant therapy with warfarin or low-molecular-weight heparin should be added for patients with coronary artery aneurysms.",
+      "replace": "Add an anticoagulant (warfarin, low-molecular-weight heparin, or a direct oral anticoagulant) to antiplatelet therapy for patients with a large or giant coronary artery aneurysm (Z score of 10 or more, or 8 mm or more). It is not indicated for small or medium aneurysms.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The AHA (2024) reserves anticoagulation for large or giant aneurysms (Table 2 of the statement)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Refractory KD should be treated",
+      "find": "Refractory KD should be treated with a second dose of IVIG. IVIG + steroids are an alternative for refractory Kawasaki disease.",
+      "replace": "For refractory KD (fever that persists or returns at least 36 hours after the end of the IVIG infusion), get expert advice and give infliximab, a corticosteroid, or a second dose of IVIG.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "A second dose of IVIG is one of several options (AHA 2024 and the figure)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Initial treatment consists of IVIG",
+      "find": "Initial treatment consists of IVIG at a single dose of 2 g/kg infused over 8 to 12 hours, given with ASA within 10 days of the onset of symptoms.",
+      "replace": "The standard of care is IVIG at a single dose of 2 g/kg infused over 8 to 12 hours, given with ASA within 10 days of the onset of symptoms.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Editor in chief; AHA 2024."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "In addition to IVIG, patients should be started",
+      "find": "patients should be started on moderate (30-50mg/kg/day) to high-dose aspirin therapy (80-100 mg/kg/day) for its anti-inflammatory and antiplatelet effects until afebrile.",
+      "replace": "patients should be started on moderate-dose aspirin (30 to 50 mg/kg/day divided every 6 hours).{E1} Some centers use high-dose aspirin (80 to 100 mg/kg/day), but no data show that either dose is superior.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The AHA (2024) dosing table lists 30 to 50 mg/kg/day; high-dose aspirin is no longer presented as an equal option."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Length of high-dose aspirin therapy varies",
+      "find": "Length of high-dose aspirin therapy varies; some institutions recommend treatment for a minimum of 14 days, but others discontinue high-dose aspirin when the child has been afebrile for 48 to 72 hours.",
+      "replace": "Reduce aspirin to a low dose once the child has been afebrile for 48 to 72 hours.{E1} Some institutions have continued the higher dose until day 14 of the illness.{pubmed28356445}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "pubmed28356445"
+      ],
+      "note": "AHA 2024 and the figure. The 14 days were counted from the start of the illness (AHA 2017)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "For patients with coronary artery aneurysms, treatment with anticoagulant",
+      "find": "For patients with coronary artery aneurysms, treatment with anticoagulant such as low-molecular-weight heparin or warfarin is needed in addition to low-dose aspirin therapy.",
+      "replace": "For patients with a large or giant coronary artery aneurysm (Z score of 10 or more, or 8 mm or more), an anticoagulant (warfarin, low-molecular-weight heparin, or a direct oral anticoagulant) is needed in addition to low-dose aspirin. For a medium aneurysm (Z score of 5 to less than 10, and less than 8 mm), clopidogrel may be added to aspirin, and an anticoagulant is not indicated. For a small aneurysm (Z score of 2.5 to less than 5), low-dose aspirin alone is used.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Treatment by aneurysm size, from the AHA (2024) long-term management table."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Current recommendations are that refractory",
+      "find": "Current recommendations are that refractory Kawasaki Disease should be treated with a second dose of IVIG.",
+      "replace": "Options for refractory Kawasaki disease are infliximab, a corticosteroid, or a second dose of IVIG. In a randomized trial (KIDCARE), infliximab 10 mg/kg led to shorter fever, less need for additional therapy, and a shorter hospital stay than a second dose of IVIG.{E1} A second dose of IVIG was the earlier standard.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AHA 2024. The 2004 statement that follows supports only the last sentence."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "The role of corticosteroids in Kawasaki disease",
+      "find": "In the latest 2017 guidelines from the AHA and APA, has found the use",
+      "replace": "The 2017 AHA statement found that the use",
+      "sort": "none",
+      "evidence": [
+        "pubmed28356445"
+      ],
+      "note": "No longer the latest AHA statement, and the American Psychological Association had no part in it."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "The role of corticosteroids in Kawasaki disease",
+      "text": "The AHA statement (2024) notes that adding a corticosteroid or infliximab to the first dose of IVIG may benefit high-risk patients, such as those younger than 6 months or with a coronary artery Z score of 2.5 or more at baseline. The Japanese risk scores, including Kobayashi, have not performed well in North American patients.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The text based the decision only on the Kobayashi score; the figure uses age and Z score."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Other treatment",
+      "bullet": "persistent fevers despite initial treatment",
+      "find": "fever for 36 hours or longer after completion of therapy with IVIG.",
+      "replace": "fever that persists or returns at least 36 hours after the end of the IVIG infusion.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 36 hours is the time since the infusion, not the duration of fever."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Other treatment",
+      "bullet": "In the event of treatment failure",
+      "find": "In the event of treatment failure, guidelines recommend that a second dose of IVIG be given (2 g/kg).",
+      "replace": "In the event of treatment failure, options are infliximab (10 mg/kg IV over 2 hours), a corticosteroid, or a second dose of IVIG (2 g/kg), with expert advice.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AHA 2024 and the figure."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Other treatment",
+      "bullet": "Additional therapies suggested",
+      "find": "ulinastatin abciximab, infliximab plasma exchange, and cytotoxic agents",
+      "replace": "ulinastatin, abciximab, plasma exchange, and cytotoxic agents",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Infliximab is now a main option (bullet above); also restores missing commas between drug names."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "Most coronary aneurysms",
+      "sort": "none",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "note": "Its only reference (Iankina, 1987) is about Salmonella antibodies and does not support it. Replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "Most coronary aneurysms",
+      "text": "About half of coronary aneurysms regress within 1 to 2 years, but giant aneurysms do not.{E2} In a more recent registry, about 99% of small and 92% of medium aneurysms returned to a normal diameter over 10 years.{E1} Regression is more likely with age <1 year at onset, female sex, fusiform shape, and a distal location.{E3}",
+      "sort": "B",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "note": "E2: 72 of 146 patients (49%) at 1 to 2 years; no regression in 26 patients with giant aneurysms. E3 (27 patients) supports the predictors, and was probably the paper meant. The old range of 50% to 67% is dropped because no source read states it. SORT B kept from the deleted bullet."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "Long-term management of patients with KD",
+      "find": "is based on the overall risk for MI",
+      "replace": "is based on the largest coronary artery Z score reached during the illness{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The AHA (2024) sets risk level by maximal Z score. Table 3 must be changed to match."
+    }
+  ],
+  "tables": [
+    "Table 3 (risk levels, from the 2004 AHA statement): replace the whole table with the levels in the 2024 AHA statement (Jone PN, et al. Circulation 2024;150:e481-e500, Table 2, PMID 39534969). New columns: \"Risk level (largest coronary Z score)\" and \"Management\".",
+    "Table 3, row I. Old: \"No coronary artery changes\"; \"Assessment and cardiovascular risk counseling every 5 years\". New: \"1. No involvement (Z score always <2)\"; \"Low-dose aspirin for 6 weeks, then stop. Echocardiogram 1 to 2 weeks after discharge; may discharge from cardiology between 4 weeks and 1 year. Physical activity counseling at every visit.\"",
+    "Table 3, row II. Old: \"Coronary arteries show transient changes that have resolved by 6-8 weeks\"; \"Assessment and cardiovascular risk counseling every 3-5 years\". New: \"2. Dilation only (Z score 2 to <2.5)\"; \"Low-dose aspirin for 6 weeks; stop if the coronary arteries are then normal. Follow-up at 1 to 2 weeks and 1 year; discharge after 1 year if normal, or assess every 2 to 5 years if dilation persists.\"",
+    "Table 3, row III. Old: \"Small or medium-sized aneurysms in a major coronary artery\"; annual echocardiogram and electrocardiogram; stress testing every 2 years in patients older than 10 years. New, two rows: \"3. Small aneurysm (Z score 2.5 to <5)\"; \"Low-dose aspirin; no anticoagulant. Follow-up within 1 week, at 6 weeks, 6 months, and 12 months, then yearly. Assess for inducible ischemia every 3 to 5 years.\" and \"4. Medium aneurysm (Z score 5 to <10, and <8 mm)\"; \"Low-dose aspirin plus clopidogrel; no anticoagulant. Follow-up within 1 week, at 6 weeks, 3, 6, and 12 months, then yearly. Assess for inducible ischemia every 2 to 5 years. Consider restricting contact sports.\"",
+    "Table 3, row IV. Old: \"One or more giant aneurysms or complex aneurysms within the same coronary artery\"; \"warfarin or low-molecular-weight heparin\"; biannual echocardiogram; annual stress testing; catheterization at 6-12 months. New: \"5. Large or giant aneurysm (Z score 10 or more, or 8 mm or more)\"; \"Low-dose aspirin, plus warfarin, low-molecular-weight heparin, or a direct oral anticoagulant; clopidogrel may also be considered. Follow-up within 1 week, at 6 weeks, 3, 6, 9, and 12 months, then every 6 to 12 months. Assess for inducible ischemia every 6 to 12 months. Consider coronary CT angiography within 2 to 6 months. Restrict contact sports.\"",
+    "Table 3, row V (\"Coronary artery obstruction\"): delete; it is not a level in the 2024 table. Add a note: \"Management may be reduced if an aneurysm regresses. Beta blockers and statins may be considered for levels 4 and 5.\"",
+    "Table 2, row \"Platelets\". Old: \"Platelets >=450,000 mm3\". New: \"Platelets 450,000/mm3 or more after day 7 of fever\". Source: McCrindle BW, et al. Circulation 2017;135:e927-e999 (as in the figure's notes).",
+    "Table 1, heading. Old: \"Fever >=5 days PLUS at least 4 of the following criteria\". Suggested note: \"With 4 or more criteria, the diagnosis can be made on day 4 of fever.\" Source: McCrindle 2017 and Jone 2024."
+  ]
+}

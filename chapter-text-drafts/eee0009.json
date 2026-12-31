@@ -1,0 +1,152 @@
+{
+  "chapter": "eee0009",
+  "title": "Coronary heart disease",
+  "summary": "The text made exercise ECG the first test for everyone at intermediate probability of coronary disease. The 2021 AHA/ACC chest pain guideline, and the updated Figure 1, now start with either coronary CT angiography or a stress test, chosen by age and patient factors. The criteria for an uninterpretable resting ECG are also updated (ST depression over 0.5 mm, not 1 mm).",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "34709879",
+      "kind": "Practice guideline",
+      "citation": "Gulati M, Levy PD, Mukherjee D, et al. 2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021;144(22):e368-e454. doi:10.1161/CIR.0000000000001029",
+      "meta": {
+        "authors": "Gulati M, Levy PD, Mukherjee D, et al.",
+        "title": "2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+        "source": "Circulation",
+        "pubdate": "2021",
+        "volume": "144",
+        "pages": "e368-e454"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Stratify risk using noninvasive testing",
+      "find": "an exercise tolerance test for patients with intermediate probability of CAD.",
+      "replace": "coronary CT angiography (CCTA) or stress testing for patients with an intermediate or high (more than 15%) probability of CAD.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2021 chest pain guideline no longer makes exercise ECG the first test for everyone at intermediate probability; CCTA and stress testing are both first-line. Rating unchanged."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Exercise ECG treadmill test is the initial test of choice",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Superseded by the 2021 chest pain guideline; replaced by the two bullets that follow."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Exercise ECG treadmill test is the initial test of choice",
+      "text": "Exercise ECG without imaging is a reasonable stress test if the patient can exercise adequately (at least 5 METs) and the resting ECG is interpretable, but stress imaging is more accurate.{E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Exercise ECG is now a class 2a option, not the test of choice. SORT B: based on randomized and observational studies."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Exercise ECG treadmill test is the initial test of choice",
+      "text": "For patients with no known CAD and an intermediate or high (more than 15%) pretest probability, the first test can be coronary CT angiography (CCTA) or a stress test. CCTA is favored if the patient is younger than 65 years and not on optimal preventive therapy, and stress testing if 65 years or older.{E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Matches Figure 1. CCTA and stress imaging are both class 1 in the guideline. SORT B kept from the bullet it replaces."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Use enhanced exercise treadmill test",
+      "find": "Use enhanced exercise treadmill test (with echocardiography or myocardial perfusion imaging)",
+      "replace": "Use stress testing with imaging (such as echocardiography or myocardial perfusion imaging)",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The list that follows includes patients who cannot exercise, so \"exercise treadmill test\" was wrong for them."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Use enhanced exercise treadmill test",
+      "find": ">1 mm ST depression at rest,",
+      "replace": "more than 0.5 mm ST depression or left ventricular hypertrophy at rest,",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2021 guideline lists resting ST depression over 0.5 mm and left ventricular hypertrophy as making the exercise ECG uninterpretable."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Use enhanced exercise treadmill test",
+      "find": "(5) inability to exercise.",
+      "replace": "(5) inability to exercise (use pharmacologic stress).{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Makes clear that these patients need pharmacologic stress, as in Figure 1."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Exercise treadmill testing is the initial test for risk stratification",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Superseded by the 2021 chest pain guideline; also used the old 1 mm limit for resting ST depression."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Exercise treadmill testing is the initial test for risk stratification",
+      "text": "Exercise ECG without imaging is a reasonable alternative for patients who can reach at least 5 METs and have an interpretable resting ECG. Its sensitivity and specificity (60% to 77%) are lower than those of stress imaging.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "States the remaining role of exercise ECG."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Exercise treadmill testing is the initial test for risk stratification",
+      "text": "The American Heart Association/American College of Cardiology (AHA/ACC) chest pain guideline (2021) recommends either coronary CT angiography (CCTA) or stress imaging for patients with stable chest pain, no known CAD, and an intermediate or high (more than 15%) pretest probability. CCTA is preferable in those younger than 65 years who are not on optimal preventive therapy; stress testing is favored in those 65 years or older. Trials comparing CCTA with stress testing found similar effectiveness over 2 to 3 years.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaces exercise ECG as the single first test; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Stress testing with nuclear or echocardiographic imaging studies",
+      "find": "is reserved for patients w/baseline ECG abnormalities (>1 mm ST depression at rest) or prior revascularization and is also considered an option for women (given their decreased sensitivity to the nonenhanced exercise treadmill test",
+      "replace": "is an option for any patient with an intermediate or high pretest probability. It is needed instead of exercise ECG for patients with prior revascularization or an uninterpretable resting ECG: more than 0.5 mm ST depression, left ventricular hypertrophy, left bundle branch block, paced rhythm, Wolff-Parkinson-White pattern, or digoxin use{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Stress imaging is no longer reserved for these groups. The advice to choose it because the patient is a woman is removed: in the WOMEN trial, cited in the guideline, exercise ECG and nuclear imaging gave similar 2-year event rates."
+    }
+  ],
+  "tables": [
+    "Table 3 (pretest probability, 2013 ESC guideline): the figures overestimate the frequency of obstructive CAD in current patients. Replace them with contemporary estimates (Figure 11 of the 2021 AHA/ACC chest pain guideline, PMID 34709879; its values are in an image and must be copied from the guideline).",
+    "Table 3, footnote: old \"High probability: >85%, assume patient has stable coronary artery disease. Intermediate probability: 15%-85%, non-invasive imaging based test for ischemia (optionally exercise ECG if risk < 65%); Low probability: <15%, testing for CAD not routinely recommended by ESC guidelines\"; new \"Intermediate or high probability: more than 15%, CCTA or stress testing. Low probability: 15% or less, no routine testing; consider a coronary artery calcium score or exercise ECG in selected patients\". Source: PMID 34709879 and Figure 1.",
+    "Table 4, rows Normal, Changes not listed below, and Complete RBBB: old \"Nonenhanced exercise tolerance test\"; new \"CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate)\". Source: PMID 34709879.",
+    "Table 4, rows \"<1 mm ST depression\" and \">1 mm ST depression\": change the limits to \"0.5 mm or less\" and \"More than 0.5 mm\". Add left ventricular hypertrophy and digoxin use to the rows needing imaging. Source: PMID 34709879.",
+    "Table 4, rows Left bundle branch block and Electronically ventricular pacing: the table says exercise perfusion imaging, but the text (Diagnosis bottom line and Selecting diagnostic tests) says vasodilator perfusion imaging. Choose one; the 2021 guideline calls for stress imaging but does not state a preference."
+  ]
+}

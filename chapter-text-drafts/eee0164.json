@@ -1,0 +1,112 @@
+{
+  "chapter": "eee0164",
+  "title": "Abnormal liver function test evaluation",
+  "summary": "Corrects the definition of an abnormal liver test (any value outside the laboratory's reference range, not 3 to 5 times the upper limit of normal), the antibody test for celiac disease, and lactate dehydrogenase. Adds the FIB-4 step and the referral cutoffs for elastography (8 kPa) and the ELF test (9.8), so that the text matches Figure 1.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "36602836",
+      "kind": "Practice guideline",
+      "citation": "Rubio-Tapia A, Hill ID, Semrad C, et al. American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease. Am J Gastroenterol. 2023;118(1):59-76. doi:10.14309/ajg.0000000000002075",
+      "meta": {
+        "authors": "Rubio-Tapia A, Hill ID, Semrad C, et al.",
+        "title": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease.",
+        "source": "Am J Gastroenterol",
+        "pubdate": "2023",
+        "volume": "118",
+        "pages": "59-76"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "41812830",
+      "kind": "Practice guideline",
+      "citation": "Kanwal F, Bril F, Wong VW, et al. Clinical Care Pathway for the Risk Stratification and Management of Patients With Metabolic Dysfunction-Associated Steatotic Liver Disease. Gastroenterology. 2026;171(1):164-183. doi:10.1053/j.gastro.2026.01.047",
+      "meta": {
+        "authors": "Kanwal F, Bril F, Wong VW, et al.",
+        "title": "Clinical Care Pathway for the Risk Stratification and Management of Patients With Metabolic Dysfunction-Associated Steatotic Liver Disease.",
+        "source": "Gastroenterology",
+        "pubdate": "2026",
+        "volume": "171",
+        "pages": "164-183"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "36727674",
+      "kind": "Practice guideline",
+      "citation": "Rinella ME, Neuschwander-Tetri BA, Siddiqui MS, et al. AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. Hepatology. 2023;77(5):1797-1835. doi:10.1097/HEP.0000000000000323",
+      "meta": {
+        "authors": "Rinella ME, Neuschwander-Tetri BA, Siddiqui MS, et al.",
+        "title": "AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease.",
+        "source": "Hepatology",
+        "pubdate": "2023",
+        "volume": "77",
+        "pages": "1797-1835"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Background > Definition",
+      "bullet": "Liver function tests (AST, ALT",
+      "find": "outside of the normal range (usually 3-5 times above upper limit of normal).",
+      "replace": "outside of the laboratory's reference range. {pubmed29122851} The American College of Gastroenterology (ACG) guideline (2017) considers a true normal ALT to be no higher than 33 IU/L in men and 25 IU/L in women. {pubmed27995906}",
+      "sort": "none",
+      "evidence": [
+        "pubmed29122851",
+        "pubmed27995906"
+      ],
+      "note": "3 to 5 times the upper limit is not the definition of abnormal. The British Society of Gastroenterology guideline defines abnormal as outside the laboratory's reference range; the ACG values are those in the note to Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Differential diagnosis",
+      "bullet": "Celiac sprue",
+      "find": "positive antigliadin and antiendomysial antibodies",
+      "replace": "positive tissue transglutaminase IgA antibodies {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Antigliadin antibodies are obsolete. Tissue transglutaminase IgA is the test in Figure 1 and in the ACG celiac disease guideline."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Differential diagnosis",
+      "bullet": "Celiac sprue",
+      "find": "lactase dehydrogenase",
+      "replace": "lactate dehydrogenase",
+      "sort": "none",
+      "evidence": [],
+      "note": "Wrong enzyme name."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Approach to the patient",
+      "text": "In patients with probable metabolic dysfunction-associated steatotic liver disease (MASLD, formerly NAFLD) or alcohol-related liver disease, calculate the FIB-4 score: (age x AST) / (platelets x square root of ALT). A score below 1.3 (below 2.0 if age 65 years or older) makes advanced fibrosis unlikely. A score from that cutoff up to 2.67 calls for liver elastography, or an enhanced liver fibrosis (ELF) test if elastography is not available. A score above 2.67 indicates a high risk of advanced fibrosis and the need for hepatology referral. {pubmed29122851}{E2}{E3}",
+      "sort": "none",
+      "evidence": [
+        "pubmed29122851",
+        "E2",
+        "E3"
+      ],
+      "note": "Figure 1 uses FIB-4, which the text did not mention.",
+      "bullet": "For patients with moderate (5-15 ULN) elevation"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "nafldscore.com",
+      "find": "should undergo elastography (FibroScan) or a serum enhanced liver fibrosis test.",
+      "replace": "should undergo elastography (FibroScan) or a serum enhanced liver fibrosis (ELF) test. Refer to a hepatologist if liver stiffness is 8 kPa or higher or the ELF score is 9.8 or higher. {E2}{E3}",
+      "sort": "none",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "note": "The text gave no cutoffs. These are the editor in chief's choice and match Figure 1; the British guideline cited here (2018) uses 7.8 kPa and 9.5."
+    }
+  ]
+}

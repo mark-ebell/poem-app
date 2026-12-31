@@ -1,0 +1,27 @@
+{
+  "chapter": "eee0831",
+  "title": "Prenatal care",
+  "summary": "Group B streptococcus (GBS) only. The culture window is now 36 0/7 to 37 6/7 weeks (ACOG Committee Opinion 797). The GBS section and Table 2 cannot be edited as tracked changes, so their corrections are listed separately; the edit here adds the current window to the overall bottom line.",
+  "sources": [],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Universal screening for gestational diabetes",
+      "find": "group B streptococcal colonization along with",
+      "replace": "group B streptococcal colonization (vaginal-rectal culture at 36 0/7 to 37 6/7 weeks' gestation {pubmed31977795}) along with",
+      "sort": "none",
+      "evidence": [
+        "pubmed31977795"
+      ],
+      "note": "ACOG Committee Opinion 797 moved the culture from 35 to 37 weeks to 36 0/7 to 37 6/7 weeks. The rating is unchanged."
+    }
+  ],
+  "tables": [
+    "NOT A TABLE, but the section cannot be edited here. Group B streptococcus (S. agalacteie), second bullet. Old: \"The CDC along with ACOG, the American Academy of Pediatrics and the American Academy of Family Physicians recommend screening all pregnant patients at 35 to 37 weeks gestation using a vaginal-rectal culture to identify women colonized with GBS. {pubmed21088663}\" New: \"The American College of Obstetricians and Gynecologists (ACOG) (2020) recommends screening all pregnant patients at 36 0/7 to 37 6/7 weeks' gestation using a vaginal-rectal culture to identify women colonized with GBS. {pubmed31977795}\" Source: ACOG Committee Opinion 797, which replaces the obstetric part of the CDC 2010 guideline.",
+    "Table 2, caption: change the citation {pubmed21088663} (CDC 2010) to {pubmed31977795} (ACOG 2020).",
+    "Table 2, note under the table. Old: \"^Typically between 35 - 37 weeks gestation\". New: \"^At 36 0/7 to 37 6/7 weeks' gestation\". Source: {pubmed31977795}.",
+    "Table 2, row \"Unknown GBS status at onset of labor\". Old: \"Amniotic membrane rupture > 18 hours\" and \"Intrapartum maternal temperature > 100.4 F (38.0 C)\". New: \"Amniotic membrane rupture for 18 hours or more\" and \"Intrapartum maternal temperature of 100.4 F (38.0 C) or higher\". Source: Figure 1 of the chapter (ACOG 797).",
+    "Table 2, row 1, column \"Prophylaxis not indicated\". Old: \"Colonization with GBS during previous pregnancy (unless other indication is present for current pregancy)\". New: \"Colonization with GBS during previous pregnancy (unless other indication is present for current pregnancy; if GBS status is unknown at term, offer prophylaxis as a shared decision)\". Source: Figure 1 of the chapter (ACOG 797)."
+  ]
+}

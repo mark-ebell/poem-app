@@ -1,0 +1,158 @@
+{
+  "chapter": "eee0655",
+  "title": "Vesicoureteral reflux",
+  "summary": "The AAP retired its 2011 urinary tract infection guideline in 2021 and published a new one in October 2026, for ages 8 days to 5 years. The text now cites the 2026 guideline for ultrasound, VCUG, and prophylaxis in place of the 2011 one. Two bottom lines that listed ultrasound as a test for selected patients only are corrected.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "42803578",
+      "kind": "Practice guideline",
+      "citation": "Alverson BK, Hains DS, Downs SM, et al. Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8 Days to 5 Years of Age. Pediatrics. 2026;158(4). doi:10.1542/peds.2026-078565",
+      "meta": {
+        "authors": "Alverson BK, Hains DS, Downs SM, et al.",
+        "title": "Clinical Practice Guideline for the Diagnosis and Treatment of Urinary Tract Infection in Children From 8 Days to 5 Years of Age.",
+        "source": "Pediatrics",
+        "pubdate": "2026",
+        "volume": "158",
+        "pages": ""
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "42803594",
+      "kind": "Systematic review",
+      "citation": "AlShenaiber L, Senerth E, Babatunde I, et al. A Systematic Review and Meta-Analysis of the Prevention and Management of Pediatric Urinary Tract Infection and Suspected Urinary Tract Infection: Technical Report. Pediatrics. 2026;158(4). doi:10.1542/peds.2026-078568",
+      "meta": {
+        "authors": "AlShenaiber L, Senerth E, Babatunde I, et al.",
+        "title": "A Systematic Review and Meta-Analysis of the Prevention and Management of Pediatric Urinary Tract Infection and Suspected Urinary Tract Infection: Technical Report.",
+        "source": "Pediatrics",
+        "pubdate": "2026",
+        "volume": "158",
+        "pages": ""
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "42803590",
+      "kind": "Systematic review",
+      "citation": "Azzam M, Choaib A, Nazzal J, et al. A Systematic Review and Meta-Analysis of the Role of Ultrasonography for the Diagnosis of Vesicoureteral Reflux in Pediatric Patients Following Urinary Tract Infections: Technical Report. Pediatrics. 2026;158(4). doi:10.1542/peds.2026-078567",
+      "meta": {
+        "authors": "Azzam M, Choaib A, Nazzal J, et al.",
+        "title": "A Systematic Review and Meta-Analysis of the Role of Ultrasonography for the Diagnosis of Vesicoureteral Reflux in Pediatric Patients Following Urinary Tract Infections: Technical Report.",
+        "source": "Pediatrics",
+        "pubdate": "2026",
+        "volume": "158",
+        "pages": ""
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "may be used in select patients",
+      "find": "Voiding cystourethrogram (VCUG), renal ultrasound, and Dimercapto-succinic acid (DMSA) scan",
+      "replace": "Voiding cystourethrogram (VCUG) and dimercaptosuccinic acid (DMSA) scan",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The AAP (2026) advises ultrasound for all children 8 days to 5 years after a UTI, not only selected patients."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "may be used in select patients",
+      "text": "For a child aged 8 days to 5 years with a urinary tract infection (UTI), the American Academy of Pediatrics (AAP) guideline (2026) advises renal and bladder ultrasound after acute symptoms resolve. Obtain a VCUG if the ultrasound is abnormal or the UTI recurs; it is not routine after a first UTI with a normal ultrasound. In a child 2 years or older with recurrent UTI and bowel and bladder dysfunction, treat the dysfunction first and discuss VCUG with the family.{E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Adds the current AAP imaging advice, from the guideline's official imaging algorithm on aap.org (Figure 4). SORT C: the abstract rates the evidence as low to very low certainty."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "may be used in selected patients",
+      "find": "VCUG, renal ultrasound, and DMSA scan may be used",
+      "replace": "VCUG and DMSA scan may be used",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "As in the Overall Bottom Line."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "may be used in selected patients",
+      "text": "For a child aged 8 days to 5 years with a urinary tract infection (UTI), the American Academy of Pediatrics (AAP) guideline (2026) advises renal and bladder ultrasound after acute symptoms resolve. Obtain a VCUG if the ultrasound is abnormal or the UTI recurs; it is not routine after a first UTI with a normal ultrasound. In a child 2 years or older with recurrent UTI and bowel and bladder dysfunction, treat the dysfunction first and discuss VCUG with the family.{E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Adds the current AAP imaging advice, from the guideline's official imaging algorithm on aap.org (Figure 4). SORT C: the abstract rates the evidence as low to very low certainty."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "A renal ultrasound within 6 weeks",
+      "find": "but is recommended by the AAP after an initial urinary tract infection.",
+      "replace": "(50% for any VUR and 66% for grades III to V in a 2026 meta-analysis){E3} but is recommended by the American Academy of Pediatrics (AAP) guideline (2026) once acute symptoms resolve,{E1} as it was in the 2011 guideline, which was retired in 2021.",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E3"
+      ],
+      "note": "The 2011 guideline is no longer current: retired in 2021 (aap.org) and replaced in October 2026."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "A renal ultrasound within 6 weeks",
+      "find": "does not meet cost-effectiveness guidelines and should be deferred until a second UTI.",
+      "replace": "found that it does not meet cost-effectiveness guidelines, and its authors favored deferring it until a second UTI.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Presented as the authors' view, because the AAP (2026) still advises ultrasound after a first UTI."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "The use of VCUG after first UTI",
+      "find": "The American Academy of Pediatrics only recommends a VCUG after a first UTI if an ultrasound is abnormal and suggests high grade VUR.",
+      "replace": "The American Academy of Pediatrics (AAP) guideline (2026) recommends a VCUG after a first UTI if the ultrasound is abnormal, and after a recurrent UTI. With a normal ultrasound after a first UTI, VCUG is not routine, but it is an option for infants under 1 month and for infection with an organism other than E. coli.{E1} The 2011 AAP guideline, now retired, also advised against routine VCUG after a first UTI.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "From the AAP's official imaging algorithm. The algorithm also lists circumcision status as an option, but contradicts itself (\"circumcised\" in one box, \"uncircumcised\" in another), so it is left out here."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "AUA guidelines recommend it for children",
+      "text": "The American Academy of Pediatrics (AAP) guideline (2026) advises against routine antibiotic prophylaxis for children with low-grade VUR.{E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "From an interview with the guideline's lead author (Healio, October 8, 2026); full text not read. SORT C: low to very low certainty evidence."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Evidence is mixed on the benefit",
+      "text": "The systematic review for the AAP guideline (2026) found that rates of breakthrough UTI and renal scarring may be similar with and without prophylaxis in children with VUR, while antibiotic-resistant UTI may be more common with it; the certainty of evidence was low to very low.{E2} The guideline therefore advises against routine prophylaxis for children with low-grade VUR.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Sets the current AAP position beside the AUA recommendations that follow."
+    }
+  ],
+  "hold": "Wait until the redrawn algorithm for this chapter is approved and the AAP 2026 guideline text is checked: the present figure still advises a VCUG for nearly all children."
+}

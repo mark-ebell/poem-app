@@ -1,0 +1,479 @@
+{
+  "chapter": "eee0563",
+  "title": "Neonatal jaundice",
+  "summary": "The text still followed the 2004 American Academy of Pediatrics (AAP) guideline. These edits bring it in line with the 2022 AAP guideline: a bilirubin test for every infant, checks at least every 12 hours, treatment by thresholds instead of percentiles, new rules for stopping phototherapy and testing for rebound, faster escalation near the exchange threshold, and follow-up timed by the distance from the phototherapy threshold.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "35927462",
+      "kind": "Practice guideline",
+      "citation": "Kemper AR, Newman TB, Slaughter JL, et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. Pediatrics. 2022;150(3). doi:10.1542/peds.2022-058859",
+      "meta": {
+        "authors": "Kemper AR, Newman TB, Slaughter JL, et al.",
+        "title": "Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation.",
+        "source": "Pediatrics",
+        "pubdate": "2022",
+        "volume": "150",
+        "pages": ""
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Physical examination is unreliable",
+      "find": "Further assessment with total serum bilirubin (TSB) or transcutaneous bilirubin (TcB) should be done in the presence of visible jaundice and risk factors for severe hyperbilirubinemia.",
+      "replace": "Measure total serum bilirubin (TSB) or transcutaneous bilirubin (TcB) in every infant of 35 weeks' gestation or more at 24 to 48 hours after birth, or before discharge if that is earlier, and as soon as possible if jaundice appears in the first 24 hours. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline (recommendations 4 and 5): testing is universal, no longer limited to infants with jaundice or risk factors."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Once TSB or TcB is measured",
+      "find": "the result should be applied to a clinical nomogram to determine the need for further evaluation and treatment.",
+      "replace": "the result should be compared with the phototherapy threshold for the infant's gestational age, age in hours, and neurotoxicity risk factors to determine the need for further evaluation and treatment. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline: treatment and follow-up depend on the distance from the phototherapy threshold, not on nomogram risk zones."
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Risk factors",
+      "bullet": "Temperature instability",
+      "find": "Temperature instability",
+      "replace": "Significant clinical instability in the previous 24 hours {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, Table 2: current list of neurotoxicity risk factors, which decide which threshold applies."
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Risk factors",
+      "bullet": "Temperature instability",
+      "find": "Acidosis",
+      "replace": "Gestational age < 38 weeks {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, Table 2: acidosis is no longer listed by itself (no pH cutoff could be supported); gestational age under 38 weeks is."
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Newborn infants should be evaluated every 8 to 12 hours",
+      "evidence": [],
+      "note": "2004 interval; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "text": "Newborn infants should be visually assessed for jaundice at least every 12 hours until discharge. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 4 (aggregate evidence quality X).",
+      "bullet": "Newborn infants should be evaluated every 8 to 12 hours"
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Prior to discharge from the hospital",
+      "evidence": [],
+      "note": "2004 advice let clinical assessment take the place of a bilirubin test; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "text": "TcB or TSB should be measured in all infants between 24 and 48 hours after birth, or before discharge if that is earlier. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 5 (evidence grade C).",
+      "bullet": "Prior to discharge from the hospital"
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Screening",
+      "bullet": "Newborn infants should be evaluated every 8 to 12 hours",
+      "evidence": [],
+      "note": "2004 interval; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "text": "Newborn infants should be visually assessed for jaundice at least every 12 hours until discharge. Visual assessment does not replace a bilirubin measurement. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 4.",
+      "bullet": "Newborn infants should be evaluated every 8 to 12 hours"
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Screening",
+      "bullet": "Prior to discharge from the hospital",
+      "evidence": [],
+      "note": "The first two sentences state the 2004 and 2009 AAP advice. The USPSTF statement and the prospective study in this bullet are kept in the two bullets that follow."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "text": "A prospective study of over 1000 infants found that TcB/TSB at time of discharge combined with clinical risk factors (earlier gestational age, bruising, positive direct antiglobulin test, Asian race, exclusive breastfeeding, blood type incompatibility, jaundice extent) predicted subsequent phototherapy use (AUC = 95%; 95% CI: 93-97%). {pubmed23043681}",
+      "sort": "none",
+      "evidence": [
+        "pubmed23043681"
+      ],
+      "note": "Existing text, moved to its own bullet.",
+      "bullet": "Prior to discharge from the hospital"
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "text": "The American Academy of Pediatrics (AAP) guideline (2022) recommends measuring TcB or TSB in all infants of 35 weeks' gestation or more between 24 and 48 hours after birth, or before discharge if that is earlier. {E1} The United States Preventive Services Task Force (2009), however, found insufficient evidence available to recommend routine screening of healthy infants for hyperbilirubinemia, citing a lack of data that identifying and treating hyperbilirubinemia prevents kernicterus. {poem111253}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "poem111253"
+      ],
+      "note": "AAP 2022 guideline, recommendation 5; the USPSTF sentence is unchanged except for its year.",
+      "bullet": "Prior to discharge from the hospital"
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Screening",
+      "bullet": "All newborns discharged from the hospital",
+      "evidence": [],
+      "note": "Points to Table 1, the 2004 follow-up times; replaced by the next two bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "text": "An infant discharged before 12 hours of age should have bilirubin measured between 24 and 48 hours of age. If the recommended follow-up test cannot be arranged, discharge may be delayed. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 8 and 24.",
+      "bullet": "All newborns discharged from the hospital"
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "text": "All newborns discharged from the hospital should have follow-up. For infants at least 12 hours old who have not had phototherapy, the timing depends on how far the last TcB or TSB is below the phototherapy threshold at the time of the test. 0.1 to 1.9 mg/dL below: at an age of less than 24 hours, delay discharge, consider phototherapy, and measure TSB in 4 to 8 hours; at 24 hours or more, measure TSB in 4 to 24 hours. 2.0 to 3.4 mg/dL below: TcB or TSB in 4 to 24 hours. 3.5 to 5.4 mg/dL below: TcB or TSB in 1 to 2 days. 5.5 to 6.9 mg/dL below: visit within 2 days. 7.0 mg/dL or more below: visit within 3 days. If the difference is 5.5 mg/dL or more and the infant is discharged at 72 hours of age or later, use clinical judgment. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 24 and Fig 7.",
+      "bullet": "All newborns discharged from the hospital"
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Primary prevention",
+      "bullet": "all parents should receive verbal information",
+      "find": "verbal information on how to monitor their baby for jaundice and when to return for follow-up.",
+      "replace": "written and verbal information on how to monitor their baby for jaundice and when to return for follow-up. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 25."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Secondary prevention",
+      "bullet": "above the 95th percentile",
+      "find": "Infants with serum bilirubin above the 95th percentile",
+      "replace": "Infants with a TSB at or above the phototherapy threshold {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 14: the cause is sought in infants who reach the phototherapy threshold; the 95th percentile is no longer used."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "Bilirubin levels should be measured using either TcB or TSB",
+      "find": "TSB should be measured (instead of TcB) if the bilirubin level is expected to be greater than 15 mg/dL.",
+      "replace": "TSB should be measured if the TcB is 15 mg/dL or higher, or is above or within 3 mg/dL of the phototherapy threshold. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 6."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "plotted on a nomogram by hours of life",
+      "find": "plotted on a nomogram by hours of life to determine the risk of severe hyperbilirubinemia.",
+      "replace": "compared with the phototherapy threshold for the infant's gestational age, age in hours, and neurotoxicity risk factors. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 10 and 24."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "TSB measurements should be done at higher bilirubin levels",
+      "find": "TSB measurements should be done at higher bilirubin levels,",
+      "replace": "TSB measurements should be done if the TcB is 15 mg/dL or higher, or is above or within 3 mg/dL of the phototherapy threshold {E1},",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 6: gives the level that was left vague."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Get a total/direct bilirubin measurement",
+      "find": "in infants older than 3 weeks with persistent jaundice.",
+      "replace": "in breastfed infants who are still jaundiced at 3 to 4 weeks of age and formula-fed infants who are still jaundiced at 2 weeks. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 9."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Clinical decision rules",
+      "bullet": "The nomogram for treatment is also available",
+      "find": "The nomogram for treatment is also available as a",
+      "replace": "An hour-specific nomogram that predicts the risk of significant hyperbilirubinemia (treatment is decided by the AAP 2022 thresholds instead {E1}) is also available as a",
+      "sort": "none",
+      "evidence": [
+        "rule348",
+        "E1"
+      ],
+      "note": "Error: the reference (Bhutani, 1999) is a nomogram that predicts risk, not one for treatment."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Phototherapy may be stopped once the TSB is at least 2 mg/dL below the threshold that applied when it was started. Bilirubin should be checked again after phototherapy, with timing based on the risk of rebound. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 15 and 16; replaces the older advice in Duration of treatment.",
+      "bullet": "Phototherapy and/or exchange"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Duration of treatment",
+      "bullet": "Evidence is limited on the optimal time",
+      "evidence": [],
+      "note": "The 13 mg/dL cutoff is from the 2004 guideline; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Duration of treatment",
+      "text": "Phototherapy may be stopped once the TSB is at least 2 mg/dL below the hour-specific threshold that applied when it was started. A longer course is an option for infants with risk factors for rebound: gestational age less than 38 weeks, age less than 48 hours at the start of phototherapy, or hemolytic disease. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 15.",
+      "bullet": "Evidence is limited on the optimal time"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Duration of treatment",
+      "bullet": "Rebound hyperbilirubinemia is rare",
+      "evidence": [],
+      "note": "The 2022 guideline recommends follow-up after all phototherapy; replaced by the next three bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Duration of treatment",
+      "text": "TcB can be used instead of TSB once at least 24 hours have passed since phototherapy was stopped. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 16.",
+      "bullet": "Rebound hyperbilirubinemia is rare"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Duration of treatment",
+      "text": "Infants who are readmitted for phototherapy should have bilirubin measured the day after stopping if they also had phototherapy during the birth hospitalization. If they did not, or if they were treated with home phototherapy, measure bilirubin 1 to 2 days after stopping, or see the infant at 1 to 2 days to decide whether a test is needed. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 16.",
+      "bullet": "Rebound hyperbilirubinemia is rare"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Duration of treatment",
+      "text": "Follow-up for rebound after phototherapy during the birth hospitalization: measure bilirubin the day after stopping. If phototherapy was started before 48 hours of age, or the infant has a positive direct antiglobulin test or known or suspected hemolytic disease, also measure TSB 6 to 12 hours after stopping. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 16.",
+      "bullet": "Rebound hyperbilirubinemia is rare"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Referral and consultation",
+      "bullet": "Hospitalize the patient",
+      "find": "Hospitalize the patient when intensive phototherapy or exchange transfusion is required.",
+      "replace": "Hospitalize the patient when exchange transfusion or intensive phototherapy is required, unless the infant meets all of the criteria for home phototherapy. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 10 and 11."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Referral and consultation",
+      "bullet": "Some infants with hyperbilirubinemia may be managed",
+      "evidence": [],
+      "note": "The \"optional phototherapy\" group belongs to the 2004 guideline; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Referral and consultation",
+      "text": "Home phototherapy with a light-emitting diode (LED) device is an option at or after discharge for infants who meet all of these criteria: gestational age of 38 weeks or more, age of 48 hours or more, clinically well and feeding adequately, no neurotoxicity risk factors, no previous phototherapy, TSB no more than 1 mg/dL above the phototherapy threshold, a device available without delay, and daily TSB measurement. Admit the infant if the TSB is 1 mg/dL or more above the threshold, or if it is increasing and getting closer to the threshold. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 11 and 13.",
+      "bullet": "Some infants with hyperbilirubinemia may be managed"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Management of complications",
+      "bullet": "at or above the exchange transfusion level",
+      "evidence": [],
+      "note": "Care now escalates before the exchange threshold is reached; replaced by the next two bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Management of complications",
+      "text": "Urgent exchange transfusion is indicated if the TSB is at or above the exchange transfusion threshold, or if there are signs of intermediate or advanced acute bilirubin encephalopathy (hypertonia, arching, retrocollis, opisthotonos, high-pitched cry, or recurrent apnea). {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 22 and 23.",
+      "bullet": "at or above the exchange transfusion level"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Management of complications",
+      "text": "A TSB at or above the escalation-of-care level (2 mg/dL below the exchange transfusion threshold) is a medical emergency. Start intensive phototherapy and intravenous hydration, and consult a neonatologist about urgent transfer to a neonatal intensive care unit that can perform exchange transfusion. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendations 17 and 19.",
+      "bullet": "at or above the exchange transfusion level"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "Use the AAP 2022 thresholds tool",
+      "find": "infants > 35 weeks gestational age",
+      "replace": "infants of 35 weeks' gestational age or more",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The AAP thresholds include infants of exactly 35 weeks."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "Use the AAP 2022 thresholds tool",
+      "find": "Follow up TSB should be obtained within 6-8 hours of initiating phototherapy to ensure a downward trend.",
+      "replace": "Follow up TSB should be obtained within 12 hours of initiating phototherapy. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 12."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "For infants approaching exchange transfusion thresholds",
+      "find": "For infants approaching exchange transfusion thresholds,",
+      "replace": "For infants whose TSB is at or above the escalation-of-care level (2 mg/dL below the exchange transfusion threshold),",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 17: defines the level for escalation of care."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "For infants approaching exchange transfusion thresholds",
+      "find": "follow TSB closely at least every 3 hours.",
+      "replace": "measure TSB at least every 2 hours. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 20."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Managing the hospitalized patient",
+      "bullet": "Once TSB is falling",
+      "find": "Once TSB is falling, follow up TSB every 8 to 12 hours.",
+      "replace": "Time further TSB measurements by the infant's age, neurotoxicity risk factors, TSB level, and TSB trend. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 12: no fixed interval."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "All infants should be examined by a health care provider",
+      "evidence": [],
+      "note": "Points to Table 1, the 2004 follow-up times; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "text": "All infants should have follow-up after discharge. The timing depends on how far the last TcB or TSB before discharge is below the phototherapy threshold: the closer to the threshold, the sooner the follow-up. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2022 guideline, recommendation 24. The times are given under Screening.",
+      "bullet": "All infants should be examined by a health care provider"
+    }
+  ],
+  "tables": [
+    "Table 1 (follow-up by age at discharge: <24 hours, before 72 hours of life; 24-47.9 hours, before 96 hours; 48-72 hours, before 120 hours) is from the 2004 guideline. Delete it or replace all rows with Fig 7 of the AAP 2022 guideline (Kemper, PMID 35927462): phototherapy threshold minus last TcB or TSB, and the follow-up for each range. The drafted text gives the same times under Screening and prevention > Screening and no longer refers to Table 1."
+  ],
+  "hold": "Wait until the redrawn algorithm for this chapter is approved: the text follows it, and the present Figure 1 still follows the 2004 guideline."
+}

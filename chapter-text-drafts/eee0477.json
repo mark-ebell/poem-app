@@ -1,0 +1,327 @@
+{
+  "chapter": "eee0477",
+  "title": "Premature labor",
+  "summary": "Corrects the statement that evidence for magnesium neuroprotection is insufficient, sets the steroid window to 24 0/7 to 33 6/7 weeks with a separate late preterm option, adds that the FDA withdrew approval of 17-hydroxyprogesterone caproate in 2023, changes the diagnostic cutoff from 3 cm to 2 cm, and updates the cervical length for vaginal progesterone. No drug doses for nifedipine or terbutaline were added.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "28742678",
+      "kind": "Practice guideline",
+      "citation": "Committee on Obstetric Practice. Committee Opinion No. 713: Antenatal Corticosteroid Therapy for Fetal Maturation. Obstet Gynecol. 2017;130(2):e102-e109. doi:10.1097/AOG.0000000000002237",
+      "meta": {
+        "authors": "Committee on Obstetric Practice.",
+        "title": "Committee Opinion No. 713: Antenatal Corticosteroid Therapy for Fetal Maturation.",
+        "source": "Obstet Gynecol",
+        "pubdate": "2017",
+        "volume": "130",
+        "pages": "e102-e109"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "34363784",
+      "kind": "Practice guideline",
+      "citation": "Society for Maternal-Fetal Medicine (SMFM), Reddy UM, Deshmukh U, Dude A, Harper L, Osmundson SS. Society for Maternal-Fetal Medicine Consult Series #58: Use of antenatal corticosteroids for individuals at risk for late preterm delivery: Replaces SMFM Statement #4, Implementation of the use of antenatal corticosteroids in the late preterm birth period in women at risk for preterm delivery, August 2016. Am J Obstet Gynecol. 2021;225(5):B36-B42. doi:10.1016/j.ajog.2021.07.023",
+      "meta": {
+        "authors": "Society for Maternal-Fetal Medicine (SMFM)",
+        "title": "Society for Maternal-Fetal Medicine Consult Series #58: Use of antenatal corticosteroids for individuals at risk for late preterm delivery: Replaces SMFM Statement #4, Implementation of the use of antenatal corticosteroids in the late preterm birth period in women at risk for preterm delivery, August 2016.",
+        "source": "Am J Obstet Gynecol",
+        "pubdate": "2021",
+        "volume": "225",
+        "pages": "B36-B42"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "42689525",
+      "kind": "Cochrane review",
+      "citation": "Shepherd ES, Goldsmith S, Doyle LW, et al. Magnesium sulphate for women at risk of preterm birth for neuroprotection of the fetus. Cochrane Database Syst Rev. 2026;9(9):CD004661. doi:10.1002/14651858.CD004661.pub5",
+      "meta": {
+        "authors": "Shepherd ES, Goldsmith S, Doyle LW, et al.",
+        "title": "Magnesium sulphate for women at risk of preterm birth for neuroprotection of the fetus.",
+        "source": "Cochrane Database Syst Rev",
+        "pubdate": "2026",
+        "volume": "9",
+        "pages": "CD004661"
+      }
+    },
+    {
+      "id": "E4",
+      "pmid": "37061078",
+      "kind": "Guidance statement",
+      "citation": "Society for Maternal-Fetal Medicine (SMFM), SMFM Publications Committee. Society for Maternal-Fetal Medicine Statement: Response to the Food and Drug Administration's withdrawal of 17-alpha hydroxyprogesterone caproate. Am J Obstet Gynecol. 2023;229(1):B2-B6. doi:10.1016/j.ajog.2023.04.012",
+      "meta": {
+        "authors": "Society for Maternal-Fetal Medicine (SMFM)",
+        "title": "Society for Maternal-Fetal Medicine Statement: Response to the Food and Drug Administration's withdrawal of 17-alpha hydroxyprogesterone caproate.",
+        "source": "Am J Obstet Gynecol",
+        "pubdate": "2023",
+        "volume": "229",
+        "pages": "B2-B6"
+      }
+    },
+    {
+      "id": "E5",
+      "pmid": "38754603",
+      "kind": "Practice guideline",
+      "citation": "Society for Maternal-Fetal Medicine (SMFM), Biggio J, SMFM Publications Committee. SMFM Consult Series #70: Management of short cervix in individuals without a history of spontaneous preterm birth. Am J Obstet Gynecol. 2024;231(2):B2-B13. doi:10.1016/j.ajog.2024.05.006",
+      "meta": {
+        "authors": "Society for Maternal-Fetal Medicine (SMFM)",
+        "title": "SMFM Consult Series #70: Management of short cervix in individuals without a history of spontaneous preterm birth.",
+        "source": "Am J Obstet Gynecol",
+        "pubdate": "2024",
+        "volume": "231",
+        "pages": "B2-B13"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Prophylactic vaginal progesterone therapy",
+      "find": "women at high-risk of preterm birth who have a short cervix (<15 mm at 22-26 weeks' gestation).",
+      "replace": "women with a singleton pregnancy who have a short cervix (25 mm or less) before 24 weeks' gestation. {E5}",
+      "sort": "none",
+      "evidence": [
+        "E5"
+      ],
+      "note": "SMFM Consult Series 70 (2024): recommended at 20 mm or less, shared decision at 21 to 25 mm. The rating is unchanged."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Do not use 17-hydroxyprogesterone caproate to prevent preterm birth. The U.S. Food and Drug Administration (FDA) withdrew its approval in 2023 because of a lack of evidence that it reduces recurrent preterm birth. {E4}{poem220603}",
+      "sort": "B",
+      "evidence": [
+        "E4",
+        "poem220603"
+      ],
+      "note": "Not mentioned in the chapter. Rated B because the largest trial was negative but earlier meta-analyses were positive.",
+      "bullet": "Prophylactic vaginal progesterone therapy"
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "A single dose of antenatal corticosteroids",
+      "find": "A single dose of antenatal corticosteroids should be given to at risk of preterm birth who are between 24- and 34-weeks gestation.",
+      "replace": "A single course of antenatal corticosteroids should be given to women at risk of preterm birth within 7 days who are between 24 0/7 and 33 6/7 weeks' gestation. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ACOG Committee Opinion 713: 24 0/7 to 33 6/7 weeks. A course is 2 or 4 doses, not one."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "A single dose of antenatal corticosteroids",
+      "find": "Repeat doses appear useful for women still at risk of preterm birth 7 or more days after an initial dose",
+      "replace": "A single repeat course before 34 0/7 weeks appears useful for women still at risk of preterm birth 7 or more days after the first course {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ACOG Committee Opinion 713: one repeat course, only before 34 0/7 weeks."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "antenatal magnesium sulphate administration",
+      "find": "at 24 to 29 + 6 weeks of pregnancy, with consideration in women between 30 and 33 + 6 weeks, although supporting data are limited.",
+      "replace": "at 24 0/7 to 31 6/7 weeks of pregnancy. {pubmed27661654} The National Institute for Health and Care Excellence (NICE) also suggests considering it at 30 to 33 + 6 weeks, although supporting data are limited.",
+      "sort": "none",
+      "evidence": [
+        "pubmed27661654",
+        "pubmed26596828"
+      ],
+      "note": "U.S. guidance (ACOG Practice Bulletin 171, as in Figure 1) is before 32 0/7 weeks. The existing range is NICE's, which is now named."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "Prophylactic therapy including tocolytic drugs",
+      "find": "Progesterone could be considered in women with prior preterm birth.",
+      "replace": "Vaginal progesterone could be considered in women with prior preterm birth, as a shared decision; 17-hydroxyprogesterone caproate should not be used. {E4}",
+      "sort": "none",
+      "evidence": [
+        "E4"
+      ],
+      "note": "Society for Maternal-Fetal Medicine statement (2023), after the FDA withdrew approval of 17-hydroxyprogesterone caproate."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Secondary prevention",
+      "bullet": "Data on use of progestins for prevention",
+      "find": "Women with twin pregnancy and a short cervix may also benefit.",
+      "replace": "For twin pregnancy with a short cervix, the Society for Maternal-Fetal Medicine (SMFM) guideline (2024) recommends against routine use of progesterone, pessary, or cerclage outside a clinical trial. {E5}",
+      "sort": "none",
+      "evidence": [
+        "E5"
+      ],
+      "note": "SMFM Consult Series 70, recommendation 8. The trials in twins are still described below."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Secondary prevention",
+      "text": "In April 2023, the U.S. Food and Drug Administration (FDA) withdrew approval of all formulations of 17-alpha-hydroxyprogesterone caproate because of a lack of evidence that it reduces recurrent spontaneous preterm birth. SMFM (2023) advises against prescribing it, including compounded products, and found no evidence of benefit from finishing a course already started. {E4}",
+      "sort": "none",
+      "evidence": [
+        "E4"
+      ],
+      "note": "The chapter describes the trials but not the withdrawal.",
+      "bullet": "In the largest, well-designed RCT"
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Secondary prevention",
+      "bullet": "Short cervix. Women at high-risk",
+      "find": "Women at high-risk with a short cervix (<15 mm at 22-26 weeks' gestation) should be considered for use of prophylactic progesterone therapy",
+      "replace": "Women with a singleton pregnancy, no previous spontaneous preterm birth, and a cervical length of 20 mm or less before 24 weeks' gestation should be prescribed vaginal progesterone, and it should be considered as a shared decision at 21 to 25 mm {E5}",
+      "sort": "none",
+      "evidence": [
+        "E5"
+      ],
+      "note": "SMFM Consult Series 70, recommendations 3 and 4. The series covers women with no previous spontaneous preterm birth; NICE advice for those with one is given above."
+    },
+    {
+      "action": "delete_item",
+      "part": "Screening and prevention > Secondary prevention",
+      "bullet": "There is insufficient evidence to recommend the use of antenatal magnesium",
+      "evidence": [],
+      "note": "Contradicts the current Cochrane review, U.S. guidance, and the Treatment section of this chapter; replaced by the next bullet, which keeps the school-age study."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Secondary prevention",
+      "text": "Antenatal magnesium sulfate given to women at risk of preterm birth before 34 weeks' gestation reduces cerebral palsy in children up to 2 years' corrected age (RR 0.7; 95% CI, 0.6-0.9; NNT = 60), but may make little or no difference at early school age. {E3} In a follow-up study of 669 children (77% of survivors), magnesium sulfate given before 30 weeks' gestation was not associated with neurological, cognitive, behavioral, growth, or functional outcomes at school age. {pubmed25226476} See Treatment for its use.",
+      "sort": "none",
+      "evidence": [
+        "E3",
+        "pubmed25226476"
+      ],
+      "note": "Cochrane review, 2026 update: 6 RCTs, high-certainty evidence for cerebral palsy at 2 years.",
+      "bullet": "There is insufficient evidence to recommend the use of antenatal magnesium"
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Using the history and physical",
+      "bullet": "A cervical examination is completed",
+      "find": "dilation >3 cm most likely indicates PTL.",
+      "replace": "dilation of 2 cm or more with regular contractions most likely indicates PTL. {pubmed27661654}",
+      "sort": "none",
+      "evidence": [
+        "pubmed27661654"
+      ],
+      "note": "The editor in chief confirmed 2 cm, as in the bottom line and Diagnostic criteria."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Approach to the patient",
+      "bullet": "PTL is a clinical diagnosis",
+      "find": "based on cervical dilation and effacement (3 cm dilation, 80% effacement) in the presence of",
+      "replace": "based on cervical change or cervical dilation of at least 2 cm {pubmed27661654} in the presence of",
+      "sort": "none",
+      "evidence": [
+        "pubmed27661654"
+      ],
+      "note": "The editor in chief confirmed 2 cm, as in the bottom line and Diagnostic criteria."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "A single dose of antenatal corticosteroids",
+      "find": "A single dose of antenatal corticosteroids should be given to women at risk of preterm birth.",
+      "replace": "A single course of antenatal corticosteroids should be given to women between 24 0/7 and 33 6/7 weeks' gestation who are at risk of preterm birth within 7 days. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ACOG Committee Opinion 713: adds the window."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "A single dose of antenatal corticosteroids",
+      "find": "A repeat dose of prenatal corticosteroids for women still at risk",
+      "replace": "A repeat course of prenatal corticosteroids before 34 0/7 weeks {E1} for women still at risk",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ACOG Committee Opinion 713: repeat course only before 34 0/7 weeks."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "At 34 0/7 to 36 6/7 weeks, offer one course of betamethasone if the pregnancy is singleton, the risk of birth within 7 days is high, no earlier course was given, and there is no pregestational diabetes. Discuss the risk of newborn hypoglycemia. {E1}{E2}",
+      "sort": "B",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Separates the late preterm option from the standard window. SMFM Consult Series 58 (its grade 1A) and ACOG Committee Opinion 713; rated B because long-term risks are uncertain.",
+      "bullet": "A single dose of antenatal corticosteroids"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "antenatal magnesium sulphate administration",
+      "find": "at 24 to and 29 + 6 weeks of pregnancy, with consideration in women between 30 and 33 + 6 weeks although supporting data are limited.",
+      "replace": "at 24 0/7 to 31 6/7 weeks of pregnancy. {pubmed27661654} The National Institute for Health and Care Excellence (NICE) also suggests considering it at 30 to 33 + 6 weeks, although supporting data are limited.",
+      "sort": "none",
+      "evidence": [
+        "pubmed27661654",
+        "pubmed26596828"
+      ],
+      "note": "Same change as in the Overall Bottom Line."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "A single dose of antenatal steroids",
+      "find": "A single dose of",
+      "replace": "A single course of",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "A course is 2 or 4 doses, not one."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "A single dose of antenatal steroids",
+      "find": "should be given to women at risk of preterm birth from 24 + 0/7 to 34 + 6/7 weeks' gestation to accelerate fetal lung maturation;",
+      "replace": "should be given to women at risk of preterm birth within 7 days from 24 0/7 to 33 6/7 weeks' gestation to accelerate fetal lung maturation {E1};",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ACOG Committee Opinion 713: the window ends at 33 6/7 weeks; later use has its own criteria (next bullet)."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "At 34 0/7 to 36 6/7 weeks, the Society for Maternal-Fetal Medicine (SMFM) guideline (2021) recommends offering a single course of betamethasone (two 12-mg intramuscular doses 24 hours apart) in singleton pregnancy with a high risk of birth within 7 days. It recommends against it with pregestational diabetes, because of worse neonatal hypoglycemia, or when birth before 37 weeks is unlikely, and advises counseling that long-term risks are uncertain. {E2} It should not be given if there was an earlier course. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "The chapter gives the late preterm trials but no recommendation on who should be treated.",
+      "bullet": "A single dose of antenatal steroids"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "One study, however, found use of continuous subcutaneous terbutaline",
+      "find": "effective in preventing preterm birth for women with recurrent PTL.",
+      "replace": "effective in preventing preterm birth for women with recurrent PTL, but injected terbutaline should not be used for longer than 48 to 72 hours. {pubmed27661654}",
+      "sort": "none",
+      "evidence": [
+        "pubmed27661654"
+      ],
+      "note": "Safety limit stated in the notes to Figure 1 (ACOG Practice Bulletin 171)."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "chapter": "eee0011",
+  "title": "Aortic insufficiency",
+  "summary": "The limits for surgery came from the 2008 guideline. They are replaced by those of the 2020 ACC/AHA valve guideline (published 2021): ejection fraction of 55% or less, or end-systolic dimension over 50 mm. Advice on vasodilators, blood pressure drugs, and follow-up intervals is aligned with the same guideline and Figure 1. Tables 2 and 3 also need changing.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "33332150",
+      "kind": "Practice guideline",
+      "citation": "Otto CM, Nishimura RA, Bonow RO, et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2021;143(5):e72-e227. doi:10.1161/CIR.0000000000000923",
+      "meta": {
+        "authors": "Otto CM, Nishimura RA, Bonow RO, et al.",
+        "title": "2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+        "source": "Circulation",
+        "pubdate": "2021",
+        "volume": "143",
+        "pages": "e72-e227"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Vasodilator therapy",
+      "find": "Vasodilator therapy can be considered in symptomatic patients who are not surgical candidates.",
+      "replace": "An angiotensin-converting enzyme (ACE) inhibitor, angiotensin receptor blocker (ARB), or sacubitril/valsartan is recommended for patients with severe AI and symptoms or left ventricular systolic dysfunction whose surgical risk is prohibitive.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The 2020 ACC/AHA valve guideline (published 2021) recommends heart failure therapy rather than vasodilators in general. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Diagnostic criteria",
+      "bullet": "effective regurgitant orifice area",
+      "find": "equal to 0.3 cm,",
+      "replace": "equal to 0.3 cm2,",
+      "sort": "none",
+      "evidence": [
+        "pubmed12835667"
+      ],
+      "note": "Unit error: this is an area (Table 1 has it right)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Vasodilators like nifedipine",
+      "find": "Results remain inconsistent and controversial.",
+      "replace": "Results are inconsistent. When surgical risk is prohibitive, an ACE inhibitor, angiotensin receptor blocker, or sacubitril/valsartan is recommended.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline; matches Figure 1."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "definitive treatment for good surgical candidates",
+      "find": "with symptoms or left ventricle dysfunction/dilatation.",
+      "replace": "with severe AI and symptoms, a left ventricle ejection fraction of 55% or less, or a left ventricle end-systolic dimension greater than 50 mm.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "States the current limits. Rating unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Vasodilators should not be used in asymptomatic normotensive patients",
+      "find": "Their role remains controversial in long-term management of asymptomatic chronic severe AI.",
+      "replace": "There is no evidence that they reduce the severity of AI or alter its course in patients without hypertension.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "2020 ACC/AHA valve guideline; Figure 1 notes say the same."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "β-blockers are generally contraindicated",
+      "find": "Currently, β-blockers are generally contraindicated in chronic AI. However, a recent large",
+      "replace": "Treat hypertension (systolic blood pressure above 140 mm Hg) in patients with chronic AI. ACE inhibitors and angiotensin receptor blockers are preferred to β-blockers, which slow the heart and can raise systolic blood pressure.{E1} However, a large",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Matches Figure 1. The guideline does not list beta-blockers as contraindicated in chronic AI; caution applies to acute AI."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "greater than 55 mm",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Limits from the 2008 guideline (ejection fraction under 50%, LVESD over 55 mm, LVEDD over 75 mm) are superseded. Replaced by the bullets that follow."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "greater than 55 mm",
+      "text": "In asymptomatic patients with severe AI and LVEF above 55%, surgery is reasonable if the left ventricle end-systolic dimension (LVESD) is greater than 50 mm (or 25 mm/m2). If surgical risk is low, it may also be considered when at least 3 serial studies show a progressive fall in LVEF to the low-normal range (56% to 60%) or a progressive increase in the left ventricle end-diastolic dimension (LVEDD) to more than 65 mm.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Class 2a and 2b indications. The guideline gives the low-normal range as 55% to 60%; 56% to 60% is used as in Figure 1, because 55% is already an indication for surgery."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "greater than 55 mm",
+      "text": "The American College of Cardiology/American Heart Association (ACC/AHA) guidelines (2021) recommend aortic valve surgery for patients with severe chronic AI who (1) have symptoms, regardless of left ventricle systolic function; (2) have no symptoms but a left ventricle ejection fraction (LVEF) of 55% or less with no other cause; or (3) are undergoing cardiac surgery for another reason.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Class 1 indications; match Figure 1. The guideline is known as the 2020 guideline but was published in 2021."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "abnormal hemodynamic response to exercise",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Based on the superseded limits (LVESD 50 to 55 mm, LVEDD 70 to 75 mm); an LVESD over 50 mm is now itself an indication."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "abnormal hemodynamic response to exercise",
+      "text": "In patients with moderate AI who are undergoing other cardiac or aortic surgery, aortic valve surgery is reasonable.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Class 2a; matches the notes to Figure 1."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "recommended frequency of clinical and echocardiographic surveillance",
+      "text": "The American College of Cardiology/American Heart Association (ACC/AHA) guidelines (2021) recommend an echocardiogram every 3 to 5 years for mild AI, every 1 to 2 years for moderate AI, and every 6 to 12 months for asymptomatic severe AI (more often if the left ventricle is enlarging).{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Table 3 still shows the 2006 intervals. Until it is changed, this bullet gives the current ones, as in Figure 1."
+    }
+  ],
+  "tables": [
+    "Table 1, Mild AI column: \"30\" (regurgitant volume), \"30\" (regurgitant fraction) and \"0.1\" (effective orifice area) have lost their \"<\" signs; should be \"<30\", \"<30\" and \"<0.10\". Source: Table 15 of the 2020 ACC/AHA valve guideline, PMID 33332150.",
+    "Table 2 (2006 vasodilator recommendations): superseded, remove or replace. New: treat hypertension (systolic BP above 140 mm Hg) in asymptomatic chronic AI (class 1); ACE inhibitor, ARB, and/or sacubitril/valsartan for severe AI with symptoms or LV systolic dysfunction when surgical risk is prohibitive (class 1); no evidence that vasodilators change the course of AI without hypertension. Source: PMID 33332150.",
+    "Table 3, Mild AI: echocardiogram \"Every 2-3 y\" becomes \"Every 3-5 y\". Add Moderate AI: \"Every 1-2 y\". Source: PMID 33332150, Table 5.",
+    "Table 3, Severe AI: replace the six rows by LV dimension with \"Every 6-12 mo; more often if the LV is enlarging\". Source: PMID 33332150, Table 5.",
+    "Table 3, rows \"SD 50-55 mm or DD 70-75 mm\" and the footnote \"Consider hemodynamic response to exercise. If abnormal, consider AV replacement\": remove. SD over 50 mm is now an indication for surgery, and DD over 65 mm with progressive enlargement may be. Source: PMID 33332150."
+  ]
+}

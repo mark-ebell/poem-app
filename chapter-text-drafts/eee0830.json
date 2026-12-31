@@ -1,0 +1,250 @@
+{
+  "chapter": "eee0830",
+  "title": "Post-traumatic stress disorder (PTSD)",
+  "summary": "The 2023 VA/DoD guideline advises against ketamine, cannabis, and add-on antipsychotics, and recommends only sertraline, paroxetine, and venlafaxine as medication; the text presented all SSRIs as first line and ketamine and cannabinoids as useful. The 5-item PC-PTSD-5 replaces the older 4-item PC-PTSD. Table 1 still shows the 4-item screen and must be changed separately.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "38408360",
+      "kind": "Practice guideline",
+      "citation": "Schnurr PP, Hamblen JL, Wolf J, et al. The Management of Posttraumatic Stress Disorder and Acute Stress Disorder: Synopsis of the 2023 U.S. Department of Veterans Affairs and U.S. Department of Defense Clinical Practice Guideline. Ann Intern Med. 2024;177(3):363-374. doi:10.7326/M23-2757",
+      "meta": {
+        "authors": "Schnurr PP, Hamblen JL, Wolf J, et al.",
+        "title": "The Management of Posttraumatic Stress Disorder and Acute Stress Disorder: Synopsis of the 2023 U.S. Department of Veterans Affairs and U.S. Department of Defense Clinical Practice Guideline.",
+        "source": "Ann Intern Med",
+        "pubdate": "2024",
+        "volume": "177",
+        "pages": "363-374"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "33538826",
+      "kind": "Diagnostic accuracy study",
+      "citation": "Bovin MJ, Kimerling R, Weathers FW, et al. Diagnostic Accuracy and Acceptability of the Primary Care Posttraumatic Stress Disorder Screen for the Diagnostic and Statistical Manual of Mental Disorders (Fifth Edition) Among US Veterans. JAMA Netw Open. 2021;4(2):e2036733. doi:10.1001/jamanetworkopen.2020.36733",
+      "meta": {
+        "authors": "Bovin MJ, Kimerling R, Weathers FW, et al.",
+        "title": "Diagnostic Accuracy and Acceptability of the Primary Care Posttraumatic Stress Disorder Screen for the Diagnostic and Statistical Manual of Mental Disorders (Fifth Edition) Among US Veterans.",
+        "source": "JAMA Netw Open",
+        "pubdate": "2021",
+        "volume": "4",
+        "pages": "e2036733"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "27170304",
+      "kind": "Diagnostic accuracy study",
+      "citation": "Prins A, Bovin MJ, Smolenski DJ, et al. The Primary Care PTSD Screen for DSM-5 (PC-PTSD-5): Development and Evaluation Within a Veteran Primary Care Sample. J Gen Intern Med. 2016;31(10):1206-1211. doi:10.1007/s11606-016-3703-5",
+      "meta": {
+        "authors": "Prins A, Bovin MJ, Smolenski DJ, et al.",
+        "title": "The Primary Care PTSD Screen for DSM-5 (PC-PTSD-5): Development and Evaluation Within a Veteran Primary Care Sample.",
+        "source": "J Gen Intern Med",
+        "pubdate": "2016",
+        "volume": "31",
+        "pages": "1206-11"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "empirically validated brief posttraumatic stress disorder",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet: names the outdated 4-item PC-PTSD and cites a study of it."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "empirically validated brief posttraumatic stress disorder",
+      "text": "Use a validated brief posttraumatic stress disorder (PTSD) screen, preferably the 5-item Primary Care PTSD Screen for DSM-5 (PC-PTSD-5), to assist with case identification (Table 1).{E1}{E2}",
+      "sort": "B",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "The VA/DoD 2023 guideline suggests the PC-PTSD-5 for screening. SORT B kept from the bullet it replaces."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "are also effective, and can be used",
+      "find": "SSRI's are also effective, and can be used in conjunction with psychotherapy.",
+      "replace": "If medication is used, for example because psychotherapy is unavailable or declined, choose sertraline, paroxetine, or venlafaxine.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023 recommends only paroxetine, sertraline, and venlafaxine (strong for) and prefers individual psychotherapy to medication. It found insufficient evidence for other SSRIs and for combining medication with psychotherapy. SORT A unchanged: the recommendation rests on a systematic review of randomized trials."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Screening",
+      "bullet": "contrasted the test performance characteristics",
+      "find": "The four item PC-PTSD was",
+      "replace": "The original 4-item PC-PTSD, based on DSM-IV and since replaced by the 5-item PC-PTSD-5,{E3} was",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The version studied is out of date."
+    },
+    {
+      "action": "insert_item",
+      "part": "Screening and prevention > Screening",
+      "bullet": "contrasted the test performance characteristics",
+      "text": "The US Department of Veterans Affairs and Department of Defense (VA/DoD) guideline (2023) suggests the 5-item PC-PTSD-5 for screening.{E1} In 396 veterans in primary care, a cutoff of 4 was 78% sensitive and 91% specific (LR+ 9.1, LR- 0.2) and a cutoff of 3 was 90% sensitive and 80% specific (LR+ 4.5, LR- 0.1). A cutoff of 4 balanced false positives and false negatives best overall, but it missed one-third of women with PTSD, for whom 3 fit better.{E2} A positive screen is not a diagnosis and needs a clinical assessment.",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Adds the accuracy and cutoffs of the current screen (Table 1 of the study)."
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Clinical decision rules",
+      "bullet": "examined the accuracy of clinical decision rules",
+      "find": "is a 4 item checklist that is practical in the primary care setting.",
+      "replace": "(the original 4-item version) was practical in the primary care setting. It has been replaced by the 5-item PC-PTSD-5.{E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The 4-item version is out of date."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "are also effective, and can be used",
+      "find": "SSRI's are also effective, and can be used in conjunction with psychotherapy.",
+      "replace": "If medication is used, for example because psychotherapy is unavailable or declined, choose sertraline, paroxetine, or venlafaxine.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023 recommends only paroxetine, sertraline, and venlafaxine (strong for) and prefers individual psychotherapy to medication. It found insufficient evidence for other SSRIs and for combining medication with psychotherapy. SORT A unchanged: the recommendation rests on a systematic review of randomized trials."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "SSRIs are considered first-line drug therapy",
+      "find": "SSRIs are considered first-line drug therapy for adults with PTSD , with NICE guidelines recommending venlafaxine and sertraline.",
+      "replace": "The US Department of Veterans Affairs and Department of Defense (VA/DoD) guideline (2023) recommends sertraline, paroxetine, or venlafaxine when medication is used. It found insufficient evidence for or against other antidepressants, including fluoxetine, citalopram, and escitalopram.{E1} NICE guidelines recommend venlafaxine and sertraline.",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Not all SSRIs are recommended."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "SSRIs are considered first-line drug therapy",
+      "find": "similarly concluded that",
+      "replace": "concluded that",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The Cochrane conclusion on SSRIs as a class is no longer similar to the guideline statement before it."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "SSRIs are typically used in combination",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet: cites a 2000 guideline, and the current guideline does not support combination treatment."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "SSRIs are typically used in combination",
+      "text": "The VA/DoD guideline (2023) found insufficient evidence for or against combining medication with psychotherapy.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023, recommendation 21."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "repeated ketamine infusions in reducing",
+      "find": "Two small RCTs have demonstrated efficacy of repeated ketamine infusions in reducing symptom severity",
+      "replace": "The VA/DoD guideline (2023) suggests against ketamine for PTSD because evidence of benefit is lacking and it has known harms.{E1} Two small RCTs had found a short-term benefit of ketamine infusions in reducing symptom severity",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023, recommendation 18 (weak against). Of the two trials cited, only the 2021 one studied repeated infusions."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "A review concluded that prazosin",
+      "find": "A review concluded that prazosin",
+      "replace": "The VA/DoD guideline (2023) suggests prazosin for nightmares associated with PTSD, but suggests against it as treatment for PTSD itself.{E1} The evidence is mixed. A review concluded that prazosin",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023, recommendations 18 and 32; matches the figure."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "quetiapine (atypical antipsychotic) treatment",
+      "find": "as compared to placebo.",
+      "replace": "as compared to placebo. However, the VA/DoD guideline (2023) found insufficient evidence for or against quetiapine alone, and suggests against adding quetiapine or another atypical antipsychotic to other medication for PTSD.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023, recommendations 16 and 22."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Cannabinoids have not been shown",
+      "find": "Cannabinoids have not been shown to be helpful.",
+      "replace": "Cannabinoids have not been shown to be helpful, and the VA/DoD guideline (2023) recommends against cannabis or cannabis derivatives for PTSD.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "VA/DoD 2023, recommendation 20 (strong against)."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "usefulness of various psychedelics",
+      "sort": "none",
+      "evidence": [],
+      "note": "States that ketamine and cannabinoids are useful, which contradicts the guideline, the figure, and the bullet above it. The point about chronicity and comorbidity is already made under Prognosis."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "usefulness of various psychedelics",
+      "text": "The VA/DoD guideline (2023) found insufficient evidence for or against psilocybin, other psychedelics, and MDMA-assisted psychotherapy for PTSD.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaces the deleted statement on psychedelics (VA/DoD 2023, recommendations 17 and 23)."
+    }
+  ],
+  "tables": [
+    "Table 1 (the PC-PTSD screen): replace the 4-item DSM-IV version with the PC-PTSD-5 (public domain; National Center for PTSD, ptsd.va.gov, page read December 2026). Heading: \"Primary Care PTSD Screen for DSM-5 (PC-PTSD-5)\". First ask: \"Sometimes things happen to people that are unusually or especially frightening, horrible, or traumatic. For example: a serious accident or fire; a physical or sexual assault or abuse; an earthquake or flood; a war; seeing someone be killed or seriously injured; having a loved one die through homicide or suicide. Have you ever experienced this kind of event?\" If no, the score is 0; stop. If yes: \"In the past month, have you...\"",
+    "Table 1, item 1. Old: \"Have had nightmares about it or thought about it when you did not want to?\" New: \"Had nightmares about the event(s) or thought about the event(s) when you did not want to?\"",
+    "Table 1, item 2. Old: \"Tried hard not to think about it or went out of your way to avoid situations that reminded you of it?\" New: \"Tried hard not to think about the event(s) or went out of your way to avoid situations that reminded you of the event(s)?\"",
+    "Table 1, item 3. Old: \"Were constantly on guard, watchful, or easily startled?\" New: \"Been constantly on guard, watchful, or easily startled?\"",
+    "Table 1, item 4. Old: \"Felt numb or detached from others, activities, or your surroundings?\" New: \"Felt numb or detached from people, activities, or your surroundings?\"",
+    "Table 1, new item 5: \"Felt guilty or unable to stop blaming yourself or others for the event(s) or any problems the event(s) may have caused?\" (Yes or No)",
+    "Table 1, scoring note and source. New: \"Score 1 for each yes (0 to 5). A cutoff of 4 balances false positives and false negatives overall; consider 3 for women.\" Source: Prins A, et al. J Gen Intern Med 2016;31:1206-1211 (PMID 27170304); Bovin MJ, et al. JAMA Netw Open 2021;4:e2036733 (PMID 33538826)."
+  ]
+}

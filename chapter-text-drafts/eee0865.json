@@ -1,0 +1,61 @@
+{
+  "chapter": "eee0865",
+  "title": "Perioperative management of antithrombotic therapy",
+  "summary": "Stent timing in this chapter predates the 2024 AHA/ACC perioperative guideline. A bullet on the current intervals is added to the Overall Bottom Line. The other sections of this chapter are read-only in Edit Chapters, so the corrections they need (stent timing, days to stop clopidogrel, and glycoprotein IIb/IIIa inhibitor intervals) are listed separately.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "39316661",
+      "kind": "Practice guideline",
+      "citation": "Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2024;150(19):e351-e442. doi:10.1161/CIR.0000000000001285",
+      "meta": {
+        "authors": "Thompson A, Fleischmann KE, Smilowitz NR, et al.",
+        "title": "2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+        "source": "Circulation",
+        "pubdate": "2024",
+        "volume": "150",
+        "pages": "e351-e442"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "40169218",
+      "kind": "Guideline summary",
+      "citation": "Cohn SL. 2024 ACC/AHA guideline on perioperative cardiovascular management before noncardiac surgery: What's new?. Cleve Clin J Med. 2025;92(4):213-219. doi:10.3949/ccjm.92a.24125",
+      "meta": {
+        "authors": "Cohn SL.",
+        "title": "2024 ACC/AHA guideline on perioperative cardiovascular management before noncardiac surgery: What's new?",
+        "source": "Cleve Clin J Med",
+        "pubdate": "2025",
+        "volume": "92",
+        "pages": "213-219"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Interruption of clopidogrel is suggested",
+      "text": "After coronary stenting, postpone elective noncardiac surgery for at least 30 days after a bare metal stent and 6 months after a drug-eluting stent (12 months if it was placed for an acute coronary syndrome or a complex PCI). If surgery is time-sensitive, it can be considered 3 months or more after a drug-eluting stent.{E1}{E2}",
+      "sort": "C",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Replaces the older rule in the text (6 weeks and 12 months) and matches Figures 1 and 4. SORT C: guideline consensus."
+    }
+  ],
+  "tables": [
+    "NOT A TABLE: sections of this chapter other than the Overall Bottom Line cannot be edited in Edit Chapters; items 1 to 9 are corrections to their text.",
+    "1. Hazards of Stopping Antithrombotic Treatment > Clopidogrel, first bullet. Old: \"Premature withdrawal of clopidogrel (<12 months for drug-eluting stents or <6 weeks for bare metal stents) is the most significant independent predictor of stent thrombosis, with a hazard ratio of 57.13 and mortality rate due to stent thrombosis of 45%.\" New: \"In a cohort of 2229 patients with early drug-eluting stents, stopping antiplatelet therapy too soon (before 3 months for sirolimus or 6 months for paclitaxel stents) was the strongest independent predictor of stent thrombosis within 9 months (HR 89.8, 95% CI 29.9 to 269.6); 45% of patients with stent thrombosis died.\" Source: the reference already cited, PMID 15870416 (abstract); it did not study bare metal stents.",
+    "2. Risk Stratification > Risk groups for thrombosis. Old: \"recent (within 3-6 months) placement of a coronary stent or who have suffered an MI or cerebrovascular accident within the past 3 months\". New: \"recent placement of a coronary stent (bare metal within 30 days, or drug-eluting within 6 months, or 12 months if placed for an acute coronary syndrome or a complex PCI), an MI within 60 days, or a stroke within 3 months\". Source: Figure 1; PMID 39316661; PMID 40169218.",
+    "3. Management > Antiplatelet therapy, first bullet. Old: \"Patients NOT at high risk for cardiac events who are taking aspirin or clopidogrel can interrupt use of medications 5 days and 7 days, respectively, prior to surgery and resume aspirin and/or clopidogrel 24 hours afterwards.\" New: \"Patients NOT at high risk for cardiac events can stop clopidogrel 5 days before surgery and, if aspirin must be stopped, aspirin 7 or fewer days before, and resume them within 24 hours afterwards.\" The old days are the wrong way round. Source: PMID 35964704, as summarized in PMID 37590842.",
+    "4. Management > Antiplatelet therapy, second bullet. Old: \"interruption of clopidogrel at least 5 days—and preferably 10 days—prior to surgery\" (citing the 2012 guideline). New: \"interruption of clopidogrel 5 days prior to surgery\", citing PMID 35964704.",
+    "5. Management > Patients with stents. Old: \"When possible, delay elective surgery for patients with coronary stents who require continued dual antiplatelet therapy.\" New: \"When possible, delay elective surgery for at least 30 days after a bare metal stent and 6 months after a drug-eluting stent (12 months if placed for an acute coronary syndrome or a complex PCI); time-sensitive surgery can be considered from 3 months after a drug-eluting stent.\" Source: PMID 39316661; PMID 40169218.",
+    "6. Management > Newer anticoagulants. Delete: \"Glycoprotein IIb/IIIa inhibitors should be discontinued for at >24 hours if surgical bleeding risk is low to moderate and 48 hours preoperatively if bleeding risk is high; in patients with renal impairment, 72 to 120 hours is recommended.\" These intervals fit dabigatran, not glycoprotein IIb/IIIa inhibitors, and contradict the next bullet (eptifibatide and tirofiban 8 hours, abciximab 48 hours). Platelet aggregation returns to near baseline 4 to 8 hours after tirofiban is stopped in about 90% of patients (FDA label for Aggrastat, 2019, section 12.2).",
+    "7. Dental Procedures > Antiplatelets. Old: \"clopidogrel can be stopped 5 to 10 days prior to the dental procedure.\" New: \"if clopidogrel must be stopped, stop it 5 days before the dental procedure.\" Minor Dermatologic Procedures > Antiplatelets. Old: \"clopidogrel should be stopped 5 to 10 days prior to the dermatological procedure.\" New: \"if clopidogrel must be stopped, stop it 5 days before the dermatological procedure.\" Both sections say just above that ACCP 2022 suggests continuing it. Source: PMID 35964704, as summarized in PMID 37590842.",
+    "8. Dental Procedures and Minor Dermatologic Procedures > Antiplatelets, last bullet of each. Old: \"clopidogrel should not be stopped prior to 6 weeks after PCI if a bare metal stent was placed, or prior to 12 months [after PCI] if a drug-eluting stent was placed.\" New: \"clopidogrel should not be stopped for an elective procedure within 30 days of a bare metal stent or within 6 months of a drug-eluting stent (12 months if placed for an acute coronary syndrome or a complex PCI).\" Source: PMID 39316661; PMID 40169218.",
+    "9. PCI, Peripheral Endovascular Treatment and Bare Metal Stent Placement, first bullet. Old: \"The American College of Cardiology and the American Heart Association guidelines state that dual antiplatelet therapy should be given for at least 6 weeks after PCI and bare metal stent placement, and for at least 12 months after PCI and drug-eluting stent placement.\" New: \"The American Heart Association and American College of Cardiology perioperative guideline (2024) advises delaying elective noncardiac surgery for at least 30 days after a bare metal stent and 6 months after a drug-eluting stent (12 months if placed for an acute coronary syndrome or a complex PCI).\" Source: PMID 39316661; PMID 40169218. The old citation (PMID 6436696) is a 1984 paper on aspirin kinetics."
+  ]
+}

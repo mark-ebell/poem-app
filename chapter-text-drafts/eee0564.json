@@ -1,0 +1,396 @@
+{
+  "chapter": "eee0564",
+  "title": "Obesity and weight loss (child and adolescent)",
+  "summary": "The text still followed the 2007 four-stage approach. These edits bring treatment and laboratory testing in line with the 2023 American Academy of Pediatrics (AAP) guideline: treatment at diagnosis, medication offered from age 12, and surgical referral from age 13. Sibutramine and the 2004 surgical criteria are removed, and the four FDA-approved drugs are listed.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "36622115",
+      "kind": "Practice guideline",
+      "citation": "Hampl SE, Hassink SG, Skinner AC, et al. Clinical Practice Guideline for the Evaluation and Treatment of Children and Adolescents With Obesity. Pediatrics. 2023;151(2). doi:10.1542/peds.2022-060640",
+      "meta": {
+        "authors": "Hampl SE, Hassink SG, Skinner AC, et al.",
+        "title": "Clinical Practice Guideline for the Evaluation and Treatment of Children and Adolescents With Obesity.",
+        "source": "Pediatrics",
+        "pubdate": "2023",
+        "volume": "151",
+        "pages": ""
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "38888913",
+      "kind": "Systematic review",
+      "citation": "O'Connor EA, Evans CV, Henninger M, Redmond N, Senger CA. Interventions for Weight Management in Children and Adolescents: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force. JAMA. 2024;332(3):233-248. doi:10.1001/jama.2024.6739",
+      "meta": {
+        "authors": "O'Connor EA, Evans CV, Henninger M, Redmond N, Senger CA.",
+        "title": "Interventions for Weight Management in Children and Adolescents: Updated Evidence Report and Systematic Review for the US Preventive Services Task Force.",
+        "source": "JAMA",
+        "pubdate": "2024",
+        "volume": "332",
+        "pages": "233-248"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "30077361",
+      "kind": "Practice guideline",
+      "citation": "Pratt JSA, Browne A, Browne NT, et al. ASMBS pediatric metabolic and bariatric surgery guidelines, 2018. Surg Obes Relat Dis. 2018;14(7):882-901. doi:10.1016/j.soard.2018.03.019",
+      "meta": {
+        "authors": "Pratt JSA, Browne A, Browne NT, et al.",
+        "title": "ASMBS pediatric metabolic and bariatric surgery guidelines, 2018.",
+        "source": "Surg Obes Relat Dis",
+        "pubdate": "2018",
+        "volume": "14",
+        "pages": "882-901"
+      }
+    },
+    {
+      "id": "E4",
+      "pmid": "42973414",
+      "kind": "Review",
+      "citation": "Gupta S, Lal P. From Lifestyle Advice to GLP-1 Agonists: The Transformation of Pediatric Obesity Care. Turk Arch Pediatr. 2026;61(11):966-973. doi:10.65717/TurkArchPediatr.2026.26339",
+      "meta": {
+        "authors": "Gupta S, Lal P.",
+        "title": "From Lifestyle Advice to GLP-1 Agonists: The Transformation of Pediatric Obesity Care.",
+        "source": "Turk Arch Pediatr",
+        "pubdate": "2026",
+        "volume": "61",
+        "pages": "966-973"
+      }
+    },
+    {
+      "id": "E5",
+      "pmid": "29793877",
+      "kind": "Cohort study",
+      "citation": "Inge TH, Coley RY, Bazzano LA, et al. Comparative effectiveness of bariatric procedures among adolescents: the PCORnet bariatric study. Surg Obes Relat Dis. 2018;14(9):1374-1386. doi:10.1016/j.soard.2018.04.002",
+      "meta": {
+        "authors": "Inge TH, Coley RY, Bazzano LA, et al.",
+        "title": "Comparative effectiveness of bariatric procedures among adolescents: the PCORnet bariatric study.",
+        "source": "Surg Obes Relat Dis",
+        "pubdate": "2018",
+        "volume": "14",
+        "pages": "1374-1386"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "obtain a fasting lipid profile",
+      "find": "for age and sex is at the 85th to 94th percentile with no risk factors, obtain a fasting lipid profile. If risk factors are present or if",
+      "replace": "for age and sex is at the 85th percentile or higher, obtain a fasting lipid profile at 10 years of age or older. Also at this age, obtain ALT and glucose or hemoglobin A1C if",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 3, 3.1, and 5 to 7, as in Figure 1. The old text is the 2007 testing advice, with no age limit. The rating is unchanged."
+    },
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "obtain a fasting lipid profile",
+      "find": "additionally obtain AST, ALT, and fasting glucose.",
+      "replace": "and consider them at the 85th to 94th percentile if there are risk factors for type 2 diabetes or fatty liver disease. At 2 to 9 years of age, consider a fasting lipid profile if BMI is at the 95th percentile or higher. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 3, 3.1, and 5 to 7: ALT alone, without AST."
+    },
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "advances through the four stages",
+      "evidence": [],
+      "note": "The staged approach was replaced by the 2023 guideline; see the next two bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Offer adolescents 13 years and older with severe obesity (BMI of 120% or more of the 95th percentile) referral to a pediatric metabolic and bariatric surgery center for evaluation. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendation 13 (grade C).",
+      "bullet": "advances through the four stages"
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Treat overweight and obesity when they are found; watchful waiting is not recommended. Provide or refer children 6 years and older for intensive health behavior and lifestyle treatment (most effective with 26 or more hours over 3 to 12 months), and consider it for children 2 to 5 years of age. Offer adolescents 12 years and older with obesity weight loss medication in addition to lifestyle treatment. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 11 (grade B from age 6, grade C at 2 to 5 years) and 12 (grade B).",
+      "bullet": "advances through the four stages"
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Definition",
+      "bullet": "Obesity in children and adolescents",
+      "find": "2 to 8 years of age",
+      "replace": "2 to 18 years of age",
+      "sort": "none",
+      "evidence": [
+        "pubmed18055651",
+        "E1"
+      ],
+      "note": "Error: the BMI percentiles apply to ages 2 to 18, as elsewhere in the chapter."
+    },
+    {
+      "action": "replace_text",
+      "part": "Screening and prevention > Bottom-line (bottom line)",
+      "bullet": "lifestyle recommendations to prevent",
+      "find": "for lifestyle recommendations to prevent hypertension, hyperlipidemia, and diabetes in obese children and adolescents.",
+      "replace": "for the evaluation and treatment of overweight and obesity and related conditions in children and adolescents. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Figure 1 no longer contains these lifestyle recommendations."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "obtain a fasting lipid profile",
+      "evidence": [],
+      "note": "2007 testing advice; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "text": "At 10 years of age or older, obtain a fasting lipid profile if BMI for age and sex is at the 85th percentile or higher. Also obtain ALT and glucose or hemoglobin A1C if BMI is at the 95th percentile or higher, and consider them at the 85th to 94th percentile if there are risk factors for type 2 diabetes or fatty liver disease. At 2 to 9 years of age, consider a fasting lipid profile if BMI is at the 95th percentile or higher. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Same change as in the Overall Bottom Line.",
+      "bullet": "obtain a fasting lipid profile"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Fasting lipid profile: Order",
+      "evidence": [],
+      "note": "2007 testing advice; replaced."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "text": "Fasting lipid profile: Order at 10 years of age or older if BMI is at the 85th percentile or higher; consider at 2 to 9 years of age if BMI is at the 95th percentile or higher. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 3, 3.1, and 5.",
+      "bullet": "Fasting lipid profile: Order"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Fasting blood glucose: Order",
+      "evidence": [],
+      "note": "2007 testing advice; replaced."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "text": "Glucose metabolism (fasting plasma glucose, 2-hour glucose tolerance test, or hemoglobin A1C): Order at 10 years of age or older if BMI is at the 95th percentile or higher; consider at the 85th to 94th percentile if there are risk factors for type 2 diabetes or fatty liver disease. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 3, 3.1, and 6.",
+      "bullet": "Fasting blood glucose: Order"
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "AST and ALT: Order",
+      "evidence": [],
+      "note": "2007 testing advice; replaced."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "text": "ALT: Order at 10 years of age or older if BMI is at the 95th percentile or higher; consider at the 85th to 94th percentile if there are risk factors for type 2 diabetes or fatty liver disease. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendations 3, 3.1, and 7: ALT alone.",
+      "bullet": "AST and ALT: Order"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "outlines the four stages",
+      "evidence": [],
+      "note": "The staged approach was replaced by the 2023 guideline; see the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Treat overweight and obesity when they are found; watchful waiting is not recommended. Provide or refer children 6 years and older for intensive health behavior and lifestyle treatment (most effective with 26 or more hours over 3 to 12 months), and consider it for children 2 to 5 years of age. Offer adolescents 12 years and older with obesity weight loss medication in addition to lifestyle treatment. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Same change as in the Overall Bottom Line.",
+      "bullet": "outlines the four stages"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "The patient advances through each stage",
+      "evidence": [],
+      "note": "The staged approach was replaced by the 2023 guideline; see the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Offer adolescents 13 years and older with severe obesity (BMI of 120% or more of the 95th percentile) referral to a pediatric metabolic and bariatric surgery center for evaluation. {E1}",
+      "sort": "C",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendation 13 (grade C).",
+      "bullet": "The patient advances through each stage"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Guidelines and overviews",
+      "text": "The American Academy of Pediatrics (AAP) guideline (2023) recommends treating overweight, obesity, and their comorbidities at the same time and without delay, at the highest intensity that is appropriate and available, instead of advancing through stages. Intensive health behavior and lifestyle treatment is face-to-face and family-based and covers nutrition, physical activity, and behavior change. If no such program is available, provide the most intensive support possible, for example with a dietitian and community resources. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Replaces the four-stage approach (Table 1)."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Medications alone are not effective",
+      "evidence": [],
+      "note": "Outdated (sources from 2005 and 2006); replaced by the next three bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "In a systematic review for the US Preventive Services Task Force, semaglutide and phentermine/topiramate had the largest effects on BMI. Gastrointestinal adverse effects were common with semaglutide, liraglutide, and orlistat. Weight was regained soon after medication was stopped, and no study followed patients for longer than 17 months. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Keeps the two points of the old bullet that still hold: weight regain and little long-term evidence.",
+      "bullet": "Medications alone are not effective"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "Four drugs are approved by the U.S. Food and Drug Administration (FDA) for obesity in adolescents: semaglutide, liraglutide, phentermine/topiramate, and orlistat. {E4}",
+      "sort": "none",
+      "evidence": [
+        "E4"
+      ],
+      "note": "List given by the editor in chief; confirmed by a 2026 review.",
+      "bullet": "Medications alone are not effective"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "The American Academy of Pediatrics (AAP) guideline (2023) recommends offering weight loss medication to adolescents 12 years and older with obesity, according to its indications, risks, and benefits, in addition to health behavior and lifestyle treatment. Medication may also be offered to children 8 to 11 years of age with obesity (consensus recommendation). {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendation 12 and consensus recommendation 11.",
+      "bullet": "Medications alone are not effective"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Sibutramine, in combination",
+      "evidence": [],
+      "note": "Sibutramine has been withdrawn from the market."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "randomized to weekly injections of tirzepatide",
+      "find": "Obese children and adolescents randomized",
+      "replace": "Children and adolescents with type 2 diabetes randomized",
+      "sort": "none",
+      "evidence": [
+        "poem370585"
+      ],
+      "note": "Error: the trial (SURPASS-PEDS) enrolled patients 10 to 17 years of age for type 2 diabetes, not obesity."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Bariatric surgery may be indicated",
+      "evidence": [],
+      "note": "2004 criteria (BMI over 40 with severe or 50 with less severe comorbidities, 6 months of lifestyle treatment, physical maturity); replaced by the next two bullets."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "text": "The American Society for Metabolic and Bariatric Surgery (ASMBS) guideline (2018) considers surgery indicated with a BMI of at least 35 kg/m2 or 120% of the 95th percentile (whichever is lower) plus a clinically significant comorbidity, or a BMI of at least 40 kg/m2 or 140% of the 95th percentile (whichever is lower) without one. Previous weight loss attempts, Tanner stage, and bone age should not be barriers. Contraindications include a medically correctable cause of obesity, substance abuse within the past year, a condition that prevents adherence to the postoperative regimen, and current or planned pregnancy. {E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "Read in full text. Replaces each of the 2004 criteria.",
+      "bullet": "Bariatric surgery may be indicated"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "text": "Offer adolescents 13 years and older with severe obesity (BMI of 120% or more of the 95th percentile) referral to a pediatric metabolic and bariatric surgery center for evaluation. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "AAP 2023 guideline, recommendation 13.",
+      "bullet": "Bariatric surgery may be indicated"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "No data are available to demonstrate",
+      "find": "There are no data on the comparative safety and efficacy of various surgical weight loss procedures in adolescents.",
+      "replace": "In a cohort study of 544 adolescents, gastric bypass and sleeve gastrectomy reduced BMI more than adjustable gastric banding. {E5}",
+      "sort": "none",
+      "evidence": [
+        "E5"
+      ],
+      "note": "Comparative data are now available (PCORnet Bariatric Study)."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "The efficacy and safety of adjustable gastric banding",
+      "evidence": [],
+      "note": "Obsolete; replaced by the next bullet."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Surgical treatment",
+      "text": "The ASMBS guideline (2018) advises against adjustable gastric banding as the preferred procedure in adolescents because of high failure and reoperation rates. At that time it was not FDA approved for patients younger than 18 years. {E3}",
+      "sort": "none",
+      "evidence": [
+        "E3"
+      ],
+      "note": "The older bullet called it under investigation.",
+      "bullet": "The efficacy and safety of adjustable gastric banding"
+    }
+  ],
+  "tables": [
+    "Table 1 (Staged Treatment of Pediatric Obesity, from the 2007 expert committee) describes the approach that the 2023 AAP guideline replaced. Delete the whole table; the drafted text no longer refers to it, and Figure 1 shows the current approach. Source: Hampl 2023, PMID 36622115."
+  ]
+}

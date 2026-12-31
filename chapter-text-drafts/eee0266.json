@@ -1,0 +1,314 @@
+{
+  "chapter": "eee0266",
+  "title": "Immune thrombocytopenia purpura",
+  "summary": "Brings treatment into line with the American Society of Hematology guidelines of 2019 and 2026, which the chapter did not cite: a short corticosteroid course, preferably with a thrombopoietic agent or rituximab; thrombopoietic agents second line; splenectomy later. Adds a warning about hemolysis with anti-D and corrects the platelet count for epidural anesthesia.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "42617047",
+      "kind": "Practice guideline",
+      "citation": "Cuker A, Terrell DR, Sowdagar H, et al. American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults with primary ITP. Blood Adv. 2026;10(20):7076-7097. doi:10.1182/bloodadvances.2026021269",
+      "meta": {
+        "authors": "Cuker A, Terrell DR, Sowdagar H, et al.",
+        "title": "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults with primary ITP.",
+        "source": "Blood Adv",
+        "pubdate": "2026",
+        "volume": "10",
+        "pages": "7076-7097"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": "31794604",
+      "kind": "Practice guideline",
+      "citation": "Neunert C, Terrell DR, Arnold DM, et al. American Society of Hematology 2019 guidelines for immune thrombocytopenia. Blood Adv. 2019;3(23):3829-3866. doi:10.1182/bloodadvances.2019000966",
+      "meta": {
+        "authors": "Neunert C, Terrell DR, Arnold DM, et al.",
+        "title": "American Society of Hematology 2019 guidelines for immune thrombocytopenia.",
+        "source": "Blood Adv",
+        "pubdate": "2019",
+        "volume": "3",
+        "pages": "3829-3866"
+      }
+    },
+    {
+      "id": "E3",
+      "pmid": "21981825",
+      "kind": "Consensus statement",
+      "citation": "Despotovic JM, Lambert MP, Herman JH, et al. RhIG for the treatment of immune thrombocytopenia: consensus and controversy (CME). Transfusion. 2012;52(5):1126-36; quiz 1125. doi:10.1111/j.1537-2995.2011.03384.x",
+      "meta": {
+        "authors": "Despotovic JM, Lambert MP, Herman JH, et al.",
+        "title": "RhIG for the treatment of immune thrombocytopenia: consensus and controversy (CME).",
+        "source": "Transfusion",
+        "pubdate": "2012",
+        "volume": "52",
+        "pages": "1126-36; quiz 1125"
+      }
+    },
+    {
+      "id": "E4",
+      "pmid": "15878975",
+      "kind": "Case series",
+      "citation": "Gaines AR. Disseminated intravascular coagulation associated with acute hemoglobinemia or hemoglobinuria following Rh(0)(D) immune globulin intravenous administration for immune thrombocytopenic purpura. Blood. 2005;106(5):1532-1537. doi:10.1182/blood-2004-11-4303",
+      "meta": {
+        "authors": "Gaines AR.",
+        "title": "Disseminated intravascular coagulation associated with acute hemoglobinemia or hemoglobinuria following Rh(0)(D) immune globulin intravenous administration for immune thrombocytopenic purpura.",
+        "source": "Blood",
+        "pubdate": "2005",
+        "volume": "106",
+        "pages": "1532-7"
+      }
+    },
+    {
+      "id": "E5",
+      "pmid": "33861047",
+      "kind": "Consensus statement",
+      "citation": "Bauer ME, Arendt K, Beilin Y, et al. The Society for Obstetric Anesthesia and Perinatology Interdisciplinary Consensus Statement on Neuraxial Procedures in Obstetric Patients With Thrombocytopenia. Anesth Analg. 2021;132(6):1531-1544. doi:10.1213/ANE.0000000000005355",
+      "meta": {
+        "authors": "Bauer ME, Arendt K, Beilin Y, et al.",
+        "title": "The Society for Obstetric Anesthesia and Perinatology Interdisciplinary Consensus Statement on Neuraxial Procedures in Obstetric Patients With Thrombocytopenia.",
+        "source": "Anesth Analg",
+        "pubdate": "2021",
+        "volume": "132",
+        "pages": "1531-1544"
+      }
+    },
+    {
+      "id": "E6",
+      "pmid": "18457458",
+      "kind": "Review",
+      "citation": "Stasi R, Evangelista ML, Amadori S. Novel thrombopoietic agents: a review of their use in idiopathic thrombocytopenic purpura. Drugs. 2008;68(7):901-912. doi:10.2165/00003495-200868070-00002",
+      "meta": {
+        "authors": "Stasi R, Evangelista ML, Amadori S.",
+        "title": "Novel thrombopoietic agents: a review of their use in idiopathic thrombocytopenic purpura.",
+        "source": "Drugs",
+        "pubdate": "2008",
+        "volume": "68",
+        "pages": "901-12"
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Initial management includes treatment with oral prednisone",
+      "evidence": [
+        "E1"
+      ],
+      "note": "1997 guideline advice, replaced by the American Society of Hematology (ASH) 2026 guideline. The new bullet follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "Initial treatment is a corticosteroid (prednisone or dexamethasone), preferably combined with a thrombopoietic agent or rituximab, with or without IVIG. Limit the corticosteroid to 6 weeks or less. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "SORT B kept: randomized trials, but low-certainty evidence and a conditional recommendation.",
+      "bullet": "Initial management includes treatment with oral prednisone"
+    },
+    {
+      "action": "delete_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "Chronic refractory ITP is defined",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Splenectomy, cyclophosphamide, and vincristine no longer define or lead treatment after corticosteroids. \"Methylprednisone\" is also not a drug. The new bullet follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "text": "If corticosteroids fail or cannot be stopped, a thrombopoietic agent (avatrombopag, eltrombopag, or romiplostim) is the preferred second-line treatment, with rituximab as the alternative for patients who want to avoid long-term medication. Reserve splenectomy for later, if possible at least 1 year after diagnosis. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "SORT B rather than the former C: ASH makes a strong recommendation for thrombopoietic agents (moderate-certainty evidence) and a conditional one for rituximab. The timing of splenectomy is a good practice statement.",
+      "bullet": "Chronic refractory ITP is defined"
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Pathophysiology",
+      "bullet": "Thrombopoiesis in ITP is inadequate",
+      "find": "are monoclonal antibodies activating the TPO receptor.",
+      "replace": "activate the TPO receptor; they are not monoclonal antibodies (romiplostim is a recombinant protein called a peptibody, and eltrombopag is an oral small molecule). {E6}",
+      "sort": "none",
+      "evidence": [
+        "E6"
+      ],
+      "note": "Wrong drug class."
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Initial management includes treatment with oral prednisone",
+      "evidence": [
+        "E1"
+      ],
+      "note": "1997 guideline advice, replaced by the American Society of Hematology (ASH) 2026 guideline. The new bullet follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "Initial treatment is a corticosteroid (prednisone or dexamethasone), preferably combined with a thrombopoietic agent or rituximab, with or without IVIG. Limit the corticosteroid to 6 weeks or less. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "SORT B kept: randomized trials, but low-certainty evidence and a conditional recommendation.",
+      "bullet": "Initial management includes treatment with oral prednisone"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "bullet": "Chronic refractory ITP is defined",
+      "evidence": [
+        "E1"
+      ],
+      "note": "Splenectomy, cyclophosphamide, and vincristine no longer define or lead treatment after corticosteroids. \"Methylprednisone\" is also not a drug. The new bullet follows."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Bottom-line (bottom line)",
+      "text": "If corticosteroids fail or cannot be stopped, a thrombopoietic agent (avatrombopag, eltrombopag, or romiplostim) is the preferred second-line treatment, with rituximab as the alternative for patients who want to avoid long-term medication. Reserve splenectomy for later, if possible at least 1 year after diagnosis. {E1}",
+      "sort": "B",
+      "evidence": [
+        "E1"
+      ],
+      "note": "SORT B rather than the former C: ASH makes a strong recommendation for thrombopoietic agents (moderate-certainty evidence) and a conditional one for rituximab. The timing of splenectomy is a good practice statement.",
+      "bullet": "Chronic refractory ITP is defined"
+    },
+    {
+      "action": "delete_item",
+      "part": "Treatment > Drug therapy",
+      "bullet": "Initial therapy can be prednisone or intravenous immunoglobulin",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "Corticosteroid alone or IVIG is no longer the preferred initial treatment for adults. The new bullet keeps the response rates."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "For adults who need initial treatment, the American Society of Hematology (ASH) guidelines (2026) suggest a corticosteroid plus either a thrombopoietic agent or rituximab, with or without intravenous immunoglobulin (IVIG), rather than a corticosteroid alone. Give prednisone 0.5 to 2 mg/kg/day, or dexamethasone 40 mg/day for 4 days (1 to 3 cycles), and limit the corticosteroid to 6 weeks or less, including the taper. {E1}{E2} A corticosteroid alone for up to 2 weeks is reasonable while the diagnosis is uncertain. {E1} Response rates to prednisone alone range from 50% to 75%.",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "ASH 2026, recommendation 1; the 6-week limit is a strong recommendation of ASH 2019.",
+      "bullet": "Initial therapy can be prednisone or intravenous immunoglobulin"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "Anti-D can cause acute hemolysis, and rarely renal failure, disseminated intravascular coagulation, and death; the US label carries a boxed warning. Before giving it, obtain a CBC with blood smear, reticulocyte count, direct antiglobulin test and antibody screen, creatinine, bilirubin, and urinalysis. Choose another drug if the patient has autoimmune hemolytic anemia, renal insufficiency, cancer, or active or recent Epstein-Barr virus infection, especially if older than 65 years. The boxed warning calls for monitoring for 8 hours after the dose. {E3}{E4}",
+      "sort": "none",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "note": "The chapter gave the dose with no warning. The consensus statement was convened by the manufacturer; the second source is from the FDA.",
+      "bullet": "Anti-RhD immunoglobulin (anti-D) is also used"
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Drug therapy",
+      "text": "For adults who need more treatment after a corticosteroid, ASH guidelines (2026) recommend a thrombopoietic agent, such as romiplostim, eltrombopag, or avatrombopag, or suggest rituximab for those who want to avoid long-term medication or cannot take a thrombopoietic agent. If neither is suitable, a Bruton tyrosine kinase inhibitor (rilzabrutinib), a spleen tyrosine kinase inhibitor (fostamatinib), or mycophenolate is suggested. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ASH 2026, recommendations 2a and 2b; matches Figure 1.",
+      "bullet": "Chronic management"
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "WinRho, Rhophylac",
+      "find": "These are generally recommended for patients refractory to initial treatment with corticosteroids.",
+      "replace": "ASH guidelines (2026) do not include these products among the recommended second-line treatments. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ASH 2026 recommends thrombopoietic agents, rituximab, and then other drugs after corticosteroids."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "WinRho, Rhophylac",
+      "find": "Side effects are generally mild and include headache, back pain, nausea, and fever.",
+      "replace": "Side effects are usually mild (headache, back pain, nausea, and fever), but acute hemolysis can be severe or fatal (see above). {E3}{E4}",
+      "sort": "none",
+      "evidence": [
+        "E3",
+        "E4"
+      ],
+      "note": "\"Generally mild\" without mention of hemolysis was misleading."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Drug therapy",
+      "bullet": "trial of romiplostim, a TPO receptor agonist",
+      "find": "However, a Cochrane review found insufficient evidence",
+      "replace": "However, an older Cochrane review (2011) found insufficient evidence",
+      "sort": "none",
+      "evidence": [
+        "cochrane8235"
+      ],
+      "note": "Dates the review, so that it does not appear to contradict the 2026 recommendation."
+    },
+    {
+      "action": "replace_text",
+      "part": "Treatment > Surgical treatment",
+      "bullet": "Splenectomy is considered second-line therapy",
+      "find": "Splenectomy is considered second-line therapy for ITP. It is indicated in patients who are unresponsive to steroid therapy or relapse upon discontinuation of steroids.",
+      "replace": "Splenectomy is no longer standard second-line therapy for ITP. ASH guidelines (2026) consider it appropriate for adults who have failed or cannot tolerate multiple lines of medical therapy, who wish to avoid long-term medical treatment, or who have severe thrombocytopenia needing emergency treatment and an inadequate response to drugs. If feasible, delay it for at least 1 year after diagnosis because remission is possible. {E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "ASH 2026 good practice statement; matches Figure 1."
+    },
+    {
+      "action": "insert_item",
+      "part": "Treatment > Referral and consultation",
+      "text": "For adults with no or only minor bleeding and a platelet count less than 20,000/mm3, ASH guidelines (2019) suggest hospital admission if ITP is newly diagnosed but outpatient management if the diagnosis is established. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "The text limited admission to those with significant mucosal bleeding. Figure 1 follows ASH 2019, which the 2026 update left unchanged.",
+      "bullet": "Hospitalization is also appropriate"
+    },
+    {
+      "action": "replace_text",
+      "part": "Special populations > Pregnancy",
+      "bullet": "is considered safe for delivery and epidural",
+      "find": "is considered safe for delivery and epidural.",
+      "replace": "is considered safe for delivery. For epidural or spinal anesthesia, a consensus statement (2021) concluded that the risk of spinal epidural hematoma is likely to be very low with a platelet count of 70,000/mm3 or more. {E5}",
+      "sort": "none",
+      "evidence": [
+        "E5"
+      ],
+      "note": "50,000 is too low as a general threshold for an epidural. The Society for Obstetric Anesthesia and Perinatology statement uses 70,000."
+    },
+    {
+      "action": "replace_text",
+      "part": "Special populations > Infants and children",
+      "bullet": "Hospitalization is appropriate for life-threatening bleeding",
+      "find": "Children with a platelet count of more than 30,000 should not be hospitalized and do not require treatment if asymptomatic.",
+      "replace": "Children with newly diagnosed ITP and no or only mild (skin) bleeding can usually be observed as outpatients without drug treatment, whatever the platelet count, unless the diagnosis is uncertain or follow-up cannot be assured. {E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "The text implied that children with counts below 30,000 need admission or treatment. ASH 2019 (unchanged in 2026) bases this on bleeding, not the count."
+    }
+  ]
+}

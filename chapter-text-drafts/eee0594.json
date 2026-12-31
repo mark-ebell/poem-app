@@ -1,0 +1,185 @@
+{
+  "chapter": "eee0594",
+  "title": "Lead poisoning",
+  "summary": "The CDC blood lead reference value is 3.5 mcg/dL or higher (2021); one bullet still called a level above 5 elevated, and the retest advice was tied to an old threshold of 10. The follow-up schedule now matches current CDC guidance and the figure. The advice on chelation and hospitalization at 45 mcg/dL or higher is unchanged. Table 1 needs new bands and retest times.",
+  "sources": [
+    {
+      "id": "E1",
+      "pmid": "34710078",
+      "kind": "Government guidance",
+      "citation": "Ruckart PZ, Jones RL, Courtney JG, et al. Update of the Blood Lead Reference Value - United States, 2021. MMWR Morb Mortal Wkly Rep. 2021;70(43):1509-1512. doi:10.15585/mmwr.mm7043a4",
+      "meta": {
+        "authors": "Ruckart PZ, Jones RL, Courtney JG, et al.",
+        "title": "Update of the Blood Lead Reference Value - United States, 2021.",
+        "source": "MMWR Morb Mortal Wkly Rep",
+        "pubdate": "2021",
+        "volume": "70",
+        "pages": "1509-1512"
+      }
+    },
+    {
+      "id": "E2",
+      "pmid": null,
+      "refId": "web_cdc_bll2026",
+      "kind": "Government guidance",
+      "citation": "Centers for Disease Control and Prevention. Recommended actions based on blood lead level. Reviewed November 27, 2026. https://www.cdc.gov/lead-prevention/hcp/clinical-guidance/index.html",
+      "meta": {
+        "authors": "Centers for Disease Control and Prevention",
+        "title": "Recommended actions based on blood lead level. Reviewed November 27, 2026. https://www.cdc.gov/lead-prevention/hcp/clinical-guidance/index.html",
+        "source": "CDC Childhood Lead Poisoning Prevention",
+        "pubdate": "2026",
+        "volume": "",
+        "pages": ""
+      }
+    }
+  ],
+  "edits": [
+    {
+      "action": "replace_text",
+      "part": "Overall Bottom Line > Overall Bottom Line",
+      "bullet": "The CDC has revised the cutoff",
+      "find": "greater than 3.5 ug/dL in children age 1 to 5 years.",
+      "replace": "3.5 mcg/dL or higher in children age 1 to 5 years.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1"
+      ],
+      "note": "The reference value is 3.5 mcg/dL or higher, not greater than 3.5 (CDC, 2021). The unit \"ug\" is changed to \"mcg\" to match the rest of the chapter and avoid misreading. "
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Incidence",
+      "bullet": "of the US population has elevated",
+      "find": "A total of 0.7% of the US population has elevated BLLs.",
+      "replace": "In 1999 to 2002, 0.7% of the US population had a BLL of 10 mcg/dL or higher, the threshold used at the time.{pubmed15917736}",
+      "sort": "none",
+      "evidence": [
+        "pubmed15917736"
+      ],
+      "note": "The figure uses the old threshold of 10; \"elevated\" now means 3.5 or higher in children."
+    },
+    {
+      "action": "replace_text",
+      "part": "Background > Incidence",
+      "bullet": "of children between the ages of 1 and 5",
+      "find": "A total of 1.6% of children between the ages of 1 and 5 years has elevated BLLs.",
+      "replace": "In the same survey, 1.6% of children between the ages of 1 and 5 years had a BLL of 10 mcg/dL or higher.",
+      "sort": "none",
+      "evidence": [
+        "pubmed15917736"
+      ],
+      "note": "As above."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "The CDC has revised the cutoff",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet: wrong wording of the cutoff, and its reference (a 2012 news article on the older value of 5) does not support 3.5."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Bottom-line (bottom line)",
+      "bullet": "The CDC has revised the cutoff",
+      "text": "The CDC has revised the cutoff for elevated blood lead level requiring further action/follow-up to 3.5 mcg/dL or higher in children age 1 to 5 years.{E1} See Table 1 for the CDC's recommended actions based on blood lead level.{E2}",
+      "sort": "B",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "The reference value is 3.5 mcg/dL or higher, not greater than 3.5 (CDC, 2021). The unit \"ug\" is changed to \"mcg\" to match the rest of the chapter and avoid misreading. SORT B kept from the bullet it replaces."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "The CDC has revised the cutoff",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet, as in the bottom line."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "The CDC has revised the cutoff",
+      "text": "The CDC has revised the cutoff for elevated blood lead level requiring further action/follow-up to 3.5 mcg/dL or higher in children age 1 to 5 years.{E1} See Table 1 for the CDC's recommended actions based on blood lead level.{E2}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "E2"
+      ],
+      "note": "The reference value is 3.5 mcg/dL or higher, not greater than 3.5 (CDC, 2021). The unit \"ug\" is changed to \"mcg\" to match the rest of the chapter and avoid misreading. "
+    },
+    {
+      "action": "replace_text",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "Screening is often performed with capillary",
+      "find": "Screening is often performed with capillary blood samples. Sensitivity is 100% for a capillary lead level of 8 mcg/dL; the false-positive rate is 20%.",
+      "replace": "Screening is often performed with capillary blood samples. Confirm a capillary level of 3.5 mcg/dL or higher with a venous sample.{E2} For detecting a venous level of 10 mcg/dL or higher, a capillary level of 8 mcg/dL has a sensitivity of 100% and a false-positive rate of 23%.",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "The accuracy data are for the older threshold of 10 mcg/dL; without that, readers would apply them to 3.5. The abstract gives a false-positive rate of 23%, not 20%."
+    },
+    {
+      "action": "delete_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "considered elevated if it is greater than 5",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet: 5 mcg/dL is the superseded 2012 value."
+    },
+    {
+      "action": "insert_item",
+      "part": "Diagnosis > Selecting diagnostic tests",
+      "bullet": "considered elevated if it is greater than 5",
+      "text": "Venous BLL measures recent lead exposure and is the best test for diagnosis and surveillance.{pubmed8013124} In children, a venous BLL is considered elevated if it is 3.5 mcg/dL or higher. This reference value marks children with more lead than most others; it is not a safe level.{E1}",
+      "sort": "none",
+      "evidence": [
+        "E1",
+        "pubmed8013124"
+      ],
+      "note": "CDC lowered the reference value from 5 to 3.5 mcg/dL in October 2021."
+    },
+    {
+      "action": "replace_text",
+      "part": "Prognosis > Bottom-line (bottom line)",
+      "bullet": "New Zealand cohort study",
+      "find": "IQ decline by 1.6 points for every m mcg/dL increase",
+      "replace": "adult IQ was 1.6 points lower for every 5 mcg/dL increase",
+      "sort": "none",
+      "evidence": [
+        "poem190525"
+      ],
+      "note": "Corrects a garbled number: the abstract gives 1.61 points for each 5 mcg/dL."
+    },
+    {
+      "action": "delete_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "more frequent blood lead screening",
+      "sort": "none",
+      "evidence": [],
+      "note": "Replaced by the next bullet: based on the old threshold of 10 mcg/dL."
+    },
+    {
+      "action": "insert_item",
+      "part": "Prognosis > Follow-up tests and monitoring",
+      "bullet": "more frequent blood lead screening",
+      "text": "The CDC recommends repeating the venous BLL in a child after 3 months if it is 3.5 to 9 mcg/dL, after 1 to 3 months if it is 10 to 19 mcg/dL, after 2 weeks to 1 month if it is 20 to 44 mcg/dL, and as soon as possible if it is 45 mcg/dL or higher. After the first 2 to 4 tests, once the level is falling, the intervals lengthen to 6 to 9 months, 3 to 6 months, and 1 to 3 months for the first three groups.{E2}",
+      "sort": "none",
+      "evidence": [
+        "E2"
+      ],
+      "note": "Current CDC schedule (page read, reviewed November 27, 2026); matches the figure."
+    }
+  ],
+  "tables": [
+    "Table 1, bands: the CDC now uses <3.5, 3.5 to 19, 20 to 44, and 45 or higher (old bands: <3.5, 3.5 to 14, 15 to 44, >44 mcg/dL). Source for all rows: CDC, Recommended actions based on blood lead level, reviewed November 27, 2026 (cdc.gov/lead-prevention/hcp/clinical-guidance).",
+    "Table 1, row \"<3.5 mcg/dL\". Old: \"Repeat the BLL in 6 to 12 months if the child is at high risk or risk changes during the timeframe\". New: \"Teach the family about lead sources. Retest at the ages recommended (Medicaid: 12 and 24 months, or once at 24 to 72 months if never tested).\"",
+    "Table 1, row \"3.5 to 14 mcg/dL\". New heading: \"3.5 to 19 mcg/dL\". Old: \"Re-test venous BLL within 1 to 3 months to ensure the lead level is not rising. If it is stable or decreasing, retest the BLL in 3 months. Refer patient to local health authorities if such resources are available\". New: \"Report to the state or local health department. Take an environmental exposure history and arrange a home investigation as required. Repeat the venous BLL in 3 months if 3.5 to 9 mcg/dL (every 6 to 9 months once falling), or in 1 to 3 months if 10 to 19 mcg/dL (every 3 to 6 months once falling). Discuss calcium and iron intake; check development.\" Keep the sentence on iron sufficiency.",
+    "Table 1, row \"15 to 44 mcg/dL\". New heading: \"20 to 44 mcg/dL\". Old: \"Perform steps as described above for levels 3.5 to 14 mcg/dL (0.17 to 0.68 micromol/L). Confirm the BLL with repeat venous sample within 1 to 2 weeks or more rapidly for higher levels.\" New: \"Perform the steps above for 3.5 to 19 mcg/dL. Repeat the venous BLL in 2 weeks to 1 month (every 1 to 3 months once falling). Take a complete history and examine for signs of lead toxicity. Arrange a home investigation and lead hazard reduction.\" Keep the abdominal radiograph; change \"Contact local PEHSU or PCC for guidance if considering treatment\" to \"Contact a PEHSU or poison control (1-800-222-1222) for guidance\".",
+    "Table 1, row \">44 mcg/dL\". New heading: \"45 mcg/dL or higher\". Old: \"Follow guidance for BLL 15 to 44 mcg/dL (0.72 to 2.13 micromol/L) as listed above. Confirm the BLL with repeat venous lead level.\" New: \"Follow the guidance for 20 to 44 mcg/dL. Repeat the venous BLL as soon as possible. Include a detailed neurologic examination and an abdominal radiograph.\" Keep the wording on chelation and hospitalization (editor in chief's decision).",
+    "Table 1, new note. \"Confirm an elevated capillary result with a venous sample: within 3 months if 3.5 to 9 mcg/dL, 1 month if 10 to 19, 2 weeks if 20 to 44, and 48 hours if 45 or higher.\" Delete the micromol/L ranges, which belong to the old bands."
+  ]
+}
