@@ -1249,6 +1249,10 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 /* Chapters tab: Save as PDF (editors). The print layout, used only while printing a chapter. */
 .chapter-print-btn { float: right; margin-left: 12px; }
 .chapter-print-only, .chapter-print-foot { display: none; }
+.to-top { position: fixed; right: 16px; bottom: 20px; z-index: 40; padding: 8px 12px; font-size: 0.85rem; border-radius: 999px; background: #fff; color: var(--accent); border: 1px solid #c7d7fb; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); }
+.to-top:hover:not(:disabled) { background: #eff4ff; }
+body:has(#tabTools:not(.hidden) .tool-result) .to-top { bottom: 130px; } /* above the score's result bar */
+@media print { .to-top { display: none; } }
 @media print {
   @page { margin: 16mm 14mm; }
   body.print-chapter { background: #fff; }

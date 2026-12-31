@@ -219,7 +219,9 @@ function render() {
     if (p.sectionLabel !== section) {
       section = p.sectionLabel;
       const s = el('section', 'ce-section');
-      s.appendChild(el('h3', 'ce-section-title', section));
+      const heading = el('h3', 'ce-section-title', section);
+      heading.title = 'Double-click to go to the top of the page';
+      s.appendChild(heading);
       sectionBody = el('div');
       s.appendChild(sectionBody);
       body.appendChild(s);

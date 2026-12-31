@@ -460,6 +460,20 @@ els.searchHelpBtn.addEventListener('click', () => {
 els.aboutModal.addEventListener('mousedown', (e) => { if (e.target === els.aboutModal) closeAbout(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !els.aboutModal.classList.contains('hidden')) closeAbout(); });
 
+// ---------- Back to the top ----------
+// The button shows once the page is scrolled down, on every tab. A double click on a section
+// heading in Edit Chapters does the same (in Chapters, headings open and close on a click).
+const toTop = document.getElementById('toTop');
+const showToTop = () => toTop.classList.toggle('hidden', window.scrollY < 500);
+window.addEventListener('scroll', showToTop, { passive: true });
+toTop.addEventListener('mousedown', (e) => e.preventDefault()); // keep the cursor where it is in an editor
+toTop.addEventListener('click', () => window.scrollTo(0, 0));
+document.addEventListener('dblclick', (e) => {
+  if (!e.target.closest('.ce-section-title')) return;
+  window.getSelection().removeAllRanges();
+  window.scrollTo(0, 0);
+});
+
 // ---------- Tabs ----------
 // Signs and Symptoms and Diagnostic Tests share one panel (the same calculator, different data).
 function switchTab(name) {
