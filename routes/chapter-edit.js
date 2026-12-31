@@ -125,16 +125,19 @@ router.get('/refs/poems', (req, res) => {
 });
 
 // Risk scores and calculators to link to, by words in the name (a calculator also by its tests
-// or findings): up to 40, those whose own name matches first. No words: the first 40.
+// or findings), or a risk score by its ID (shown under About this score): up to 40, that ID
+// first, then those whose own name matches. No words: the first 40.
 router.get('/refs/links', (req, res) => {
   const words = String(req.query.q || '').toLowerCase().split(/\s+/).filter(Boolean);
   const kind = String(req.query.kind || 'all');
   const has = text => { const low = text.toLowerCase(); return words.every(w => low.includes(w)); };
+  const wanted = words.length === 1 ? words[0].replace(/^#/, '') : '';
   const found = [];
   if (kind === 'all' || kind === 'scores') {
     for (const t of require('./tools').tools.values()) {
-      const name = has(t.title);
-      if (name || has(`${t.title} ${t.subtitle || ''} ${t.id}`)) found.push({ kind: 'score', rule: String(t.eeId || t.id), title: t.title, note: t.subtitle || '', name });
+      const name = has(t.title), rule = String(t.eeId || t.id);
+      const byId = !!wanted && rule.toLowerCase() === wanted;
+      if (byId || name || has(`${t.title} ${t.subtitle || ''} ${t.id}`)) found.push({ kind: 'score', rule, title: t.title, note: t.subtitle || '', name, byId });
     }
   }
   for (const which of ['signs', 'tests']) {
@@ -149,7 +152,7 @@ router.get('/refs/links', (req, res) => {
       if (matching.length) found.push({ kind: which, num: String(num), title, note: matching.slice(0, 4).join('; ') + (matching.length > 4 ? '; …' : ''), name });
     }
   }
-  found.sort((a, b) => b.name - a.name || a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+  found.sort((a, b) => !!b.byId - !!a.byId || b.name - a.name || a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
   res.json({ results: found.slice(0, 40), total: found.length });
 });
 

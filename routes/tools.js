@@ -97,7 +97,7 @@ function publicTool(t) {
     const { ee, ...rest } = i;
     return rest;
   });
-  return { id: t.id, title: t.title, subtitle: t.subtitle, question: t.question, inputs, points: t.points || null, evidence: t.evidence, categories: t.categories, footnote: t.footnote || null };
+  return { id: t.id, number: String(t.eeId || t.id), title: t.title, subtitle: t.subtitle, question: t.question, inputs, points: t.points || null, evidence: t.evidence, categories: t.categories, footnote: t.footnote || null };
   // (functions such as `when` are dropped by JSON)
 }
 

@@ -337,6 +337,8 @@ function aboutSection() {
     }
     about.appendChild(p);
   }
+  // The number (or, for a score EE+ never had, the name) that Insert link in Edit Chapters finds it by.
+  about.appendChild(el('p', 'hint tool-id', tr('Risk score ID: {id}', { id: tool.number })));
   return about;
 }
 
