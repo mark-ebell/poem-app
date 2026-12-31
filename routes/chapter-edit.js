@@ -129,7 +129,16 @@ router.get('/:id', (req, res) => {
   if (!id) return;
   const chapter = store.liveChapter(id);
   const draft = store.getDraft(id);
-  const state = draft && draft.state ? draft.state : buildEditorState(chapter);
+  const fresh = buildEditorState(chapter);
+  const state = draft && draft.state ? draft.state : fresh;
+  // Parts not edited here are shown as the chapter page now shows them, also in a review
+  // that was started earlier.
+  if (state !== fresh) {
+    for (const p of state.parts) {
+      const same = !p.editable && fresh.parts.filter(q => !q.editable && q.section === p.section && q.tag === p.tag);
+      if (same && same.length === 1) p.html = same[0].html;
+    }
+  }
   res.json({
     id,
     title: chapter.title,

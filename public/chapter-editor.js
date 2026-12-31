@@ -1231,7 +1231,8 @@ $('ceBody').addEventListener('click', e => {
   const tc = e.target.closest('.tc');
   if (tc && !changes.includes(tc)) { const first = changes.find(c => c.dataset.change && c.dataset.change === tc.dataset.change); if (first) { changeIndex = changes.indexOf(first); showCurrent(false); return; } }
   if (tc) { changeIndex = changes.indexOf(tc); showCurrent(false); }
-  if (e.target.closest('a')) e.preventDefault();
+  const a = e.target.closest('a');
+  if (a && !(a.target === '_blank' && a.closest('.ce-readonly'))) e.preventDefault(); // links open only in the parts not edited here
 });
 $('refForm').addEventListener('submit', searchRefs);
 $('refClose').addEventListener('click', () => $('refModal').classList.add('hidden'));

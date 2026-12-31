@@ -149,7 +149,8 @@ const safeUrl = u => {
   if (/^www\./i.test(u)) return `https://${u}`;
   return '#';
 };
-const cochraneUrl = cd => `https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.${cd}/full`;
+// Cochrane review numbers have six digits (CD434 is CD000434).
+const cochraneUrl = cd => `https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD${cd.slice(2).padStart(6, '0')}/full`;
 
 // A figure's image file, served from chapters/images (copied there by build-chapters.js).
 const imageUrl = href => `/api/chapters/images/${encodeURIComponent(path.basename(href).toLowerCase())}`;
@@ -475,6 +476,54 @@ class Chapter {
     return items.length ? `<ul>${items.join('')}</ul>` : '';
   }
 
+  // The guidelines as a list, each one's title a link to it: PubMed, its POEM, the Cochrane
+  // Library or its web page. Some entries hold their whole citation in <citation>, some an
+  // organization, title and date, and some both.
+  guidelines(e) {
+    const plain = h => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const letters = h => plain(h).toLowerCase().replace(/&\w+;/g, '').replace(/[^a-z0-9]/g, '');
+    const dot = h => (!h || /[.?!]$/.test(plain(h)) ? h : `${h}.`);
+    const items = elements(e).map(r => {
+      const get = (...tags) => tags.map(t => child(r, t)).filter(c => c && textOf(c).replace(/[\s.]/g, '')).map(c => this.inline(c).trim())[0] || '';
+      const ids = children(r, 'accessionId').map(a => attr(a, 'href') || '');
+      const id = re => ids.map(h => re.exec(h)).filter(Boolean).map(m => m[1])[0];
+      // The web address, or one written in the citation itself (also a PMID or DOI).
+      const cited = `${textOf(child(r, 'citation'))} ${textOf(child(r, 'organization'))}`;
+      const closed = u => /^(https?:\/\/)?(www\.)?guidelines?\.gov(\/|$)/i.test(u); // the National Guideline Clearinghouse, closed in 2018
+      const isWeb = u => /^(https?:\/\/|www\.)\w/i.test(u) && !closed(u);
+      const doi = /\bdoi:?\s*(10\.\d+\/[^\s,;)]+)/i.exec(cited);
+      const own = textOf(child(r, 'url')).replace(/\.$/, '');
+      const url = isWeb(own) ? own : doi ? `https://doi.org/${doi[1].replace(/\.$/, '')}` : ((/https?:\/\/[^\s)]+/.exec(cited) || [''])[0]).replace(/[.,]$/, '');
+      const inUrl = /ncbi\.nlm\.nih\.gov\/pubmed\/(\d+)/.exec(url);
+      const pmid = id(/^info:pmid\/(\d+)/) || (inUrl && inUrl[1]) || (/\bPMID:?\s*(\d{5,8})\b/.exec(cited) || [])[1], poem = id(/^info:wiley\/eep-poem\/(\d+)/), cochrane = id(/^info:wiley\/cochrane\/(CD\d+)/);
+      const web = isWeb(url) ? safeUrl(url) : '';
+      const href = pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : cochrane ? cochraneUrl(cochrane) : web;
+      const link = h => (!h || /<a\b/.test(h) ? h
+        : href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${h}</a>`
+          : poem ? `<a href="#" data-poem="${esc(poem)}">${h}</a>` : h);
+
+      let parts;
+      const citation = get('citation'), org = get('organization').replace(/^\d+\. /, '');
+      let title = get('longtitle', 'title', 'chapter_title'), date = get('dateguideline');
+      if (child(r, 'source') || child(r, 'chapter_title')) { // a journal article or a Cochrane review
+        const vol = get('volume'), pages = get('pages').replace(/\.+$/, '');
+        const source = get('book_title') || `${[get('source'), get('pubdate')].filter(Boolean).join(' ')}${vol ? `;${vol}` : ''}${pages ? `:${pages}` : ''}`;
+        parts = title ? [get('authors', 'chapter_authors'), link(title), source] : [get('authors'), link(source)];
+      } else {
+        if (title && letters(citation).includes(letters(title))) title = '';
+        const said = letters(citation + title);
+        const year = /\b(19|20)\d\d\b/.exec(plain(date));
+        if (year && plain(citation).includes(year[0])) date = '';
+        parts = [org && !said.includes(letters(org)) ? org : '', title ? link(title) : link(citation), title ? citation : '', date];
+        if (!title && !citation) parts = [link(org), date];
+        if (!title && !citation && !org) parts = [link(plain(esc(url)))];
+      }
+      if (!letters(parts.join(''))) return '';
+      return `<li>${parts.filter(h => letters(h)).map(dot).join(' ')}</li>`;
+    }).filter(Boolean);
+    return items.length ? `<ul>${items.join('')}</ul>` : '';
+  }
+
   // ---------- Sections ----------
   // One labelled part of a section, or null if it is empty.
   part(e) {
@@ -535,7 +584,7 @@ class Chapter {
       const ws = child(misc, 'Web_Sites');
       if (ws && this.webSites(ws)) parts.push({ label: 'Web sites', bottomLine: false, html: this.webSites(ws), tag: 'Web_Sites' });
       const gl = child(misc, 'Guidelines');
-      if (gl && textOf(gl)) parts.push({ label: 'Guidelines', bottomLine: false, html: this.inline(gl).trim(), tag: 'Guidelines' });
+      if (gl && this.guidelines(gl)) parts.push({ label: 'Guidelines', bottomLine: false, html: this.guidelines(gl), tag: 'Guidelines' });
       if (parts.length) out.push({ id: 'resources', label: 'Web sites and guidelines', parts, tag: 'Misc' });
     }
 
