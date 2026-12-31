@@ -2746,5 +2746,85 @@
         ""
       ]
     ]
+  },
+  {
+    "chapter": "eee0477",
+    "note": "Mark Ebell, 2026-12-31: remove nifedipine and calcium channel blockers",
+    "replace": [
+      [
+        "<listitem>The American College of Obstetrics and Gynecology (ACOG) recommends beta-adrenergic agonist therapy, calcium channel blockers (CCBs), or non-steroidal anti-inflammatory drugs to manage PTL. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /> Cochrane authors and another meta-analysis found CCBs to be more effective than beta-mimetics with fewer adverse effects. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"cochrane2255\" resource=\"acc015\" /><xref ref=\"poem130481\" resource=\"acc032\" /></listitem>",
+        "<listitem>Beta-adrenergic agonists or non-steroidal anti-inflammatory drugs can be used to manage PTL. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /></listitem>"
+      ],
+      [
+        "<listitem>ACOG recommends beta-adrenergic agonist therapy, CCBs, or non-steroidal anti-inflammatory drugs to manage PTL; they offer no recommendation for a \"first-line\" tocolytic drug to manage PTL. Clinical circumstances and physician preferences should dictate treatment. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /> Authors of a Cochrane review and another meta-analysis, however, found CCBs more effective than beta-mimetics with fewer adverse effects. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"cochrane2255\" resource=\"acc015\" /><xref ref=\"poem130481\" resource=\"acc032\" /></listitem>",
+        "<listitem>Beta-adrenergic agonists or non-steroidal anti-inflammatory drugs can be used to manage PTL; ACOG offers no recommendation for a \"first-line\" tocolytic drug. Clinical circumstances and physician preferences should dictate treatment. <evidence rating=\"A\" system=\"SORT\">A</evidence><xref ref=\"pubmed27661654\" resource=\"acc111\" /></listitem>"
+      ],
+      [
+        "celecoxib and calcium channel blockers (CCBs) were the best choice",
+        "celecoxib were among the best choices"
+      ],
+      [
+        "was not found to be superior to placebo, beta-mimetics, or CCBs with respect",
+        "was not found to be superior to placebo or beta-mimetics with respect"
+      ],
+      [
+        "arrest of preterm labor with nifedipine or atosiban",
+        "arrest of preterm labor with tocolytics"
+      ],
+      [
+        "<listitem><strong>CCBs</strong> were found to be more effective than beta-mimetics in reducing delivery within 7 days and prior to 34 weeks gestation but there were no differences in perinatal mortality. There was evidence of reduced serious neonatal morbidity and maternal adverse effects.<xref ref=\"cochrane2255\" resource=\"acc015\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>Nicorandil, a potassium channel opener was comparable to nifedipine for prolongation of pregnancy but associated with more side effects in one small RCT.<xref ref=\"pubmed26476796\" resource=\"acc102\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>In a small RCT, nifedipine as a single tocolytic agent was as effective as combination nifedipine and salbutamol in the delay of preterm births and had fewer side effects.<xref ref=\"pubmed25367686\" resource=\"acc103\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>In an RCT of 239 women with singleton gestations presenting in preterm labor at 24 to 34 weeks' gestation, those randomized to nifedipine plus sildenafil were less likely to have a preterm birth compared to nifedipine alone with fewer deliveries within 7 days of admission (9.1&#x0025; vs. 20.3&#x0025;) and fewer deliveries within 7 days of admission (20.7&#x0025; vs. 38.1&#x0025;).<xref ref=\"poem210709\" resource=\"acc140\" /> There were no differences in adverse events between groups.</listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>Combined indomethacin and nifedipine were better than monotherapy with either drug in inhibiting contractions for 7 days (72.2&#x0025;, 77.7&#x0025; vs. 90.2&#x0025;, respectively) and reducing rates of preterm birth (75&#x0025; delivered prior to 37 weeks for either monotherapy vs. 41.5&#x0025;) in an RCT of 150 women in PTL at 26 to 34 weeks gestation.<xref ref=\"pubmed30696306\" resource=\"acc166\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>In the most recent RCT of 510 women in threatened PTL, perinatal outcomes were similar between atosiban and nifedipine.<xref ref=\"pubmed26944026\" resource=\"acc105\" /> However, authors of a cost-effectiveness analysis of data from the APOSTEL III Trial concluded that nifedipine was more cost effective than atosiban primarily due to a lower neonatal intensive care unit admission rate. <xref ref=\"pubmed30666783\" resource=\"acc141\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>Based on 6 trials, there was no benefit of nifedipine maintenance therapy with respect to preterm birth rate or improvement in maternal or neonatal outcomes compared with placebo or no treatment.<xref ref=\"cochrane4071\" resource=\"acc051\" /></listitem>\n",
+        ""
+      ],
+      [
+        "<listitem>In a multicenter RCT of 406 women, nifedipine-maintained tocolysis for 12 days did not result in a statistically significant reduction in adverse perinatal outcomes vs. placebo.<xref ref=\"pubmed23280223\" resource=\"acc063\" /> In this study, investigators enrolled women with threatened PTL between 26 and 32 weeks gestation who had not delivered after 48 hours of tocolysis and had completed a course of corticosteroids.</listitem>\n",
+        ""
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0027",
+    "note": "Mark Ebell, 2026-12-31: Table 3 and thresholds from the 2021 guideline",
+    "replace": [
+      [
+        "<feature id=\"table003\">\n<caption>Clinical pre-test probabilities in patients with stable chest pain symptoms.</caption>\n<feature_body>\n<table>\n<tr>\n<th align=\"left\" colspan=\"1\"></th>\n<th align=\"left\" colspan=\"2\">Typical angina</th>\n<th align=\"left\" colspan=\"2\">Atypical angina</th>\n<th align=\"left\" colspan=\"2\">Non-anginal pain</th>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">Age</td>\n<td align=\"left\" colspan=\"1\">Men</td>\n<td align=\"left\" colspan=\"1\">Women</td>\n<td align=\"left\" colspan=\"1\">Men</td>\n<td align=\"left\" colspan=\"1\">Women</td>\n<td align=\"left\" colspan=\"1\">Men</td>\n<td align=\"left\" colspan=\"1\">Women</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">30-39</td>\n<td align=\"left\" colspan=\"1\">59</td>\n<td align=\"left\" colspan=\"1\">28</td>\n<td align=\"left\" colspan=\"1\">29</td>\n<td align=\"left\" colspan=\"1\">10</td>\n<td align=\"left\" colspan=\"1\">18</td>\n<td align=\"left\" colspan=\"1\">5</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">40-49</td>\n<td align=\"left\" colspan=\"1\">69</td>\n<td align=\"left\" colspan=\"1\">37</td>\n<td align=\"left\" colspan=\"1\">38</td>\n<td align=\"left\" colspan=\"1\">14</td>\n<td align=\"left\" colspan=\"1\">25</td>\n<td align=\"left\" colspan=\"1\">8</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">50-59</td>\n<td align=\"left\" colspan=\"1\">77</td>\n<td align=\"left\" colspan=\"1\">47</td>\n<td align=\"left\" colspan=\"1\">49</td>\n<td align=\"left\" colspan=\"1\">20</td>\n<td align=\"left\" colspan=\"1\">34</td>\n<td align=\"left\" colspan=\"1\">12</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">60-69</td>\n<td align=\"left\" colspan=\"1\">84</td>\n<td align=\"left\" colspan=\"1\">58</td>\n<td align=\"left\" colspan=\"1\">59</td>\n<td align=\"left\" colspan=\"1\">28</td>\n<td align=\"left\" colspan=\"1\">44</td>\n<td align=\"left\" colspan=\"1\">17</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">70-79</td>\n<td align=\"left\" colspan=\"1\">89</td>\n<td align=\"left\" colspan=\"1\">68</td>\n<td align=\"left\" colspan=\"1\">69</td>\n<td align=\"left\" colspan=\"1\">37</td>\n<td align=\"left\" colspan=\"1\">54</td>\n<td align=\"left\" colspan=\"1\">24</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">80+</td>\n<td align=\"left\" colspan=\"1\">93</td>\n<td align=\"left\" colspan=\"1\">76</td>\n<td align=\"left\" colspan=\"1\">78</td>\n<td align=\"left\" colspan=\"1\">47</td>\n<td align=\"left\" colspan=\"1\">65</td>\n<td align=\"left\" colspan=\"1\">32</td>\n</tr>\n</table>\n</feature_body>\n</feature>",
+        "<feature id=\"table003\">\n<caption>Pretest Probability* (&#x0025;) of Obstructive Coronary Artery Disease by Age, Sex, and Symptoms (2021 AHA&#x002F;ACC guideline).<xref ref=\"pubmed34709879\" resource=\"acc057\" /></caption>\n<feature_body>\n<table>\n<tr>\n<th align=\"left\" colspan=\"1\">Age (yr)</th>\n<th align=\"left\" colspan=\"1\">Chest pain, men</th>\n<th align=\"left\" colspan=\"1\">Chest pain, women</th>\n<th align=\"left\" colspan=\"1\">Dyspnea, men</th>\n<th align=\"left\" colspan=\"1\">Dyspnea, women</th>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">30-39</td>\n<td align=\"left\" colspan=\"1\">&#x2264;4</td>\n<td align=\"left\" colspan=\"1\">&#x2264;5</td>\n<td align=\"left\" colspan=\"1\">0</td>\n<td align=\"left\" colspan=\"1\">3</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">40-49</td>\n<td align=\"left\" colspan=\"1\">&#x2264;22</td>\n<td align=\"left\" colspan=\"1\">&#x2264;10</td>\n<td align=\"left\" colspan=\"1\">12</td>\n<td align=\"left\" colspan=\"1\">3</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">50-59</td>\n<td align=\"left\" colspan=\"1\">&#x2264;32</td>\n<td align=\"left\" colspan=\"1\">&#x2264;13</td>\n<td align=\"left\" colspan=\"1\">20</td>\n<td align=\"left\" colspan=\"1\">9</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">60-69</td>\n<td align=\"left\" colspan=\"1\">&#x2264;44</td>\n<td align=\"left\" colspan=\"1\">&#x2264;16</td>\n<td align=\"left\" colspan=\"1\">27</td>\n<td align=\"left\" colspan=\"1\">14</td>\n</tr>\n<tr>\n<td align=\"left\" colspan=\"1\">70+</td>\n<td align=\"left\" colspan=\"1\">&#x2264;52</td>\n<td align=\"left\" colspan=\"1\">&#x2264;27</td>\n<td align=\"left\" colspan=\"1\">32</td>\n<td align=\"left\" colspan=\"1\">12</td>\n</tr>\n</table>*Values are for patients with anginal symptoms; the probability is lower if symptoms are less typical. Intermediate or high probability: more than 15&#x0025;, CCTA or stress testing. Low probability: 15&#x0025; or less, no routine testing; consider a coronary artery calcium score or exercise ECG in selected patients. CAD, coronary artery disease; CCTA, coronary CT angiography.\n</feature_body>\n</feature>"
+      ],
+      [
+        "European Society of Cardiology guidelines recommend the following based on the pretest probability of obstructive coronary disease in Table 3: &lt; 15&#x0025;: no further testing; 15 to 65&#x0025;: exercise or non-invasive imaging test to evaluate for coronary artery disease; 66&#x0025; to 85&#x0025;: non-invasive imaging functional test; 85&#x0025; or more: assume coronary artery disease is present.<xref ref=\"pubmed23996286\" resource=\"acc052\" />",
+        "The 2021 AHA&#x002F;ACC guideline recommends the following based on that probability: 15&#x0025; or less: no routine testing, but consider a coronary artery calcium score or exercise ECG in selected patients; more than 15&#x0025;: coronary CT angiography or stress testing.<xref ref=\"pubmed34709879\" resource=\"acc057\" />"
+      ],
+      [
+        "(typical, atypical, or non-cardiac, see <xref ref=\"table003\" />)",
+        "(typical, atypical, or non-cardiac)"
+      ],
+      [
+        "<reference id=\"pubmed23996286\">\n<accessionId id=\"acc052\" href=\"info:pmid/23996286\" />\n<authors>Task Force Members, Montalescot G, Sechtem U, Achenbach S, Andreotti F, Arden C, Budaj A, Bugiardini R, Crea F, Cuisset T, Di Mario C, Ferreira JR, Gersh BJ, Gitt AK, Hulot JS, Marx N, Opie LH, Pfisterer M, Prescott E, Ruschitzka F, Sabat&#x00E9; M, Senior R, Taggart DP, van der Wall EE, Vrints CJ, ESC Committee for Practice Guidelines, Zamorano JL, Achenbach S, Baumgartner H, Bax JJ, Bueno H, Dean V, Deaton C, Erol C, Fagard R, Ferrari R, Hasdai D, Hoes AW, Kirchhof P, Knuuti J, Kolh P, Lancellotti P, Linhart A, Nihoyannopoulos P, Piepoli MF, Ponikowski P, Sirnes PA, Tamargo JL, Tendera M, Torbicki A, Wijns W, Windecker S, Document Reviewers, Knuuti J, Valgimigli M, Bueno H, Claeys MJ, Donner-Banzhoff N, Erol C, Frank H, Funck-Brentano C, Gaemperli O, Gonzalez-Juanatey JR, Hamilos M, Hasdai D, Husted S, James SK, Kervinen K, Kolh P, Kristensen SD, Lancellotti P, Maggioni AP, Piepoli MF, Pries AR, Romeo F, Ryd&#x00E9;n L, Simoons ML, Sirnes PA, Steg PG, Timmis A, Wijns W, Windecker S, Yildirir A, Zamorano JL.</authors>\n<title>2013 ESC guidelines on the management of stable coronary artery disease: the Task Force on the management of stable coronary artery disease of the European Society of Cardiology.</title>\n<source>Eur Heart J</source>\n<pubdate>2013</pubdate>\n<volume>34</volume>\n<pages>2949&#x2013;3003.</pages>\n</reference>\n",
+        ""
+      ]
+    ]
   }
 ]

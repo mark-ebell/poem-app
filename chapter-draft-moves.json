@@ -269,9 +269,10 @@
  },
  "eee0563": {
   "from": [
-   "f990bcfbf5441fe3"
+   "f990bcfbf5441fe3",
+   "58cba9ca57449037"
   ],
-  "to": "58cba9ca57449037"
+  "to": "34d53b44e8a21e10"
  },
  "eee0594": {
   "from": [
@@ -308,15 +309,61 @@
   "from": [
    "46ff79b04ccb6d5d"
   ],
-  "to": "c8893912ca12c985",
+  "to": "bd60649673d9d050",
   "text": [
+   {
+    "section": "background",
+    "tag": "BottomLine",
+    "pairs": [
+     [
+      "<li>Initial evaluation of patients with chest pain should focus on the nature of chest pain (typical, atypical, or non-cardiac, see <a class=\"table-link\" data-table=\"table003\" href=\"#\">Table 3</a>), anginal symptoms, physical findings, 12-lead ECG, and serum cardiac markers unless another cause is readily apparent from the history and examination.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button>",
+      "<li>Initial evaluation of patients with chest pain should focus on the nature of chest pain (typical, atypical, or non-cardiac), anginal symptoms, physical findings, 12-lead ECG, and serum cardiac markers unless another cause is readily apparent from the history and examination.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button>"
+     ]
+    ]
+   },
+   {
+    "section": "Diagnosis",
+    "tag": "Diagnostic_testing",
+    "pairs": [
+     [
+      "<li>In patients with chest pain and suspected CAD, a strategy of initial CT angiogram does not improve clinical outcomes over 2 years of followup, when compared with initial functional testing. <a class=\"cite\" data-key=\"pubmed25773919\" href=\"#\">41</a> In intermediate-risk patients, coronary CT angiography is similar to myocardial perfusion imaging for identifying patients suitable for invasive testing. <a class=\"cite cite-poem\" data-key=\"poem171015\" href=\"#\">47</a> One study of CT angiography found that this test reduced the likelihood of non-fatal MI in the follow up period. <a class=\"cite cite-poem\" data-key=\"poem201224\" href=\"#\">53</a>",
+      "<li>In patients with chest pain and suspected CAD, a strategy of initial CT angiogram does not improve clinical outcomes over 2 years of followup, when compared with initial functional testing. <a class=\"cite\" data-key=\"pubmed25773919\" href=\"#\">41</a> In intermediate-risk patients, coronary CT angiography is similar to myocardial perfusion imaging for identifying patients suitable for invasive testing. <a class=\"cite cite-poem\" data-key=\"poem171015\" href=\"#\">47</a> One study of CT angiography found that this test reduced the likelihood of non-fatal MI in the follow up period. <a class=\"cite cite-poem\" data-key=\"poem201224\" href=\"#\">52</a>"
+     ],
+     [
+      "<li>An individual patient data meta-analysis found that CT angiography was accurate for diagnosis of obstructive CAD in patients with chest pain, with an AUROCC of 0.90. Sensitivity was 95% and specificity 79%. It was most useful when the pretest probability of CAD was between 7% and 67%. <a class=\"cite\" data-key=\"pubmed31189617\" href=\"#\">55</a>",
+      "<li>An individual patient data meta-analysis found that CT angiography was accurate for diagnosis of obstructive CAD in patients with chest pain, with an AUROCC of 0.90. Sensitivity was 95% and specificity 79%. It was most useful when the pretest probability of CAD was between 7% and 67%. <a class=\"cite\" data-key=\"pubmed31189617\" href=\"#\">54</a>"
+     ],
+     [
+      "<li>The AROMI trial randomized 4351 patients being transported by EMS with suspected AMI to prehospital measurement of copeptin with a standard 3 hours hsTnT protocol. All patients were managed in the ED. Those in the copeptin arm went home about an hour early and at one month there was no difference in major adverse cardiac events (risk difference 0.45, 95% CI -2.5 to 1.7 favoring copeptin). <a class=\"cite\" data-key=\"pubmed37477353\" href=\"#\">56</a>",
+      "<li>The AROMI trial randomized 4351 patients being transported by EMS with suspected AMI to prehospital measurement of copeptin with a standard 3 hours hsTnT protocol. All patients were managed in the ED. Those in the copeptin arm went home about an hour early and at one month there was no difference in major adverse cardiac events (risk difference 0.45, 95% CI -2.5 to 1.7 favoring copeptin). <a class=\"cite\" data-key=\"pubmed37477353\" href=\"#\">55</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Diagnosis",
+    "tag": "Decision_rules",
+    "pairs": [
+     [
+      "<li>Among patients with chest pain presenting to the ED, the HEART score <a class=\"cite\" data-key=\"pubmed26547467\" href=\"#\">51</a> can predict their likelihood of ACS as the cause with high sensitivity and high negative predictive value according to a meta-analysis of 25 studies. <a class=\"cite\" data-key=\"pubmed30718010\" href=\"#\">54</a>",
+      "<li>Among patients with chest pain presenting to the ED, the HEART score <a class=\"cite\" data-key=\"pubmed26547467\" href=\"#\">51</a> can predict their likelihood of ACS as the cause with high sensitivity and high negative predictive value according to a meta-analysis of 25 studies. <a class=\"cite\" data-key=\"pubmed30718010\" href=\"#\">53</a>"
+     ]
+    ]
+   },
    {
     "section": "Diagnosis",
     "tag": "Diagnostic_strategy",
     "pairs": [
      [
       "<li>See <a class=\"fig-link\" data-fig=\"fig001\" href=\"#\">Figure 1</a> and <a class=\"fig-link\" data-fig=\"fig002\" href=\"#\">Figure 2</a> summarize an approach to the initial management of patients with chest pain and possible coronary artery disease recommended by the European Society of Cardiology. <a class=\"cite\" data-key=\"pubmed23996286\" href=\"#\">52</a>",
-      "<li><a class=\"fig-link\" data-fig=\"fig001\" href=\"#\">Figure 1</a> and <a class=\"fig-link\" data-fig=\"fig002\" href=\"#\">Figure 2</a> summarize an approach to the initial evaluation of patients with chest pain and possible coronary artery disease, based on the 2021 AHA/ACC guideline. <a class=\"cite\" data-key=\"pubmed34709879\" href=\"#\">57</a>"
+      "<li><a class=\"fig-link\" data-fig=\"fig001\" href=\"#\">Figure 1</a> and <a class=\"fig-link\" data-fig=\"fig002\" href=\"#\">Figure 2</a> summarize an approach to the initial evaluation of patients with chest pain and possible coronary artery disease, based on the 2021 AHA/ACC guideline. <a class=\"cite\" data-key=\"pubmed34709879\" href=\"#\">56</a>"
+     ],
+     [
+      "<li>In the primary care setting, refer patients at risk for a cardiac cause to the appropriate setting where it can be appropriately evaluated. The pretest probability in patients with stable chest pain symptoms is shown in <a class=\"table-link\" data-table=\"table003\" href=\"#\">Table 3</a>. European Society of Cardiology guidelines recommend the following based on the pretest probability of obstructive coronary disease in Table 3: &lt; 15%: no further testing; 15 to 65%: exercise or non-invasive imaging test to evaluate for coronary artery disease; 66% to 85%: non-invasive imaging functional test; 85% or more: assume coronary artery disease is present. <a class=\"cite\" data-key=\"pubmed23996286\" href=\"#\">52</a> The likelihood of a cardiac cause in primary care patients presenting with chest pain can also be evaluated using the Marburg Heart Score <a class=\"cite cite-poem\" data-key=\"poem121002\" href=\"#\">25</a>. <a class=\"cite cite-poem\" data-key=\"poem121002\" href=\"#\">25</a>",
+      "<li>In the primary care setting, refer patients at risk for a cardiac cause to the appropriate setting where it can be appropriately evaluated. The pretest probability in patients with stable chest pain symptoms is shown in <a class=\"table-link\" data-table=\"table003\" href=\"#\">Table 3</a>. The 2021 AHA/ACC guideline recommends the following based on that probability: 15% or less: no routine testing, but consider a coronary artery calcium score or exercise ECG in selected patients; more than 15%: coronary CT angiography or stress testing. <a class=\"cite\" data-key=\"pubmed34709879\" href=\"#\">56</a> The likelihood of a cardiac cause in primary care patients presenting with chest pain can also be evaluated using the Marburg Heart Score <a class=\"cite cite-poem\" data-key=\"poem121002\" href=\"#\">25</a>. <a class=\"cite cite-poem\" data-key=\"poem121002\" href=\"#\">25</a>"
+     ],
+     [
+      "<li>ACC/AHA guidelines for evaluation of chest pain (2021) emphasize that pain in extremeties or jaw and shortness of breath should be considered chest pain equivalents. Hith sensitivity troponins are preferred over other ests. Patients who are low risk with acute or stable chest pain do not necessarily need urgent diagnostic testing; shared decision making is encouraged. The use of &quot;atypical chest pain&quot; is discouraged; if heart disease is not suspected, it should e called &quot;noncardiac&quot;. Use of chest pain pathways is mandatory. After exam and ECG, patients should be classified as STEMI, pericarditis, NSTEMI, new arrthymia, or nondiagnostic/normal. The latter require further evaluation and monitoring. <a class=\"cite\" data-key=\"pubmed34709879\" href=\"#\">57</a>",
+      "<li>ACC/AHA guidelines for evaluation of chest pain (2021) emphasize that pain in extremeties or jaw and shortness of breath should be considered chest pain equivalents. Hith sensitivity troponins are preferred over other ests. Patients who are low risk with acute or stable chest pain do not necessarily need urgent diagnostic testing; shared decision making is encouraged. The use of &quot;atypical chest pain&quot; is discouraged; if heart disease is not suspected, it should e called &quot;noncardiac&quot;. Use of chest pain pathways is mandatory. After exam and ECG, patients should be classified as STEMI, pericarditis, NSTEMI, new arrthymia, or nondiagnostic/normal. The latter require further evaluation and monitoring. <a class=\"cite\" data-key=\"pubmed34709879\" href=\"#\">56</a>"
      ]
     ]
    }
@@ -370,7 +417,7 @@
   "from": [
    "ce6aa82d55a05a95"
   ],
-  "to": "75828c411d35a6f1",
+  "to": "5ef191ef3eb605f4",
   "text": [
    {
     "section": "background",
@@ -382,7 +429,7 @@
      ],
      [
       "<li>The American College of Obstetrics and Gynecology (ACOG) recommends beta-adrenergic agonist therapy, calcium channel blockers (CCBs), or non-steroidal anti-inflammatory drugs to manage PTL.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a> Cochrane authors and another meta-analysis found CCBs to be more effective than beta-mimetics with fewer adverse effects.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed21639972\" href=\"#\">33</a> <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a> <a class=\"cite cite-poem\" data-key=\"poem130481\" href=\"#\">32</a>",
-      "<li>The American College of Obstetrics and Gynecology (ACOG) recommends beta-adrenergic agonist therapy, calcium channel blockers (CCBs), or non-steroidal anti-inflammatory drugs to manage PTL.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a> Cochrane authors and another meta-analysis found CCBs to be more effective than beta-mimetics with fewer adverse effects.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a> <a class=\"cite cite-poem\" data-key=\"poem130481\" href=\"#\">32</a>"
+      "<li>Beta-adrenergic agonists or non-steroidal anti-inflammatory drugs can be used to manage PTL.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a>"
      ],
      [
       "<li>A single dose of antenatal corticosteroids should be given to at risk of preterm birth who are between 24- and 34-weeks gestation.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> Repeat doses appear useful for women still at risk of preterm birth 7 or more days after an initial dose to reduce the occurrence and severity of neonatal lung disease and serious morbidity.  <button class=\"sort-tag\" data-sort=\"BA\" type=\"button\">(SORT BA)</button> <a class=\"cite cite-poem\" data-key=\"cochrane3935\" href=\"#\">4</a> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a>",
@@ -430,7 +477,7 @@
     "pairs": [
      [
       "<li>ACOG recommends beta-adrenergic agonist therapy, CCBs, or non-steroidal anti-inflammatory drugs to manage PTL; they offer no recommendation for a &quot;first-line&quot; tocolytic drug to manage PTL. Clinical circumstances and physician preferences should dictate treatment.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed21639972\" href=\"#\">33</a> Authors of a Cochrane review and another meta-analysis, however, found CCBs more effective than beta-mimetics with fewer adverse effects.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a> <a class=\"cite cite-poem\" data-key=\"poem130481\" href=\"#\">32</a>",
-      "<li>ACOG recommends beta-adrenergic agonist therapy, CCBs, or non-steroidal anti-inflammatory drugs to manage PTL; they offer no recommendation for a &quot;first-line&quot; tocolytic drug to manage PTL. Clinical circumstances and physician preferences should dictate treatment.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a> Authors of a Cochrane review and another meta-analysis, however, found CCBs more effective than beta-mimetics with fewer adverse effects.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a> <a class=\"cite cite-poem\" data-key=\"poem130481\" href=\"#\">32</a>"
+      "<li>Beta-adrenergic agonists or non-steroidal anti-inflammatory drugs can be used to manage PTL; ACOG offers no recommendation for a &quot;first-line&quot; tocolytic drug. Clinical circumstances and physician preferences should dictate treatment.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed27661654\" href=\"#\">111</a>"
      ],
      [
       "<li>Tocolytic drugs should be considered for women in PTL as their use may prolong pregnancy for 2 to 7 days, which can allow for administration of steroids to improve fetal lung maturity and the consideration of maternal transport to a tertiary care facility.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed21639972\" href=\"#\">33</a>",
@@ -455,12 +502,52 @@
     "tag": "Treatment_Drug",
     "pairs": [
      [
-      "<li><strong>CCBs</strong> (e.g., oral nifedipine) were found to be more effective than beta-mimetics in reducing delivery within 7 days and prior to 34 weeks gestation but there were no differences in perinatal mortality. There was evidence of reduced serious neonatal morbidity and maternal adverse effects. <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a>",
-      "<li><strong>CCBs</strong> were found to be more effective than beta-mimetics in reducing delivery within 7 days and prior to 34 weeks gestation but there were no differences in perinatal mortality. There was evidence of reduced serious neonatal morbidity and maternal adverse effects. <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a>"
+      "<li>Authors of a meta-analysis of RCTs found that prostaglandin-inhibitors such as indomethacin, sulindac and celecoxib and calcium channel blockers (CCBs) were the best choice for the outcomes of 48-hour delay in delivery, respiratory distress syndrome, neonatal mortality, and maternal side effects. <a class=\"cite\" data-key=\"pubmed23048010\" href=\"#\">61</a>",
+      "<li>Authors of a meta-analysis of RCTs found that prostaglandin-inhibitors such as indomethacin, sulindac and celecoxib were among the best choices for the outcomes of 48-hour delay in delivery, respiratory distress syndrome, neonatal mortality, and maternal side effects. <a class=\"cite\" data-key=\"pubmed23048010\" href=\"#\">61</a>"
+     ],
+     [
+      "<li><strong>CCBs</strong> (e.g., oral nifedipine) were found to be more effective than beta-mimetics in reducing delivery within 7 days and prior to 34 weeks gestation but there were no differences in perinatal mortality. There was evidence of reduced serious neonatal morbidity and maternal adverse effects. <a class=\"cite cite-poem\" data-key=\"cochrane2255\" href=\"#\">15</a></li>",
+      ""
+     ],
+     [
+      "<li>Nicorandil, a potassium channel opener was comparable to nifedipine for prolongation of pregnancy but associated with more side effects in one small RCT. <a class=\"cite\" data-key=\"pubmed26476796\" href=\"#\">102</a></li>",
+      ""
+     ],
+     [
+      "<li>In a small RCT, nifedipine as a single tocolytic agent was as effective as combination nifedipine and salbutamol in the delay of preterm births and had fewer side effects. <a class=\"cite\" data-key=\"pubmed25367686\" href=\"#\">103</a></li>",
+      ""
+     ],
+     [
+      "<li>In an RCT of 239 women with singleton gestations presenting in preterm labor at 24 to 34 weeks' gestation, those randomized to nifedipine plus sildenafil were less likely to have a preterm birth compared to nifedipine alone with fewer deliveries within 7 days of admission (9.1% vs. 20.3%) and fewer deliveries within 7 days of admission (20.7% vs. 38.1%). <a class=\"cite cite-poem\" data-key=\"poem210709\" href=\"#\">140</a> There were no differences in adverse events between groups.</li>",
+      ""
+     ],
+     [
+      "<li>Combined indomethacin and nifedipine were better than monotherapy with either drug in inhibiting contractions for 7 days (72.2%, 77.7% vs. 90.2%, respectively) and reducing rates of preterm birth (75% delivered prior to 37 weeks for either monotherapy vs. 41.5%) in an RCT of 150 women in PTL at 26 to 34 weeks gestation. <a class=\"cite\" data-key=\"pubmed30696306\" href=\"#\">166</a></li>",
+      ""
+     ],
+     [
+      "<li><strong>Atosiban</strong>, an oxytoxin receptor antagonist, was not found to be superior to placebo, beta-mimetics, or CCBs with respect to pregnancy prolongation or neonatal outcomes; further one trial found an increase in infant deaths with use of atosiban. <a class=\"cite cite-poem\" data-key=\"cochrane4452\" href=\"#\">13</a> This result should be viewed with caution and additional study is needed.",
+      "<li><strong>Atosiban</strong>, an oxytoxin receptor antagonist, was not found to be superior to placebo or beta-mimetics with respect to pregnancy prolongation or neonatal outcomes; further one trial found an increase in infant deaths with use of atosiban. <a class=\"cite cite-poem\" data-key=\"cochrane4452\" href=\"#\">13</a> This result should be viewed with caution and additional study is needed."
+     ],
+     [
+      "<li>In the most recent RCT of 510 women in threatened PTL, perinatal outcomes were similar between atosiban and nifedipine. <a class=\"cite\" data-key=\"pubmed26944026\" href=\"#\">105</a> However, authors of a cost-effectiveness analysis of data from the APOSTEL III Trial concluded that nifedipine was more cost effective than atosiban primarily due to a lower neonatal intensive care unit admission rate.  <a class=\"cite\" data-key=\"pubmed30666783\" href=\"#\">141</a></li>",
+      ""
      ],
      [
       "<li>A single large RCT did not find <strong>antibiotics</strong> useful for women in PTL with intact membranes and no clinical signs of infection. <a class=\"cite cite-poem\" data-key=\"pubmed11293641\" href=\"#\">18</a>ACOG suggests reserving antibiotics for women needing group B streptococcal (GBS) prophylaxis when delivery is imminent. <a class=\"cite\" data-key=\"pubmed21639972\" href=\"#\">33</a>",
       "<li>A single large RCT did not find <strong>antibiotics</strong> useful for women in PTL with intact membranes and no clinical signs of infection. <a class=\"cite cite-poem\" data-key=\"pubmed11293641\" href=\"#\">18</a>ACOG suggests reserving antibiotics for women needing group B streptococcal (GBS) prophylaxis when delivery is imminent."
+     ],
+     [
+      "<li>Based on 6 trials, there was no benefit of nifedipine maintenance therapy with respect to preterm birth rate or improvement in maternal or neonatal outcomes compared with placebo or no treatment. <a class=\"cite cite-poem\" data-key=\"cochrane4071\" href=\"#\">51</a></li>",
+      ""
+     ],
+     [
+      "<li>In a multicenter RCT of 406 women, nifedipine-maintained tocolysis for 12 days did not result in a statistically significant reduction in adverse perinatal outcomes vs. placebo. <a class=\"cite\" data-key=\"pubmed23280223\" href=\"#\">63</a> In this study, investigators enrolled women with threatened PTL between 26 and 32 weeks gestation who had not delivered after 48 hours of tocolysis and had completed a course of corticosteroids.</li>",
+      ""
+     ],
+     [
+      "<li>In the most recent RCT of 254 women with singleton pregnancies between 22 and 31 6/7 weeks' gestation and a cervical length of 25 mm or less following arrest of preterm labor with nifedipine or atosiban, use of either weekly intramuscular 17 alpha-hydroxyprogesterone caproate or daily vaginal progesterone did not reduce preterm birth compared to control women; preterm birth occurred in 23%, 38% and 22%, respectively). <a class=\"cite cite-poem\" data-key=\"poem190907\" href=\"#\">112</a>",
+      "<li>In the most recent RCT of 254 women with singleton pregnancies between 22 and 31 6/7 weeks' gestation and a cervical length of 25 mm or less following arrest of preterm labor with tocolytics, use of either weekly intramuscular 17 alpha-hydroxyprogesterone caproate or daily vaginal progesterone did not reduce preterm birth compared to control women; preterm birth occurred in 23%, 38% and 22%, respectively). <a class=\"cite cite-poem\" data-key=\"poem190907\" href=\"#\">112</a>"
      ]
     ]
    },
@@ -489,6 +576,176 @@
      [
       "<li>Clindamycin is also an option (10-20 mg/kg/day in 3-4 doses; not to exceed adult dose).",
       "<li>Clindamycin is also an option (10 mg/kg/dose 3 times a day; not to exceed adult dose)."
+     ]
+    ]
+   }
+  ]
+ },
+ "eee0504": {
+  "from": [
+   "9dc2472ef40fd397"
+  ],
+  "to": "9c89109f565ae10b",
+  "text": [
+   {
+    "section": "background",
+    "tag": "BottomLine",
+    "pairs": [
+     [
+      "<li>High-dose chemotherapy (HDC) and single autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>High-dose chemotherapy (HDC) and single autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a>"
+     ]
+    ]
+   },
+   {
+    "section": "background",
+    "tag": "incidence",
+    "pairs": [
+     [
+      "<li>Median age at presentation is 70 years among northern Europeans. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Median age at presentation is 70 years among northern Europeans."
+     ],
+     [
+      "<li>Less than 2% of patients with MM are less than 40 years, 15% of patients are less than 60 years of age at diagnosis, and 15% are between the ages of 60 years and 65 years. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Less than 2% of patients with MM are less than 40 years, 15% of patients are less than 60 years of age at diagnosis, and 15% are between the ages of 60 years and 65 years."
+     ]
+    ]
+   },
+   {
+    "section": "background",
+    "tag": "causes",
+    "pairs": [
+     [
+      "<li>Risk of progression from MGUS to MM is about 1% per year. The level of M protein in MGUS correlates with risk of progression. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Risk of progression from MGUS to MM is about 1% per year. The level of M protein in MGUS correlates with risk of progression."
+     ]
+    ]
+   },
+   {
+    "section": "Screening_Prevention",
+    "tag": "Screening_BL",
+    "pairs": [
+     [
+      "<ul><li>Vaccination against varicella zoster, influenza, <em>Streptococcus pneumonia</em>, and <em>Haemophilus influenza</em> is recommended.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<ul><li>Vaccination against varicella zoster, influenza, <em>Streptococcus pneumonia</em>, and <em>Haemophilus influenza</em> is recommended.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>"
+     ],
+     [
+      "<li>Prophylactic antibiotics are generally recommended for ASCT recipients and can be considered in patients on other treatment regimens, especially those on new proteasome inhibitor based therapies. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> Intravenous immunoglobin can be considered in patients with recurrent infections.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Prophylactic antibiotics are generally recommended for ASCT recipients and can be considered in patients on other treatment regimens, especially those on new proteasome inhibitor based therapies. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Intravenous immunoglobin can be considered in patients with recurrent infections.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>"
+     ]
+    ]
+   },
+   {
+    "section": "Diagnosis",
+    "tag": "History_physical",
+    "pairs": [
+     [
+      "<li>MM is sometimes diagnosed in the process of evaluating congestive heart failure, nephrotic syndrome, amyloidosis, or an elevated ESR. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>MM is sometimes diagnosed in the process of evaluating congestive heart failure, nephrotic syndrome, amyloidosis, or an elevated ESR."
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_BL",
+    "pairs": [
+     [
+      "<li>High dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> and in patients 65 and older if free of comorbidities.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>High dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> and in patients 65 and older if free of comorbidities.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<li>Therapy should be initiated immediately in patients with evidence of end-organ damage. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> The most appropriate therapy for patients with relapsed MM must be made on an individual basis. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Therapy should be initiated immediately in patients with evidence of end-organ damage. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> The most appropriate therapy for patients with relapsed MM must be made on an individual basis."
+     ],
+     [
+      "<li>High-dose melphalan (200 mg/m<sup>2</sup>) has long been the standard medical therapy for patients younger than 65 years and normal renal function. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Currently, high dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> Multiple induction regimens have been used. Regimens used include those containing melphalan, prednisone, cytoxan, alkylating agents, vincasar, adriamycin, dexamethasone (VAD) regimens, and thalidomide. More recently bortezomib/dexamethasone regimens, supplemented by a third agent (doxorubicin, cyclophosphamide, or thalidomide) have been recommended (see list below). <a class=\"cite\" data-key=\"pubmed28453614\" href=\"#\">28</a> Peripheral blood is the preferred source of stem cells. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> There is evidence that maintenance therapy with lenalidomide following transplant may increase progression free survival. <a class=\"cite\" data-key=\"pubmed25184862\" href=\"#\">20</a> Recommended induction regimens from ESMO guidelines are shown below: <a class=\"cite\" data-key=\"pubmed28453614\" href=\"#\">28</a>\n<ul><li>VTD: bortezomib/thalidomide/dexamethasone",
+      "<li>High-dose melphalan (200 mg/m<sup>2</sup>) has long been the standard medical therapy for patients younger than 65 years and normal renal function. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Currently, high dose chemotherapy (HDC) plus autologous stem cell transplant (ASCT) is the preferred therapy in patients younger than 65 years. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Multiple induction regimens have been used. Regimens used include those containing melphalan, prednisone, cytoxan, alkylating agents, vincasar, adriamycin, dexamethasone (VAD) regimens, and thalidomide. More recently bortezomib/dexamethasone regimens, supplemented by a third agent (doxorubicin, cyclophosphamide, or thalidomide) have been recommended (see list below). <a class=\"cite\" data-key=\"pubmed28453614\" href=\"#\">28</a> Peripheral blood is the preferred source of stem cells. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> There is evidence that maintenance therapy with lenalidomide following transplant may increase progression free survival. <a class=\"cite\" data-key=\"pubmed25184862\" href=\"#\">20</a> Recommended induction regimens from ESMO guidelines are shown below: <a class=\"cite\" data-key=\"pubmed28453614\" href=\"#\">28</a>\n<ul><li>VTD: bortezomib/thalidomide/dexamethasone"
+     ],
+     [
+      "<li>Bortezomib is an IV proteasome inhibitor that has shown some promise in MM. Neuropathy is less common with bortezomib than with thalidomide. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> In a study of 682 patients ineligible for HDC, bortezomib plus melphalan and prednisone was associated with better outcomes than patients on melphalan and prednisone alone (median progression free survival 24 months vs 18 months, p &lt;0.05). <a class=\"cite\" data-key=\"pubmed18753647\" href=\"#\">5</a> The combination of bortezomib, melphalan and prednisone was recommended as an option for first-line treatment by NICE guidance.",
+      "<li>Bortezomib is an IV proteasome inhibitor that has shown some promise in MM. Neuropathy is less common with bortezomib than with thalidomide. In a study of 682 patients ineligible for HDC, bortezomib plus melphalan and prednisone was associated with better outcomes than patients on melphalan and prednisone alone (median progression free survival 24 months vs 18 months, p &lt;0.05). <a class=\"cite\" data-key=\"pubmed18753647\" href=\"#\">5</a> The combination of bortezomib, melphalan and prednisone was recommended as an option for first-line treatment by NICE guidance."
+     ],
+     [
+      "<li>A meta-analysis of 24 studies looking at interferon in MM showed both improved disease-free survival and improved overall survival of about 4 months. <a class=\"cite\" data-key=\"pubmed11442498\" href=\"#\">7</a> However, IFN-alpha has not definitively been shown to be of overall benefit to patients with MM and is expensive. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>A meta-analysis of 24 studies looking at interferon in MM showed both improved disease-free survival and improved overall survival of about 4 months. <a class=\"cite\" data-key=\"pubmed11442498\" href=\"#\">7</a> However, IFN-alpha has not definitively been shown to be of overall benefit to patients with MM and is expensive. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Referral",
+    "pairs": [
+     [
+      "<ul><li>Hypercalcemia, spinal cord compression, or renal failure should prompt immediate hospitalization. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<ul><li>Hypercalcemia, spinal cord compression, or renal failure should prompt immediate hospitalization."
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_complications",
+    "pairs": [
+     [
+      "<li>Anemia is present in two-third of MM patients at the time of diagnosis. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> EPO can be considered in patients with symptomatic anemia. If there is no effect in 6 to 8 weeks, then the EPO should be discontinued. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Anemia is present in two-third of MM patients at the time of diagnosis. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> EPO can be considered in patients with symptomatic anemia. If there is no effect in 6 to 8 weeks, then the EPO should be discontinued."
+     ],
+     [
+      "<li>Hypercalcemia occurs in up to 30% of patients. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Hypercalcemia occurs in up to 30% of patients."
+     ],
+     [
+      "<li>MRI is the diagnostic imaging modality of choice for suspected spinal cord compression. Patients with spinal cord compression should be immediately started on high-dose dexamethasone. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Local radiotherapy is the treatment of choice in spinal cord compression. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a> Spinal cord compression can also be treated with surgery or radiotherapy. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a>",
+      "<li>MRI is the diagnostic imaging modality of choice for suspected spinal cord compression. Patients with spinal cord compression should be immediately started on high-dose dexamethasone. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a> Local radiotherapy is the treatment of choice in spinal cord compression. Spinal cord compression can also be treated with surgery or radiotherapy. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Prognosis",
+    "tag": "Prognosis_BL",
+    "pairs": [
+     [
+      "<li>Bone marrow aspirate, quantification of serum and urine monoclonal protein, serum calcium, serum albumin, and serum B2-microglobulin measurements help estimate tumor burden and prognosis.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Bone marrow aspirate, quantification of serum and urine monoclonal protein, serum calcium, serum albumin, and serum B2-microglobulin measurements help estimate tumor burden and prognosis.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button>"
+     ]
+    ]
+   },
+   {
+    "section": "Prognosis",
+    "tag": "Natural_history",
+    "pairs": [
+     [
+      "<ul><li>Risk of progression from MGUS to MM is about 1% per year. The level of M protein in MGUS correlates with the risk of progression. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<ul><li>Risk of progression from MGUS to MM is about 1% per year. The level of M protein in MGUS correlates with the risk of progression."
+     ]
+    ]
+   },
+   {
+    "section": "Prognosis",
+    "tag": "Prognosis_Detail",
+    "pairs": [
+     [
+      "<li>Cytogenetics appear to have prognostic significance and should be performed on patients with MM. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<li>Cytogenetics appear to have prognostic significance and should be performed on patients with MM."
+     ]
+    ]
+   },
+   {
+    "section": "Special_populations",
+    "tag": "Elderly",
+    "pairs": [
+     [
+      "<ul><li>Reduced dose melphalan (100-140 mg/m<sup>2</sup>) should be used for patients 65 years or older and those with renal impairment. <a class=\"cite\" data-key=\"pubmed15194540\" href=\"#\">2</a></li>",
+      ""
+     ],
+     [
+      "<li>Patients 65 years and older can undergo HDC and ASCT if they are free of comorbid conditions. <a class=\"cite\" data-key=\"pubmed21412895\" href=\"#\">14</a>",
+      "<ul><li>Patients 65 years and older can undergo HDC and ASCT if they are free of comorbid conditions."
      ]
     ]
    }

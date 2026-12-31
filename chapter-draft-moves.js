@@ -29,6 +29,7 @@ const original = h => plain(h.replace(/<ins\b[^>]*>[\s\S]*?<\/ins>/g, '').replac
 // find them). null if it does not fit.
 function changeText(html, [before, after]) {
   if (count(html, before) === 1) return html.replace(before, () => after);
+  if (!after) return null; // a bullet to remove, but it has suggestions in it
   let a = 0, z = 0;
   while (a < before.length && a < after.length && before[a] === after[a]) a++;
   while (z < before.length - a && z < after.length - a && before[before.length - 1 - z] === after[after.length - 1 - z]) z++;

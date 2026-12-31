@@ -46,7 +46,7 @@
 <BottomLine>
 <list style="bulleted">
 <listitem>Chest pain may represent serious cardiovascular disease or other less serious conditions. <evidence rating="C" system="SORT">C</evidence></listitem>
-<listitem>Initial evaluation of patients with chest pain should focus on the nature of chest pain (typical, atypical, or non-cardiac, see <xref ref="table003" />), anginal symptoms, physical findings, 12-lead ECG, and serum cardiac markers unless another cause is readily apparent from the history and examination. <evidence rating="C" system="SORT">C</evidence></listitem>
+<listitem>Initial evaluation of patients with chest pain should focus on the nature of chest pain (typical, atypical, or non-cardiac), anginal symptoms, physical findings, 12-lead ECG, and serum cardiac markers unless another cause is readily apparent from the history and examination. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>An algorithm for the evaluation of patients with chest pain is shown in <xref ref="fig001" /> and <xref ref="fig002" />.</listitem>
 <listitem>Exercise treadmill stress testing can help exclude coronary artery disease (CAD) in low-risk patients with chest pain, while exercise or chemical stress tests with cardiac imaging is more sensitive and specific for CAD in higher risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>Common noncardiac causes for chest pain include musculoskeletal, gastrointestinal, psychiatric, and pulmonary disorders. Rare but life-threatening causes that should always be considered include <resourceLink href="info:wiley/eep-eee/687">pulmonary embolism</resourceLink>and <resourceLink href="info:wiley/eep-eee/6">aortic aneurysm.</resourceLink><evidence rating="C" system="SORT">C</evidence></listitem>
@@ -225,7 +225,7 @@
 <listitem>Instruct patients with symptoms representing a high likelihood of unstable angina and patients with known CAD experiencing worsening chest pain to call 911.</listitem>
 <listitem><xref ref="fig001" /> and <xref ref="fig002" /> summarize an approach to the initial evaluation of patients with chest pain and possible coronary artery disease, based on the 2021 AHA&#x002F;ACC guideline.<xref ref="pubmed34709879" resource="acc057" /></listitem>
 <listitem>In the ED, rapidly assess patients presenting with acute chest discomfort for the risk of ACS (MI or unstable angina) based on history, physical examination, 12-lead ECG, and cardiac biomarkers. Provide O<sub>2</sub> per nasal cannula, aspirin, and IV access. If the initial ECG is nondiagnostic and the patient remains symptomatic, order serial ECG recordings at 15- to 30-minute intervals to evaluate for development of ischemic changes. Remeasure biomarkers between 8 and 12 hours after symptom onset in patients with negative cardiac biomarkers within 6 hours of the onset of symptoms consistent with ACS. Also consider important noncardiac causes (eg, PE, aneurysm, pneumothorax) in patients with chest pain.<xref ref="guideline11333" resource="acc009" /> See <xref ref="table001" /> for a guide to admission decisions based on the validated <xref ref="rule219" resource="acc012">Goldman algorithm</xref>.</listitem>
-<listitem>In the primary care setting, refer patients at risk for a cardiac cause to the appropriate setting where it can be appropriately evaluated. The pretest probability in patients with stable chest pain symptoms is shown in <xref ref="table003" />. European Society of Cardiology guidelines recommend the following based on the pretest probability of obstructive coronary disease in Table 3: &lt; 15&#x0025;: no further testing; 15 to 65&#x0025;: exercise or non-invasive imaging test to evaluate for coronary artery disease; 66&#x0025; to 85&#x0025;: non-invasive imaging functional test; 85&#x0025; or more: assume coronary artery disease is present.<xref ref="pubmed23996286" resource="acc052" /> The likelihood of a cardiac cause in primary care patients presenting with chest pain can also be evaluated using the <xref ref="poem121002" resource="acc025">Marburg Heart Score</xref>.<xref ref="poem121002" resource="acc025" /></listitem>
+<listitem>In the primary care setting, refer patients at risk for a cardiac cause to the appropriate setting where it can be appropriately evaluated. The pretest probability in patients with stable chest pain symptoms is shown in <xref ref="table003" />. The 2021 AHA&#x002F;ACC guideline recommends the following based on that probability: 15&#x0025; or less: no routine testing, but consider a coronary artery calcium score or exercise ECG in selected patients; more than 15&#x0025;: coronary CT angiography or stress testing.<xref ref="pubmed34709879" resource="acc057" /> The likelihood of a cardiac cause in primary care patients presenting with chest pain can also be evaluated using the <xref ref="poem121002" resource="acc025">Marburg Heart Score</xref>.<xref ref="poem121002" resource="acc025" /></listitem>
 <listitem>ACC&#x002F;AHA guidelines for evaluation of chest pain (2021) emphasize that pain in extremeties or jaw and shortness of breath should be considered chest pain equivalents. Hith sensitivity troponins are preferred over other ests. Patients who are low risk with acute or stable chest pain do not necessarily need urgent diagnostic testing; shared decision making is encouraged. The use of "atypical chest pain" is discouraged; if heart disease is not suspected, it should e called "noncardiac". Use of chest pain pathways is mandatory. After exam and ECG, patients should be classified as STEMI, pericarditis, NSTEMI, new arrthymia, or nondiagnostic&#x002F;normal. The latter require further evaluation and monitoring.<xref ref="pubmed34709879" resource="acc057" /></listitem>
 </list>
 </Diagnostic_strategy>
@@ -771,15 +771,6 @@
 <volume>314</volume>
 <pages>1955&#x2013;65.</pages>
 </reference>
-<reference id="pubmed23996286">
-<accessionId id="acc052" href="info:pmid/23996286" />
-<authors>Task Force Members, Montalescot G, Sechtem U, Achenbach S, Andreotti F, Arden C, Budaj A, Bugiardini R, Crea F, Cuisset T, Di Mario C, Ferreira JR, Gersh BJ, Gitt AK, Hulot JS, Marx N, Opie LH, Pfisterer M, Prescott E, Ruschitzka F, Sabat&#x00E9; M, Senior R, Taggart DP, van der Wall EE, Vrints CJ, ESC Committee for Practice Guidelines, Zamorano JL, Achenbach S, Baumgartner H, Bax JJ, Bueno H, Dean V, Deaton C, Erol C, Fagard R, Ferrari R, Hasdai D, Hoes AW, Kirchhof P, Knuuti J, Kolh P, Lancellotti P, Linhart A, Nihoyannopoulos P, Piepoli MF, Ponikowski P, Sirnes PA, Tamargo JL, Tendera M, Torbicki A, Wijns W, Windecker S, Document Reviewers, Knuuti J, Valgimigli M, Bueno H, Claeys MJ, Donner-Banzhoff N, Erol C, Frank H, Funck-Brentano C, Gaemperli O, Gonzalez-Juanatey JR, Hamilos M, Hasdai D, Husted S, James SK, Kervinen K, Kolh P, Kristensen SD, Lancellotti P, Maggioni AP, Piepoli MF, Pries AR, Romeo F, Ryd&#x00E9;n L, Simoons ML, Sirnes PA, Steg PG, Timmis A, Wijns W, Windecker S, Yildirir A, Zamorano JL.</authors>
-<title>2013 ESC guidelines on the management of stable coronary artery disease: the Task Force on the management of stable coronary artery disease of the European Society of Cardiology.</title>
-<source>Eur Heart J</source>
-<pubdate>2013</pubdate>
-<volume>34</volume>
-<pages>2949&#x2013;3003.</pages>
-</reference>
 <reference id="poem201224">
 <accessionId id="acc053" href="info:wiley/eep-poem/201224" />
 <accessionId id="acc053b" href="info:pmid/30145934" />
@@ -1072,79 +1063,52 @@
 </list>From the ACC&#x002F;AHA guideline update for the management of patients with unstable angina and non-ST-segment elevation myocardial infarction. http:&#x002F;&#x002F;content.onlinejacc.org&#x002F;article.aspx?articleid&#x003D;1682681 </feature_body>
 </feature>
 <feature id="table003">
-<caption>Clinical pre-test probabilities in patients with stable chest pain symptoms.</caption>
+<caption>Pretest Probability* (&#x0025;) of Obstructive Coronary Artery Disease by Age, Sex, and Symptoms (2021 AHA&#x002F;ACC guideline).<xref ref="pubmed34709879" resource="acc057" /></caption>
 <feature_body>
 <table>
 <tr>
-<th align="left" colspan="1"></th>
-<th align="left" colspan="2">Typical angina</th>
-<th align="left" colspan="2">Atypical angina</th>
-<th align="left" colspan="2">Non-anginal pain</th>
-</tr>
-<tr>
-<td align="left" colspan="1">Age</td>
-<td align="left" colspan="1">Men</td>
-<td align="left" colspan="1">Women</td>
-<td align="left" colspan="1">Men</td>
-<td align="left" colspan="1">Women</td>
-<td align="left" colspan="1">Men</td>
-<td align="left" colspan="1">Women</td>
+<th align="left" colspan="1">Age (yr)</th>
+<th align="left" colspan="1">Chest pain, men</th>
+<th align="left" colspan="1">Chest pain, women</th>
+<th align="left" colspan="1">Dyspnea, men</th>
+<th align="left" colspan="1">Dyspnea, women</th>
 </tr>
 <tr>
 <td align="left" colspan="1">30-39</td>
-<td align="left" colspan="1">59</td>
-<td align="left" colspan="1">28</td>
-<td align="left" colspan="1">29</td>
-<td align="left" colspan="1">10</td>
-<td align="left" colspan="1">18</td>
-<td align="left" colspan="1">5</td>
+<td align="left" colspan="1">&#x2264;4</td>
+<td align="left" colspan="1">&#x2264;5</td>
+<td align="left" colspan="1">0</td>
+<td align="left" colspan="1">3</td>
 </tr>
 <tr>
 <td align="left" colspan="1">40-49</td>
-<td align="left" colspan="1">69</td>
-<td align="left" colspan="1">37</td>
-<td align="left" colspan="1">38</td>
-<td align="left" colspan="1">14</td>
-<td align="left" colspan="1">25</td>
-<td align="left" colspan="1">8</td>
+<td align="left" colspan="1">&#x2264;22</td>
+<td align="left" colspan="1">&#x2264;10</td>
+<td align="left" colspan="1">12</td>
+<td align="left" colspan="1">3</td>
 </tr>
 <tr>
 <td align="left" colspan="1">50-59</td>
-<td align="left" colspan="1">77</td>
-<td align="left" colspan="1">47</td>
-<td align="left" colspan="1">49</td>
+<td align="left" colspan="1">&#x2264;32</td>
+<td align="left" colspan="1">&#x2264;13</td>
 <td align="left" colspan="1">20</td>
-<td align="left" colspan="1">34</td>
-<td align="left" colspan="1">12</td>
+<td align="left" colspan="1">9</td>
 </tr>
 <tr>
 <td align="left" colspan="1">60-69</td>
-<td align="left" colspan="1">84</td>
-<td align="left" colspan="1">58</td>
-<td align="left" colspan="1">59</td>
-<td align="left" colspan="1">28</td>
-<td align="left" colspan="1">44</td>
-<td align="left" colspan="1">17</td>
+<td align="left" colspan="1">&#x2264;44</td>
+<td align="left" colspan="1">&#x2264;16</td>
+<td align="left" colspan="1">27</td>
+<td align="left" colspan="1">14</td>
 </tr>
 <tr>
-<td align="left" colspan="1">70-79</td>
-<td align="left" colspan="1">89</td>
-<td align="left" colspan="1">68</td>
-<td align="left" colspan="1">69</td>
-<td align="left" colspan="1">37</td>
-<td align="left" colspan="1">54</td>
-<td align="left" colspan="1">24</td>
-</tr>
-<tr>
-<td align="left" colspan="1">80+</td>
-<td align="left" colspan="1">93</td>
-<td align="left" colspan="1">76</td>
-<td align="left" colspan="1">78</td>
-<td align="left" colspan="1">47</td>
-<td align="left" colspan="1">65</td>
+<td align="left" colspan="1">70+</td>
+<td align="left" colspan="1">&#x2264;52</td>
+<td align="left" colspan="1">&#x2264;27</td>
 <td align="left" colspan="1">32</td>
+<td align="left" colspan="1">12</td>
 </tr>
-</table>
+</table>*Values are for patients with anginal symptoms; the probability is lower if symptoms are less typical. Intermediate or high probability: more than 15&#x0025;, CCTA or stress testing. Low probability: 15&#x0025; or less, no routine testing; consider a coronary artery calcium score or exercise ECG in selected patients. CAD, coronary artery disease; CCTA, coronary CT angiography.
 </feature_body>
 </feature>
 </feature_group>

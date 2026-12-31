@@ -13,16 +13,34 @@ const FILE = path.join(ROOT, 'chapter-draft-moves.json');
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64e6 });
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 const partsOf = xml => buildEditorState(store.convertChapter(xml).chapter).parts.filter(p => p.editable);
-// The bullets whose text differs, part by part; null if bullets or parts were added or removed.
+// Pairs of old and new bullets that differ; a removed bullet is paired with ''. null if the
+// new bullets cannot be explained by changes and removals alone.
+function pairBullets(x, y) {
+  const words = s => new Set(s.replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z]{4,}/g) || []);
+  const alike = (s, t) => { const a = words(s), b = words(t); return [...a].filter(w => b.has(w)).length / Math.max(1, Math.min(a.size, b.size)); };
+  const pairs = [];
+  let j = 0;
+  x.forEach((s, i) => {
+    const spare = (x.length - i) > (y.length - j); // more old bullets left than new ones
+    if (j < y.length && (s === y[j] || !spare || (!y.includes(s) && !x.slice(i + 1).includes(y[j]) && alike(s, y[j]) > 0.6))) {
+      if (s !== y[j]) pairs.push([s, y[j]]);
+      j++;
+    } else pairs.push([`${s}</li>`, '']);
+  });
+  const made = pairs.reduce((h, [from, to]) => h.replace(from, () => to), x.join('</li>'));
+  return j === y.length && made === y.join('</li>') ? pairs : null;
+}
+
+// The bullets whose text differs, part by part; null if bullets or parts were added.
 function textChanges(before, after) {
   const a = partsOf(before), b = partsOf(after), out = [];
   if (a.length !== b.length) return null;
   for (let i = 0; i < a.length; i++) {
     if (a[i].section !== b[i].section || a[i].tag !== b[i].tag) return null;
     if (a[i].html === b[i].html) continue;
-    const x = a[i].html.split('</li>'), y = b[i].html.split('</li>');
-    if (x.length !== y.length) return null;
-    out.push({ section: a[i].section, tag: a[i].tag, pairs: x.map((s, j) => [s, y[j]]).filter(([s, n]) => s !== n) });
+    const pairs = pairBullets(a[i].html.split('</li>'), b[i].html.split('</li>'));
+    if (!pairs) return null;
+    out.push({ section: a[i].section, tag: a[i].tag, pairs });
   }
   return out;
 }
@@ -32,7 +50,7 @@ for (const f of git('diff', '--name-only', '--relative', 'origin/main', '--', 'c
   const id = path.basename(f, '.xml');
   const before = git('show', `origin/main:./${f}`), after = fs.readFileSync(path.join(ROOT, f), 'utf8');
   const text = textChanges(before, after);
-  if (!text) { console.log(`${id}: bullets added or removed; a review in progress will be marked as out of date`); delete moves[id]; continue; }
+  if (!text) { console.log(`${id}: bullets or parts added; a review in progress will be marked as out of date`); delete moves[id]; continue; }
   // Reviews from still earlier files move too, unless text changes would be skipped on the way.
   const earlier = text.length ? [] : [...((moves[id] || {}).from || []), (moves[id] || {}).to];
   const from = [...new Set([...earlier, sha(before)])].filter(h => h && h !== sha(after));
