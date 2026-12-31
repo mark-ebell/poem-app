@@ -637,6 +637,15 @@
 <volume>392</volume>
 <pages>438&#x2013;449.</pages>
 </reference>
+<reference id="pubmed33332150">
+<accessionId id="acc034" href="info:pmid/33332150" />
+<authors>Otto CM, Nishimura RA, Bonow RO, et al.</authors>
+<title>2020 ACC&#x002F;AHA Guideline for the Management of Patients With Valvular Heart Disease: A Report of the American College of Cardiology&#x002F;American Heart Association Joint Committee on Clinical Practice Guidelines.</title>
+<source>Circulation</source>
+<pubdate>2021</pubdate>
+<volume>143</volume>
+<pages>e72-e227</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines />
@@ -781,116 +790,72 @@
 </tr>
 <tr>
 <td align="left" colspan="1">Regurgitant volume (mL&#x002F;beat)</td>
-<td align="left" colspan="1">30</td>
+<td align="left" colspan="1">&lt;30</td>
 <td align="left" colspan="1">30-59</td>
 <td align="left" colspan="1">&#x2265;60</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Regurgitant fraction (&#x0025;)</td>
-<td align="left" colspan="1">30</td>
+<td align="left" colspan="1">&lt;30</td>
 <td align="left" colspan="1">30-49</td>
 <td align="left" colspan="1">&#x2265;50</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Effective regurgitant orifice area (cm2)</td>
-<td align="left" colspan="1">0.1</td>
+<td align="left" colspan="1">&lt;0.10</td>
 <td align="left" colspan="1">0.1-0.29</td>
 <td align="left" colspan="1">&#x2265;0.3</td>
 </tr>
 </table>AI, aortic insufficiency; PHT, pressure half-time; LVOT, left ventricular outflow tract; CSA, cross-sectional area.</feature_body>
 </feature>
 <feature id="table002">
-<caption>ACC&#x002F;AHA Guideline on Vasodilator Therapy in Aortic Insufficiency.</caption>
+<caption>ACC&#x002F;AHA Guideline (2021) on Drug Therapy in Chronic Aortic Insufficiency.<xref ref="pubmed33332150" resource="acc034" /></caption>
 <feature_body>
 <table>
 <tr>
-<th align="left" colspan="1">Class I &#x2013; (evidence or general agreement for use)</th>
+<th align="left" colspan="1">Patients</th>
+<th align="left" colspan="1">Recommendation</th>
 </tr>
 <tr>
-<td align="left" colspan="1">Chronic treatment in patients with severe symptomatic AI who are not surgical candidates.</td>
+<td align="left" colspan="1">Asymptomatic chronic AI with hypertension (systolic blood pressure above 140 mm Hg)</td>
+<td align="left" colspan="1">Treat the hypertension (class 1)</td>
 </tr>
 <tr>
-<td align="left" colspan="1"><strong>Class IIa &#x2013; (weight of evidence is in favor or use)</strong></td>
+<td align="left" colspan="1">Severe AI with symptoms or left ventricular systolic dysfunction, when surgical risk is prohibitive</td>
+<td align="left" colspan="1">ACE inhibitor, angiotensin receptor blocker, and&#x002F;or sacubitril&#x002F;valsartan (class 1)</td>
 </tr>
 <tr>
-<td align="left" colspan="1">Short-term treatment for hemodynamic improvement in patients with severe symptomatic AI before aortic valve (AV) replacement surgery.</td>
+<td align="left" colspan="1">AI without hypertension</td>
+<td align="left" colspan="1">No evidence that vasodilators change the course of the disease</td>
 </tr>
-<tr>
-<td align="left" colspan="1"><strong>Class IIb &#x2013; (efficacy of use less well established)</strong></td>
-</tr>
-<tr>
-<td align="left" colspan="1">Chronic treatment in patients with asymptomatic severe AI and left ventricular (LV) dilatation but with normal LV systolic function.</td>
-</tr>
-<tr>
-<td align="left" colspan="1"><strong>Class III &#x2013; (therapy is not useful or may result in harm)</strong></td>
-</tr>
-<tr>
-<td align="left" colspan="1">Chronic treatment in asymptomatic mild-moderate AI with normal LV systolic function. Chronic treatment in patients who are candidates for AV replacement surgery.</td>
-</tr>
-</table>Data from Bonow RO, Carabello BA, Chatterjee K, et al. ACC&#x002F;AGA 2006 guidelines for the management of patients with valvular heart disease. A report for the American College of Cardiology&#x002F;American Heart Association Task Force on Practice Guidelines.&#x00A0;<em>Circulation</em> 2006;<strong>114</strong>:e84&#x2013;e231.<xref ref="pubmed16880336" resource="acc006" />
+</table>AI, aortic insufficiency; ACE, angiotensin-converting enzyme.
 </feature_body>
 </feature>
 <feature id="table003">
-<caption>Clinical and Echocardiographic Surveillance for Asymptomatic Patients with Chronic Aortic Insufficiency.</caption>
+<caption>Clinical and Echocardiographic Surveillance for Asymptomatic Patients with Chronic Aortic Insufficiency.<xref ref="pubmed33332150" resource="acc034" /></caption>
 <feature_body>
 <table>
 <tr>
-<th align="left" colspan="1">&#x00A0;</th>
-<th align="left" colspan="1">LV Dimensions</th>
-<th align="left" colspan="1">Stable LV Dimensions?</th>
+<th align="left" colspan="1">Severity</th>
 <th align="left" colspan="1">Clinical Evaluation</th>
 <th align="left" colspan="1">Echocardiogram</th>
 </tr>
 <tr>
 <td align="left" colspan="1">Mild AI</td>
-<td align="left" colspan="1">&#x2013;</td>
-<td align="left" colspan="1">&#x2013;</td>
 <td align="left" colspan="1">Annual</td>
-<td align="left" colspan="1">Every 2-3 y</td>
+<td align="left" colspan="1">Every 3-5 y</td>
+</tr>
+<tr>
+<td align="left" colspan="1">Moderate AI</td>
+<td align="left" colspan="1">Annual</td>
+<td align="left" colspan="1">Every 1-2 y</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Severe AI</td>
-<td align="left" colspan="1">SD &lt; 45 mm or DD &lt; 60 mm</td>
-<td align="left" colspan="1">Yes</td>
 <td align="left" colspan="1">Every 6-12 mo</td>
-<td align="left" colspan="1">Every 12 mo</td>
+<td align="left" colspan="1">Every 6-12 mo; more often if the left ventricle is enlarging</td>
 </tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">SD &lt; 45 mm or DD &lt; 60 mm</td>
-<td align="left" colspan="1">No</td>
-<td align="left" colspan="1">Reevaluate</td>
-<td align="left" colspan="1">Every 3 mo</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">SD 45-50 mm or DD 60-70 mm</td>
-<td align="left" colspan="1">Yes</td>
-<td align="left" colspan="1">Every 6 mo</td>
-<td align="left" colspan="1">Every 12 mo</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">SD 45-50 mm or DD 60-70 mm</td>
-<td align="left" colspan="1">No</td>
-<td align="left" colspan="1">Reevaluate</td>
-<td align="left" colspan="1">Every 3 mo</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">SD 50-55 mm or DD 70-75 mm</td>
-<td align="left" colspan="1">Yes</td>
-<td align="left" colspan="1">Every 6 mo*</td>
-<td align="left" colspan="1">Every 6 mo</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">SD 50-55 mm or DD 70-75 mm</td>
-<td align="left" colspan="1">No</td>
-<td align="left" colspan="1">Reevaluate*</td>
-<td align="left" colspan="1">Every 3 mo</td>
-</tr>
-</table>*Consider hemodynamic response to exercise. If abnormal, consider AV replacement. LV, left ventricle; SD, end-systolic dimension; DD, end-diastolic dimension. Data from the Bonow RO, Carabello BA, Chatterjee K, et al. ACC&#x002F;AGA 2006 guidelines for the management of patients with valvular heart disease. A report for the American College of Cardiology&#x002F;American Heart Association Task Force on Practice Guidelines. <em>Circulation</em> 2006;<strong>114</strong>:e84&#x2013;e231.<xref ref="pubmed16880336" resource="acc006" />
+</table>AI, aortic insufficiency.
 </feature_body>
 </feature>
 </feature_group>

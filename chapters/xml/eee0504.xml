@@ -796,6 +796,15 @@
 <volume>388</volume>
 <pages>1002&#x2013;1014.</pages>
 </reference>
+<reference id="pubmed25439696">
+<accessionId id="acc047" href="info:pmid/25439696" />
+<authors>Rajkumar SV, Dimopoulos MA, Palumbo A, et al.</authors>
+<title>International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma.</title>
+<source>Lancet Oncol</source>
+<pubdate>2014</pubdate>
+<volume>15</volume>
+<pages>e538-48</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines />
@@ -862,11 +871,20 @@
 <feature_group>
 <feature id="table001">
 <caption>Diagnostic Criteria for MM.</caption>
-<feature_body>All 3 criteria are required for a diagnosis: <list style="1">
-<listitem>Monoclonal plasma cells in the bone marrow (10&#x0025; or greater and&#x002F;or presence of a biopsy proven plasmacytoma).</listitem>
-<listitem>Monoclonal protein present in the serum and&#x002F;or urine.</listitem>
-<listitem>Myeloma-related organ dysfunction (serum calcium &gt;10.5 mg&#x002F;L or upper limit of normal, serum creatinine greater than 2 mg&#x002F;dL, hemoglobin &lt;10 g&#x002F;dL or 2 g less than normal, lytic bone lesions, or osteoporosis).</listitem>
-</list>Data from Durie BG, Kyle RA, Belch A, et al. Myeloma management guidelines: a consensus report from the Scientific Advisors of the International Myeloma Foundation. <em>Hematol J</em> 2003;<strong>4</strong>:379&#x2013;398.</feature_body>
+<feature_body>
+Both are required: <list style="1">
+<listitem>Clonal plasma cells 10&#x0025; or higher in the bone marrow or a biopsy-proven plasmacytoma.</listitem>
+<listitem>One or more myeloma-defining events: <list style="bulleted">
+<listitem>Serum calcium &gt;11 mg&#x002F;dL or more than 1 mg&#x002F;dL above the upper limit of normal</listitem>
+<listitem>Serum creatinine greater than 2 mg&#x002F;dL or creatinine clearance below 40 mL&#x002F;min</listitem>
+<listitem>Hemoglobin &lt;10 g&#x002F;dL or more than 2 g&#x002F;dL below normal</listitem>
+<listitem>One or more lytic bone lesions</listitem>
+<listitem>Clonal marrow plasma cells 60&#x0025; or higher</listitem>
+<listitem>Involved-to-uninvolved serum free light chain ratio of 100 or higher (involved chain at least 100 mg&#x002F;L)</listitem>
+<listitem>More than one focal lesion of 5 mm or larger on MRI</listitem>
+</list></listitem>
+</list>A monoclonal protein is not required. Data from Rajkumar SV, et al. <em>Lancet Oncol</em> 2014;<strong>15</strong>:e538&#x2013;e548.<xref ref="pubmed25439696" resource="acc047" />
+</feature_body>
 </feature>
 </feature_group>
 </topic>

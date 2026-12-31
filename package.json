@@ -14,6 +14,7 @@
     "mesh": "node mesh.js",
     "mesh-synonyms": "node build-mesh-synonyms.js",
     "saved-figures": "node scripts/saved-figures.js",
+    "chapter-draft-moves": "node scripts/chapter-draft-moves.js",
     "chapter-drafts": "node scripts/chapter-drafts.js",
     "build-chapters": "node build-chapters.js",
     "build-calculators": "node calculator-build.js",

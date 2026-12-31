@@ -161,6 +161,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 try { require('./remove-duplicate-poems').removeDuplicatePoems(); } catch (err) { console.error('Removing duplicate POEMs failed', err); }
 
+// Chapter reviews in progress follow chapter files whose read-only parts changed in this deploy.
+try {
+  const moved = require('./chapter-draft-moves').moveDrafts();
+  if (moved.length) console.log(`Chapter reviews moved to the new files: ${moved.join(', ')}`);
+} catch (err) { console.warn(`Chapter reviews could not be moved to the new files: ${err.message}`); }
+
 app.listen(PORT, () => {
   console.log(`InfoRetriever running at http://localhost:${PORT}`);
   // AI help with searching: collect enrichment batches (and send new items daily, once a first

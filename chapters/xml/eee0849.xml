@@ -425,6 +425,15 @@
 <volume>8</volume>
 <pages>e253063.</pages>
 </reference>
+<reference id="pubmed39534969">
+<accessionId id="acc020" href="info:pmid/39534969" />
+<authors>Jone PN, Tremoulet A, Choueiter N, et al.</authors>
+<title>Update on Diagnosis and Management of Kawasaki Disease: A Scientific Statement From the American Heart Association.</title>
+<source>Circulation</source>
+<pubdate>2024</pubdate>
+<volume>150</volume>
+<pages>e481-e500</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines />
@@ -535,7 +544,7 @@
 <tr>
 <td align="left" colspan="1">5. Cervical lymphadenopathy &#x2265;1.5 cm (usually unilateral)</td>
 </tr>
-</table>
+</table>With 4 or more criteria, the diagnosis can be made on day 4 of fever.<xref ref="pubmed28356445" resource="acc015" /><xref ref="pubmed39534969" resource="acc020" />
 </feature_body>
 </feature>
 <feature id="table002">
@@ -564,7 +573,7 @@
 <td align="left" colspan="1">Elevation of alanine aminotransferase</td>
 </tr>
 <tr>
-<td align="left" colspan="1">Platelets &#x2265;450,000 mm<sup>3</sup></td>
+<td align="left" colspan="1">Platelets 450,000&#x002F;mm<sup>3</sup> or more after day 7 of fever</td>
 </tr>
 <tr>
 <td align="left" colspan="1">White blood cell count &#x2265;15,000 mm<sup>3</sup></td>
@@ -576,55 +585,56 @@
 </feature_body>
 </feature>
 <feature id="table003">
-<caption>Risk Stratification and Long-Term Management of KD Guideline 6180.</caption>
+<caption>Risk Stratification and Long-Term Management of KD (AHA 2024).<xref ref="pubmed39534969" resource="acc020" /></caption>
 <feature_body>
 <table>
 <tr>
-<th align="left" colspan="1">Risk Level</th>
+<th align="left" colspan="1">Risk level (largest coronary Z score)</th>
 <th align="left" colspan="1">Management</th>
 </tr>
 <tr>
-<td align="left" colspan="1">I. No coronary artery changes</td>
+<td align="left" colspan="1">1. No involvement (Z score always &lt;2)</td>
 <td align="left" colspan="1"><list style="bulleted">
-<listitem>No aspirin therapy or restricted physical activity following the initial 6-8 weeks of treatment</listitem>
-<listitem>Assessment and cardiovascular risk counseling every 5 years</listitem>
+<listitem>Low-dose aspirin for 6 weeks, then stop</listitem>
+<listitem>Echocardiogram 1 to 2 weeks after discharge; may discharge from cardiology between 4 weeks and 1 year</listitem>
+<listitem>Physical activity counseling at every visit</listitem>
 </list></td>
 </tr>
 <tr>
-<td align="left" colspan="1">II. Coronary arteries show transient changes that have resolved by 6-8 weeks</td>
+<td align="left" colspan="1">2. Dilation only (Z score 2 to &lt;2.5)</td>
 <td align="left" colspan="1"><list style="bulleted">
-<listitem>No aspirin therapy or restricted physical activity after the initial 6-8 weeks of treatment</listitem>
-<listitem>Assessment and cardiovascular risk counseling every 3-5 years</listitem>
+<listitem>Low-dose aspirin for 6 weeks; stop if the coronary arteries are then normal</listitem>
+<listitem>Follow-up at 1 to 2 weeks and 1 year; discharge after 1 year if normal, or assess every 2 to 5 years if dilation persists</listitem>
 </list></td>
 </tr>
 <tr>
-<td align="left" colspan="1">III. Small or medium-sized aneurysms in a major coronary artery</td>
+<td align="left" colspan="1">3. Small aneurysm (Z score 2.5 to &lt;5)</td>
 <td align="left" colspan="1"><list style="bulleted">
-<listitem>Long-term therapy with low-dose aspirin</listitem>
-<listitem>Annual echocardiogram and electrocardiogram by a pediatric cardiologist</listitem>
-<listitem>Recommendations for physical activity will be guided by stress testing with myocardial perfusion imaging every 2 years in patients older than 10 years</listitem>
-<listitem>Patients on aspirin therapy should avoid high-impact and collision sports</listitem>
+<listitem>Low-dose aspirin; no anticoagulant</listitem>
+<listitem>Follow-up within 1 week, at 6 weeks, 6 months, and 12 months, then yearly</listitem>
+<listitem>Assess for inducible ischemia every 3 to 5 years</listitem>
 </list></td>
 </tr>
 <tr>
-<td align="left" colspan="1">IV. One or more giant aneurysms or complex aneurysms within the same coronary artery</td>
+<td align="left" colspan="1">4. Medium aneurysm (Z score 5 to &lt;10, and &lt;8 mm)</td>
 <td align="left" colspan="1"><list style="bulleted">
-<listitem>Long-term therapy with low-dose aspirin</listitem>
-<listitem>Addition of anticoagulation therapy with warfarin or low-molecular-weight heparin</listitem>
-<listitem>Biannual echocardiogram and electrocardiogram</listitem>
-<listitem>Annual stress testing with myocardial perfusion imaging</listitem>
-<listitem>Physical activity may be limited to noncontact sports if there is no evidence of stress-induced ischemia</listitem>
-<listitem>Cardiac catheterization 6-12 months after recovery, with followup angiography if ischemia is present</listitem>
+<listitem>Low-dose aspirin plus clopidogrel; no anticoagulant</listitem>
+<listitem>Follow-up within 1 week, at 6 weeks, 3, 6, and 12 months, then yearly</listitem>
+<listitem>Assess for inducible ischemia every 2 to 5 years</listitem>
+<listitem>Consider restricting contact sports</listitem>
 </list></td>
 </tr>
 <tr>
-<td align="left" colspan="1">V. Coronary artery obstruction</td>
+<td align="left" colspan="1">5. Large or giant aneurysm (Z score 10 or more, or 8 mm or more)</td>
 <td align="left" colspan="1"><list style="bulleted">
-<listitem>Management is the same as in risk level IV</listitem>
-<listitem>Beta blockers should be considered to reduce myocardial oxygen consumption</listitem>
+<listitem>Low-dose aspirin, plus warfarin, low-molecular-weight heparin, or a direct oral anticoagulant; clopidogrel may also be considered</listitem>
+<listitem>Follow-up within 1 week, at 6 weeks, 3, 6, 9, and 12 months, then every 6 to 12 months</listitem>
+<listitem>Assess for inducible ischemia every 6 to 12 months</listitem>
+<listitem>Consider coronary CT angiography within 2 to 6 months</listitem>
+<listitem>Restrict contact sports</listitem>
 </list></td>
 </tr>
-</table>
+</table>Management may be reduced if an aneurysm regresses. Beta blockers and statins may be considered for levels 4 and 5.
 </feature_body>
 </feature>
 </feature_group>

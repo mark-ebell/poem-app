@@ -779,6 +779,15 @@
 <volume>389</volume>
 <pages>1851&#x2013;1861.</pages>
 </reference>
+<reference id="pubmed29092098">
+<accessionId id="acc047" href="info:pmid/29092098" />
+<authors>Perrier ND, Brierley JD, Tuttle RM.</authors>
+<title>Differentiated and anaplastic thyroid carcinoma: Major changes in the American Joint Committee on Cancer eighth edition cancer staging manual.</title>
+<source>CA Cancer J Clin</source>
+<pubdate>2018</pubdate>
+<volume>68</volume>
+<pages>55-63</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines>
@@ -904,8 +913,12 @@
 <td align="left" colspan="1">Tumor size 2 cm to 4 cm</td>
 </tr>
 <tr>
-<td align="left" colspan="1">T3</td>
-<td align="left" colspan="1">Tumor size &gt;4 cm, limited to thyroid or with minimal extrathyroidal extension</td>
+<td align="left" colspan="1">T3a</td>
+<td align="left" colspan="1">Tumor size &gt;4 cm, limited to thyroid</td>
+</tr>
+<tr>
+<td align="left" colspan="1">T3b</td>
+<td align="left" colspan="1">Tumor of any size with gross extrathyroidal extension into strap muscles only</td>
 </tr>
 <tr>
 <td align="left" colspan="1">T4a</td>
@@ -925,15 +938,15 @@
 </tr>
 <tr>
 <td align="left" colspan="1">N0</td>
-<td align="left" colspan="1">No metastatic lymph modes</td>
+<td align="left" colspan="1">No metastatic lymph nodes</td>
 </tr>
 <tr>
 <td align="left" colspan="1">N1a</td>
-<td align="left" colspan="1">Metastases to pretracheal, paratracheal, and prelaryngeal lymph nodes</td>
+<td align="left" colspan="1">Metastases to pretracheal, paratracheal, prelaryngeal, or upper mediastinal lymph nodes (levels VI and VII)</td>
 </tr>
 <tr>
 <td align="left" colspan="1">N1b</td>
-<td align="left" colspan="1">Metastases to unilateral, bilateral, contralateral cervical or superior mediastinal nodes</td>
+<td align="left" colspan="1">Metastases to unilateral, bilateral, or contralateral lateral neck nodes (levels I to V) or retropharyngeal nodes</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Nx</td>
@@ -956,72 +969,44 @@
 <td align="left" colspan="1">Metastases not assessed</td>
 </tr>
 <tr>
-<td align="left" colspan="2"><strong>Stages: Patient younger than 45 years</strong></td>
+<td align="left" colspan="2"><strong>Stages: Patient younger than 55 years</strong></td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage I</td>
-<td align="left" colspan="1">Any T, any N, MO</td>
+<td align="left" colspan="1">Any T, any N, M0</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage II</td>
 <td align="left" colspan="1">Any T, any N, M1</td>
 </tr>
 <tr>
-<td align="left" colspan="2"><strong>Stages: Patient 45 years or older</strong></td>
+<td align="left" colspan="2"><strong>Stages: Patient 55 years or older</strong></td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage I</td>
-<td align="left" colspan="1">T1, N0, M0</td>
+<td align="left" colspan="1">T1 or T2, N0 or NX, M0</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage II</td>
-<td align="left" colspan="1">T2, N0, M0</td>
+<td align="left" colspan="1">T1 or T2, N1, M0</td>
+</tr>
+<tr>
+<td align="left" colspan="1">&#x00A0;</td>
+<td align="left" colspan="1">T3a or T3b, any N, M0</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage III</td>
-<td align="left" colspan="1">T3, N0, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T1, N1a, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T2, N1a, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T3, N1a, M0</td>
+<td align="left" colspan="1">T4a, any N, M0</td>
 </tr>
 <tr>
 <td align="left" colspan="1">Stage IVA</td>
-<td align="left" colspan="1">T4a, N0, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T1, N1b, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T2, N1b, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T3, N1b, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0;</td>
-<td align="left" colspan="1">T4a, N1b, M0</td>
-</tr>
-<tr>
-<td align="left" colspan="1">Stage IVB</td>
 <td align="left" colspan="1">T4b, any N, M0</td>
 </tr>
 <tr>
-<td align="left" colspan="1">Stage IVC</td>
+<td align="left" colspan="1">Stage IVB</td>
 <td align="left" colspan="1">Any T, any N, M1</td>
 </tr>
-</table>Greene FL. <em>AJCC Cancer Staging Manual.</em> 6th ed. New York: Springer-Verlag Inc; 2002.<xref ref="book9780387952710" />
+</table>Based on the <em>AJCC Cancer Staging Manual</em>, 8th edition.<xref ref="pubmed29092098" resource="acc047" />
 </feature_body>
 </feature>
 </feature_group>

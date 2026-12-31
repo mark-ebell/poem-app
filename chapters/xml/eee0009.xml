@@ -1373,6 +1373,15 @@
 <volume>386</volume>
 <pages>1591&#x2013;1602</pages>
 </reference>
+<reference id="pubmed34709879">
+<accessionId id="acc091" href="info:pmid/34709879" />
+<authors>Gulati M, Levy PD, Mukherjee D, et al.</authors>
+<title>2021 AHA&#x002F;ACC&#x002F;ASE&#x002F;CHEST&#x002F;SAEM&#x002F;SCCT&#x002F;SCMR Guideline for the Evaluation and Diagnosis of Chest Pain: A Report of the American College of Cardiology&#x002F;American Heart Association Joint Committee on Clinical Practice Guidelines.</title>
+<source>Circulation</source>
+<pubdate>2021</pubdate>
+<volume>144</volume>
+<pages>e368-e454</pages>
+</reference>
 </References>
 <Web_Sites />
 <Guidelines>
@@ -1737,107 +1746,56 @@
 </feature_body>
 </feature>
 <feature id="table003">
-<caption>Pretest Probability* of Coronary Artery Disease by Age, Sex, and Symptom Status (from 2013 ESC guidelines).<xref ref="pubmed23996286" resource="acc061" />
-</caption>
+<caption>Pretest Probability* (&#x0025;) of Obstructive Coronary Artery Disease by Age, Sex, and Symptoms (2021 AHA&#x002F;ACC guideline).<xref ref="pubmed34709879" resource="acc091" /></caption>
 <feature_body>
 <table>
 <tr>
-<th align="center" colspan="1">Age (yr)<sup>&#x2020;</sup>
-</th>
-<th align="center" colspan="1">Sex </th>
-<th align="center" colspan="1">Typical&#x002F;Definite Angina Pectoris </th>
-<th align="center" colspan="1">Atypical&#x002F;Probable Angina Pectoris </th>
-<th align="center" colspan="1">Nonanginal Chest Pain </th>
+<th align="left" colspan="1">Age (yr)</th>
+<th align="left" colspan="1">Chest pain, men</th>
+<th align="left" colspan="1">Chest pain, women</th>
+<th align="left" colspan="1">Dyspnea, men</th>
+<th align="left" colspan="1">Dyspnea, women</th>
 </tr>
 <tr>
-<td align="left" colspan="1">30-39 </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">59 </td>
-<td align="left" colspan="1">29 </td>
-<td align="left" colspan="1">18 </td>
+<td align="left" colspan="1">30-39</td>
+<td align="left" colspan="1">&#x2264;4</td>
+<td align="left" colspan="1">&#x2264;5</td>
+<td align="left" colspan="1">0</td>
+<td align="left" colspan="1">3</td>
 </tr>
 <tr>
-<td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">28 </td>
-<td align="left" colspan="1">10 </td>
-<td align="left" colspan="1">5 </td>
+<td align="left" colspan="1">40-49</td>
+<td align="left" colspan="1">&#x2264;22</td>
+<td align="left" colspan="1">&#x2264;10</td>
+<td align="left" colspan="1">12</td>
+<td align="left" colspan="1">3</td>
 </tr>
 <tr>
-<td align="left" colspan="1">40-49 </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">69 </td>
-<td align="left" colspan="1">38 </td>
-<td align="left" colspan="1">25 </td>
+<td align="left" colspan="1">50-59</td>
+<td align="left" colspan="1">&#x2264;32</td>
+<td align="left" colspan="1">&#x2264;13</td>
+<td align="left" colspan="1">20</td>
+<td align="left" colspan="1">9</td>
 </tr>
 <tr>
-<td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">37 </td>
-<td align="left" colspan="1">14 </td>
-<td align="left" colspan="1">8 </td>
+<td align="left" colspan="1">60-69</td>
+<td align="left" colspan="1">&#x2264;44</td>
+<td align="left" colspan="1">&#x2264;16</td>
+<td align="left" colspan="1">27</td>
+<td align="left" colspan="1">14</td>
 </tr>
 <tr>
-<td align="left" colspan="1">50-59 </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">77 </td>
-<td align="left" colspan="1">49 </td>
-<td align="left" colspan="1">34 </td>
+<td align="left" colspan="1">70+</td>
+<td align="left" colspan="1">&#x2264;52</td>
+<td align="left" colspan="1">&#x2264;27</td>
+<td align="left" colspan="1">32</td>
+<td align="left" colspan="1">12</td>
 </tr>
-<tr>
-<td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">47 </td>
-<td align="left" colspan="1">20 </td>
-<td align="left" colspan="1">12 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">60-69 </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">84 </td>
-<td align="left" colspan="1">59 </td>
-<td align="left" colspan="1">44 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">58 </td>
-<td align="left" colspan="1">28 </td>
-<td align="left" colspan="1">17 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">70-79 </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">89 </td>
-<td align="left" colspan="1">69 </td>
-<td align="left" colspan="1">54 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">
-</td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">68 </td>
-<td align="left" colspan="1">37 </td>
-<td align="left" colspan="1">24 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">80+ </td>
-<td align="left" colspan="1">Male </td>
-<td align="left" colspan="1">93 </td>
-<td align="left" colspan="1">78 </td>
-<td align="left" colspan="1">65 </td>
-</tr>
-<tr>
-<td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Female </td>
-<td align="left" colspan="1">76 </td>
-<td align="left" colspan="1">47 </td>
-<td align="left" colspan="1">32 </td>
-</tr>
-</table>*High probability: &#x003E;85&#x0025;, assume patient has stable coronary artery disease. Intermediate probability: 15&#x0025;-85&#x0025;, non-invasive imaging based test for ischemia (optionally exercise ECG if risk &lt; 65&#x0025;); Low probability: &lt;15&#x0025;, testing for CAD not routinely recommended by ESC guidelines.</feature_body>
+</table>*Values are for patients with anginal symptoms; the probability is lower if symptoms are less typical. Intermediate or high probability: more than 15&#x0025;, CCTA or stress testing. Low probability: 15&#x0025; or less, no routine testing; consider a coronary artery calcium score or exercise ECG in selected patients. CAD, coronary artery disease; CCTA, coronary CT angiography.
+</feature_body>
 </feature>
 <feature id="table004">
-<caption>Noninvasive Testing.</caption>
+<caption>Noninvasive Testing.<xref ref="pubmed34709879" resource="acc091" /></caption>
 <feature_body>
 <table>
 <tr>
@@ -1847,25 +1805,25 @@
 </tr>
 <tr>
 <td align="left" colspan="1">
-<strong>Intermediate pretest probability of CAD</strong>
+<strong>Intermediate or high pretest probability of CAD</strong>
 </td>
 <td align="left" colspan="1">Normal </td>
-<td align="left" colspan="1">Nonenhanced exercise tolerance test </td>
+<td align="left" colspan="1">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
 <td align="left" colspan="1">Changes not listed below </td>
-<td align="left" colspan="1">Nonenhanced exercise tolerance test </td>
+<td align="left" colspan="1">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
 <td align="left" colspan="1">Complete RBBB </td>
-<td align="left" colspan="1">Nonenhanced exercise tolerance test </td>
+<td align="left" colspan="1">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">&lt;1 mm ST depression </td>
-<td align="left" colspan="1">Nonenhanced exercise tolerance test </td>
+<td align="left" colspan="1">0.5 mm or less of ST depression </td>
+<td align="left" colspan="1">CCTA or stress test (exercise ECG is reasonable; stress imaging is more accurate) </td>
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
@@ -1874,7 +1832,7 @@
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">&#x003E;1 mm ST depression </td>
+<td align="left" colspan="1">More than 0.5 mm of ST depression, left ventricular hypertrophy, or taking digoxin </td>
 <td align="left" colspan="1">Exercise myocardial perfusion imaging <em>or</em> exercise echocardiography </td>
 </tr>
 <tr>
@@ -1884,7 +1842,7 @@
 </tr>
 <tr>
 <td align="left" colspan="1">&#x00A0; </td>
-<td align="left" colspan="1">Electronically ventricular pacing </td>
+<td align="left" colspan="1">Electronic ventricular pacing </td>
 <td align="left" colspan="1">Exercise myocardial perfusion imaging </td>
 </tr>
 <tr>
