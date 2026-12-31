@@ -2113,7 +2113,17 @@
       ],
       [
         "<url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n</figure_group>",
-        "<url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n<figure id=\"fig002\">\n<caption>Reported Cases of Lyme Disease, United States, 2023. Each dot is one case, placed at random in the patient&#x0027;s county of residence, which may not be where the infection was acquired.</caption>\n<graphic href=\"eee0321-lyme-cases-2023.jpg\" />\n<caption_detail>Source: Centers for Disease Control and Prevention (public domain). <url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n</figure_group>"
+        "<url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n<figure id=\"fig002\">\n<caption>Reported Cases of Lyme Disease, United States, 2023.</caption>\n<graphic href=\"eee0321-lyme-cases-2023.jpg\" />\n<caption_detail>Each dot is one case, placed at random in the patient&#x0027;s county of residence, which may not be where the infection was acquired. Source: Centers for Disease Control and Prevention (public domain). <url>https://www.cdc.gov/lyme/</url></caption_detail>\n</figure>\n</figure_group>"
+      ]
+    ]
+  },
+  {
+    "chapter": "eee0909",
+    "note": "Mark Ebell, 2026-12-30: placeholder text and EE+ address replaced by a link to the CRAFFT tool",
+    "replace": [
+      [
+        "(INSERT LINK TO EE+ CALCULATOR <resourceLink href=\"info:wiley/eep-rule/371\">https:&#x002F;&#x002F;www.essentialevidenceplus.com&#x002F;content&#x002F;rules&#x002F;371</resourceLink>)",
+        "(<resourceLink href=\"info:wiley/eep-rule/371\">CRAFFT calculator</resourceLink>)"
       ]
     ]
   }

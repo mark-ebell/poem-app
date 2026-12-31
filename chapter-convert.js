@@ -397,6 +397,12 @@ class Chapter {
     if (tag === 'resourceLink') { // a named link to an EE+ decision rule: to its risk score (routes/chapters.js)
       const rule = /^info:wiley\/eep-rule\/(\d+)/.exec(attr(c, 'href') || '');
       if (rule) return `<a href="#" class="tool-link tool-named" data-rule="${rule[1]}">${this.inline(c)}</a>`;
+      // To another chapter, or to a test's calculator (retired-links.js puts the addresses of
+      // the old EE+ website in this form).
+      const topic = /^info:wiley\/eep-topic\/(\d+)/.exec(attr(c, 'href') || '');
+      if (topic) return `<a href="#" class="chapter-link" data-chapter="eee${topic[1].padStart(4, '0')}">${this.inline(c)}</a>`;
+      const test = /^info:wiley\/eep-dx\/(\d+)/.exec(attr(c, 'href') || '');
+      if (test && this.calcLabels.tests.get(Number(test[1]))) return `<a href="#" class="calc-link calc-named" data-calc="tests" data-num="${test[1]}">${this.inline(c)}</a>`;
       return this.inline(c);
     }
     if (tag === 'resource') { // older chapters: an inline link with a PMID

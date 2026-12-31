@@ -107,6 +107,12 @@ class Writer {
     if (tag === 'a' && cls.includes('tool-named')) { // a named link to a risk score (an EE+ decision rule)
       const e = this.el('resourceLink', { href: `info:wiley/eep-rule/${data.rule}` }); kids(e); parent.appendChild(e); return;
     }
+    if (tag === 'a' && cls.includes('chapter-link')) { // a link to another chapter
+      const e = this.el('resourceLink', { href: `info:wiley/eep-topic/${Number(String(data.chapter).replace(/\D/g, ''))}` }); kids(e); parent.appendChild(e); return;
+    }
+    if (tag === 'a' && cls.includes('calc-named')) { // a named link to a test's calculator
+      const e = this.el('resourceLink', { href: `info:wiley/eep-dx/${data.num}` }); kids(e); parent.appendChild(e); return;
+    }
     if (tag === 'a' && cls.includes('tool-link')) return; // a risk score's name: written with its citation (data-label)
     if (tag === 'a' && data.key && data.label) {
       oneSpace(); // a risk score's name and citation (the name itself is not written)

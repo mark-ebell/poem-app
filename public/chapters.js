@@ -467,7 +467,7 @@ function renderChapter(c) {
       content.innerHTML = p.html; // prepared by build_chapters.py from escaped text
       markCiteRuns(content);
       // Calculator lists (History and physical tests, Diagnostic tests): a Summary data button after each.
-      for (const a of content.querySelectorAll('a.calc-link[data-calc][data-num]')) a.after(summaryButton(a.dataset.calc, a.dataset.num));
+      for (const a of content.querySelectorAll('a.calc-link[data-calc][data-num]:not(.calc-named)')) a.after(summaryButton(a.dataset.calc, a.dataset.num));
       part.appendChild(content);
       body.appendChild(part);
     }
@@ -588,6 +588,7 @@ function onChapterClick(e) {
   if (t.dataset.fig) { e.preventDefault(); showFigure(t.dataset.fig); return; }
   if (t.dataset.figImage) { e.preventDefault(); showFigureImage(t.dataset.figImage); return; }
   if (t.dataset.table) { e.preventDefault(); showTable(t.dataset.table); return; }
+  if (t.dataset.chapter) { e.preventDefault(); closeInfo(); openChapter(t.dataset.chapter); return; }
   if (t.dataset.tool) { e.preventDefault(); closeInfo(); hooks.openRiskScore(t.dataset.tool); return; }
   const href = t.getAttribute('href') || '';
   if (href.startsWith('#ref-')) {
