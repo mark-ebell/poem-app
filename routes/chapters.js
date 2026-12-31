@@ -13,7 +13,8 @@ const router = express.Router();
 // Links to EE+ decision rules (chapter-convert.js: class "tool-link", data-rule = the EE+
 // number) become links to the risk score that replaced the rule, with its current name; a
 // rule with no risk score here (retired) keeps its name as plain text.
-const riskScoreFor = ee => [...require('./tools').tools.values()].find(t => String(t.eeId) === String(ee));
+// (Scores EE+ never had are linked by their id.)
+const riskScoreFor = ee => [...require('./tools').tools.values()].find(t => String(t.eeId) === String(ee) || t.id === String(ee));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function linkRiskScores(value) {
   if (typeof value === 'string') {
@@ -31,7 +32,7 @@ function linkRiskScores(value) {
         return tool ? ` <a href="#" class="tool-link tool-ref" data-rule="${ee}" data-tool="${esc(tool.id)}">${label}</a>` : '';
       })
       // A named link: the chapter's own words, linked.
-      .replace(/<a href="#" class="tool-link tool-named" data-rule="(\d+)">([\s\S]*?)<\/a>/g, (m, ee, text) => {
+      .replace(/<a href="#" class="tool-link tool-named" data-rule="([\w-]+)">([\s\S]*?)<\/a>/g, (m, ee, text) => {
         const tool = find(ee);
         return tool ? `<a href="#" class="tool-link tool-named" data-rule="${ee}" data-tool="${esc(tool.id)}">${text}</a>` : text;
       });

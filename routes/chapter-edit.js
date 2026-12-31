@@ -10,6 +10,8 @@ const planner = require('../chapter-plan');
 const schedule = require('../chapter-schedule');
 const batches = require('../chapter-batch');
 const library = require('../chapter-library');
+const calculatorData = require('../calculator-data');
+const { loadCalculatorLabels } = require('../chapter-convert');
 const { writeChapterXml, writeAlgorithm, removeAlgorithm, newFigureId, formatAuthors } = require('../chapter-xml-write');
 
 const router = express.Router();
@@ -120,6 +122,35 @@ router.get('/refs/poems', (req, res) => {
       short: `${r.title} (POEM, ${r.publication_date}). ${r.reference}`
     }))
   });
+});
+
+// Risk scores and calculators to link to, by words in the name (a calculator also by its tests
+// or findings): up to 40, those whose own name matches first. No words: the first 40.
+router.get('/refs/links', (req, res) => {
+  const words = String(req.query.q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const kind = String(req.query.kind || 'all');
+  const has = text => { const low = text.toLowerCase(); return words.every(w => low.includes(w)); };
+  const found = [];
+  if (kind === 'all' || kind === 'scores') {
+    for (const t of require('./tools').tools.values()) {
+      const name = has(t.title);
+      if (name || has(`${t.title} ${t.subtitle || ''} ${t.id}`)) found.push({ kind: 'score', rule: String(t.eeId || t.id), title: t.title, note: t.subtitle || '', name });
+    }
+  }
+  for (const which of ['signs', 'tests']) {
+    if (kind !== 'all' && kind !== which) continue;
+    const panel = calculatorData.get().panels.find(p => p.key === (which === 'signs' ? 'signsSymptoms' : 'diagnosticTests'));
+    const items = new Map(); // the link's number -> the names of its tests or findings
+    for (const t of panel ? panel.tests : []) (items.get(t.sxdxNum) || items.set(t.sxdxNum, new Set()).get(t.sxdxNum)).add(t.name);
+    for (const [num, title] of loadCalculatorLabels()[which]) {
+      const names = [...(items.get(num) || [])];
+      const name = has(title);
+      const matching = name ? names : names.filter(n => has(`${title} ${n}`));
+      if (matching.length) found.push({ kind: which, num: String(num), title, note: matching.slice(0, 4).join('; ') + (matching.length > 4 ? '; …' : ''), name });
+    }
+  }
+  found.sort((a, b) => b.name - a.name || a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }));
+  res.json({ results: found.slice(0, 40), total: found.length });
 });
 
 // ---------- One chapter ----------

@@ -776,6 +776,12 @@ tr.tc-del > td, tr.tc-del > th, td.tc-del, th.tc-del, .chapter-table-wrap.tc-del
 .ce-tool-group { display: inline-flex; flex-wrap: wrap; gap: 4px; padding-left: 6px; border-left: 1px solid var(--border, #d5dbe1); }
 /* Every typed space shows: a hidden one at the end would put the cursor (and the next letter) before it. */
 .ce-content ins.tc, .ce-content tr.tc-ins > *, .ce-content td.tc-ins, .ce-content th.tc-ins, .ce-content .chapter-table-wrap.tc-ins td, .ce-content .chapter-table-wrap.tc-ins th { white-space: pre-wrap; }
+.ce-sort { align-items: center; }
+.ce-sort-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 0 2px; }
+#linkForm { flex-wrap: wrap; }
+#linkForm input { flex: 1 1 260px; }
+.link-words { display: block; margin-bottom: 12px; }
+.ref-result-note { display: block; color: var(--muted); font-size: 0.82rem; }
 .ce-menu { position: relative; display: inline-block; }
 .ce-menu-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; display: flex; flex-direction: column; min-width: 240px; padding: 4px; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
 .ce-menu-list.hidden { display: none; }
@@ -1251,6 +1257,11 @@ textarea.flag-empty:placeholder-shown { background-color: #fff6d6; border-color:
 .chapter-print-only, .chapter-print-foot { display: none; }
 .to-top { position: fixed; right: 16px; bottom: 20px; z-index: 40; padding: 8px 12px; font-size: 0.85rem; border-radius: 999px; background: #fff; color: var(--accent); border: 1px solid #c7d7fb; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); }
 .to-top:hover:not(:disabled) { background: #eff4ff; }
+/* A risk score or calculator over a chapter: the page alone, without its list or editing buttons. */
+.tool-pop { width: min(860px, 100%); }
+.tool-pop .modal-body { padding: 12px 14px 18px; }
+.tool-pop .card { border: 0; box-shadow: none; padding: 4px 6px 12px; margin: 0; }
+.tool-pop .tool-back, .tool-pop .tool-edit-bar { display: none; }
 body:has(#tabTools:not(.hidden) .tool-result) .to-top { bottom: 130px; } /* above the score's result bar */
 @media print { .to-top { display: none; } }
 @media print {

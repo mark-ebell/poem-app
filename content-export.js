@@ -40,7 +40,7 @@ const csv = rows => `\ufeff${rows.map(r => r.map(v => { const s = String(v === n
 const PRIVATE = ['author_email', 'author_phone_office', 'author_phone_home', 'author_phone_fax', 'author_street1', 'author_street2', 'author_zip'];
 const withoutContacts = xml => PRIVATE.reduce((x, tag) => x.replace(new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`, 'g'), `<${tag} />`), xml);
 const graphicsOf = xml => [...new Set([...xml.matchAll(/<graphic\b[^>]*\bhref="([^"]+)"/g)].map(m => path.basename(m[1])))];
-const rulesOf = xml => [...new Set([...xml.matchAll(/info:wiley\/eep-rule\/(\d+)/g)].map(m => m[1]))];
+const rulesOf = xml => [...new Set([...xml.matchAll(/info:(?:wiley\/eep-rule\/(\d+)|poemsanswers\/risk-score\/([\w-]+))/g)].map(m => m[1] || m[2]))];
 
 // ---------- Algorithms ----------
 // The chapters' algorithms have no image: they are boxes and arrows (<cell>, <path>) in the
@@ -315,12 +315,12 @@ function exportContent(outDir, pick) {
   for (const t of chosen) write('decision tool', t.eeId || '', t.title, '', `decision-tools/${t.id}.html`, toolPage(t), toolCredit(t));
   if (rules.size) {
     const byNumber = new Map([...tools.values()].filter(t => t.eeId).map(t => [String(t.eeId), t]));
-    const rows = [...rules].sort((a, b) => a - b).map(r => {
-      const t = byNumber.get(r);
+    const rows = [...rules].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(r => {
+      const t = byNumber.get(r) || tools.get(r);
       if (t) return [r, t.title, chosen.includes(t) ? 'in this package' : 'available, not in this package', `${t.id}.html`];
       return [r, excluded[r] ? excluded[r].title : '', excluded[r] ? 'retired: please remove or hide the link' : 'unknown', ''];
     });
-    write('lookup table', '', 'Chapter links to decision tools', '', 'decision-tools/tool-links.csv', csv([['Number in chapter link (info:wiley/eep-rule/N)', 'Decision tool', 'Status', 'File'], ...rows]), '');
+    write('lookup table', '', 'Chapter links to decision tools', '', 'decision-tools/tool-links.csv', csv([['Number or name at the end of the chapter link (info:wiley/eep-rule/N, info:poemsanswers/risk-score/NAME)', 'Decision tool', 'Status', 'File'], ...rows]), '');
   }
   fs.writeFileSync(path.join(outDir, 'manifest.csv'), csv([['Type', 'ID', 'Title', 'Action (new, changed, withdrawn)', 'Last updated', 'File', 'Bytes', 'SHA-256', 'Credit line to display'], ...files]));
   return { files, problems, records };

@@ -88,7 +88,7 @@ function renderList() {
 }
 
 // ---------- One tool ----------
-export async function openTool(id, { draft = false } = {}) {
+export async function openTool(id, { draft = false, inPopup = false } = {}) {
   let data;
   const listed = tools.find(t => t.id === id);
   if (listed && listed.draftOnly) draft = true;
@@ -96,7 +96,7 @@ export async function openTool(id, { draft = false } = {}) {
     data = await api(`/tools/${encodeURIComponent(id)}${draft ? '?draft=1' : ''}`);
   } catch (err) {
     alert(err.message);
-    return;
+    return false;
   }
   tool = data.tool;
   editInfo = data.edit || null;
@@ -106,7 +106,8 @@ export async function openTool(id, { draft = false } = {}) {
   changed();
   $('toolsListCard').classList.add('hidden');
   $('toolCard').classList.remove('hidden');
-  window.scrollTo(0, 0);
+  if (!inPopup) window.scrollTo(0, 0);
+  return true;
 }
 
 // Choices start on their default option (the first unless the tool says otherwise); checks unchecked.
@@ -116,7 +117,7 @@ function defaults() {
   return a;
 }
 
-function closeTool() {
+export function closeTool() {
   tool = null;
   $('toolCard').classList.add('hidden');
   $('toolsListCard').classList.remove('hidden');

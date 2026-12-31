@@ -253,7 +253,7 @@ function render() {
 
 // Citations and SORT ratings are single, non-editable units; citations show their number.
 function prepareAtoms(root) {
-  root.querySelectorAll('a.cite, button.sort-tag, a.fig-link, a.table-link, a.tool-link').forEach(a => { a.contentEditable = 'false'; });
+  root.querySelectorAll('a.cite, button.sort-tag, a.fig-link, a.table-link, a.tool-link, a.calc-named').forEach(a => { a.contentEditable = 'false'; });
   root.querySelectorAll('.tc-del:not(del)').forEach(e => { e.contentEditable = 'false'; });
   // Inserted text shows every space and line break (styles.css), so it may hold no stray line breaks.
   root.querySelectorAll('ins').forEach(ins => {
@@ -1092,22 +1092,147 @@ async function insertReference(r) {
     state.newReferences.push(ref);
   }
   $('refModal').classList.add('hidden');
-  const part = partOf(savedRange.startContainer);
-  snapshot(part);
-  const ins = makeMark('ins');
   const a = document.createElement('a');
   a.className = 'cite';
   a.dataset.key = id;
-  a.contentEditable = 'false';
-  ins.append(' ', a);
-  const r2 = savedRange.cloneRange();
-  r2.collapse(false);
-  const inDel = markOf(r2.startContainer, 'del');
-  if (inDel) r2.setStartAfter(inDel), r2.collapse(true);
-  r2.insertNode(ins);
-  placeCaret(ins, 'end');
+  insertUnit(a);
+}
+
+// ---------- Citations, SORT ratings and links, inserted at the cursor ----------
+// Puts one non-editable unit at the cursor (or, with replace, in place of the selected words)
+// as a tracked insertion, with a space on either side where the text needs one.
+function insertUnit(unit, { replace = false } = {}) {
+  const part = partOf(savedRange.startContainer);
+  snapshot(part);
+  let r = savedRange.cloneRange();
+  let change = null;
+  if (replace && !r.collapsed) {
+    const words = r.toString();
+    r = deleteTracked(r, true) || r;
+    const del = markOf(r.startContainer, 'del') || (r.startContainer.nodeType === 1 ? r.startContainer.childNodes[r.startOffset - 1] : null);
+    if (del && del.nodeName === 'DEL' && del.textContent === words) change = del.dataset.change; // one change: these words, now a link
+  }
+  r.collapse(false);
+  const at = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode;
+  const fixed = at.closest('[contenteditable="false"]'); // inside another citation, rating or link
+  if (fixed && part.contains(fixed)) r.setStartAfter(fixed), r.collapse(true);
+  const inDel = markOf(r.startContainer, 'del');
+  if (inDel) r.setStartAfter(inDel), r.collapse(true);
+
+  unit.contentEditable = 'false';
+  const [before, after] = lettersBeside(r);
+  const nodes = [];
+  if (before && !/[\s(]/.test(before)) nodes.push(document.createTextNode(' '));
+  nodes.push(unit);
+  if (after && /[\p{L}\p{N}(]/u.test(after)) nodes.push(document.createTextNode(' '));
+  const own = markOf(r.startContainer, 'ins');
+  const st = structural(r.startContainer);
+  const holder = (own && mine(own)) || (st && isIns(st) && mine(st)) ? document.createDocumentFragment() : makeMark('ins'); // already in my own insertion
+  if (change && holder.dataset) holder.dataset.change = change;
+  holder.append(...nodes);
+  const last = holder.nodeType === 11 ? holder.lastChild : holder;
+  r.insertNode(holder);
+  if (last.nodeName === 'INS') placeCaret(last, 'end');
+  else { const c = document.createRange(); c.setStartAfter(last); c.collapse(true); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(c); }
+  rememberCursor();
   renumber();
   changed();
+}
+
+// The characters just before and after the cursor in its bullet, paragraph or cell, leaving out deleted text.
+function lettersBeside(r) {
+  const at = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode;
+  const block = at.closest('li, p, td, th, .ce-content');
+  const text = (setStart, setEnd) => {
+    const side = document.createRange();
+    setStart(side); setEnd(side);
+    const f = side.cloneContents();
+    f.querySelectorAll('del, ul, ol').forEach(d => d.remove());
+    return f.textContent.replace(new RegExp(ZWSP, 'g'), '');
+  };
+  return [
+    text(s => s.setStart(block, 0), s => s.setEnd(r.startContainer, r.startOffset)).slice(-1),
+    text(s => s.setStart(r.startContainer, r.startOffset), s => s.setEnd(block, block.childNodes.length)).slice(0, 1)
+  ];
+}
+
+// The cursor's place, if something can be inserted there; otherwise says why not.
+function placeToInsert(what) {
+  const at = cursorAt();
+  if (!at) { alert(`First click in the chapter where the ${what} should go.`); return null; }
+  const st = structural(at.range.startContainer);
+  if (st && !isIns(st)) { alert('That part of the table is marked for deletion.'); return null; }
+  return at;
+}
+
+function insertSort(rating) {
+  if (!placeToInsert('SORT rating')) return;
+  const b = el('button', 'sort-tag', `(SORT ${rating})`);
+  b.type = 'button';
+  b.dataset.sort = rating;
+  insertUnit(b);
+}
+
+// ---------- Insert link (risk scores and calculators) ----------
+const LINK_KINDS = { score: 'Risk score', tests: 'Diagnostic tests', signs: 'Signs and symptoms' };
+let linkSeq = 0, linkTimer = null;
+
+function openLinkDialog() {
+  const at = placeToInsert('link');
+  if (!at) return;
+  let words = '';
+  if (!at.range.collapsed) {
+    const picked = at.range.cloneContents();
+    if (partOf(at.range.endContainer) !== at.part || picked.querySelector('a, button, del, li, p, td')) {
+      alert('To make a link from words already in the chapter, select only those words: not citations, SORT ratings, deleted text or more than one bullet.');
+      return;
+    }
+    words = picked.textContent.replace(new RegExp(ZWSP, 'g'), '').trim();
+  }
+  $('linkWords').value = words;
+  $('linkWords').placeholder = 'Leave empty to use the name of the risk score or calculator';
+  $('linkSearch').value = words;
+  $('linkModal').classList.remove('hidden');
+  $('linkSearch').focus();
+  $('linkSearch').select();
+  searchLinks();
+}
+
+async function searchLinks() {
+  const seq = ++linkSeq;
+  let data;
+  try {
+    data = await api(`/chapter-edit/refs/links?${new URLSearchParams({ q: $('linkSearch').value.trim(), kind: $('linkKind').value })}`);
+  } catch (err) {
+    if (seq === linkSeq) $('linkStatus').textContent = err.message;
+    return;
+  }
+  if (seq !== linkSeq) return; // more has been typed since
+  $('linkStatus').textContent = !data.total ? 'Nothing found. Try fewer words.'
+    : data.total > data.results.length ? `${data.total} found; the first ${data.results.length} are shown. Choose one to link to.` : `${data.total} found. Choose one to link to.`;
+  $('linkResults').textContent = '';
+  for (const x of data.results) {
+    const li = el('li');
+    const b = el('button', 'ref-result', x.title);
+    b.type = 'button';
+    b.appendChild(el('span', 'ref-result-note', [LINK_KINDS[x.kind], x.note].filter(Boolean).join(': ')));
+    b.addEventListener('click', () => insertLink(x));
+    li.appendChild(b);
+    $('linkResults').appendChild(li);
+  }
+}
+
+function insertLink(x) {
+  $('linkModal').classList.add('hidden');
+  const a = el('a', x.kind === 'score' ? 'tool-link tool-named' : 'calc-link calc-named', $('linkWords').value.trim() || x.title);
+  a.href = '#';
+  if (x.kind === 'score') a.dataset.rule = x.rule;
+  else { a.dataset.calc = x.kind; a.dataset.num = x.num; }
+  // Selected words with a space at an end: the space stays as it is.
+  const r = savedRange;
+  while (!r.collapsed && r.startContainer.nodeType === 3 && /\s/.test(r.startContainer.nodeValue[r.startOffset] || '')) r.setStart(r.startContainer, r.startOffset + 1);
+  while (!r.collapsed && r.endContainer.nodeType === 3 && r.endOffset > 0 && /\s/.test(r.endContainer.nodeValue[r.endOffset - 1])) r.setEnd(r.endContainer, r.endOffset - 1);
+  insertUnit(a, { replace: true });
 }
 
 // ---------- Tables ----------
@@ -1354,6 +1479,16 @@ $('ceBody').addEventListener('click', e => {
   const a = e.target.closest('a');
   if (a && !(a.target === '_blank' && a.closest('.ce-readonly'))) e.preventDefault(); // links open only in the parts not edited here
 });
+$('ceInsertLink').addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
+$('ceInsertLink').addEventListener('click', openLinkDialog);
+document.querySelectorAll('.ce-sort button').forEach(b => {
+  b.addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
+  b.addEventListener('click', () => insertSort(b.dataset.sort));
+});
+$('linkForm').addEventListener('submit', e => { e.preventDefault(); searchLinks(); });
+$('linkSearch').addEventListener('input', () => { clearTimeout(linkTimer); linkTimer = setTimeout(searchLinks, 200); });
+$('linkKind').addEventListener('change', searchLinks);
+$('linkClose').addEventListener('click', () => $('linkModal').classList.add('hidden'));
 $('refForm').addEventListener('submit', searchRefs);
 $('refClose').addEventListener('click', () => $('refModal').classList.add('hidden'));
 window.addEventListener('beforeunload', e => { if (dirty) { saveDraft(); e.preventDefault(); } });

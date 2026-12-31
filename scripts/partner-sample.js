@@ -48,7 +48,8 @@ fs.writeFileSync(path.join(out, 'Start here.html'), `<!DOCTYPE html>
 <tr><td><code>info:wiley/eep-poem/417</code></td><td>POEM 417</td></tr>
 <tr><td><code>info:wiley/eep-dx/72</code>, <code>&lt;Dx_ID&gt;72</code></td><td>The diagnostic test calculators whose <code>chapterLinkNumber</code> is 72 (usually several)</td></tr>
 <tr><td><code>info:wiley/eep-hp/64</code>, <code>&lt;HP_ID&gt;64</code></td><td>The sign and symptom calculators whose <code>chapterLinkNumber</code> is 64</td></tr>
-<tr><td><code>info:wiley/eep-rule/23</code></td><td>Decision tool 23, in <code>tool-links.csv</code></td></tr></table>
+<tr><td><code>info:wiley/eep-rule/23</code></td><td>Decision tool 23, in <code>tool-links.csv</code></td></tr>
+<tr><td><code>info:poemsanswers/risk-score/stop-bang</code></td><td>A newer decision tool with no number: its name, in <code>tool-links.csv</code></td></tr></table>
 <p>Most linked chapters and POEMs are not in this sample. Links to decision tools that have been retired are already taken out of the chapters.</p>
 <h2>How the calculators work</h2>
 <p>With a pretest probability <i>p</i> (as a fraction) and a likelihood ratio <i>LR</i>:</p>

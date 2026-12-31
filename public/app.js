@@ -3,7 +3,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs
 import { loadCalculators, openCalculatorTab, openCalculatorAt, openCalculatorItem } from './calculator.js';
 import { loadChapters, openChapter } from './chapters.js';
 import { loadChapterEditor } from './chapter-editor.js';
-import { loadTools, openTool } from './tools.js';
+import { loadTools, openTool, closeTool } from './tools.js';
 import { loadDerm } from './derm.js';
 import { loadCalculatorUpload } from './calculator-upload.js';
 import { loadReaderAdmin } from './reader-admin.js';
@@ -460,6 +460,37 @@ els.searchHelpBtn.addEventListener('click', () => {
 els.aboutModal.addEventListener('mousedown', (e) => { if (e.target === els.aboutModal) closeAbout(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !els.aboutModal.classList.contains('hidden')) closeAbout(); });
 
+// ---------- Risk scores and calculators opened from a chapter ----------
+// They open over the chapter, so the reader keeps their place: the tab's own page is moved
+// into the pop-up, and back when it closes.
+const toolPop = document.getElementById('toolPop');
+let popped = null; // { panel, home (marks where it goes back), from (what had the focus) }
+function openToolPop(panel) {
+  closeToolPop();
+  popped = { panel, home: document.createComment('in the pop-up'), from: document.activeElement };
+  panel.replaceWith(popped.home);
+  document.getElementById('toolPopBody').replaceChildren(panel);
+  panel.classList.remove('hidden');
+  toolPop.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+  document.getElementById('toolPopBody').scrollTop = 0;
+  document.getElementById('toolPopClose').focus();
+}
+function closeToolPop() {
+  if (!popped) return;
+  const { panel, home, from } = popped;
+  popped = null;
+  panel.classList.add('hidden');
+  home.replaceWith(panel);
+  toolPop.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  if (panel === els.tabTools) closeTool();
+  if (from && from.isConnected) from.focus({ preventScroll: true });
+}
+document.getElementById('toolPopClose').addEventListener('click', closeToolPop);
+toolPop.addEventListener('mousedown', (e) => { if (e.target === toolPop) closeToolPop(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.picker-overlay')) closeToolPop(); });
+
 // ---------- Back to the top ----------
 // The button shows once the page is scrolled down, on every tab. A double click on a section
 // heading in Edit Chapters does the same (in Chapters, headings open and close on a click).
@@ -477,6 +508,7 @@ document.addEventListener('dblclick', (e) => {
 // ---------- Tabs ----------
 // Signs and Symptoms and Diagnostic Tests share one panel (the same calculator, different data).
 function switchTab(name) {
+  closeToolPop();
   const panels = {
     upload: els.tabUpload, browse: els.tabBrowse, search: els.tabSearch, evidence: els.tabEvidence,
     chapters: els.tabChapters, chapteredit: els.tabChapterEdit, ddx: els.tabDdx, signs: els.tabCalc, tests: els.tabCalc, tools: els.tabTools, derm: els.tabDerm, edit: els.tabEdit
@@ -3249,8 +3281,8 @@ async function init(user) {
   loadTools(api, user).catch(err => console.error('Risk scores failed to load', err));
   loadChapters(api, {
     showPoemByNumber: num => showPoemPopup(null, { path: `/poems/number/${encodeURIComponent(num)}/view` }),
-    openCalculator: (which, num) => { switchTab(which === 'signs' ? 'signs' : 'tests'); openCalculatorAt(which, num); },
-    openRiskScore: id => { switchTab('tools'); openTool(id); },
+    openCalculator: (which, num) => { openToolPop(els.tabCalc); openCalculatorAt(which, num); },
+    openRiskScore: async id => { if (await openTool(id, { inPopup: true })) openToolPop(els.tabTools); },
     canPrint: !isReader() // Save as PDF: editors only (Mark, 2026-12-20)
   });
   if (user.dermExpert) {

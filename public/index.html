@@ -614,6 +614,13 @@
               </span>
             </span>
             <button type="button" id="ceInsertRef">Insert reference</button>
+            <button type="button" id="ceInsertLink" title="Link to a risk score or calculator: at the cursor, or from the words you select">Insert link</button>
+            <span class="ce-tool-group ce-sort" role="group" aria-label="SORT rating">
+              <span class="ce-sort-label">SORT</span>
+              <button type="button" data-sort="A" title="Insert (SORT A) at the cursor">A</button>
+              <button type="button" data-sort="B" title="Insert (SORT B) at the cursor">B</button>
+              <button type="button" data-sort="C" title="Insert (SORT C) at the cursor">C</button>
+            </span>
             <span class="ce-tool-group" role="group" aria-label="Table">
               <button type="button" id="ceTable" title="Insert a table after the paragraph or list the cursor is in">Insert table</button>
               <button type="button" id="ceRowAdd" title="Add a row below the cursor">+ Row</button>
@@ -663,6 +670,32 @@
           </form>
           <p id="refStatus" class="hint"></p>
           <ul id="refResults" class="ref-results"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insert a link to a risk score or calculator (Edit Chapter) -->
+    <div id="linkModal" translate="no" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+      <div class="modal">
+        <div class="modal-bar">
+          <h3 id="linkModalTitle" class="info-modal-title">Insert link</h3>
+          <button type="button" id="linkClose">Close</button>
+        </div>
+        <div class="modal-body">
+          <label class="link-words">Words to show in the chapter
+            <input type="text" id="linkWords" autocomplete="off">
+          </label>
+          <form id="linkForm" class="search-form">
+            <select id="linkKind" aria-label="Where to look">
+              <option value="all">Risk scores and calculators</option>
+              <option value="scores">Risk scores</option>
+              <option value="tests">Diagnostic tests</option>
+              <option value="signs">Signs and symptoms</option>
+            </select>
+            <input type="search" id="linkSearch" placeholder="e.g. strep, Wells or D-dimer" autocomplete="off">
+          </form>
+          <p id="linkStatus" class="hint"></p>
+          <ul id="linkResults" class="ref-results"></ul>
         </div>
       </div>
     </div>
@@ -734,6 +767,16 @@
             <div id="teSummary"></div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- A risk score or calculator opened from a chapter: its tab's page, shown over the chapter (app.js) -->
+    <div id="toolPop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Calculator">
+      <div class="modal tool-pop">
+        <div class="modal-bar">
+          <button type="button" id="toolPopClose">Close</button>
+        </div>
+        <div id="toolPopBody" class="modal-body"></div>
       </div>
     </div>
 
