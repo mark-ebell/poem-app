@@ -2826,5 +2826,15 @@
         ""
       ]
     ]
+  },
+  {
+    "chapter": "eee0347",
+    "note": "Mark Ebell, 2027-01-01: add the syphilis calculators by stage (997 latent, 998 primary, 999 secondary)",
+    "replace": [
+      [
+        "<Dx_ID>49</Dx_ID>\n",
+        "<Dx_ID>49</Dx_ID>\n<Dx_ID>997</Dx_ID>\n<Dx_ID>998</Dx_ID>\n<Dx_ID>999</Dx_ID>\n"
+      ]
+    ]
   }
 ]
