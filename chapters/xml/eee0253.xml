@@ -323,7 +323,7 @@
 <list style="bulleted">
 <listitem>Metronidazole is first-line treatment for BV in nonpregnant symptomatic women and for trichomoniasis; intravaginal treatment of BV is equally effective as oral therapy. <evidence rating="A" system="SORT"> A</evidence><xref ref="pubmed10908773" resource="acc006" /><xref ref="bib5_571_1641021380613" /></listitem>
 <listitem>Clindamycin can also be used as a first-line agent for BV, clindamycin and metronidazole are equally effective for eradicating symptoms of BV. <evidence rating="A" system="SORT"> A</evidence><xref ref="cochrane6055" resource="acc046" /></listitem>
-<listitem>Sexual partners of women with BV do not require treatment. <evidence rating="C" system="SORT"> C</evidence><xref ref="pubmed21160459" resource="acc034" /> Sexual partners of women with trichomoniasis require treatment. <evidence rating="A" system="SORT"> A</evidence><xref ref="cochrane218" resource="acc025" /></listitem>
+<listitem>For women with recurrent, symptomatic BV, consider treating male partners at the same time, with both oral and topical antibiotics. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed41100865" resource="accn41100865" /><xref ref="poem359081" resource="accn359081" /> Sexual partners of women with trichomoniasis require treatment. <evidence rating="A" system="SORT">A</evidence><xref ref="cochrane218" resource="acc025" /></listitem>
 <listitem>Uncomplicated VVC is treated with antifungals: 3-day intravaginal or 1-day oral for nonpregnant women and 7 days of an intravaginal antifungal for pregnant women. <evidence rating="A" system="SORT"> A</evidence><xref ref="cochrane2845" resource="acc026" /></listitem>
 <listitem>Oral and vaginal antifungals are equally effective for the treatment of uncomplicated VVC.<evidence rating="A" system="SORT"> A</evidence><xref ref="cochrane2845" resource="acc026" /></listitem>
 <listitem>Lactobacillosis: treat with amoxicillin 500 mg twice a day for 7 days; if penicillin allergy can use doxycycline 100 mg orally twice daily for 7 days. <evidence rating="B" system="SORT"> B</evidence><xref ref="pubmed8141216" resource="acc019" /></listitem>
@@ -335,7 +335,7 @@
 <listitem>See <xref ref="table001" /> for recommendations regarding drug treatment of vaginitis. Drug therapy is based on CDC Sexually Transmitted Infections Treatment Guidelines, 2021. <xref ref="pubmed34292926" resource="acc080" /></listitem>
 <listitem><strong>BV</strong></listitem>
 <listitem>Treat symptomatic nonpregnant or pregnant patients with metronidazole 500 mg twice daily for 7 days (92&#x0025; cure rate and 13&#x0025;-44&#x0025; relapse rate) OR metronidazole gel 0.75&#x0025;, 5g (one full applicator) daily intravaginally for 5 days OR clindamycin cream 2&#x0025; 5g (one full applicator) daily intravaginally for 5 days or ovule (100 mg daily for 3 days), (87&#x0025; cure rate and 0&#x0025;-53&#x0025; relapse rate).<xref ref="pubmed1535108" resource="acc007" /><xref ref="pubmed7795111" resource="acc008" /><xref ref="cochrane262" resource="acc024" /><xref ref="cochrane6055" resource="acc046" /> For nonpregnant patients, tinidazole 2 g orally once daily for 2 days OR tinidazole 1g orally once daily for 5 days OR secnidazole 2g orally in a single dose OR clindamycin 300 mg orally twice daily for 7 days OR clindamycin ovules 100 mg intravaginally once at bedtime for 3 days are also effective options for treatment of BV. Cure rates are identical to metronidazole irrespective of regimen but clindamycin tends to have a lower rate of adverse effects.<xref ref="cochrane6055" resource="acc046" /><xref ref="poem91081" resource="acc010" />.</listitem>
-<listitem>Although 6 RCTs have been performed on partner treatment, significant methodologic flaws prevent firm conclusions on BV outcomes; partner treatment is not currently recommended.<xref ref="pubmed23007709" resource="acc053" /></listitem>
+<listitem>In an RCT of 164 couples, treating the male partner as well as the woman lowered BV recurrence at 12 weeks from 63&#x0025; to 35&#x0025; (NNT = 4). The men took metronidazole 400 mg orally and applied 2&#x0025; clindamycin cream to the penis, both twice daily for 7 days.<xref ref="poem359081" resource="accn359081" /> Six earlier RCTs of partner treatment had significant methodologic flaws that prevented firm conclusions.<xref ref="pubmed23007709" resource="acc053" /></listitem>
 <listitem>In 1 large RCT, single 2-g dose of secnidazole (a nitroimidazole related to metronidazole) was shown to be as effective as the multiple-dose metronidazole regimen for BV (60.1&#x0025; cured women vs. 59.5&#x0025;).<xref ref="pubmed20885970" resource="acc042" /></listitem>
 <listitem>In a recent meta-analysis of 6 studies, authors concluded that there was no difference between oral secnidazole and metronidazole, but that ornidazole was superior to single-dose oral secnidazole in clinical cure at the 4th week after treatment (RR 0.81, 95&#x0025; CI 0.73- 0.89). <xref ref="pubmed31129560" resource="acc081" /></listitem>
 <listitem>Authors of a Cochrane review of 4 studies found greater microbiological cure of BV with an oral metronidazole&#x002F;probiotic regimen (OR 0.09; 95&#x0025; CI, 0.03-0.26) or probiotic&#x002F;estriol preparation (OR 0.02; 95&#x0025; CI, 0.00-0.47); the latter preparation also showed benefit for physician-reported symptom resolution (OR 0.04; 95&#x0025; CI, 0.00-0.56).<xref ref="bib49" /></listitem>
@@ -1348,6 +1348,25 @@
 <pubdate>2018</pubdate>
 <volume>94</volume>
 <pages>75&#x2013;77</pages>
+</reference>
+<reference id="pubmed41100865">
+<accessionId id="accn41100865" href="info:pmid/41100865" />
+<authors>American College of Obstetricians &amp; Gynecologists.</authors>
+<title>Concurrent Sexual Partner Therapy to Prevent Bacterial Vaginosis Recurrence.</title>
+<source>Obstet Gynecol</source>
+<pubdate>2025</pubdate>
+<volume>146</volume>
+<pages>e111-e114.</pages>
+</reference>
+<reference id="poem359081">
+<accessionId id="accn359081" href="info:wiley/eep-poem/359081" />
+<accessionId id="accn359081b" href="info:pmid/40043236" />
+<authors>Vodstrcil LA, Plummer EL, Fairley CK, et al; StepUp Team.</authors>
+<title>Male-Partner Treatment to Prevent Recurrence of Bacterial Vaginosis.</title>
+<source>N Engl J Med</source>
+<pubdate>2025</pubdate>
+<volume>392</volume>
+<pages>947-957.</pages>
 </reference>
 </References>
 <Web_Sites />

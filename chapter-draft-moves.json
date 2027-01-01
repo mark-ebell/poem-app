@@ -1,10 +1,55 @@
 {
  "eee0009": {
   "from": [
-   "702cad38da175e48",
-   "f89409ba508bcb08"
+   "20325192829c2e58"
   ],
-  "to": "20325192829c2e58"
+  "to": "de5c75780d0a8c79",
+  "text": [
+   {
+    "section": "background",
+    "tag": "BottomLine",
+    "pairs": [
+     [
+      "<li>All patients with CAD should be taking the following medications unless contraindicated: aspirin  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> , a high intensity statin  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> , and a beta-blocker  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> for patients with history of myocardial infarction (MI), angina, or left ventricular systolic dysfunction.",
+      "<li>All patients with CAD should be taking the following medications unless contraindicated: aspirin  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> and a high intensity statin.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> Add a beta-blocker for left ventricular systolic dysfunction  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> or for angina or recent MI."
+     ]
+    ]
+   },
+   {
+    "section": "Screening_Prevention",
+    "tag": "Secondary_Prevention",
+    "pairs": [
+     [
+      "<li>Medications used in secondary prevention include aspirin (75-162 mg), beta-blockers, and lipid lowering drugs; as well as ACE inhibitors, especially in those with diabetes and those with and an ejection fraction of less than 40% without severe renal disease. <a class=\"cite\" data-key=\"guideline3588\" href=\"#\">43</a>\n <a class=\"cite\" data-key=\"pubmed16702489\" href=\"#\">16</a>",
+      "<li>Medications used in secondary prevention include aspirin (75-162 mg) and lipid lowering drugs; beta-blockers for those with a reduced ejection fraction or another indication; and ACE inhibitors, especially in those with diabetes and those with an ejection fraction of less than 40% without severe renal disease. <a class=\"cite\" data-key=\"guideline3588\" href=\"#\">43</a>\n <a class=\"cite\" data-key=\"pubmed16702489\" href=\"#\">16</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_BL",
+    "pairs": [
+     [
+      "<li>Use beta-blockers for all patients with prior MI  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button>; may also be beneficial for those without prior MI.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>",
+      "<li>Use a beta-blocker for patients with an LVEF of 40% or less.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> Consider one after MI when the LVEF is 41% to 49%.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button> Do not use a beta-blocker long term only to improve outcomes when the LVEF is above 50% and there has been no MI in the past year, unless there is another reason such as angina or an arrhythmia.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite\" data-key=\"pubmed37471501\" href=\"#\">84</a> <a class=\"cite cite-poem\" data-key=\"poem332335\" href=\"#\">85</a> <a class=\"cite\" data-key=\"pubmed40897190\" href=\"#\">86</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<ul><li>Treatment for stable angina (SA) can be grouped into drugs that affect (1) mortality and morbidity (occurrence of MI): aspirin (or clopidogrel), beta-blockers, ACE inhibitors, and statins; and (2) drugs that affect symptoms only: nitrates and long-acting calcium channel blockers. <a class=\"cite cite-poem\" data-key=\"cochrane3588\" href=\"#\">23</a>",
+      "<ul><li>Treatment for stable angina (SA) can be grouped into drugs that affect (1) mortality and occurrence of MI: aspirin or clopidogrel, ACE inhibitors, and statins, plus beta-blockers in patients with a reduced ejection fraction or recent MI; and (2) drugs that affect symptoms only: nitrates, long-acting calcium channel blockers, and beta-blockers in patients with a normal ejection fraction. <a class=\"cite cite-poem\" data-key=\"cochrane3588\" href=\"#\">23</a> <a class=\"cite\" data-key=\"pubmed37471501\" href=\"#\">84</a> <a class=\"cite cite-poem\" data-key=\"poem332335\" href=\"#\">85</a>"
+     ],
+     [
+      "<li>Beta-blockers are recommended for all patients with prior MI and may be helpful for CAD without prior MI if angina is present; titrate dose to reduce heart rate to 55 to 60 bpm and systolic blood pressure to less than 130 mm Hg. Beta-blockers are less effective for patients with vasospastic angina without evidence of fixed plaques (ie, Prinzmetal angina); use a calcium channel blocker instead. <a class=\"cite\" data-key=\"guideline3588\" href=\"#\">43</a>",
+      "<li>Beta-blockers are recommended for patients with a reduced ejection fraction, and a beta-blocker or a calcium channel blocker is first-line treatment for angina. <a class=\"cite\" data-key=\"pubmed37471501\" href=\"#\">84</a> Titrate the beta-blocker dose to reduce heart rate to 55 to 60 bpm and systolic blood pressure to less than 130 mm Hg. In a meta-analysis of 17,801 patients with a recent MI and an LVEF of 50% or more, beta-blockers did not reduce death, MI, or heart failure over 3.6 years. <a class=\"cite cite-poem\" data-key=\"poem332335\" href=\"#\">85</a> When the LVEF was 40% to 49%, they reduced the combined outcome of death, MI, or heart failure (hazard ratio 0.75). <a class=\"cite\" data-key=\"pubmed40897190\" href=\"#\">86</a> For patients without heart failure who have taken a beta-blocker for more than a year after MI, review whether it is still needed. In one RCT, stopping it led to more cardiovascular hospitalizations but not more deaths, MIs, or strokes. <a class=\"cite cite-poem\" data-key=\"poem373784\" href=\"#\">87</a> Beta-blockers are less effective for patients with vasospastic angina without evidence of fixed plaques (ie, Prinzmetal angina); use a calcium channel blocker instead. <a class=\"cite\" data-key=\"guideline3588\" href=\"#\">43</a>"
+     ]
+    ]
+   }
+  ]
  },
  "eee0010": {
   "from": [
@@ -78,10 +123,45 @@
  },
  "eee0520": {
   "from": [
-   "77d0863363d1ddc6",
-   "9d390e272ab736b7"
+   "c5d435a97a24f445"
   ],
-  "to": "c5d435a97a24f445"
+  "to": "3d0164aebb4b3205",
+  "text": [
+   {
+    "section": "background",
+    "tag": "BottomLine",
+    "pairs": [
+     [
+      "<li>Initial thyroid-stimulating hormone (TSH) suppression to less than 0.1 mU/L is recommended for high-risk patients, while maintenance of TSH between 0.1 to 0.5 mU/L is appropriate for low-risk patients.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>",
+      "<li>After surgery, keep thyroid-stimulating hormone (TSH) in the normal range for patients at low or intermediate risk of recurrence. For high-risk patients, consider keeping TSH below normal, weighing the risks of atrial fibrillation and bone loss.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_BL",
+    "pairs": [
+     [
+      "<li>Initial TSH suppression to below 0.1 mU/L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU/L is appropriate for low-risk patients.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>",
+      "<li>After surgery, keep TSH in the normal range for patients at low or intermediate risk of recurrence. For high-risk patients, consider keeping TSH below normal, weighing the risks of atrial fibrillation and bone loss.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed40844370\" href=\"#\">47</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<li>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU/L, which should be maintained indefinitely in patients with persistent disease.",
+      "<li>For high-risk patients, decide individually whether to use enough levothyroxine to keep TSH below the normal range. The possible benefit must be weighed against the risks of atrial fibrillation and bone loss. A TSH below normal may also be reasonable for patients with persistent disease. <a class=\"cite\" data-key=\"pubmed40844370\" href=\"#\">47</a>"
+     ],
+     [
+      "<li>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU/L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU/L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU/L).",
+      "<li>For patients at low or intermediate risk, the TSH goal is the normal range, whether they had a total thyroidectomy or a lobectomy. Long-term suppression is not suggested for these patients when there is no evidence of recurrence. <a class=\"cite\" data-key=\"pubmed40844370\" href=\"#\">47</a> After lobectomy, 70% to 80% of patients can keep TSH in the normal range without levothyroxine. <a class=\"cite\" data-key=\"pubmed40844370\" href=\"#\">47</a> Review the TSH goal over time as the risk changes."
+     ]
+    ]
+   }
+  ]
  },
  "eee0563": {
   "from": [
@@ -542,12 +622,6 @@
   ],
   "to": "10705000f783f554"
  },
- "eee0032": {
-  "from": [
-   "c34bf3f6f5b3f957"
-  ],
-  "to": "4900e4222d707f47"
- },
  "eee0200": {
   "from": [
    "9a32ece4f80201d4",
@@ -557,10 +631,31 @@
  },
  "eee0253": {
   "from": [
-   "731f66625db413f0",
-   "4f4a9085d070f7d5"
+   "cf4ba556275df2f0"
   ],
-  "to": "cf4ba556275df2f0"
+  "to": "6e125cb1a2ae18ac",
+  "text": [
+   {
+    "section": "Treatment",
+    "tag": "Treatment_BL",
+    "pairs": [
+     [
+      "<li>Sexual partners of women with BV do not require treatment.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed21160459\" href=\"#\">34</a> Sexual partners of women with trichomoniasis require treatment.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite cite-poem\" data-key=\"cochrane218\" href=\"#\">25</a>",
+      "<li>For women with recurrent, symptomatic BV, consider treating male partners at the same time, with both oral and topical antibiotics.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button> <a class=\"cite\" data-key=\"pubmed41100865\" href=\"#\">97</a> <a class=\"cite cite-poem\" data-key=\"poem359081\" href=\"#\">98</a> Sexual partners of women with trichomoniasis require treatment.  <button class=\"sort-tag\" data-sort=\"A\" type=\"button\">(SORT A)</button> <a class=\"cite cite-poem\" data-key=\"cochrane218\" href=\"#\">25</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<li>Although 6 RCTs have been performed on partner treatment, significant methodologic flaws prevent firm conclusions on BV outcomes; partner treatment is not currently recommended. <a class=\"cite\" data-key=\"pubmed23007709\" href=\"#\">53</a>",
+      "<li>In an RCT of 164 couples, treating the male partner as well as the woman lowered BV recurrence at 12 weeks from 63% to 35% (NNT = 4). The men took metronidazole 400 mg orally and applied 2% clindamycin cream to the penis, both twice daily for 7 days. <a class=\"cite cite-poem\" data-key=\"poem359081\" href=\"#\">98</a> Six earlier RCTs of partner treatment had significant methodologic flaws that prevented firm conclusions. <a class=\"cite\" data-key=\"pubmed23007709\" href=\"#\">53</a>"
+     ]
+    ]
+   }
+  ]
  },
  "eee0320": {
   "from": [
@@ -570,17 +665,63 @@
  },
  "eee0378": {
   "from": [
-   "ced29f7a3828eb6a",
-   "9f113737e66e4a26"
+   "33f3e88212499098"
   ],
-  "to": "33f3e88212499098"
+  "to": "1e53f94b8bdfb625",
+  "text": [
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Surgery",
+    "pairs": [
+     [
+      "<li>In a meta-analysis of six studies of 701 patients with radicular low back pain or spinal stenosis of any duration, steroid injection was not clinically different from placebo treatment with respect to pain and function at short-term (2 weeks to 3 months) or intermediate-term (3 months to 1 year) follow-up. <a class=\"cite cite-poem\" data-key=\"bib106_17_1455070975708\" href=\"#\">103</a> There was no effect on symptoms of spinal stenosis. National Institute for Health and Clinical Excellence (NICE) guideline recommends against use of injections of anything into the back. <a class=\"cite cite-poem\" data-key=\"bib31\" href=\"#\">30</a>",
+      "<li>In a meta-analysis of six studies of 701 patients with radicular low back pain or spinal stenosis of any duration, steroid injection was not clinically different from placebo treatment with respect to pain and function at short-term (2 weeks to 3 months) or intermediate-term (3 months to 1 year) follow-up. <a class=\"cite cite-poem\" data-key=\"bib106_17_1455070975708\" href=\"#\">103</a> There was no effect on symptoms of spinal stenosis. The National Institute for Health and Care Excellence (NICE) recommends against spinal injections for low back pain, but suggests considering an epidural injection of local anesthetic and steroid for acute, severe sciatica. <a class=\"cite\" data-key=\"niceng59\" href=\"#\">171</a>"
+     ]
+    ]
+   }
+  ]
  },
  "eee0715": {
   "from": [
-   "fc92fde043a947a7",
-   "a1253997f348a873"
+   "efdf6c1ea82b9b98"
   ],
-  "to": "efdf6c1ea82b9b98"
+  "to": "10ef055b8c8a4ac2",
+  "text": [
+   {
+    "section": "background",
+    "tag": "BottomLine",
+    "pairs": [
+     [
+      "<li>Antimalarial drugs are recommended for all patients with SLE who do not have contraindications, with hydroxychloroquine and chloroquine the preferred therapies. The monoclonal antibody belimumab should be reserved for patients with active SLE who do not respond to these therapies.. <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>",
+      "<li>Hydroxychloroquine is recommended for all patients with SLE who do not have contraindications.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button> If the disease stays active, or prednisone cannot be lowered to 5 mg/day or less, promptly add an immunosuppressant, a biologic (belimumab or anifrolumab), or both.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_BL",
+    "pairs": [
+     [
+      "<li>Antimalarial drugs are recommended for all patients with SLE who do not have contraindications, with hydroxychloroquine and chloroquine the preferred therapies. The monoclonal antibody belimumab should be reserved for patients with active SLE who do not respond to these therapies. Immunoglobulins may be considered when patients have severe thrombocytopenia and either bleeding or requiring surgery. <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button>",
+      "<li>Hydroxychloroquine is recommended for all patients with SLE who do not have contraindications.  <button class=\"sort-tag\" data-sort=\"B\" type=\"button\">(SORT B)</button> If the disease stays active, or prednisone cannot be lowered to 5 mg/day or less, promptly add an immunosuppressant, a biologic (belimumab or anifrolumab), or both.  <button class=\"sort-tag\" data-sort=\"C\" type=\"button\">(SORT C)</button> <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a> Immunoglobulins may be considered when patients have severe thrombocytopenia and either bleeding or requiring surgery."
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<li>Treatment overview: EULAR task force recommends use of immunosuppresion with methpotrexate or azathioprine in patients with non-renal SLE with moderate disease activity. For patients with severe non-renal disease, IV cyclophosphamide is recommended. Antimalarial drugs are recommended for all patients with SLE who do not have contraindications, with hydroxychloroquine and chloroquine being the preferred therapies. When using glucocorticoids for treatment of lupus, try to keep the dose of prednisone below 30 mg/day. The monoclonal antibody belimumab should be reserved for patients with active SLE with skin/joint involvment who do not respond to these therapies. Immunoglobulins may be considered when patients have severe thrombocytopenia and either bleeding or requiring surgery. Treat to target recommendations have been developed targetting remission, preventing organ damage and improving quality of life.",
+      "<li>Treatment overview: Antimalarial drugs are recommended for all patients with SLE who do not have contraindications, with hydroxychloroquine the preferred therapy. <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a> Use glucocorticoids only to control active disease, at the lowest dose for the shortest time. Aim for prednisone 5 mg/day or less within 6 months, and stop it when possible. <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a> If the disease stays active or the dose cannot be lowered to 5 mg/day, promptly add an immunosuppressant (methotrexate, azathioprine, or mycophenolate), a biologic (belimumab or anifrolumab), or both. <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a> For severe, organ-threatening disease, IV cyclophosphamide is an option. <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> Immunoglobulins may be considered when patients have severe thrombocytopenia and either bleeding or requiring surgery. Treat to target recommendations have been developed targeting remission, preventing organ damage and improving quality of life."
+     ],
+     [
+      "<li>A systematic review identified 28 studies of monoclonal antibotides for patients with SLE. Only belimumab met its primary clinical endpoint, and is recommended for patients with active SLE who have not responded to standard therapy. The remainder achieved some improvements in secondary outcomes, and were potentially steroid sparing, but did not achieve their primary endpoint. Adverse events led to the early termination of several trials. <a class=\"cite\" data-key=\"pubmed29073347\" href=\"#\">55</a> <a class=\"cite\" data-key=\"pubmed29426575\" href=\"#\">49</a>",
+      "<li>A systematic review identified 28 studies of monoclonal antibodies for patients with SLE. Of the drugs studied at that time, only belimumab met its primary clinical endpoint. The remainder achieved some improvements in secondary outcomes, and were potentially steroid sparing, but did not achieve their primary endpoint. Adverse events led to the early termination of several trials. <a class=\"cite\" data-key=\"pubmed29073347\" href=\"#\">55</a> <a class=\"cite\" data-key=\"pubmed29426575\" href=\"#\">49</a> Current guidelines recommend either belimumab or anifrolumab when a biologic is needed. <a class=\"cite\" data-key=\"pubmed37827694\" href=\"#\">64</a> <a class=\"cite\" data-key=\"pubmed41187097\" href=\"#\">65</a>"
+     ]
+    ]
+   }
+  ]
  },
  "eee0719": {
   "from": [
@@ -593,5 +734,41 @@
    "1aabe97c57c9d3cb"
   ],
   "to": "f3796c9326977ffd"
+ },
+ "eee0032": {
+  "from": [
+   "4900e4222d707f47"
+  ],
+  "to": "f658d4ea6bdfb256",
+  "text": [
+   {
+    "section": "Diagnosis",
+    "tag": "Diagnostic_criteria",
+    "pairs": [
+     [
+      "<ul><li>The 2016 European Society of Cardiology guidelines define heart failure with preserved ejection fraction (HFpEF) as: <a class=\"cite\" data-key=\"pubmed27206819\" href=\"#\">27</a><ul><li>A preserved EF (&gt;50%) with objective echocardiographic evidence of impaired diastolic function (patients with EF 40% to 49% are classified as heart failure with mildly reduced ejection fraction or HFmrEF).",
+      "<ul><li>HFpEF can be diagnosed when all of the following are present (criteria from the 2016 European Society of Cardiology guidelines): <a class=\"cite\" data-key=\"pubmed27206819\" href=\"#\">27</a><ul><li>A preserved EF (50% or more) with objective echocardiographic evidence of impaired diastolic function."
+     ],
+     [
+      "<li>The definition for heart failure with mildly reduced ejection fraction (also called mid-range ejection fraction) or HFmrEF is the same, other than an ejection fraction between 40% and 49%.",
+      "<li>The 2026 European Society of Cardiology guideline no longer uses the category of heart failure with mildly reduced ejection fraction (HFmrEF, EF 40% to 49%). It classifies an EF below 50% as reduced and an EF of 50% or more as preserved. Many of the studies cited in this chapter used the older categories. <a class=\"cite\" data-key=\"pubmed42661420\" href=\"#\">41</a>"
+     ]
+    ]
+   },
+   {
+    "section": "Treatment",
+    "tag": "Treatment_Drug",
+    "pairs": [
+     [
+      "<li>Spironolactone appears to be associated with a decrease in heart failure-specific hospitalizations, though not in all-cause hospitalizations or CV and all-cause mortality. <a class=\"cite\" data-key=\"pubmed24716680\" href=\"#\">19</a> Additionally, spironolactone does not appear to improve clinical symptoms, and may decrease exercise capacity as compared to placebo. <a class=\"cite\" data-key=\"pubmed28542926\" href=\"#\">30</a> <a class=\"cite\" data-key=\"PubMed23443441\" href=\"#\">10</a>",
+      "<li>Spironolactone appears to be associated with a decrease in heart failure-specific hospitalizations, though not in all-cause hospitalizations or CV and all-cause mortality. <a class=\"cite\" data-key=\"pubmed24716680\" href=\"#\">19</a> Additionally, spironolactone does not appear to improve clinical symptoms, and may decrease exercise capacity as compared to placebo. <a class=\"cite\" data-key=\"pubmed28542926\" href=\"#\">30</a> <a class=\"cite\" data-key=\"PubMed23443441\" href=\"#\">10</a> In an RCT of 6001 adults with an EF of 40% or more, finerenone reduced worsening heart failure events (rate ratio 0.82) but not cardiovascular death (8.1% vs 8.7%), and hyperkalemia was more common. <a class=\"cite cite-poem\" data-key=\"poem322800\" href=\"#\">42</a> The 2026 European Society of Cardiology guideline recommends a mineralocorticoid receptor antagonist for symptomatic heart failure at any EF. <a class=\"cite\" data-key=\"pubmed42661420\" href=\"#\">41</a>"
+     ],
+     [
+      "<li>Adults with HFpEF, obesity and no diabetes were randomized to the GLP-1 agonist semaglutide 2.4 mg once weekly SC or placebo. There were fewer serious adverse events in the semaglutide group due to significantly fewer cardiac events (2.7% vs 11.3%; P &lt; .001; number needed to treat = 12 for 1 year) and body weight decreased by about 13.3%. <a class=\"cite cite-poem\" data-key=\"poem303701\" href=\"#\">39</a>",
+      "<li>Adults with HFpEF, obesity and no diabetes were randomized to the GLP-1 agonist semaglutide 2.4 mg once weekly SC or placebo. There were fewer serious adverse events in the semaglutide group due to significantly fewer cardiac events (2.7% vs 11.3%; P &lt; .001; number needed to treat = 12 for 1 year) and body weight decreased by about 13.3%. <a class=\"cite cite-poem\" data-key=\"poem303701\" href=\"#\">39</a></li><li>In an RCT of 731 adults with HFpEF and a BMI of at least 30 kg/m2, tirzepatide reduced cardiovascular death or worsening heart failure (5.5 vs 8.8 events per 100 patient-years; NNT = 30 for 1 year), mainly through fewer heart failure events. There was no reduction in mortality. <a class=\"cite cite-poem\" data-key=\"poem308713\" href=\"#\">43</a> The 2026 European Society of Cardiology guideline suggests considering semaglutide or tirzepatide for symptomatic heart failure with an EF of at least 45% and a BMI of at least 30 kg/m2. <a class=\"cite\" data-key=\"pubmed42661420\" href=\"#\">41</a>"
+     ]
+    ]
+   }
+  ]
  }
 }

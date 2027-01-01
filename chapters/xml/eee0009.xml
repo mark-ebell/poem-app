@@ -109,7 +109,7 @@
 <listitem>Determine the pretest probability of coronary artery disease (CAD) in all patients with typical and atypical angina. <evidence rating="B" system="SORT"> B </evidence></listitem>
 <listitem>Stratify risk using noninvasive testing, including rest ECG for patients with typical&#x002F;atypical angina <evidence rating="B" system="SORT"> B </evidence> and an exercise tolerance test for patients with intermediate probability of CAD. <evidence rating="B" system="SORT"> B </evidence></listitem>
 <listitem>Advise patients to quit smoking. <evidence rating="B" system="SORT"> B </evidence></listitem>
-<listitem>All patients with CAD should be taking the following medications unless contraindicated: aspirin <evidence rating="A" system="SORT"> A </evidence> , a high intensity statin <evidence rating="A" system="SORT"> A </evidence> , and a beta-blocker <evidence rating="A" system="SORT"> A </evidence> for patients with history of myocardial infarction (MI), angina, or left ventricular systolic dysfunction.</listitem>
+<listitem>All patients with CAD should be taking the following medications unless contraindicated: aspirin <evidence rating="A" system="SORT">A</evidence> and a high intensity statin. <evidence rating="A" system="SORT">A</evidence> Add a beta-blocker for left ventricular systolic dysfunction <evidence rating="A" system="SORT">A</evidence> or for angina or recent MI.</listitem>
 <listitem>For patients with CAD and DM&#x002F;left ventricular (LV) systolic dysfunction, add an angiotensin-converting enzyme (ACE) inhibitor <evidence rating="A" system="SORT"> A </evidence>, unless contraindicated. <evidence rating="A" system="SORT"> A </evidence></listitem>
 <listitem>Immediate-acting nitroglycerin (sublingual&#x002F;spray) provides relief of anginal symptoms. <evidence rating="B" system="SORT"> B </evidence></listitem>
 <listitem>Long-acting calcium channel blockers and Ranolazine are useful adjuncts or substitutes for symptom reduction if beta-blockers are ineffective or contraindicated. <evidence rating="B" system="SORT"> B </evidence></listitem>
@@ -262,7 +262,7 @@
 <listitem>Secondary prevention includes management of modifiable risk factors with nonpharmacologic measures (diet, exercise, weight management) and pharmacologic measures.</listitem>
 <listitem>Smoking cessation, blood pressure control lower than 130 recommended in all age groups<xref ref="pubmed26551272" resource="acc073" />
 <xref ref="pubmed34491661" resource="acc074" /></listitem>
-<listitem>Medications used in secondary prevention include aspirin (75-162 mg), beta-blockers, and lipid lowering drugs; as well as ACE inhibitors, especially in those with diabetes and those with and an ejection fraction of less than 40&#x0025; without severe renal disease.<xref ref="guideline3588" resource="acc043" />
+<listitem>Medications used in secondary prevention include aspirin (75-162 mg) and lipid lowering drugs; beta-blockers for those with a reduced ejection fraction or another indication; and ACE inhibitors, especially in those with diabetes and those with an ejection fraction of less than 40&#x0025; without severe renal disease.<xref ref="guideline3588" resource="acc043" />
 <xref ref="pubmed16702489" resource="acc016" /></listitem>
 <listitem>Current guidelines from the American Heart Association recommend high intensity statin therapy for individuals with cardiovascular disease. See drug therapy section for a more detailed discussion.<xref ref="pubmed24239923" resource="acc053" /></listitem>
 <listitem>For patients whose LDL is not at goal despite maximum tolerated statin therapy, addition of PCSK9 inhibitors Alirocumab and Evolucumab have been shown to improve cardiovascular outcomes<xref ref="pubmed28304224" resource="acc076" />
@@ -426,7 +426,7 @@
 <listitem>Use aspirin for secondary prevention. <evidence rating="A" system="SORT"> A </evidence> It is no longer recommended for primary prevention unless the patient is at very high risk (shared decision-making).<xref ref="pubmed35471505" resource="acc092" /><xref ref="guideline3588" resource="acc043" /></listitem>
 <listitem>Use ACE inhibitors for all patients with diabetes <evidence rating="B" system="SORT"> B </evidence>, especially those with CAD <evidence rating="A" system="SORT"> A </evidence>; also patients with CAD and systolic dysfunction. <evidence rating="A" system="SORT"> A </evidence>
 <xref ref="guideline3588" resource="acc043" /></listitem>
-<listitem>Use beta-blockers for all patients with prior MI <evidence rating="A" system="SORT"> A </evidence>; may also be beneficial for those without prior MI. <evidence rating="B" system="SORT"> B </evidence></listitem>
+<listitem>Use a beta-blocker for patients with an LVEF of 40&#x0025; or less. <evidence rating="A" system="SORT">A</evidence> Consider one after MI when the LVEF is 41&#x0025; to 49&#x0025;. <evidence rating="B" system="SORT">B</evidence> Do not use a beta-blocker long term only to improve outcomes when the LVEF is above 50&#x0025; and there has been no MI in the past year, unless there is another reason such as angina or an arrhythmia. <evidence rating="A" system="SORT">A</evidence><xref ref="pubmed37471501" resource="accn37471501" /><xref ref="poem332335" resource="accn332335" /><xref ref="pubmed40897190" resource="accn40897190" /></listitem>
 <listitem>Use sublingual nitrates for symptomatic relief, and consider ranolazine for symptomatic relief in patients with refractory chronic angina. <evidence rating="B" system="SORT"> B </evidence>
 <xref ref="guideline3588" resource="acc043" />
 <xref ref="PubMed24462341" resource="acc049" /></listitem>
@@ -438,12 +438,12 @@
 </Treatment_BL>
 <Treatment_Drug>
 <list style="bulleted">
-<listitem>Treatment for stable angina (SA) can be grouped into drugs that affect (1) mortality and morbidity (occurrence of MI): aspirin (or clopidogrel), beta-blockers, ACE inhibitors, and statins; and (2) drugs that affect symptoms only: nitrates and long-acting calcium channel blockers.<xref ref="cochrane3588" resource="acc023" /></listitem>
+<listitem>Treatment for stable angina (SA) can be grouped into drugs that affect (1) mortality and occurrence of MI: aspirin or clopidogrel, ACE inhibitors, and statins, plus beta-blockers in patients with a reduced ejection fraction or recent MI; and (2) drugs that affect symptoms only: nitrates, long-acting calcium channel blockers, and beta-blockers in patients with a normal ejection fraction.<xref ref="cochrane3588" resource="acc023" /><xref ref="pubmed37471501" resource="accn37471501" /><xref ref="poem332335" resource="accn332335" /></listitem>
 <listitem>Aspirin is recommended as first-line antiplatelet agent for all patients without contraindications. Low-dose aspirin preferable given reduced gastrointestinal side effects and comparable reduction in vascular events compared with higher doses (meta-analyses of aspirin doses between 75 and 325 mg).<xref ref="poem40553" resource="acc032" /></listitem>
 <listitem>Use clopidogrel if aspirin is contraindicated. Aspirin plus a proton pump inhibitor is preferred to clopidogrel in patients with history of gastrointestinal bleed given higher bleeding rates associated with latter.<xref ref="poem70303" resource="acc040" /> Aspirin may be combined with clopidogrel for patients with non-ST elevation ACS or recurrent ACS.<xref ref="poem61224" resource="acc036" /></listitem>
 <listitem>Prolonged antiplatelet therapy may have benefit in reducing cardiovascular events, but prolonged use is associated with increased bleeding risk.<xref ref="pubmed28110296" resource="acc060" /></listitem>
 <listitem>In patients who are at high risk for bleeding after implantation of a drug-eluting stent, one month of dual antiplatelet therapy is noninferior to the continuation of therapy for at least 2 additional months with regard to major adverse cardiovascular events and is also associated with a lower incidence of major or clinically relevant bleeding<xref ref="pubmed34449185" resource="acc077" /></listitem>
-<listitem>Beta-blockers are recommended for all patients with prior MI and may be helpful for CAD without prior MI if angina is present; titrate dose to reduce heart rate to 55 to 60 bpm and systolic blood pressure to less than 130 mm Hg. Beta-blockers are less effective for patients with vasospastic angina without evidence of fixed plaques (ie, Prinzmetal angina); use a calcium channel blocker instead.<xref ref="guideline3588" resource="acc043" /></listitem>
+<listitem>Beta-blockers are recommended for patients with a reduced ejection fraction, and a beta-blocker or a calcium channel blocker is first-line treatment for angina.<xref ref="pubmed37471501" resource="accn37471501" /> Titrate the beta-blocker dose to reduce heart rate to 55 to 60 bpm and systolic blood pressure to less than 130 mm Hg. In a meta-analysis of 17,801 patients with a recent MI and an LVEF of 50&#x0025; or more, beta-blockers did not reduce death, MI, or heart failure over 3.6 years.<xref ref="poem332335" resource="accn332335" /> When the LVEF was 40&#x0025; to 49&#x0025;, they reduced the combined outcome of death, MI, or heart failure (hazard ratio 0.75).<xref ref="pubmed40897190" resource="accn40897190" /> For patients without heart failure who have taken a beta-blocker for more than a year after MI, review whether it is still needed. In one RCT, stopping it led to more cardiovascular hospitalizations but not more deaths, MIs, or strokes.<xref ref="poem373784" resource="accn373784" /> Beta-blockers are less effective for patients with vasospastic angina without evidence of fixed plaques (ie, Prinzmetal angina); use a calcium channel blocker instead.<xref ref="guideline3588" resource="acc043" /></listitem>
 <listitem>ACE inhibitors are recommended especially for patients with diabetes, LV systolic dysfunction, and&#x002F;or known CAD or vascular disease (see HOPE trial<xref ref="pubmed10639539" resource="acc015" />). One RCT study found no benefit in low-risk patients with normal LV function.<xref ref="poem70105" resource="acc037" /></listitem>
 <listitem>Statins are recommended for patients with cardiovascular disease.<xref ref="pubmed24239923" resource="acc053" /> Specifically, AHA guidelines recommend a high intensity statin (atorvastatin 40-80 mg or rosuvastatin 20-40 mg).<xref ref="pubmed24239923" resource="acc053" /> A retrospective cohort study in the VA population found a graded favorable impact on all-cause mortality, with a hazard ratio of 0.91 for the comparison of high- vs moderate-intensity statins (95&#x0025; CI 0.88-0.93).<xref ref="pubmed27829091" resource="acc059" /></listitem>
 <listitem>For patients with CAD whose LDL is not at goal despite maximum tolerated statin therapy, addition of PCSK9 inhibitors will reduce LDL further and result in better cardiovascular outcomes<xref ref="pubmed30403574" resource="acc075" />
@@ -1390,6 +1390,44 @@
 <pubdate>2022</pubdate>
 <volume>327</volume>
 <pages>1577&#x2013;1584.</pages>
+</reference>
+<reference id="pubmed37471501">
+<accessionId id="accn37471501" href="info:pmid/37471501" />
+<authors>Virani SS, Newby LK, Arnold SV, et al.</authors>
+<title>2023 AHA/ACC/ACCP/ASPC/NLA/PCNA Guideline for the Management of Patients With Chronic Coronary Disease.</title>
+<source>Circulation</source>
+<pubdate>2023</pubdate>
+<volume>148</volume>
+<pages>e9-e119.</pages>
+</reference>
+<reference id="poem332335">
+<accessionId id="accn332335" href="info:wiley/eep-poem/332335" />
+<accessionId id="accn332335b" href="info:pmid/41211954" />
+<authors>Kristensen AMD, Rossello X, Atar D, et al; Beta-Blocker Trialists' Collaboration Study Group.</authors>
+<title>Beta-Blockers after Myocardial Infarction with Normal Ejection Fraction.</title>
+<source>N Engl J Med</source>
+<pubdate>2026</pubdate>
+<volume>394</volume>
+<pages>540-550.</pages>
+</reference>
+<reference id="pubmed40897190">
+<accessionId id="accn40897190" href="info:pmid/40897190" />
+<authors>Rossello X, Prescott EIB, Kristensen AMD, et al.</authors>
+<title>Beta blockers after myocardial infarction with mildly reduced ejection fraction: an individual patient data meta-analysis of randomised controlled trials.</title>
+<source>Lancet</source>
+<pubdate>2025</pubdate>
+<volume>406</volume>
+<pages>1128-1137.</pages>
+</reference>
+<reference id="poem373784">
+<accessionId id="accn373784" href="info:wiley/eep-poem/373784" />
+<accessionId id="accn373784b" href="info:pmid/39213187" />
+<authors>Silvain J, Cayla G, Ferrari E, et al; ABYSS Investigators.</authors>
+<title>Beta-Blocker Interruption or Continuation after Myocardial Infarction.</title>
+<source>N Engl J Med</source>
+<pubdate>2024</pubdate>
+<volume>391</volume>
+<pages>1277-1286.</pages>
 </reference>
 </References>
 <Web_Sites />

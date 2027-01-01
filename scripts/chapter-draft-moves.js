@@ -14,10 +14,15 @@ const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxB
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 const partsOf = xml => buildEditorState(store.convertChapter(xml).chapter).parts.filter(p => p.editable);
 // Pairs of old and new bullets that differ; a removed bullet is paired with ''. null if the
-// new bullets cannot be explained by changes and removals alone.
+// new bullets cannot be explained by changes, removals and single additions alone.
 function pairBullets(x, y) {
   const words = s => new Set(s.replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-z]{4,}/g) || []);
   const alike = (s, t) => { const a = words(s), b = words(t); return [...a].filter(w => b.has(w)).length / Math.max(1, Math.min(a.size, b.size)); };
+  // A new bullet between two that were there before goes with the one above it.
+  y = [...y];
+  for (let k = 1; k < y.length && y.length > x.length; k++) {
+    if (!x.includes(y[k]) && x[k] !== undefined && x[k] === y[k + 1]) { y[k - 1] += `</li>${y[k]}`; y.splice(k, 1); k--; }
+  }
   const pairs = [];
   let j = 0;
   x.forEach((s, i) => {
@@ -31,7 +36,7 @@ function pairBullets(x, y) {
   return j === y.length && made === y.join('</li>') ? pairs : null;
 }
 
-// The bullets whose text differs, part by part; null if bullets or parts were added.
+// The bullets whose text differs, part by part; null if several bullets in a row, or parts, were added.
 function textChanges(before, after) {
   const a = partsOf(before), b = partsOf(after), out = [];
   if (a.length !== b.length) return null;

@@ -66,7 +66,7 @@
 <listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high- and intermediate-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>For patients with a differentiated low-risk thyroid cancer (papillary, follicular, or oncocytic&#x002F;Hu&#x0308;rthle-cell cancer), post-operative radioiodine offers no additional benefit. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed35263518" resource="acc042" /></listitem>
-<listitem>Initial thyroid-stimulating hormone (TSH) suppression to less than 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 to 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
+<listitem>After surgery, keep thyroid-stimulating hormone (TSH) in the normal range for patients at low or intermediate risk of recurrence. For high-risk patients, consider keeping TSH below normal, weighing the risks of atrial fibrillation and bone loss. <evidence rating="C" system="SORT">C</evidence></listitem>
 <listitem>Periodic monitoring with serum thyroglobulin and neck ultrasound has a central role in follow-up of patients with differentiated thyroid cancer. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </BottomLine>
@@ -230,7 +230,7 @@
 <listitem>For most patients with thyroid cancer, the initial surgical procedure of choice is near-total or total thyroidectomy. <evidence rating="A" system="SORT">A</evidence></listitem>
 <listitem>Postoperative radioiodine ablation has been shown to significantly reduce disease recurrence and cause-specific mortality in high-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
 <listitem>For patients with a differentiated low-risk thyroid cancer (papillary, follicular, or oncocytic&#x002F;Hu&#x0308;rthle-cell cancer), post-operative radioiodine offers no additional benefit. <evidence rating="B" system="SORT">B</evidence><xref ref="pubmed35263518" resource="acc042" /></listitem>
-<listitem>Initial TSH suppression to below 0.1 mU&#x002F;L is recommended for high-risk patients, while maintenance of TSH between 0.1 and 0.5 mU&#x002F;L is appropriate for low-risk patients. <evidence rating="B" system="SORT">B</evidence></listitem>
+<listitem>After surgery, keep TSH in the normal range for patients at low or intermediate risk of recurrence. For high-risk patients, consider keeping TSH below normal, weighing the risks of atrial fibrillation and bone loss. <evidence rating="C" system="SORT">C</evidence><xref ref="pubmed40844370" resource="accn40844370" /></listitem>
 <listitem>Local and distant metastatic disease recurrences should be managed by judicious use of radioiodine, surgery, or external beam radiation. <evidence rating="B" system="SORT">B</evidence></listitem>
 </list>
 </Treatment_BL>
@@ -238,8 +238,8 @@
 <list style="bulleted">
 <listitem>Patients with well-differentiated thyroid cancer can be classified as high-risk, intermediate risk, and low-risk categories according to the tumor staging and other prognostic factors (older than 40 years, male, poorly differentiated, tumor size greater than 1.5 cm, extrathyroidal invasion, and metastatic spread).</listitem>
 <listitem>Post-operative serum thyroglobulin may contribute to risk stratification in adjuvant therapy decision making. In addition, there is emerging evidence for BRAF mutational status correlating with prognosis.<xref ref="pubmed26462967" resource="acc041" /></listitem>
-<listitem>For high- and intermediate-risk patients, treatment with supraphysiologic doses of levothyroxine is recommended to produce an initial suppression of TSH to &lt;0.1 mU&#x002F;L, which should be maintained indefinitely in patients with persistent disease.</listitem>
-<listitem>For high-risk patients who are clinically and biochemically free of disease, a TSH level of 0.1 to 0.5 mU&#x002F;L should be maintained for 5 to 10 years. In low-risk patients, an initial TSH level of 0.1 to 0.5 mU&#x002F;L is recommended. When low-risk patients become disease free, TSH may be kept within the low normal range (0.3-2.0 mU&#x002F;L).</listitem>
+<listitem>For high-risk patients, decide individually whether to use enough levothyroxine to keep TSH below the normal range. The possible benefit must be weighed against the risks of atrial fibrillation and bone loss. A TSH below normal may also be reasonable for patients with persistent disease.<xref ref="pubmed40844370" resource="accn40844370" /></listitem>
+<listitem>For patients at low or intermediate risk, the TSH goal is the normal range, whether they had a total thyroidectomy or a lobectomy. Long-term suppression is not suggested for these patients when there is no evidence of recurrence.<xref ref="pubmed40844370" resource="accn40844370" /> After lobectomy, 70&#x0025; to 80&#x0025; of patients can keep TSH in the normal range without levothyroxine.<xref ref="pubmed40844370" resource="accn40844370" /> Review the TSH goal over time as the risk changes.</listitem>
 <listitem>The suppression of TSH to below normal limits is not recommended for patients with medullary thyroid carcinoma or anaplastic thyroid cancer; these patients should be placed on levothyroxine therapy postsurgically to maintain euthyroidism.</listitem>
 <listitem>In patients with progressive thyroid cancer resistant to radioiodine, there are recent placebo-controlled RCTs showing some benefit from the use of kinase inhibitors in treating advanced&#x002F;metastatic disease.These include vandetanib, sorafenib and lenvatinib.<xref ref="pubmed25671254" resource="acc026" /></listitem>
 <listitem>Analysis of 21,870 patients in a national cancer database with intermediate risk papillary thyroid cancer showed significant benefit in overall survival from radioiodine treatment following resection.<xref ref="pubmed25642591" resource="acc028" /></listitem>
@@ -787,6 +787,15 @@
 <pubdate>2018</pubdate>
 <volume>68</volume>
 <pages>55-63</pages>
+</reference>
+<reference id="pubmed40844370">
+<accessionId id="accn40844370" href="info:pmid/40844370" />
+<authors>Ringel MD, Sosa JA, Baloch Z, et al.</authors>
+<title>2025 American Thyroid Association Management Guidelines for Adult Patients with Differentiated Thyroid Cancer.</title>
+<source>Thyroid</source>
+<pubdate>2025</pubdate>
+<volume>35</volume>
+<pages>841-985.</pages>
 </reference>
 </References>
 <Web_Sites />

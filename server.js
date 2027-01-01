@@ -160,6 +160,7 @@ app.get('/diafever', (req, res) => res.sendFile(path.join(__dirname, 'public', '
 app.use(express.static(path.join(__dirname, 'public')));
 
 try { require('./remove-duplicate-poems').removeDuplicatePoems(); } catch (err) { console.error('Removing duplicate POEMs failed', err); }
+try { require('./poem-corrections').correctPoems(); } catch (err) { console.error('Correcting POEMs failed', err); }
 
 // Chapter reviews in progress follow chapter files whose read-only parts changed in this deploy.
 try {
