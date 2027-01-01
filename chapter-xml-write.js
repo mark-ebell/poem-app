@@ -16,6 +16,8 @@ const { parseXml, HEADINGS, key, typedOverallOf } = require('./chapter-convert')
 const text = t => (t.text !== undefined ? t.text : (t.children || []).map(text).join(''));
 const elements = e => (e ? Array.from(e.childNodes).filter(n => n.nodeType === 1) : []);
 const child = (e, tag) => elements(e).find(c => c.tagName === tag) || null;
+// The same, also by another spelling of the tag (Follow-up, Followup).
+const named = (e, tag) => child(e, tag) || elements(e).find(c => key(c.tagName) === key(tag)) || null;
 const TEMPLATE_ORDER = Object.keys(HEADINGS);
 const SORT = new Set(['A', 'B', 'C']);
 // No text, citation or SORT rating in it.
@@ -39,9 +41,14 @@ class Writer {
   // The element for a part: an existing one, or a new one placed in template order.
   partElement(sectionTag, tag) {
     const text = child(this.root, 'topic_text');
-    const section = child(text, sectionTag);
-    if (!section) throw new Error(`The chapter has no ${sectionTag} section.`);
-    let e = child(section, tag);
+    let section = named(text, sectionTag);
+    if (!section) { // a whole section the chapter did not have
+      const at = TEMPLATE_ORDER.indexOf(key(sectionTag));
+      if (!text || at < 0) throw new Error(`The chapter has no ${sectionTag} section.`);
+      section = this.doc.createElement(sectionTag);
+      text.insertBefore(section, elements(text).find(c => c.tagName === 'Misc' || TEMPLATE_ORDER.indexOf(key(c.tagName)) > at) || null);
+    }
+    let e = named(section, tag);
     if (e) return e;
     e = this.doc.createElement(tag);
     const pos = TEMPLATE_ORDER.indexOf(key(tag));
@@ -203,8 +210,8 @@ class Writer {
       if (typed) return this.typedSection(typed, tree);
     }
     // A part the chapter does not have yet is only added if something was written in it.
-    const section = child(child(this.root, 'topic_text'), sectionTag);
-    if (section && !child(section, tag) && empty(tree)) return;
+    const section = named(child(this.root, 'topic_text'), sectionTag);
+    if (!(section && named(section, tag)) && empty(tree)) return;
     const e = this.partElement(sectionTag, tag);
     const k = key(tag);
     if (k === 'differentialdiagnosis') return this.differential(e, tree);

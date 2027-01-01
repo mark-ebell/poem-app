@@ -776,6 +776,8 @@ tr.tc-del > td, tr.tc-del > th, td.tc-del, th.tc-del, .chapter-table-wrap.tc-del
 .ce-tool-group { display: inline-flex; flex-wrap: wrap; gap: 4px; padding-left: 6px; border-left: 1px solid var(--border, #d5dbe1); }
 /* Every typed space shows: a hidden one at the end would put the cursor (and the next letter) before it. */
 .ce-content ins.tc, .ce-content tr.tc-ins > *, .ce-content td.tc-ins, .ce-content th.tc-ins, .ce-content .chapter-table-wrap.tc-ins td, .ce-content .chapter-table-wrap.tc-ins th { white-space: pre-wrap; }
+/* looks like the buttons beside it */
+.ce-tools select.ce-add { width: auto; max-width: 180px; margin: 0; padding: 8px 10px; background: #eef1f5; border: 0; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .ce-sort { align-items: center; }
 .ce-sort-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 0 2px; }
 #linkForm { flex-wrap: wrap; }

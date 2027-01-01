@@ -218,37 +218,132 @@ function render() {
   state.parts.forEach((p, i) => {
     if (p.sectionLabel !== section) {
       section = p.sectionLabel;
-      const s = el('section', 'ce-section');
-      const heading = el('h3', 'ce-section-title', section);
-      heading.title = 'Double-click to go to the top of the page';
-      s.appendChild(heading);
-      sectionBody = el('div');
-      s.appendChild(sectionBody);
+      const s = sectionBox(section);
+      sectionBody = s.lastChild;
       body.appendChild(s);
     }
-    const part = el('div', `ce-part${p.bottomLine ? ' bottom-line' : ''}`);
-    if (p.label !== p.sectionLabel) part.appendChild(el('h4', '', p.label));
-    const content = el('div', `ce-content chapter-content${p.editable ? '' : ' ce-readonly'}`);
-    content.innerHTML = p.html; // the chapter's own markup, from the server
-    if (p.editable && !p.html) content.innerHTML = `<ul><li>${ZWSP}</li></ul>`; // a subheading not yet in the chapter
-    content.dataset.part = String(i);
-    content.dataset.tag = p.tag;
-    if (p.editable) {
-      content.contentEditable = 'true';
-      content.spellcheck = true;
-      content.lang = 'en'; // chapters are in English, even when the menus are in Italian
-      content.addEventListener('beforeinput', onBeforeInput);
-      content.addEventListener('keydown', onKeyDown);
-    } else {
-      part.appendChild(el('p', 'hint', 'Shown for reference; this part is not edited here.'));
-    }
-    part.appendChild(content);
-    sectionBody.appendChild(part);
+    sectionBody.appendChild(partBox(p, i));
   });
   prepareAtoms(body);
   renderReferences();
   collectChanges();
+  showParts();
   updateButtons();
+}
+
+// A section's heading, with a place for its subsections.
+function sectionBox(name) {
+  const s = el('section', 'ce-section');
+  const heading = el('h3', 'ce-section-title', name);
+  heading.title = 'Double-click to go to the top of the page';
+  s.append(heading, el('div'));
+  return s;
+}
+
+// What an empty subsection starts with: a bullet, or the table it is saved as.
+const STARTERS = { riskfactors: ['Risk factor', 'Odds ratio (95% CI)'], differentialdiagnosis: ['Diagnosis', 'Features'] };
+function starter(tag) {
+  const heads = STARTERS[tagKey(tag)];
+  if (!heads) return `<ul><li>${ZWSP}</li></ul>`;
+  return `<div class="chapter-table-wrap"><table class="chapter-table"><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr><tr>${heads.map(() => `<td>${ZWSP}</td>`).join('')}</tr></table></div>`;
+}
+
+// One subsection (state.parts[i]): its heading and its text.
+function partBox(p, i) {
+  const part = el('div', `ce-part${p.bottomLine ? ' bottom-line' : ''}`);
+  if (p.label !== p.sectionLabel) part.appendChild(el('h4', '', p.label));
+  const content = el('div', `ce-content chapter-content${p.editable ? '' : ' ce-readonly'}`);
+  content.innerHTML = p.html; // the chapter's own markup, from the server
+  if (p.editable && !p.html) content.innerHTML = starter(p.tag); // a subheading not yet in the chapter
+  content.dataset.part = String(i);
+  content.dataset.tag = p.tag;
+  if (p.editable) {
+    content.contentEditable = 'true';
+    content.spellcheck = true;
+    content.lang = 'en'; // chapters are in English, even when the menus are in Italian
+    content.addEventListener('beforeinput', onBeforeInput);
+    content.addEventListener('keydown', onKeyDown);
+  } else {
+    part.appendChild(el('p', 'hint', 'Shown for reference; this part is not edited here.'));
+  }
+  part.appendChild(content);
+  return part;
+}
+
+// ---------- Empty subsections: not shown; added from a menu ----------
+const tagKey = tag => String(tag || '').replace(/[_-]/g, '').toLowerCase();
+const samePart = (p, x) => tagKey(p.section) === tagKey(x.section) && tagKey(p.tag) === tagKey(x.tag);
+function isEmptyPart(c) {
+  if (fixedTable(c)) return !c.querySelector('a.cite') && !Array.from(c.querySelectorAll('td')).some(hasWords);
+  return !hasWords(c) && !c.querySelector('table');
+}
+
+// Hides the subsections with nothing in them, except one just added or being typed in, and
+// the sections with nothing to show. Runs after every change, so Undo brings them back.
+function showParts() {
+  $('ceBody').querySelectorAll('.ce-content[contenteditable]').forEach(c => {
+    const hide = isEmptyPart(c) && !c.dataset.keep && c !== document.activeElement;
+    c.closest('.ce-part').classList.toggle('hidden', hide);
+    if (hide && savedRange && c.contains(savedRange.startContainer)) savedRange = null;
+  });
+  $('ceBody').querySelectorAll('.ce-section').forEach(s => s.classList.toggle('hidden', !s.querySelector('.ce-part:not(.hidden)')));
+  // The menu: the template's subsections not on the page, by section.
+  const shown = Array.from($('ceBody').querySelectorAll('.ce-part:not(.hidden) .ce-content')).map(c => current.state.parts[Number(c.dataset.part)]);
+  const missing = (current.subsections || []).map((x, i) => ({ ...x, i })).filter(x => !shown.some(p => samePart(p, x)));
+  const menu = $('ceAddPart'), now = missing.map(x => x.i).join();
+  if (menu.dataset.now === now) return;
+  menu.dataset.now = now;
+  menu.replaceChildren(menu.options[0]);
+  let group = null;
+  for (const x of missing) {
+    if (!group || group.label !== x.sectionLabel) { group = el('optgroup'); group.label = x.sectionLabel; menu.appendChild(group); }
+    const o = el('option', '', x.label);
+    o.value = String(x.i);
+    group.appendChild(o);
+  }
+  menu.disabled = !missing.length;
+}
+
+function addSubsection(i) {
+  const all = current.subsections, x = all[i], parts = current.state.parts;
+  const contentOf = n => $('ceBody').querySelector(`.ce-content[data-part="${n}"]`);
+  let at = parts.findIndex(p => p.editable && samePart(p, x));
+  if (at < 0) {
+    // After the last subsection that comes before it in the template, or before the first that comes after it.
+    const order = p => (p.tag === 'BottomLine' ? -1 : all.findIndex(y => samePart(p, y)));
+    const same = parts.filter(p => tagKey(p.section) === tagKey(x.section));
+    const known = p => p.tag === 'BottomLine' || order(p) >= 0;
+    const later = (same.some(p => p.tag !== 'BottomLine') ? same : parts).find(p => known(p) && order(p) > i);
+    const earlier = (same.length ? same : parts).filter(p => known(p) && order(p) < i).pop();
+    if (later) at = parts.indexOf(later);
+    else if (earlier) { // past what follows it in the same section, e.g. a list of calculators
+      at = parts.indexOf(earlier) + 1;
+      while (at < parts.length && parts[at].sectionLabel === earlier.sectionLabel) at++;
+    } else at = 0;
+    const like = same.find(p => p.tag !== 'BottomLine');
+    const p = { section: like ? like.section : x.section, sectionLabel: like ? like.sectionLabel : x.sectionLabel, tag: x.tag, label: x.label, bottomLine: x.bottomLine, editable: true, html: '', added: true };
+    parts.splice(at, 0, p);
+    $('ceBody').querySelectorAll('.ce-content').forEach(c => { if (Number(c.dataset.part) >= at) c.dataset.part = String(Number(c.dataset.part) + 1); });
+    const box = partBox(p, at);
+    const before = at > 0 ? contentOf(at - 1).closest('.ce-part') : null, after = at + 1 < parts.length ? contentOf(at + 1).closest('.ce-part') : null;
+    if (before && parts[at - 1].sectionLabel === p.sectionLabel) before.after(box);
+    else if (after && parts[at + 1].sectionLabel === p.sectionLabel) after.before(box);
+    else {
+      const s = sectionBox(p.sectionLabel);
+      s.lastChild.appendChild(box);
+      if (before) before.closest('.ce-section').after(s); else $('ceBody').prepend(s);
+    }
+  }
+  const c = contentOf(at);
+  if (!c.firstChild) c.innerHTML = starter(x.tag);
+  if (fixedTable(c) && !c.querySelector('td')) c.innerHTML = starter(x.tag);
+  c.dataset.keep = '1';
+  showParts();
+  c.closest('.ce-part').scrollIntoView({ block: 'center' });
+  const covered = document.querySelector('.ce-bar').getBoundingClientRect().bottom + 12 - c.closest('.ce-part').getBoundingClientRect().top;
+  if (covered > 0) window.scrollBy(0, -covered); // out from under the toolbar
+  c.focus({ preventScroll: true });
+  placeCaret(c.querySelector('td, li') || c, 'end');
 }
 
 // Citations and SORT ratings are single, non-editable units; citations show their number.
@@ -361,6 +456,7 @@ function changed() {
   dirty = true;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveDraft, 2500);
+  showParts();
   collectChanges();
   renderReferences();
   updateButtons();
@@ -738,7 +834,11 @@ function deleteChosen(what) {
   const parts = [...new Set(nodes.map(partOf))];
   snapshot(...parts);
   nodes.forEach(n => { if (n.isConnected) deleteWhole(n); });
-  parts[0].focus({ preventScroll: true });
+  if (what === 'subsection' || what === 'section') {
+    for (const p of parts) if (isEmptyPart(p)) { delete p.dataset.keep; p.blur(); } // nothing left (or there never was): it goes
+  }
+  const shown = parts.find(p => !isEmptyPart(p) || p.dataset.keep || (what !== 'subsection' && what !== 'section'));
+  if (shown) shown.focus({ preventScroll: true });
   changed();
   updateIndentButtons();
 }
@@ -765,6 +865,8 @@ function toggleDeleteMenu() {
     b.disabled = !t[b.dataset.what].length;
   });
   $('ceDeleteHint').classList.toggle('hidden', !!part);
+  const at = window.getSelection().anchorNode;
+  $('ceDeleteHint').textContent = at && partOf(at) && !partOf(at).isContentEditable ? 'This part is shown for reference and is not edited here.' : 'First click in the chapter.';
   const menu = $('ceDeleteMenu');
   menu.classList.remove('hidden');
   menu.style.left = '0'; // moved left if it would run off the window
@@ -1239,7 +1341,7 @@ function insertLink(x) {
 // Risk factors and the differential diagnosis are fixed two-column tables (they are saved
 // as their own chapter elements), so they take rows but not columns or other tables.
 const FIXED_TABLES = new Set(['riskfactors', 'differentialdiagnosis']);
-const fixedTable = part => FIXED_TABLES.has(String(part.dataset.tag || '').replace(/[_-]/g, '').toLowerCase());
+const fixedTable = part => FIXED_TABLES.has(tagKey(part.dataset.tag));
 
 // The editable part, and the table cell, at the cursor.
 function cursorAt() {
@@ -1479,6 +1581,7 @@ $('ceBody').addEventListener('click', e => {
   const a = e.target.closest('a');
   if (a && !(a.target === '_blank' && a.closest('.ce-readonly'))) e.preventDefault(); // links open only in the parts not edited here
 });
+$('ceAddPart').addEventListener('change', () => { const i = $('ceAddPart').value; $('ceAddPart').value = ''; if (i !== '') addSubsection(Number(i)); });
 $('ceInsertLink').addEventListener('mousedown', e => e.preventDefault()); // keep the cursor where it is
 $('ceInsertLink').addEventListener('click', openLinkDialog);
 document.querySelectorAll('.ce-sort button').forEach(b => {

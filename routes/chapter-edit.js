@@ -5,7 +5,7 @@ const { requireEditor } = require('../auth');
 const db = require('../db');
 const pm = require('../pubmed');
 const store = require('../chapter-store');
-const { buildEditorState, editorHtml, runUpdate, searchTermsFor, AREAS } = require('../chapter-update');
+const { buildEditorState, SUBSECTIONS, editorHtml, runUpdate, searchTermsFor, AREAS } = require('../chapter-update');
 const planner = require('../chapter-plan');
 const schedule = require('../chapter-schedule');
 const batches = require('../chapter-batch');
@@ -178,6 +178,8 @@ router.get('/:id', (req, res) => {
     title: chapter.title,
     updated: chapter.updated,
     state,
+    // What can be added (nothing in the older nested-section layout, which cannot be saved here).
+    subsections: state.parts.some(p => p.tag === 'section' || p.tag === 'subsection' || p.section === 'section') ? [] : SUBSECTIONS,
     hasDraft: !!(draft && draft.state),
     job: draft ? { status: draft.job_status, message: draft.job_message, by: draft.updated_by, at: draft.updated_at } : null,
     staleDraft: !!(draft && draft.state && draft.base !== store.liveBase(id)),

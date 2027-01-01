@@ -38,12 +38,13 @@ const MONTHS_BACK = 14;
 const READ_ONLY = new Set(['HP_Data_Group', 'Dx_Data_Group', 'HP_Data', 'Dx_Data', 'Web_Sites', 'Guidelines', 'feature', 'section', 'subsection']);
 // New additions allowed in one bottom line in an update (one is the aim; two occasionally).
 const MAX_BOTTOM_LINE_ADDITIONS = 2;
-// Subheadings always offered in the editor even when the chapter does not have them yet.
-const ALWAYS_SHOWN = new Set(['overallapproach']);
+// The template's subheadings, in order, for the editor's Add subsection menu.
+const SUBSECTIONS = Object.entries(TEMPLATE).flatMap(([section, tags]) => tags.filter(t => key(t) !== 'bottomline')
+  .map(tag => ({ section, sectionLabel: headingFor(section), tag, label: headingFor(tag), bottomLine: /_BL$/.test(tag) })));
 
 // ---------- Review state from the live chapter ----------
 // allTemplate: also add (empty) every template subheading the chapter's sections lack,
-// for Claude to fill; otherwise only the ALWAYS_SHOWN ones are added.
+// for Claude to fill. (In the editor they are added from a menu.)
 // The chapter's HTML as the editor shows it: citations point at reference ids (data-key)
 // instead of reference numbers (data-ref). Also used by the algorithm editor.
 function editorHtml(chapter) {
@@ -73,13 +74,14 @@ function buildEditorState(chapter, { allTemplate = false } = {}) {
       parts.push({ section: s.tag, sectionLabel: s.label, tag: p.tag, label: p.label, bottomLine: p.bottomLine, editable, html: editable ? html(p.html) : readOnlyHtml(p.html) });
     }
     // Template subheadings this section does not have, each before the first later one.
+    if (!allTemplate) continue;
     const template = Object.entries(TEMPLATE).find(([t]) => key(t) === key(s.tag));
     if (!template) continue;
     const order = template[1].map(key);
     const have = new Set(s.parts.map(p => key(p.tag)));
     for (const tag of template[1]) {
       const k = key(tag);
-      if (have.has(k) || k === 'bottomline' || (!allTemplate && !ALWAYS_SHOWN.has(k))) continue;
+      if (have.has(k) || k === 'bottomline') continue;
       const pos = order.indexOf(k);
       const sectionParts = parts.filter(p => p.section === s.tag);
       const next = sectionParts.find(p => order.indexOf(key(p.tag)) > pos);
@@ -475,7 +477,7 @@ function applyEdits(state, edits, evidence, author = 'Claude') {
 
   state.parts.forEach((p, i) => { if (trees[i]) p.html = (trees[i].children || []).map(treeToHtml).join(''); });
   // Template subheadings offered to Claude and left empty are not shown.
-  state.parts = state.parts.filter(p => !(p.added && !p.html && !ALWAYS_SHOWN.has(key(p.tag))));
+  state.parts = state.parts.filter(p => !(p.added && !p.html));
   state.newReferences = [...newRefs.values()];
   state.unplaced = unplaced;
   return state;
@@ -543,4 +545,4 @@ async function runUpdate(id, user) {
   })();
 }
 
-module.exports = { buildEditorState, editorHtml, runUpdate, prepareUpdate, finishUpdate, readAnswer, applyEdits, chapterForClaude, gatherEvidence, itemsOf, searchTermsFor, AREAS };
+module.exports = { buildEditorState, SUBSECTIONS, editorHtml, runUpdate, prepareUpdate, finishUpdate, readAnswer, applyEdits, chapterForClaude, gatherEvidence, itemsOf, searchTermsFor, AREAS };
